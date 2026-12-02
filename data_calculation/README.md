@@ -4,7 +4,7 @@ These files are estimation data outside foundation authorization and Changes con
 
 ## Annual sales estimates
 
-`annual_sales.json` has envelope `{"annual_sales": [...]}` and is validated against `schemas/calculation/annual_sales.schema.json`. It is intentionally outside foundation datasets, authorization hashes and Changes confirm. Edit and reassess estimates directly in Git. The initial list is empty: no sales quantities have been invented.
+`annual_sales.json` has envelope `{"annual_sales": [...]}` and is validated against `schemas/calculation/annual_sales.schema.json`. It is intentionally outside foundation datasets, authorization hashes and Changes confirm. Scenario estimates are generated from sales assumptions and dated prices. See the [sales and ROI methodology](SALES.md) and [interactive results](../code/sales.html).
 
 Run `npm run validate:calculation` (or `node tools/validate-calculation.js path/to/file.json`). Validation checks the schema, actual product references, duplicate scopes, consistent units, ranges and pre-release sales warnings. It never writes foundation records or authorization data.
 
@@ -31,7 +31,7 @@ Within each effective scenario, a product/year/geography/segment combination is 
 
 Do not add World to its constituent regions, all to its constituent segments, different scenarios, or different units. Free-text scopes cannot be proven disjoint by the validator. Select an explicit non-overlapping scope when reporting totals. Do not count both dealer shipments and end-customer resale, or both a computer bundle and its included computer. Optional peripheral sales are not inferred from host sales. Software licences do not necessarily equal computers or unique users.
 
-A partial launch year remains that calendar year; explain the selling period in the basis. Positive estimates before a known release produce reassessment warnings. A foundation update does not automatically recalculate estimates. Prices, revenue, market-share formulas and forecasting engines are outside the annual-sales dataset. Manufacturing cost estimates are maintained separately in the files described above.
+A partial launch year remains that calendar year; explain the selling period in the basis. Positive estimates before a known release produce reassessment warnings. A foundation update does not automatically recalculate estimates. Revenue, market share and ROI are derived in the companion sales forecast. Manufacturing cost estimates are maintained separately in the files described above.
 
 Manufacturing model 1.1.0 includes AION chip costs with a 15% markup, equivalent-part cost checks and dated RAM alternatives in `ram_cost_scenarios.json`. The [cost guide](MANUFACTURING_COSTS.md) explains the market evidence, qualification limits and regeneration.
 

@@ -1,0 +1,126 @@
+// US end-customer sales, six-month demand periods, nominal dollars.
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {readCostFoundation} from './generate-manufacturing-costs.js';
+
+const dir='data_calculation/';
+const read=name=>JSON.parse(fs.readFileSync(dir+name+'.json'));
+const day=86400000;
+function activeFraction(launch,start,end){
+ const first=Math.max(Date.parse(launch),start);
+ return Math.max(0,end-first)/(end-start);
+}
+// Allocate integer units while conserving the period market exactly.
+function allocate(total,weights){
+ const sum=weights.reduce((a,b)=>a+b,0);
+ if(!sum)return weights.map(()=>0);
+ const shares=weights.map(w=>total*w/sum);
+ const counts=shares.map(Math.floor);
+ const order=shares.map((n,i)=>({i,f:n-counts[i]})).sort((a,b)=>b.f-a.f);
+ const extra=total-counts.reduce((a,b)=>a+b,0);
+ for(const {i} of order.slice(0,extra))counts[i]++;
+ return counts;
+}
+function hostCount(index,id,version){
+ if(id.startsWith('device.base_computer.'))return 1;
+ const lines=index.get(id)?.composition_history?.find(v=>v.version_number===version)?.composition_definition||[];
+ return lines.reduce((sum,line)=>sum+line.quantity*hostCount(index,line.target.record_id,line.target.version_number),0);
+}
+function saleUnit(p){
+ if(p.hosts)return p.hosts===1?'computer':'other';
+ if(p.unit.includes('enrolment'))return 'service_enrolment';
+ if(p.kind==='service')return 'service_contract';
+ if(p.kind==='software')return 'software_license';
+ return 'peripheral';
+}
+function mixWeight(p){
+ // Basic configurations have a wider audience; bundles and specialist systems are niche.
+ if(p.hosts>1)return 0.18;
+ if(p.kind==='bundle')return 0.55;
+ if(/server|autoCAD|professional/i.test(p.product_name))return 0.6;
+ return 1;
+}
+export function generateSales(){
+ const a=read('sales_assumptions'), costs=read('manufacturing_costs'), pricing=read('product_pricing');
+ const index=readCostFoundation(), prices=new Map(pricing.product_pricing.map(x=>[x.product_id,x]));
+ const products=costs.manufacturing_costs.map(p=>({...p,estimates:p.estimates.map((e,i)=>({
+   ...prices.get(p.product_id).estimates[i],hosts:hostCount(index,p.product_id,e.composition_version)
+ }))}));
+ const forecast={},annual=[];
+ for(const [scenario,s] of Object.entries(a.scenarios)){
+  let capital=a.prelaunch_capital_usd*s.fixed_spending,earnings=-a.prelaunch_expense_usd*s.fixed_spending;
+  const periods=[],yearSales=new Map();
+  for(const [i,year] of a.years.entries())for(const half of [0,1]){
+   const start=Date.UTC(year,half*6,1),end=Date.UTC(year,(half+1)*6,1);
+   const date=year+(half?'-12-15':'-06-15');
+   const offers=products.filter(p=>Date.parse(p.launch_date)<end).map(p=>{
+    const quote=p.estimates.find(e=>e.date===date)??p.estimates.find(e=>e.date>date);
+    if(!quote)throw Error('Missing pricing for '+p.product_id);
+    const age=(end-Math.max(start,Date.parse(p.launch_date)))/day;
+    const ageYears=Math.max(0,(end-Date.parse(p.launch_date))/day/365-1);
+    const availability=activeFraction(p.launch_date,start,end);
+    const value=Math.min(1.6,Math.max(0.65,quote.competition_price/Math.max(1,quote.retail_price)));
+    const offer={...p,...quote};
+    // Relative prices, affordability, launch exposure and ageing drive within-brand mix.
+    offer.weight=mixWeight(offer)*availability*value/(1+0.35*ageYears)/Math.sqrt(Math.max(1,quote.retail_price));
+    if(p.product_id.includes('athena')&&age<90)offer.weight*=0.35;
+    return offer;
+   });
+   const systems=offers.filter(p=>p.hosts>0);
+   const historical=Math.round(a.us_historical_units[i]*a.first_half_fraction);
+   const base=half?a.us_historical_units[i]-historical:historical;
+   const exposure=activeFraction('1978-06-05',start,end);
+   const market=Math.round(base*(1+s.market_uplift*exposure));
+   const weights=a.vendors.map(v=>v.weights[i]*(v.from?activeFraction(v.from,start,end):1));
+   const totalMix=systems.reduce((sum,p)=>sum+p.weight,0);
+   const priceAppeal=systems.reduce((sum,p)=>sum+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/totalMix;
+   weights[0]*=s.logix_demand*priceAppeal;
+   const vendorUnits=allocate(market,weights);
+   const targets=allocate(vendorUnits[0],systems.map(p=>p.weight));
+   const sales=new Map();let remainder=0;
+   systems.forEach((p,j)=>{sales.set(p.product_id,Math.floor(targets[j]/p.hosts));remainder+=targets[j]%p.hosts;});
+   const single=systems.find(p=>p.hosts===1);
+   sales.set(single.product_id,sales.get(single.product_id)+remainder);
+   for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
+    const group=offers.filter(p=>!p.hosts&&p.kind===kind);
+    const units=allocate(Math.round(vendorUnits[0]*rate),group.map(p=>p.weight));
+    group.forEach((p,j)=>sales.set(p.product_id,units[j]));
+   }
+   let revenue=0,contribution=0,credits=0,supplyCost=0;
+   for(const p of offers){
+    const units=sales.get(p.product_id)??0;
+    supplyCost+=units*p.manufacturing_cost;
+    revenue+=units*p.retail_price;contribution+=units*p.profit;
+    if(p.product_id.startsWith('product.academy_course_'))credits+=units*expectedCredit(p,a);
+    const key=p.product_id+'_'+year;
+    if(!yearSales.has(key)){
+     const unit=saleUnit(p);
+     yearSales.set(key,{id:'annual_sales.'+key+'.'+scenario,product_id:p.product_id,year,geography:'US',segment:'all',scenario,unit,
+      ...(unit==='other'?{unit_description:'one complete multi-computer package'}:{}),estimated_units:0,
+      basis:'End-customer purchases of this complete offering. Included components and entitlements count only in their enclosing sale.'});
+    }
+    yearSales.get(key).estimated_units+=units;
+   }
+   const expense=a.fixed_operating_expense_usd[i]*s.fixed_spending/2+revenue*a.variable_operating_fraction_of_retail;
+   earnings+=contribution-expense-credits;
+   capital+=a.additional_capital_usd[i]*s.fixed_spending/2;
+   const inventoryCapital=supplyCost*a.inventory_months/6;
+   const investedCapital=capital+inventoryCapital;
+   const partnerSales=a.european_channel.map(channel=>year<1982?0:Math.round(6*channel.outlets[year-1982]*channel.systems_per_outlet_month[year-1982]*s.logix_demand));
+   periods.push({partnerSales,year,half:half+1,historical:base,market,added:market-base,computers:vendorUnits[0],vendorUnits,
+    revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expense),credits:Math.round(credits),
+    earnings:Math.round(earnings),inventoryCapital:Math.round(inventoryCapital),capital:Math.round(investedCapital),roi:earnings/investedCapital});
+  }
+  forecast[scenario]=periods;annual.push(...yearSales.values());
+ }
+ return {annual_sales:annual,forecast};
+}
+function expectedCredit(p,a){
+ const credit=p.product_id==='product.academy_course_1'?p.retail_price/2:150;
+ return credit*a.tuition_redemption_fraction;
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const {annual_sales,forecast}=generateSales();
+ fs.writeFileSync(dir+'annual_sales.json',JSON.stringify({annual_sales},null,2)+'\n');
+ fs.writeFileSync(dir+'sales_forecast.json',JSON.stringify(forecast,null,2)+'\n');
+}

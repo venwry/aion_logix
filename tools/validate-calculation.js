@@ -1,3 +1,5 @@
+import {generateSales} from './generate-sales.js';
+import {isDeepStrictEqual} from 'node:util';
 import {validateProductPricing} from './validate-product-pricing.js';
 import {validateManufacturingCosts,validateRamScenarios} from './validate-manufacturing-costs.js';
 import fs from 'node:fs';
@@ -33,6 +35,11 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  const assumptions=JSON.parse(fs.readFileSync(path.join(root,'data_calculation/manufacturing_cost_assumptions.json')));
  const result=document.manufacturing_costs?validateManufacturingCosts(document,assumptions,records):document.dates&&document.scope?validateRamScenarios(document,assumptions,records):validateAnnualSales(document,records);
  if(!process.argv[2]){const costs=validateManufacturingCosts(JSON.parse(fs.readFileSync(path.join(root,'data_calculation/manufacturing_costs.json'))),JSON.parse(fs.readFileSync(path.join(root,'data_calculation/manufacturing_cost_assumptions.json'))),records);result.errors.push(...costs.errors);result.warnings.push(...costs.warnings);}
+ if(!process.argv[2]){
+  const expected=generateSales();
+  const saved=JSON.parse(fs.readFileSync(path.join(root,'data_calculation/sales_forecast.json')));
+  if(!isDeepStrictEqual(expected.annual_sales,document.annual_sales)||!isDeepStrictEqual(expected.forecast,saved))result.errors.push('Sales estimates differ from current scenario inputs; run npm run calculate:sales.');
+ }
  if(!process.argv[2])result.errors.push(...validateRamScenarios(JSON.parse(fs.readFileSync(path.join(root,'data_calculation/ram_cost_scenarios.json'))),assumptions,records).errors);
  if(!process.argv[2])result.errors.push(...validateProductPricing());
  for(const warning of result.warnings)console.warn(warning);
