@@ -8,6 +8,10 @@ test('forecast conserves buyers, isolates dated launches and reconciles returns'
   assert.equal(periods.length,12);
   for(const p of periods){
    assert.equal(p.vendorUnits.reduce((a,b)=>a+b),p.market);
+   assert.equal(p.segments.reduce((n,s)=>n+s.market,0),p.market);
+   for(const s of p.segments)assert.equal(s.vendorUnits.reduce((a,b)=>a+b),s.market);
+   p.vendorUnits.forEach((units,i)=>assert.equal(units,p.segments.reduce((n,s)=>n+s.vendorUnits[i],0)));
+   if(p.year===1979)assert.equal(p.segments.find(s=>s.id==='advanced').vendorUnits[0],0);
    assert.equal(p.market-p.historical,p.added);
    assert.equal(p.computers,p.vendorUnits[0]);
    assert(Math.abs(p.earnings/p.capital-p.roi)<1e-6);

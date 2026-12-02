@@ -21,10 +21,10 @@ function allocate(total,weights){
  for(const {i} of order.slice(0,extra))counts[i]++;
  return counts;
 }
-function hostCount(index,id,version){
- if(id.startsWith('device.base_computer.'))return 1;
+function hostCount(index,id,version,advancedOnly=false){
+ if(id.startsWith('device.base_computer.'))return Number(!advancedOnly || /\.(artemis|athena)/.test(id));
  const lines=index.get(id)?.composition_history?.find(v=>v.version_number===version)?.composition_definition||[];
- return lines.reduce((sum,line)=>sum+line.quantity*hostCount(index,line.target.record_id,line.target.version_number),0);
+ return lines.reduce((sum,line)=>sum+line.quantity*hostCount(index,line.target.record_id,line.target.version_number,advancedOnly),0);
 }
 function saleUnit(p){
  if(p.hosts)return p.hosts===1?'computer':'other';
@@ -44,7 +44,7 @@ export function generateSales(){
  const a=read('sales_assumptions'), costs=read('manufacturing_costs'), pricing=read('product_pricing');
  const index=readCostFoundation(), prices=new Map(pricing.product_pricing.map(x=>[x.product_id,x]));
  const products=costs.manufacturing_costs.map(p=>({...p,estimates:p.estimates.map((e,i)=>({
-   ...prices.get(p.product_id).estimates[i],hosts:hostCount(index,p.product_id,e.composition_version)
+   ...prices.get(p.product_id).estimates[i],hosts:hostCount(index,p.product_id,e.composition_version),advancedHosts:hostCount(index,p.product_id,e.composition_version,true)
  }))}));
  const forecast={},annual=[];
  for(const [scenario,s] of Object.entries(a.scenarios)){
@@ -71,16 +71,34 @@ export function generateSales(){
    const base=half?a.us_historical_units[i]-historical:historical;
    const exposure=activeFraction('1978-06-05',start,end);
    const market=Math.round(base*(1+s.market_uplift*exposure));
-   const weights=a.vendors.map(v=>v.weights[i]*(v.from?activeFraction(v.from,start,end):1));
-   const totalMix=systems.reduce((sum,p)=>sum+p.weight,0);
-   const priceAppeal=systems.reduce((sum,p)=>sum+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/totalMix;
-   weights[0]*=s.logix_demand*priceAppeal;
-   const vendorUnits=allocate(market,weights);
-   const targets=allocate(vendorUnits[0],systems.map(p=>p.weight));
-   const sales=new Map();let remainder=0;
-   systems.forEach((p,j)=>{sales.set(p.product_id,Math.floor(targets[j]/p.hosts));remainder+=targets[j]%p.hosts;});
-   const single=systems.find(p=>p.hosts===1);
-   sales.set(single.product_id,sales.get(single.product_id)+remainder);
+   const segmentSizes=allocate(market,a.buyer_segments.map(segment=>segment.mix[i]));
+   const vendorUnits=a.vendors.map(()=>0);
+   const segments=[];
+   const sales=new Map();
+   for(const [k,segment] of a.buyer_segments.entries()){
+    let eligible=systems;
+    if(segment.id==='advanced')eligible=systems.filter(p=>p.advancedHosts===p.hosts);
+    if(segment.id==='entry')eligible=systems.filter(p=>p.hosts===1&&p.kind==='computer'&&!p.advancedHosts);
+    const totalMix=eligible.reduce((sum,p)=>sum+p.weight,0);
+    // Complete-basket competition quotes apply to complete systems only.
+    let appeal=1;
+    if(totalMix && segment.id!=='entry')appeal=eligible.reduce((sum,p)=>sum+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/totalMix;
+    const weights=a.vendors.map(v=>v.weights[i]*v.fit[segment.id]*(v.from?activeFraction(v.from,start,end):1));
+    const exposure=eligible.length?Math.max(...eligible.map(p=>activeFraction(p.launch_date,start,end))):0;
+    weights[0]=a.vendors[0].weights[i]*a.vendors[0].fit[segment.id]*exposure*s.logix_demand*appeal;
+    const units=allocate(segmentSizes[k],weights);
+    units.forEach((n,j)=>vendorUnits[j]+=n);
+    segments.push({id:segment.id,market:segmentSizes[k],vendorUnits:units});
+    if(!units[0])continue;
+    const targets=allocate(units[0],eligible.map(p=>p.weight));
+    let remainder=0;
+    eligible.forEach((p,j)=>{
+     sales.set(p.product_id,(sales.get(p.product_id)||0)+Math.floor(targets[j]/p.hosts));
+     remainder+=targets[j]%p.hosts;
+    });
+    const single=eligible.find(p=>p.hosts===1);
+    sales.set(single.product_id,(sales.get(single.product_id)||0)+remainder);
+   }
    for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
     const group=offers.filter(p=>!p.hosts&&p.kind===kind);
     const units=allocate(Math.round(vendorUnits[0]*rate),group.map(p=>p.weight));
@@ -107,7 +125,7 @@ export function generateSales(){
    const inventoryCapital=supplyCost*a.inventory_months/6;
    const investedCapital=capital+inventoryCapital;
    const partnerSales=a.european_channel.map(channel=>year<1982?0:Math.round(6*channel.outlets[year-1982]*channel.systems_per_outlet_month[year-1982]*s.logix_demand));
-   periods.push({partnerSales,year,half:half+1,historical:base,market,added:market-base,computers:vendorUnits[0],vendorUnits,
+   periods.push({segments,partnerSales,year,half:half+1,historical:base,market,added:market-base,computers:vendorUnits[0],vendorUnits,
     revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expense),credits:Math.round(credits),
     earnings:Math.round(earnings),inventoryCapital:Math.round(inventoryCapital),capital:Math.round(investedCapital),roi:earnings/investedCapital});
   }

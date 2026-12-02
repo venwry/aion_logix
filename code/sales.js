@@ -18,7 +18,7 @@ try{
  function draw(){
   const scenario=el('scenario').value,periods=forecast[scenario],year=Number(el('year').value);
   const selected=periods.filter(p=>p.year===year),last=selected.at(-1);
-  for(const id of ['cards','history','vendors','products','europe','trend','financials'])el(id).replaceChildren();
+  for(const id of ['cards','history','vendors','products','europe','segments','trend','financials'])el(id).replaceChildren();
   const units=sum(selected,'computers'),market=sum(selected,'market');
   for(const [label,value] of [['Logix PCs · '+year,count(units)],['US unit share · '+year,pct(units/market)],['Retail sales · '+year,money(sum(selected,'revenue'))],['ROI through '+year,pct(last.roi)]]){
    const card=node('article',label);card.append(node('strong',value));el('cards').append(card);
@@ -39,6 +39,15 @@ try{
   for(const group of groups){
    const p=group.at(-1);
    row(el('history'),[group.length===1?p.year+' H'+p.half:p.year,...['historical','added','market','computers'].map(k=>count(sum(group,k))),pct(sum(group,'computers')/sum(group,'market')),money(sum(group,'revenue')),money(p.capital),pct(p.roi)]);
+  }
+  for(const segment of a.buyer_segments){
+   const parts=selected.map(p=>p.segments.find(s=>s.id===segment.id));
+   const buyers=sum(parts,'market');
+   const shares=['Logix','Apple','Tandy','Commodore'].map(name=>{
+    const i=a.vendors.findIndex(v=>v.name===name);
+    return pct(parts.reduce((n,s)=>n+s.vendorUnits[i],0)/buyers);
+   });
+   row(el('segments'),[segment.name,count(buyers),...shares]);
   }
   a.vendors.forEach((v,i)=>{
    const share=selected.reduce((sum,p)=>sum+p.vendorUnits[i],0)/market;
