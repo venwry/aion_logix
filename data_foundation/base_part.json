@@ -2477,7 +2477,11 @@
             -5
           ],
           "manufacturing_planning": {
-            "die_area_mm2_central": 14.2
+            "die_area_mm2_range": [
+              16,
+              20
+            ],
+            "die_area_mm2_central": 18
           }
         }
       },
@@ -2504,7 +2508,7 @@
           {
             "number": 3,
             "chapter_name": "Manufacturing planning",
-            "description": "The first production layout targets {central_die_area_mm2} mm² and places {gross_die_per_wafer} candidate die on the qualified 75 mm wafer map after edge and scribe exclusions."
+            "description": "Estimated die area is {die_area_range_mm2} mm², with {central_die_area_mm2} mm² as the central planning value. These estimates do not establish wafer-map die counts, actual yield or a qualified production rate."
           }
         ],
         "parameters": [
@@ -2533,8 +2537,12 @@
             "value": "12, 5, -5"
           },
           {
+            "key": "die_area_range_mm2",
+            "value": "16–20"
+          },
+          {
             "key": "central_die_area_mm2",
-            "value": 14.2
+            "value": 18
           },
           {
             "key": "temperature_range_c",
@@ -2543,10 +2551,6 @@
           {
             "key": "supply_tolerance_percent",
             "value": 5
-          },
-          {
-            "key": "gross_die_per_wafer",
-            "value": 260
           }
         ]
       }

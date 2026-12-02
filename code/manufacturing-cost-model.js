@@ -51,9 +51,8 @@ export function chipQuote(profile,date,index,assumptions){
   const waferCost=state.processed_wafer_cost;
   // Wafer cost already includes fab labour, utilities, maintenance and depreciation.
   // Package/test is spent on each accepted die entering assembly, including final rejects.
-  const packageTestCost=state.package_test_cost??profile.package_test_cost;
-  const unitCost=(waferCost/(gross*state.wafer_completion*dieYield)+packageTestCost)/state.package_yield;
-  candidates.push({unit_cost:unitCost*(1+assumptions.aion_chip_markup_rate),fabrication_cost:unitCost,aion_markup:unitCost*assumptions.aion_chip_markup_rate,route_id:route.id,capability_id:route.capability_id,release_event_id:route.release_event_id,wafer_diameter_mm:diameter,die_area_mm2:area,gross_die:gross,wafer_completion:state.wafer_completion,electrical_yield:electrical,grade_fraction:grade,package_yield:state.package_yield,processed_wafer_cost:waferCost,package_test_cost:packageTestCost});
+  const unitCost=(waferCost/(gross*state.wafer_completion*dieYield)+profile.package_test_cost)/state.package_yield;
+  candidates.push({unit_cost:unitCost*(1+assumptions.aion_chip_markup_rate),fabrication_cost:unitCost,aion_markup:unitCost*assumptions.aion_chip_markup_rate,route_id:route.id,capability_id:route.capability_id,release_event_id:route.release_event_id,wafer_diameter_mm:diameter,die_area_mm2:area,gross_die:gross,wafer_completion:state.wafer_completion,electrical_yield:electrical,grade_fraction:grade,package_yield:state.package_yield,processed_wafer_cost:waferCost,package_test_cost:profile.package_test_cost});
  }
  if(!candidates.length)throw Error('No dated fabrication route available for '+profile.record_id+' on '+date);
  return candidates.sort((a,b)=>a.unit_cost-b.unit_cost)[0];
