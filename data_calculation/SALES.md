@@ -20,6 +20,10 @@ Allocate branded host units across released system offers according to comparabl
 
 The plan reserves forecast demand plus 5% good-output capacity. A 1978 capacity case covers 10,000 computers a month; the first-year model sells about 20,000 after launch. Later scale depends on funding and qualifying additional capacity. Annual or half-year averages do not demonstrate monthly peak supply. External memory reservations are not host sales. The European channel panel estimates West German, French, Spanish and UK units from assumed productive outlet counts and sell-through per outlet/month beginning in 1982. Partner sales and the unsettled Aion Tech ownership are excluded from US branded share and ROI. No worldwide market share is inferred.
 
+## Standard adoption
+
+The Sales page reports US Logix and the pooled North Star/Vector licensed configurations as one standard, alongside the European channels. Count Aion Tech’s UK sell-through once, irrespective of where its machines were built. SKS, Goupil and EINA form the continental subtotal. Period totals count units sold across these covered markets. US standard share divides US standard units by all US PC sales. The buyer segment table uses each segment’s US buyer count and displays IBM and PC-compatible alternatives together, as estimated by the vendor model. Logix branded share is already part of standard share. Peripheral or software compatibility alone does not count a host as a standard computer.
+
 ## Financial scope
 
 Revenue is complete offerings sold times dated retail. Contribution deducts recorded recurring supply costs and the 20%-of-cost ComputerLand fee. The model measures the US Logix programme at transfer prices and excludes external chip profits, clone royalties without priced contracts, independent publisher income, Adam's securities portfolio and unrealised equity valuations.

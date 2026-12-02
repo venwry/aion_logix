@@ -13,12 +13,15 @@ async function load(file){
 try{
  const [forecast,a,sales,costs]=await Promise.all(['sales_forecast','sales_assumptions','annual_sales','manufacturing_costs'].map(load));
  const names=new Map(costs.manufacturing_costs.map(p=>[p.product_id,p.product_name]));
+ const cloneVendor=a.vendors.findIndex(v=>v.name==='North Star and Vector licensed systems');
+ const ukChannel=a.european_channel.findIndex(channel=>channel.market==='United Kingdom · Aion Tech');
+ if(cloneVendor<0||ukChannel<0)throw Error('Missing standard adoption channel');
  for(const year of a.years)el('year').append(new Option(year,year));
  el('year').value=a.years.at(-1);
  function draw(){
   const scenario=el('scenario').value,periods=forecast[scenario],year=Number(el('year').value);
   const selected=periods.filter(p=>p.year===year),last=selected.at(-1);
-  for(const id of ['cards','history','vendors','products','europe','segments','trend','financials'])el(id).replaceChildren();
+  for(const id of ['cards','history','standard-history','vendors','products','europe','segments','trend','financials'])el(id).replaceChildren();
   const units=sum(selected,'computers'),market=sum(selected,'market');
   for(const [label,value] of [['Logix PCs · '+year,count(units)],['US unit share · '+year,pct(units/market)],['Retail sales · '+year,money(sum(selected,'revenue'))],['ROI through '+year,pct(last.roi)]]){
    const card=node('article',label);card.append(node('strong',value));el('cards').append(card);
@@ -38,16 +41,23 @@ try{
   for(const [label,value] of bridge)el('financials').append(node('p',label+' · '+money(value)));
   for(const group of groups){
    const p=group.at(-1);
+   const branded=sum(group,'computers');
+   const clones=group.reduce((n,period)=>n+period.vendorUnits[cloneVendor],0);
+   const uk=group.reduce((n,period)=>n+period.partnerSales[ukChannel],0);
+   const europe=group.reduce((n,period)=>n+period.partnerSales.reduce((a,b)=>a+b,0),0);
+   const usStandard=branded+clones;
+   row(el('standard-history'),[group.length===1?p.year+' H'+p.half:p.year,count(branded),count(clones),count(usStandard),pct(usStandard/sum(group,'market')),count(uk),count(europe-uk),count(usStandard+europe)]);
    row(el('history'),[group.length===1?p.year+' H'+p.half:p.year,...['historical','added','market','computers'].map(k=>count(sum(group,k))),pct(sum(group,'computers')/sum(group,'market')),money(sum(group,'revenue')),money(p.capital),pct(p.roi)]);
   }
   for(const segment of a.buyer_segments){
    const parts=selected.map(p=>p.segments.find(s=>s.id===segment.id));
    const buyers=sum(parts,'market');
-   const shares=['Logix','Apple','Tandy','Commodore'].map(name=>{
+   const shares=['Logix','Apple','Tandy','Commodore','IBM and PC-compatible alternatives'].map(name=>{
     const i=a.vendors.findIndex(v=>v.name===name);
     return pct(parts.reduce((n,s)=>n+s.vendorUnits[i],0)/buyers);
    });
-   row(el('segments'),[segment.name,count(buyers),...shares]);
+   const standardUnits=parts.reduce((n,s)=>n+s.vendorUnits[0]+s.vendorUnits[cloneVendor],0);
+   row(el('segments'),[segment.name,count(buyers),...shares,pct(standardUnits/buyers)]);
   }
   a.vendors.forEach((v,i)=>{
    const share=selected.reduce((sum,p)=>sum+p.vendorUnits[i],0)/market;
