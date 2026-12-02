@@ -11,7 +11,7 @@ test('all products and twelve dated columns render, with exact pre-launch blanks
 });
 test('cell opens reproducible breakdown, quantities and fabrication inputs; Escape restores the grid',async({page})=>{
  await open(page);const cell=page.locator('tr[data-product-id="product.aurelia_mono"] td[data-date="1978-06-15"] button');await cell.click();await expect(page.getByRole('dialog')).toBeVisible();await expect(page.locator('#cost-detail')).toContainText('Service delivery provision');await expect(page.locator('#cost-detail')).toContainText('nominal USD at this date');
- await page.getByText('Components and cost assumptions',{exact:true}).click();await expect(page.locator('#cost-detail')).toContainText('190 candidate die');await expect(page.locator('#cost-detail')).toContainText('electrical yield 60.0%');await expect(page.locator('#cost-detail')).toContainText('104');await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toBeHidden();await expect(cell).toBeFocused();
+ await page.getByText('Components and cost assumptions',{exact:true}).click();await expect(page.locator('#cost-detail')).toContainText('260 candidate die');await expect(page.locator('#cost-detail')).toContainText('electrical yield 60.0%');await expect(page.locator('#cost-detail')).toContainText('104');await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toBeHidden();await expect(cell).toBeFocused();
 });
 test('search, category filter and CSV preserve the date grid and empty cells',async({page})=>{
  await open(page);await page.getByLabel('Find a product').fill('Academy');await page.getByLabel('Offering',{exact:true}).selectOption('service');await expect(page.locator('#cost-table tbody tr')).toHaveCount(4);

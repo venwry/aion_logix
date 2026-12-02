@@ -4,6 +4,13 @@ import {validateProductPricing} from '../../tools/validate-product-pricing.js';
 test('20 percent fee is on cost, retail midpoint and losses are retained',()=>{
  assert.deepEqual(pricingAmounts(100,200),{manufacturing_cost:100,computerland_fee:20,break_even:120,competition_price:200,retail_price:160,profit:40});assert.equal(pricingAmounts(100,80).profit,-20);assert.equal(pricingAmounts(0,0).profit,0);assert.equal(pricingAmounts(100,null).retail_price,null);assert.throws(()=>pricingAmounts(100,NaN));
 });
+test('retail is capped at twice manufacturing cost and profit uses the capped price',()=>{
+ const capped=pricingAmounts(10.21,100);
+ assert.equal(capped.retail_price,20.42);
+ assert.equal(capped.profit,8.17);
+ assert.equal(pricingAmounts(100,280).retail_price,200);
+ assert.equal(pricingAmounts(0,100).retail_price,0);
+});
 const version=(number,from,quantity,target='device.disk')=>({version_number:number,effective_from:{kind:'date',value:from},effective_until:{kind:'simulation_end'},composition_definition:[{target:{record_id:target,version_number:1},quantity}]});
 test('competition follows quantities, pinned descendants, and stops at priced scope',()=>{
  const old=version(1,'1978-01-01',2);old.effective_until={kind:'date',value:'1982-01-01'};

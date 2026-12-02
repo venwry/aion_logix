@@ -43,7 +43,7 @@ manufacturing cost per accepted packaged chip = (loaded wafer cost / accepted di
 AION transfer cost per chip = manufacturing cost × 1.15
 ```
 
-Use the declared wafer diameter and available die-size parameters. Where the accepted early-memory plan supplies candidate die counts, use those counts: 190 for 16 Kbit DRAM and 160 for 4 Kbit SRAM. Other routes use an area/edge-loss estimate. The 1978 DRAM model uses 90% wafer completion, 60% electrical yield and 95% final acceptance; SRAM uses 50% electrical yield. Subsequent numerical learning is an explicit estimate.
+Use the declared wafer diameter and available die-size parameters. Where the accepted early-memory plan supplies candidate die counts, use those counts: 260 for 16 Kbit DRAM and 160 for 4 Kbit SRAM. Other routes use an area/edge-loss estimate. The 1978 DRAM model uses 90% wafer completion, 60% electrical yield and 95% final acceptance; SRAM uses 50% electrical yield. The compact first-generation 4116 baseline includes three years of Cambridge scale-up. Its loaded cost uses the 444,000 good chips/month planning case (344,000 internal plus 100,000 externally allocated). Dated states represent cumulative learning without assuming actual sales. From June 1981 the route uses 95% completion, 84% electrical yield, 98% final acceptance and June 1981 nominal allowances of $250 per wafer and $0.60 for packaging/test. Store these in June 1978 dollars and apply CPI once. The dated packaging allowance overrides the part default. Subsequent snapshots hold these real inputs until new evidence supports a change.
 
 Later 64 Kbit routes are gated by their actual release/review events. A month-only June release becomes available at June 30, so it cannot improve the June 15 estimate. The initial route receives no repair benefit. Repair approximates recovery of a stated share of single-defect die, not a validated redundancy simulator. The 2.75 µm review is a conditional cost candidate: select it only if cheaper than an available qualified route. The generic 4164 can use the lowest-cost released compatible recipe; an explicitly 2 µm part remains on that route. ERAv1 remains 3 µm, including the 8 MHz grade. Conservative grade costing gives no credit for selling rejected/lower-speed bins. Process availability is not proof of a particular custom chip's electrical qualification.
 
@@ -101,11 +101,11 @@ The author confirmed that the ComputerLand fee is **20% of manufacturing cost**,
 fee = round(manufacturing cost × 0.20, 2)
 break-even = manufacturing cost + fee
 competition = arithmetic mean of normalized comparable retail baskets
-retail = round((competition + break-even) / 2, 2)
+retail = round(min((competition + break-even) / 2, 2 × manufacturing cost), 2)
 profit = retail − break-even
 ```
 
-Amounts are nominal USD, rounded to cents. Profit is unit contribution before the excluded corporate expenses, development, financing and tax; it is not accounting net profit. The midpoint is not clamped: competition below break-even produces a negative contribution. A zero-cost offering can still have a positive market price. Pre-launch dates remain empty.
+Amounts are nominal USD, rounded to cents. Profit is unit contribution before the excluded corporate expenses, development, financing and tax; it is not accounting net profit. A retail estimate is capped at twice manufacturing cost. Competition below break-even still produces a negative contribution. With a comparator, a zero-cost offering has zero retail and contribution. Pre-launch dates remain empty.
 
 `product_pricing_assumptions.json` stores independently editable, dated competition profiles, evidence links and explicit scope mappings. `product_pricing.json` stores the four amounts, fee, break-even and full comparison basket for each product/date. Their schemas are in `schemas/calculation/`. These files are calculation data and do not create foundation prices or require Changes confirm. Fingerprints cover the foundation, manufacturing output and pricing assumptions; stale inputs produce a page warning, and stale pricing files are not paired with new costs. CSV includes all four fields for every date.
 

@@ -34,6 +34,8 @@ export function validateManufacturingCosts(document,assumptions,index){
   if(prices.some(p=>!p))errors.push('Unknown equivalent part '+g.id);
   else if(new Set(prices.map(({record_id,basis,confidence,...pricing})=>costHash(pricing))).size!==1)errors.push('Equivalent parts have inconsistent cost bases '+g.id);
  }
+ const dram16Map=index.get('base_part.aion_4116')?.technical_specification?.parameters?.find(p=>p.key==='gross_die_per_wafer');
+ if(!dram16Map || assumptions.fabrication_routes.find(r=>r.id==='dram16')?.gross_die_per_wafer!==dram16Map.value)errors.push('4116 candidate die count must match the released wafer map.');
  const routeIds=new Set();
  for(const r of assumptions.fabrication_routes){
   if(routeIds.has(r.id))errors.push('Duplicate fabrication route '+r.id);routeIds.add(r.id);

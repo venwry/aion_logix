@@ -50,4 +50,4 @@ This is the current organisation of the maintained repository. [Current document
 
 Current user-facing standards are linked from [docs/README.md](README.md). The [documentation relocation index](archived/relocation-index.json) records moved paths and source checksums. Archived paths and proposal statuses describe their recorded snapshots; current truth comes from the live files and schemas.
 
-Product pricing: `code/product-pricing-model.js` computes the fee, midpoint and dated competition baskets; `tools/generate-product-pricing.js` and `tools/validate-product-pricing.js` generate/check `data_calculation/product_pricing.json` against `product_pricing_assumptions.json`. Both have schemas under `schemas/calculation/`.
+Product pricing: `code/product-pricing-model.js` computes the fee, capped retail midpoint and dated competition baskets; `tools/generate-product-pricing.js` and `tools/validate-product-pricing.js` generate/check `data_calculation/product_pricing.json` against `product_pricing_assumptions.json`. Both have schemas under `schemas/calculation/`.

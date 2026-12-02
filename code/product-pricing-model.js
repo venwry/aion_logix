@@ -2,7 +2,8 @@ import {costComposition,roundCost} from './manufacturing-cost-model.js';
 export const pricingFields=[['manufacturing_cost','Manufacturing'],['competition_price','Competition'],['retail_price','Retail'],['profit','Profit']];
 export function pricingAmounts(cost,competition){
  if(!Number.isFinite(cost)||cost<0||competition!==null&&(!Number.isFinite(competition)||competition<0))throw Error('Invalid pricing input');
- const fee=roundCost(cost*.20),breakEven=roundCost(cost+fee),retail=competition===null?null:roundCost((breakEven+competition)/2);
+ const fee=roundCost(cost*.20),breakEven=roundCost(cost+fee);
+ const retail=competition===null?null:roundCost(Math.min((breakEven+competition)/2,2*cost));
  return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:retail===null?null:roundCost(retail-breakEven)};
 }
 export function competitionBasket(index,assumptions,productId,date){
