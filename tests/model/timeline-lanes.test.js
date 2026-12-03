@@ -16,7 +16,7 @@ test('campaign aliases, boundaries and descendants inherit only ownership catego
 test('horizontal swim-lane packing separates categories and preserves supplied calendar geometry',()=>{
  const tree=timelineTree([item('process.a',{category:timelineCategories[0].label}),item('process.b',{category:timelineCategories[0].label}),item('process.c',{category:timelineCategories[1].label}),item('event.unknown')]);
  const full=arrangeSwimlanes(layoutTimeline(tree.nodes,1980,1980));
- assert.equal(full.lanes.length,6);
+ assert.equal(full.lanes.length,8);
  for(const lane of full.lanes)for(const root of lane.groups){assert(root.left>=lane.left);assert(root.left+root.width<=lane.left+lane.width);}
  const a=full.nodes.get('process.a'),b=full.nodes.get('process.b');assert(a.left+a.width<=b.left||b.left+b.width<=a.left);
  const hidden=arrangeSwimlanes(layoutTimeline(tree.nodes,1980,1980),new Set(['personal']));
@@ -26,7 +26,9 @@ test('horizontal swim-lane packing separates categories and preserves supplied c
 test('category schema accepts empty values and rejects unknown labels and child overrides',()=>{
  const docs=readDocuments(new URL('../../data_foundation/',import.meta.url));
  const root=docs.process.process.find(r=>r.id==='process.harvard_education'),child=docs.process.process.find(r=>r.id==='process.harvard_year_1');
- root.category="Adam's personal";child.category='';assert.deepEqual(validateDocuments(docs).errors,[]);
+ root.category='Ventures in Europe';
+ docs.campaign.campaign.find(r=>r.id==='campaign.comdex1979').category='Transformation in Poland';
+ child.category='';assert.deepEqual(validateDocuments(docs).errors,[]);
  child.category='Competition';assert(validateDocuments(docs).errors.some(e=>e.includes('inherit')));
  delete child.category;root.category='Other';assert(validateDocuments(docs).errors.some(e=>e.includes('category')));
 });

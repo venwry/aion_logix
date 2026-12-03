@@ -1,15 +1,16 @@
+const {expandTimelineLanes}=require('./expand-timeline-lanes.cjs');
 const {test,expect}=require('@playwright/test');const fs=require('node:fs');
 const proposals=JSON.parse(fs.readFileSync('data_storytelling/review_evidence/campaign-timelines/proposals.json')).change;
 async function converted(page,ps=proposals){for(const type of ['campaign','process'])await page.route('**/data_foundation/'+type+'.json',async route=>{const doc=await(await route.fetch()).json();doc[type]=doc[type].map(r=>ps.flatMap(p=>p.elements).find(e=>e.record_id===r.id)?.after||proposals.flatMap(p=>p.elements).find(e=>e.record_id===r.id)?.before||r);await route.fulfill({json:doc});});}
 test('converted campaign and old execution render separately under their parent, in light red',async({page})=>{
- await converted(page);await page.goto('/code/timeline.html#campaign.ncc1978');await expect(page.locator('body')).toHaveAttribute('data-ready','true');
+ await converted(page);await page.goto('/code/timeline.html#campaign.ncc1978');await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expandTimelineLanes(page);
  const campaign=page.locator('.timeline-card[data-record-id="campaign.ncc1978"]'),execution=page.locator('.timeline-card[data-record-id="process.ncc1978_campaign"]');
  await expect(campaign).toHaveCount(1);await expect(execution).toHaveCount(1);await expect(campaign).toHaveAttribute('data-parent-id','process.aurelia_foundation');await expect(execution).toHaveAttribute('data-parent-id','process.aurelia_foundation');await expect(campaign).toHaveCSS('background-color','rgb(249, 223, 226)');
  await expect(campaign).not.toHaveAttribute('data-execution-id');await expect(page.locator('#details .marketing-steps')).toBeVisible();await expect(page.locator('#details .marketing-step-reference')).toHaveCount(0);
  await campaign.scrollIntoViewIfNeeded();await page.locator('#details .marketing-steps').scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/campaign-timeline.png'});
 });
 test('one conversion coexists with legacy campaigns and presentation values remain safe and navigable',async({page})=>{
- await converted(page,[proposals[0]]);await page.goto('/code/timeline.html#campaign.ncc1978');await expect(page.locator('body')).toHaveAttribute('data-ready','true');
+ await converted(page,[proposals[0]]);await page.goto('/code/timeline.html#campaign.ncc1978');await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expandTimelineLanes(page);
  await expect(page.locator('.timeline-card[data-record-id="campaign.ncc1979"]')).toHaveAttribute('data-execution-id','process.ncc1979_campaign');
  const section=page.locator('#details .marketing-steps');await expect(section.locator('.specification-unresolved')).toHaveCount(0);const block=section.locator('.specification-chapter').filter({has:page.locator('.specification-parameters-toggle')}).first();await expect(section.locator('.specification-chapter-heading')).toHaveCount(0);await expect(block.locator('.marketing-presentation-prefix')).toHaveText(/^2\.1 \[\+\]$/);await expect(block.locator('table')).toBeHidden();await block.getByRole('button').click();await expect(block.locator('table')).toBeVisible();
  const link=section.locator('.specification-description .ref-link').first();const href=await link.getAttribute('href');await link.click();await expect(page.locator('#details .record-id')).toHaveText(decodeURIComponent(href.slice(1)));

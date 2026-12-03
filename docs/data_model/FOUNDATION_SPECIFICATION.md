@@ -1584,7 +1584,7 @@ marketing_steps*: array<object>
 | `period.end` | yes | `object` | — |
 | `period.end.value` | yes | `string | null` | — |
 | `period.end.precision` | yes | `string` | enum: ["year","month","day","unknown"] |
-| `category` | no | `string` | enum: ["","Adam's personal","Logix/AION investment","Product dev & launch","Ecosystem & Partners","Competition"] |
+| `category` | no | `string` | enum: ["","Adam's personal","Logix/AION investment","Product dev & launch","Ecosystem & Partners","Competition","Ventures in Europe","Transformation in Poland"] |
 | `marketing_steps[]` | yes | `array<object>` | — |
 | `marketing_steps[].id` | yes | `string` | pattern: "^[a-z][a-z0-9_-]*$" |
 | `marketing_steps[].number` | yes | `integer` | minimum: 1 |
@@ -3358,7 +3358,7 @@ category?: string
 | `steps[].campaign_id` | no | `string` | pattern: "^(campaign)\\.[a-z0-9][a-z0-9_.-]*$" |
 | `related_process_ids[]` | no | `array<string>` | pattern: "^(process)\\.[a-z0-9][a-z0-9_.-]*$"; minItems: 0; uniqueItems: true |
 | `agreement_id` | no | `string` | pattern: "^(agreement)\\.[a-z0-9][a-z0-9_.-]*$" |
-| `category` | no | `string` | enum: ["","Adam's personal","Logix/AION investment","Product dev & launch","Ecosystem & Partners","Competition"] |
+| `category` | no | `string` | enum: ["","Adam's personal","Logix/AION investment","Product dev & launch","Ecosystem & Partners","Competition","Ventures in Europe","Transformation in Poland"] |
 
 **Boundary union:** calendar value with year/month/day precision, event ID with `precision: event`, or null with `precision: unknown`. The diagram/catalogue value reference applies only to event anchors.
 

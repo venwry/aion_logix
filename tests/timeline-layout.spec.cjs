@@ -1,5 +1,6 @@
+const {expandTimelineLanes}=require('./expand-timeline-lanes.cjs');
 const {test,expect}=require('@playwright/test');const fs=require('node:fs');
-async function ready(page){await page.goto('/code/timeline.html');await expect(page.locator('body')).toHaveAttribute('data-ready','true');}
+async function ready(page){await page.goto('/code/timeline.html');await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expandTimelineLanes(page);}
 const card=(page,id)=>page.locator('#timeline .timeline-card[data-record-id="'+id+'"]');
 test('Harvard shares a compact track panel and keeps graduation at the global end date',async({page})=>{
  await ready(page);await page.locator('#search').fill('process.harvard_education');

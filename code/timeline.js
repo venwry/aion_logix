@@ -3,8 +3,8 @@ import {annotationController} from './annotations.js';
 import {$,el,human,typeOf,titleOf,loadData,timing,actorSet,fillActors,stats,splitter,showError,debounce} from './shared.js';
 import {compactDetails} from './compact-details.js';
 import {timelineTree,layoutTimeline} from './timeline-layout.js';
-import {arrangeSwimlanes,laneFor} from './timeline-lanes.js';
-const collapsedLanes=new Set();
+import {arrangeSwimlanes,laneFor,timelineCategories,uncategorisedLane} from './timeline-lanes.js';
+const collapsedLanes=new Set([...timelineCategories,uncategorisedLane].map(lane=>lane.id));
 try{
  const data=await loadData(),items=data.records.filter(r=>['event','process','campaign'].includes(typeOf(r))).map(record=>({record,type:typeOf(record),date:timing(record,data.index),actors:actorSet(record,data.index),search:JSON.stringify(record).toLowerCase()}));
  const launchedProducts=indexProductLaunches(data.records);

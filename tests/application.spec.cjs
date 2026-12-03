@@ -1,8 +1,9 @@
+const {expandTimelineLanes}=require('./expand-timeline-lanes.cjs');
 const {test,expect}=require('@playwright/test');
 async function ready(page,path){await page.goto('/code/'+path);await expect(page.locator('body')).toHaveAttribute('data-ready','true');}
 test('timeline preserves deep links, spans, variable years and filters',async({page})=>{
  await page.route('**/data_storytelling/authorization.json',route=>route.fulfill({json:{authorization:[]}}));
- await ready(page,'timeline.html#process.harvard_education');
+ await ready(page,'timeline.html#process.harvard_education');await expandTimelineLanes(page);
  await expect(page.locator('#details h2')).toHaveText('Harvard undergraduate economics education');
  const heights=await page.locator('.year-section').evaluateAll(nodes=>nodes.map(n=>Math.round(n.getBoundingClientRect().height)));
  expect(new Set(heights).size).toBeGreaterThan(1);

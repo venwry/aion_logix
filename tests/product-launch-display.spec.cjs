@@ -1,7 +1,8 @@
+const {expandTimelineLanes}=require('./expand-timeline-lanes.cjs');
 const {test,expect}=require('@playwright/test');const fs=require('node:fs');
 const products=JSON.parse(fs.readFileSync('data_foundation/product.json')).product;
 const launchedAt=id=>products.filter(p=>p.launch_event_id===id);
-async function ready(page,id){await page.goto('/code/timeline.html#'+id);await expect(page.locator('body')).toHaveAttribute('data-ready','true');}
+async function ready(page,id){await page.goto('/code/timeline.html#'+id);await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expandTimelineLanes(page);}
 test('timeline lists exactly the event’s launched products immediately after its description',async({page})=>{
  await ready(page,'event.aurelia_launch');
  const list=page.locator('#details [data-field="description"] + [data-field="launched_products"]');await expect(list).toBeVisible();await expect(list.locator('.compact-key')).toHaveText('Launched products: ');

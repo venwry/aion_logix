@@ -4,7 +4,7 @@ Read the [principles](../DATA_MODEL_PRINCIPLES.md), [model guide](data_model/MOD
 
 ## Inspect and prepare
 
-Fetch the latest target branch and use a focused branch or worktree. Preserve unrelated work. Inspect `data_storytelling/change.json`, `annotation.json` and `change_review.json` before editing proposals. Follow feedback revision chains and compare the reviewed hashes with current content. The issue register is an editorial aid, not an authoritative statement that every reference is still current.
+Fetch the latest `main` and publish every project change to `main`. Preserve unrelated work. Inspect `data_storytelling/change.json`, `annotation.json` and `change_review.json` before editing proposals. Follow feedback revision chains and compare the reviewed hashes with current content. The issue register is an editorial aid, not an authoritative statement that every reference is still current.
 
 Preserve stable IDs unless a migration is necessary. Keep technical definitions separate from commercial identities and software rights. Use only direct, explained references: prerequisites in inputs, deliveries/decisions/qualification in outcomes, and specific ownership/participant/agreement fields for those relationships. Do not mechanically move every subject to an input. Removing loose references must not silently remove meaningful story prose.
 
@@ -20,13 +20,13 @@ Keep the existing date precision. A later-stage resource can be an input to the 
 
 ## Proposals and authorization
 
-Existing-record revisions belong in `data_storytelling/change.json`. A proposal has stable `id`, `category`, `title`, `reason` and `elements[]`; each element contains `record_type`, `record_id`, complete `before` and complete `after` snapshots. Use `before: null` for additions and `after: null` for removals. Preserve the current before snapshot when refining a pending proposal; change its after snapshot and explanation.
+Every addition, revision and removal under `data_foundation/` requires author authorization through Changes confirm. Submit each proposed change in `data_storytelling/change.json`. A proposal has stable `id`, `category`, `title`, `reason` and `elements[]`; each element contains `record_type`, `record_id`, complete `before` and complete `after` snapshots. Use `before: null` for additions and `after: null` for removals. Preserve the current before snapshot when refining a pending proposal; change its after snapshot and explanation.
 
 When a supported edit is not yet available, use a `discussion` entry with `elements: []`, `affected_record_ids` and `findings`. Explain the problem and the decision needed; never fabricate no-op before/after changes just to obtain authorization. The schema is [discussion.schema.json](../schemas/storytelling/discussion.schema.json). Discussions accept remarks and removal but cannot authorize records. When remarks support a concrete edit, preserve the ID and feedback history, replace the discussion-only fields with complete elements, and obtain fresh review of the new hash.
 
 Group inseparable operations, including identity moves and their dependent references, in one proposal. Avoid overlapping whole-record snapshots in separate proposals. Use `depends_on_change_ids` for separable prerequisites; it is not a general scheduling engine. Use exact committed `annotation_ids` where a proposal addresses feedback. Approval resolves only an unchanged current open annotation; preparing a proposal does not resolve it.
 
-Changes confirm selects and saves complete proposals. References do not authorize other records. New records imported directly under an explicit import instruction require `unauthorized` entries with hashes computed by `hash()` in `server/model.js`; existing authorized records and hashes remain untouched until their reviewed changes are applied. Never fabricate approval or update an authorized hash simply to satisfy a validator. Historical decisions are immutable.
+Changes confirm selects and saves complete proposals. References do not authorize other records. Submit imports through the same proposal workflow. The author’s authorization applies the reviewed foundation changes and records the decision. Never fabricate approval or update an authorized hash simply to satisfy a validator. Historical decisions are immutable.
 
 Schema deployment is separate from story authorization; the saving API cannot apply schema proposals. Obtain approval when a schema extension is not already authorized. Keep schemas, registry/manifest, runtime consumers, tests and documentation consistent in one deployment.
 
