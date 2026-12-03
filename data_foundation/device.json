@@ -1849,9 +1849,9 @@
     },
     {
       "id": "device.artemis_cpm80_module",
-      "name": "Artemis CP/M-80 backward-compatibility expansion module",
+      "name": "Corinna CP/M-80 backward-compatibility expansion module",
       "kind": "expansion_card",
-      "description": "Artemis CP/M-80 backward-compatibility expansion module",
+      "description": "Corinna CP/M-80 backward-compatibility expansion module",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -2092,7 +2092,7 @@
                 "local_packet_ram_target_bytes": 4096,
                 "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
                 "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
-                "host_service": "No per-byte interrupt requirement. Aurelia at 250 kbit/s has 128 CPU clocks per raw byte at 4 MHz; Aurelia+ at 500 kbit/s has 96 at 6 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
+                "host_service": "No per-byte interrupt requirement. Aurelia at 250 kbit/s has 128 CPU clocks per raw byte at 4 MHz; Berenice at 500 kbit/s has 96 at 6 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
               }
             },
             "host_qualification": {
@@ -2271,12 +2271,12 @@
           {
             "number": 1,
             "chapter_name": "Network connection and link behaviour",
-            "description": "This adapter connects {host_base_computer_aurelia} and {host_base_computer_aurelia_plus} to Logix LAN.\n\nThe adapter carries {tcpip_stack_id} over {link_protocol_id}. Discovery starts at {startup_rate_kbps} kbit/s. Aurelia supports {aurelia_rates_kbps} kbit/s; Aurelia+ supports {aurelia_plus_rates_kbps} kbit/s. Firmware enforces each host’s highest listed rate as its ceiling. The negotiated common rate must also satisfy every admitted station and qualified link.\n\nGrant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes."
+            "description": "This adapter connects {host_base_computer_aurelia} and {host_base_computer_aurelia_plus} to Logix LAN.\n\nThe adapter carries {tcpip_stack_id} over {link_protocol_id}. Discovery starts at {startup_rate_kbps} kbit/s. Aurelia supports {aurelia_rates_kbps} kbit/s; Berenice supports {aurelia_plus_rates_kbps} kbit/s. Firmware enforces each host’s highest listed rate as its ceiling. The negotiated common rate must also satisfy every admitted station and qualified link.\n\nGrant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes."
           },
           {
             "number": 2,
             "chapter_name": "Packet buffering and host service",
-            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM. Its chip population remains unresolved; transmit/receive partitions, metadata, maximum frame length and IP MTU must be qualified together.\n\nAt the respective host ceilings, Aurelia has 128 CPU clocks per raw byte at 4 MHz and Aurelia+ has 96 at 6 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
+            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM. Its chip population remains unresolved; transmit/receive partitions, metadata, maximum frame length and IP MTU must be qualified together.\n\nAt the respective host ceilings, Aurelia has 128 CPU clocks per raw byte at 4 MHz and Berenice has 96 at 6 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
           }
         ],
         "parameters": [
@@ -2321,9 +2321,9 @@
     },
     {
       "id": "device.network_card_artemis",
-      "name": "Logix Artemis network interface",
+      "name": "Logix Corinna network interface",
       "kind": "expansion_card",
-      "description": "Logix Artemis network interface",
+      "description": "Logix Corinna network interface",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -2347,7 +2347,7 @@
               "device.base_computer.artemis",
               "device.base_computer.artemis_pro"
             ],
-            "packaging": "Removable 32-bit Plug and Execute NIC; one fitted as standard in networking-era Artemis and PRO, and separately offered for earlier Artemis upgrades. Electrical implementation remains open.",
+            "packaging": "Removable 32-bit Plug and Execute NIC; one fitted as standard in networking-era Corinna and PRO, and separately offered for earlier Corinna upgrades. Electrical implementation remains open.",
             "slot_count": 1,
             "specification": {
               "link_layer_id": "technology.logix_lan100_link",
@@ -2398,14 +2398,14 @@
                 "local_packet_ram_target_bytes": 4096,
                 "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
                 "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
-                "host_service": "No per-byte interrupt requirement. Aurelia at 250 kbit/s has 128 CPU clocks per raw byte at 4 MHz; Aurelia+ at 500 kbit/s has 96 at 6 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
+                "host_service": "No per-byte interrupt requirement. Aurelia at 250 kbit/s has 128 CPU clocks per raw byte at 4 MHz; Berenice at 500 kbit/s has 96 at 6 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
               }
             },
             "planned_compatible_with": [
               "device.base_computer.athena",
               "device.base_computer.athena_server"
             ],
-            "athena_qualification": "Existing card baseline selected; Athena host electrical/firmware compatibility remains a release gate.",
+            "athena_qualification": "Existing card baseline selected; Danica host electrical/firmware compatibility remains a release gate.",
             "host_qualification": {
               "device.base_computer.artemis": {
                 "technology_ids": [
@@ -2594,7 +2594,7 @@
           {
             "number": 1,
             "chapter_name": "Host connection and purpose",
-            "description": "This removable 32-bit Plug and Execute adapter occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It is fitted to networking-era systems and can upgrade earlier Artemis computers; electrical implementation remains open. Artemis PRO supports the server role.\n\nThe same baseline is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}, subject to host qualification."
+            "description": "This removable 32-bit Plug and Execute adapter occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It is fitted to networking-era systems and can upgrade earlier Corinna computers; electrical implementation remains open. Corinna PRO supports the server role.\n\nThe same baseline is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}, subject to host qualification."
           },
           {
             "number": 2,
@@ -3166,7 +3166,7 @@
             "specification": {
               "host": "S-100",
               "host_interface": "Configurable 8-bit S-100 interface; qualify address decode, waits, power and conflicts on named systems.",
-              "software": "CP/M BIOS adapters, installation diagnostics and optional Platform Extensions/TUI support for qualified 8080/Z80 hosts; declare ISA and memory prerequisites.",
+              "software": "CP/M BIOS adapters, installation diagnostics and optional Platform Extensions/GlyphUI support for qualified 8080/Z80 hosts; declare ISA and memory prerequisites.",
               "flexibus_ports": 2,
               "controller_id": "base_part.flexibus_host_controller",
               "transport_id": "technology.flexibus",
@@ -3277,7 +3277,7 @@
           {
             "number": 1,
             "chapter_name": "S-100 bus and peripheral service",
-            "description": "The configurable 8-bit S-100 interface provides {flexibus_ports} ports using {host_controller_id} and the {bus_protocol_id} protocol. Controller die count remains unspecified. Address decode, waits, power and conflicts require qualification on named hosts.\n\nCP/M BIOS adapters, installation diagnostics and optional Platform Extensions/TUI support target qualified 8080/Z80 systems with declared ISA and memory prerequisites. Driver loading from an existing boot disk is the baseline; booting through FlexiBUS needs a separately qualified boot ROM. The card does not include a Disk II interface."
+            "description": "The configurable 8-bit S-100 interface provides {flexibus_ports} ports using {host_controller_id} and the {bus_protocol_id} protocol. Controller die count remains unspecified. Address decode, waits, power and conflicts require qualification on named hosts.\n\nCP/M BIOS adapters, installation diagnostics and optional Platform Extensions/GlyphUI support target qualified 8080/Z80 systems with declared ISA and memory prerequisites. Driver loading from an existing boot disk is the baseline; booting through FlexiBUS needs a separately qualified boot ROM. The card does not include a Disk II interface."
           }
         ],
         "parameters": [
@@ -3325,7 +3325,7 @@
             "specification": {
               "host": "Apple II",
               "host_interface": "Apple II slot decode and driver ROM; preserve native memory map and avoid other cards.",
-              "software": "Native MOS 6502 ROM firmware and libraries expose the common Aurelia TUI and graphics API without CP/M or a Z80 CPU. Apple-native graphics, sound and peripherals remain accessible through separate target libraries. Existing programs that bypass the API are not transparently redirected.",
+              "software": "Native MOS 6502 ROM firmware and libraries expose the common Aurelia GlyphUI and graphics API without CP/M or a Z80 CPU. Apple-native graphics, sound and peripherals remain accessible through separate target libraries. Existing programs that bypass the API are not transparently redirected.",
               "display_controller_id": "base_part.aurelia_video_chip",
               "video_ram_kb": 16,
               "video_ram_chip_id": "base_part.aion_4116",
@@ -3470,7 +3470,7 @@
             {
               "number": 7,
               "kind": "testing",
-              "description": "Verify ROM image fit, bank restoration across display/disk calls, RAM/stack reservations, complete TUI and mode conformance, keyboard-command mappings and full-system compatibility on each supported host."
+              "description": "Verify ROM image fit, bank restoration across display/disk calls, RAM/stack reservations, complete GlyphUI and mode conformance, keyboard-command mappings and full-system compatibility on each supported host."
             }
           ],
           "expansion_socket_groups": [
@@ -3529,7 +3529,7 @@
           {
             "number": 1,
             "chapter_name": "Host integration",
-            "description": "Native MOS 6502 ROM firmware and libraries expose the common Aurelia TUI and graphics API without CP/M or a Z80 CPU. Apple-native graphics, sound and peripherals remain accessible through separate target libraries. Existing programs that bypass the API are not transparently redirected. Preserve the host memory map, qualify address decoding and wait states, and avoid conflicts with other installed cards."
+            "description": "Native MOS 6502 ROM firmware and libraries expose the common Aurelia GlyphUI and graphics API without CP/M or a Z80 CPU. Apple-native graphics, sound and peripherals remain accessible through separate target libraries. Existing programs that bypass the API are not transparently redirected. Preserve the host memory map, qualify address decoding and wait states, and avoid conflicts with other installed cards."
           },
           {
             "number": 2,
@@ -3539,7 +3539,7 @@
           {
             "number": 3,
             "chapter_name": "Aurelia-compatible presentation",
-            "description": "At the 4 June 1979 launch, the ROM and callable libraries implement every TUI feature and graphics mode of the contemporary Aurelia release: the same control semantics, text frames/windows, editing, clipping, glyphs, colours, display-mode behaviour and sprite services on matching qualified monitors. This is functional/API equivalence, not Z80 binary compatibility or equal drawing speed. Application state, clipboard buffers and control descriptors occupy bounded host RAM; complex controls can use linked helpers over ROM primitives. Logical keyboard commands use documented host mappings and menu equivalents where physical keys differ. Later pointer, professional-video and multitasking features are not implied."
+            "description": "At the 4 June 1979 launch, the ROM and callable libraries implement every GlyphUI feature and graphics mode of the contemporary Aurelia release: the same control semantics, text frames/windows, editing, clipping, glyphs, colours, display-mode behaviour and sprite services on matching qualified monitors. This is functional/API equivalence, not Z80 binary compatibility or equal drawing speed. Application state, clipboard buffers and control descriptors occupy bounded host RAM; complex controls can use linked helpers over ROM primitives. Logical keyboard commands use documented host mappings and menu equivalents where physical keys differ. Later pointer, professional-video and multitasking features are not implied."
           },
           {
             "number": 4,
@@ -3606,7 +3606,7 @@
             "specification": {
               "host": "S-100",
               "host_interface": "Configurable 8-bit S-100 interface; qualify address decode, waits, power and conflicts on named systems.",
-              "software": "ROM firmware, BIOS adapters and libraries expose the common Aurelia TUI and graphics API only on qualified CP/M installations with the matching TUI/Platform Extensions. Supply an 8080-compatible core for supported 8080 and Z80 machines; any Z80-specific optimization must be selected explicitly. Other S-100 CPUs are outside this firmware profile.",
+              "software": "ROM firmware, BIOS adapters and libraries expose the common Aurelia GlyphUI and graphics API only on qualified CP/M installations with the matching GlyphUI/Platform Extensions. Supply an 8080-compatible core for supported 8080 and Z80 machines; any Z80-specific optimization must be selected explicitly. Other S-100 CPUs are outside this firmware profile.",
               "display_controller_id": "base_part.aurelia_video_chip",
               "video_ram_kb": 16,
               "video_ram_chip_id": "base_part.aion_4116",
@@ -3751,7 +3751,7 @@
             {
               "number": 7,
               "kind": "testing",
-              "description": "Verify ROM image fit, bank restoration across display/disk calls, RAM/stack reservations, complete TUI and mode conformance, keyboard-command mappings and full-system compatibility on each supported host."
+              "description": "Verify ROM image fit, bank restoration across display/disk calls, RAM/stack reservations, complete GlyphUI and mode conformance, keyboard-command mappings and full-system compatibility on each supported host."
             }
           ],
           "expansion_socket_groups": [
@@ -3810,7 +3810,7 @@
           {
             "number": 1,
             "chapter_name": "Host integration",
-            "description": "ROM firmware, BIOS adapters and libraries expose the common Aurelia TUI and graphics API only on qualified CP/M installations with the matching TUI/Platform Extensions. Supply an 8080-compatible core for supported 8080 and Z80 machines; any Z80-specific optimization must be selected explicitly. Other S-100 CPUs are outside this firmware profile. Preserve the host memory map, qualify address decoding and wait states, and avoid conflicts with other installed cards."
+            "description": "ROM firmware, BIOS adapters and libraries expose the common Aurelia GlyphUI and graphics API only on qualified CP/M installations with the matching GlyphUI/Platform Extensions. Supply an 8080-compatible core for supported 8080 and Z80 machines; any Z80-specific optimization must be selected explicitly. Other S-100 CPUs are outside this firmware profile. Preserve the host memory map, qualify address decoding and wait states, and avoid conflicts with other installed cards."
           },
           {
             "number": 2,
@@ -3820,12 +3820,12 @@
           {
             "number": 3,
             "chapter_name": "Aurelia-compatible presentation",
-            "description": "At the 4 June 1979 launch, the ROM and callable libraries implement every TUI feature and graphics mode of the contemporary Aurelia release: the same control semantics, text frames/windows, editing, clipping, glyphs, colours, display-mode behaviour and sprite services on matching qualified monitors. This is functional/API equivalence, not Z80 binary compatibility or equal drawing speed. Application state, clipboard buffers and control descriptors occupy bounded host RAM; complex controls can use linked helpers over ROM primitives. Logical keyboard commands use documented host mappings and menu equivalents where physical keys differ. Later pointer, professional-video and multitasking features are not implied."
+            "description": "At the 4 June 1979 launch, the ROM and callable libraries implement every GlyphUI feature and graphics mode of the contemporary Aurelia release: the same control semantics, text frames/windows, editing, clipping, glyphs, colours, display-mode behaviour and sprite services on matching qualified monitors. This is functional/API equivalence, not Z80 binary compatibility or equal drawing speed. Application state, clipboard buffers and control descriptors occupy bounded host RAM; complex controls can use linked helpers over ROM primitives. Logical keyboard commands use documented host mappings and menu equivalents where physical keys differ. Later pointer, professional-video and multitasking features are not implied."
           },
           {
             "number": 4,
             "chapter_name": "ROM mapping and runtime integration",
-            "description": "Use a configurable ROM window and bounded common-RAM call stubs. Reserve the mapping explicitly alongside the CP/M memory layout; never overlay transient program memory or the BIOS without an installation contract. Preserve banking and CPU state across calls, callbacks and interrupts. The TUI extension handles host keyboard, file and lifecycle services while the card handles display operations. Determine ROM chip capacity/population from the linked firmware image; no additional memory is inferred from the existing supplied-set quantity."
+            "description": "Use a configurable ROM window and bounded common-RAM call stubs. Reserve the mapping explicitly alongside the CP/M memory layout; never overlay transient program memory or the BIOS without an installation contract. Preserve banking and CPU state across calls, callbacks and interrupts. The GlyphUI extension handles host keyboard, file and lifecycle services while the card handles display operations. Determine ROM chip capacity/population from the linked firmware image; no additional memory is inferred from the existing supplied-set quantity."
           }
         ],
         "parameters": [
@@ -3862,9 +3862,9 @@
     },
     {
       "id": "device.artemis_video_card",
-      "name": "Logix Artemis 32 KiB professional video card",
+      "name": "Logix Corinna 32 KiB professional video card",
       "kind": "expansion_card",
-      "description": "Logix Artemis 32 KiB professional video card",
+      "description": "Logix Corinna 32 KiB professional video card",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -5190,9 +5190,9 @@
     },
     {
       "id": "device.artemis_video_card_16kb",
-      "name": "Logix Artemis 16 KiB economy video card",
+      "name": "Logix Corinna 16 KiB economy video card",
       "kind": "expansion_card",
-      "description": "Logix Artemis 16 KiB economy video card",
+      "description": "Logix Corinna 16 KiB economy video card",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -6002,9 +6002,9 @@
     },
     {
       "id": "device.artemis_video_card_64kb",
-      "name": "Logix Artemis 64 KiB video controller card",
+      "name": "Logix Corinna 64 KiB video controller card",
       "kind": "expansion_card",
-      "description": "Logix Artemis 64 KiB video controller card",
+      "description": "Logix Corinna 64 KiB video controller card",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -6576,7 +6576,7 @@
               "device.base_computer.athena",
               "device.base_computer.athena_server"
             ],
-            "athena_qualification": "Existing card baseline selected; Athena host electrical/firmware compatibility remains a release gate."
+            "athena_qualification": "Existing card baseline selected; Danica host electrical/firmware compatibility remains a release gate."
           },
           "composition_definition": [
             {
@@ -7292,7 +7292,7 @@
               },
               "scan": "640x400 progressive, 26.88 kHz horizontal, 60 Hz; 21.504 MHz pixel clock. Integer-scale older modes in the card.",
               "palette_list_id": "technology.scanline_palette_list",
-              "compatibility": "Earlier 32 KiB Artemis card can use static/vertical-retrace colour at supported modes after monitor identification support. Horizontal list execution requires the new 64 KiB card."
+              "compatibility": "Earlier 32 KiB Corinna card can use static/vertical-retrace colour at supported modes after monitor identification support. Horizontal list execution requires the new 64 KiB card."
             }
           },
           "composition_definition": [
@@ -7616,9 +7616,9 @@
     },
     {
       "id": "device.artemis_professional_video_128kb",
-      "name": "Logix Artemis Professional 128 KiB video card",
+      "name": "Logix Corinna Professional 128 KiB video card",
       "kind": "expansion_card",
-      "description": "Logix Artemis Professional 128 KiB video card",
+      "description": "Logix Corinna Professional 128 KiB video card",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -7709,7 +7709,7 @@
               "redraw": "Retain vector geometry; regenerate dirty regions and exposed pan strips. XOR may serve temporary simple cursors, not deletion of overlapping antialiased geometry. No 800x600 2bpp full-frame double buffering.",
               "sprites": "Five legacy sprites use separate 1 KiB SRAM (two AION 2114 chips), outside the 128 KiB framebuffer/list allocation. Extend coordinate/addressing and line-budget validation to the 800x600 raster; no automatic sixth pointer sprite.",
               "monitor_modes": "Mono Pro 17 uses a qualified fixed 800x600 raster. Older modes can be centered without scaling; the card reports presentation geometry and logical/output coordinate mapping. Older full-screen timings are enabled only for a monitor profile explicitly supporting them. No automatic multisync claim.",
-              "host_integration": "One general 32-bit Artemis slot for the additional professional card; the primary 64 KiB colour card keeps the dedicated video slot. Independent display handles, palettes, clocks, DMA/address resources and input focus."
+              "host_integration": "One general 32-bit Corinna slot for the additional professional card; the primary 64 KiB colour card keeps the dedicated video slot. Independent display handles, palettes, clocks, DMA/address resources and input focus."
             }
           },
           "composition_definition": [
@@ -8639,9 +8639,9 @@
     },
     {
       "id": "device.artemis_ram_module_prototype",
-      "name": "Artemis prototype RAM module",
+      "name": "Corinna prototype RAM module",
       "kind": "memory_module",
-      "description": "Artemis prototype RAM module",
+      "description": "Corinna prototype RAM module",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -8810,9 +8810,9 @@
     },
     {
       "id": "device.artemis_ram_module_64kb",
-      "name": "Artemis RAM Module 1",
+      "name": "Corinna RAM Module 1",
       "kind": "memory_module",
-      "description": "Artemis RAM Module 1",
+      "description": "Corinna RAM Module 1",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -8882,7 +8882,7 @@
             {
               "number": 2,
               "kind": "testing",
-              "description": "Retain this legacy eight-chip design. The existing Artemis host reference records intended use, not qualified compatibility with the released 32-bit module interface. Resolve supersession and treatment of prototypes/spares separately; do not silently convert this board into a matched-pair offering."
+              "description": "Retain this legacy eight-chip design. The existing Corinna host reference records intended use, not qualified compatibility with the released 32-bit module interface. Resolve supersession and treatment of prototypes/spares separately; do not silently convert this board into a matched-pair offering."
             },
             {
               "number": 3,
@@ -9028,7 +9028,7 @@
               "parity_bits": 0,
               "bank_organization": "Two independently selected 32-bit modules share a 32-bit data bus; address decoding selects one module and rank. The pair is a capacity bank, not concatenated data lanes.",
               "installation": "Matched pairs, power off. Controller must decode all modules and ranks and refresh all arrays.",
-              "electrical_interface": "Shared Artemis/Athena interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
+              "electrical_interface": "Shared Corinna/Danica interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
             }
           },
           "composition_definition": [
@@ -9107,7 +9107,7 @@
           {
             "number": 2,
             "chapter_name": "Bank installation and qualification",
-            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Artemis/Athena connector, rank selection, power, timing and loading qualification remain open for each controller."
+            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Corinna/Danica connector, rank selection, power, timing and loading qualification remain open for each controller."
           }
         ],
         "parameters": [
@@ -9195,7 +9195,7 @@
               "parity_bits": 0,
               "bank_organization": "Two independently selected 32-bit modules share a 32-bit data bus; address decoding selects one module and rank. The pair is a capacity bank, not concatenated data lanes.",
               "installation": "Matched pairs, power off. Controller must decode all modules and ranks and refresh all arrays.",
-              "electrical_interface": "Shared Artemis/Athena interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
+              "electrical_interface": "Shared Corinna/Danica interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
             }
           },
           "composition_definition": [
@@ -9274,7 +9274,7 @@
           {
             "number": 2,
             "chapter_name": "Bank installation and qualification",
-            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Artemis/Athena connector, rank selection, power, timing and loading qualification remain open for each controller."
+            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Corinna/Danica connector, rank selection, power, timing and loading qualification remain open for each controller."
           }
         ],
         "parameters": [
@@ -9362,7 +9362,7 @@
               "parity_bits": 0,
               "bank_organization": "Two independently selected 32-bit modules share a 32-bit data bus; address decoding selects one module and rank. The pair is a capacity bank, not concatenated data lanes.",
               "installation": "Matched pairs, power off. Controller must decode all modules and ranks and refresh all arrays.",
-              "electrical_interface": "Shared Artemis/Athena interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
+              "electrical_interface": "Shared Corinna/Danica interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
             }
           },
           "composition_definition": [
@@ -9441,7 +9441,7 @@
           {
             "number": 2,
             "chapter_name": "Bank installation and qualification",
-            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Artemis/Athena connector, rank selection, power, timing and loading qualification remain open for each controller."
+            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Corinna/Danica connector, rank selection, power, timing and loading qualification remain open for each controller."
           }
         ],
         "parameters": [
@@ -9529,7 +9529,7 @@
               "parity_bits": 0,
               "bank_organization": "Two independently selected 32-bit modules share a 32-bit data bus; address decoding selects one module and rank. The pair is a capacity bank, not concatenated data lanes.",
               "installation": "Matched pairs, power off. Controller must decode all modules and ranks and refresh all arrays.",
-              "electrical_interface": "Shared Artemis/Athena interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
+              "electrical_interface": "Shared Corinna/Danica interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
             }
           },
           "composition_definition": [
@@ -9608,7 +9608,7 @@
           {
             "number": 2,
             "chapter_name": "Bank installation and qualification",
-            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Artemis/Athena connector, rank selection, power, timing and loading qualification remain open for each controller."
+            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Corinna/Danica connector, rank selection, power, timing and loading qualification remain open for each controller."
           }
         ],
         "parameters": [
@@ -9662,7 +9662,7 @@
     },
     {
       "id": "device.rom_cartridge.aionix",
-      "name": "AIONix (ERA edition) — ROM cartridge",
+      "name": "Kinetix (ERA edition) — ROM cartridge",
       "kind": "rom_cartridge",
       "description": "Physical system cartridge containing the operating-system image and its hardware delivery parts for the qualified host. Software features are defined by the included software edition.",
       "provider_actor_ids": [
@@ -9751,7 +9751,7 @@
           {
             "number": 1,
             "chapter_name": "ROM cartridge and host fit",
-            "description": "AIONix (ERA edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM. It is intended for {host_base_computer_artemis}."
+            "description": "Kinetix (ERA edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM. It is intended for {host_base_computer_artemis}."
           }
         ],
         "parameters": [
@@ -9765,7 +9765,7 @@
     },
     {
       "id": "device.rom_cartridge.aionix_server",
-      "name": "AIONix (Server edition) — ROM cartridge",
+      "name": "Kinetix (Server edition) — ROM cartridge",
       "kind": "rom_cartridge",
       "description": "Physical system cartridge containing the operating-system image and its hardware delivery parts for the qualified host. Software features are defined by the included software edition.",
       "provider_actor_ids": [
@@ -9849,7 +9849,7 @@
             {
               "number": 5,
               "kind": "testing",
-              "description": "Size for the complete base-system-plus-networking image. Do not add a separate base AIONix cartridge or its storage cost to this system cartridge."
+              "description": "Size for the complete base-system-plus-networking image. Do not add a separate base Kinetix cartridge or its storage cost to this system cartridge."
             }
           ]
         }
@@ -9860,7 +9860,7 @@
           {
             "number": 1,
             "chapter_name": "ROM cartridge and host fit",
-            "description": "AIONix (Server edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM. It is intended for {host_base_computer_artemis} and {host_base_computer_artemis_pro}."
+            "description": "Kinetix (Server edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM. It is intended for {host_base_computer_artemis} and {host_base_computer_artemis_pro}."
           }
         ],
         "parameters": [
@@ -9879,9 +9879,9 @@
     },
     {
       "id": "device.rom_cartridge.cpm_aurelia",
-      "name": "CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition) — ROM cartridge",
+      "name": "GlyphOS CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition) — ROM cartridge",
       "kind": "rom_cartridge",
-      "description": "CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition) — ROM cartridge",
+      "description": "GlyphOS CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition) — ROM cartridge",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -9955,7 +9955,7 @@
             {
               "number": 5,
               "kind": "testing",
-              "description": "DRI supplies the accepted integrated CP/M/TUI release image. Logix freezes the physical cartridge and AION Labs manufactures qualified production ROM chips to the released capacity, image, timing and package contract. Motherboard ROM and Business Tools remain separate."
+              "description": "DRI supplies the accepted integrated GlyphOS CP/M with GlyphUI release image. Logix freezes the physical cartridge and AION Labs manufactures qualified production ROM chips to the released capacity, image, timing and package contract. Motherboard ROM and Business Tools remain separate."
             }
           ]
         }
@@ -9966,7 +9966,7 @@
           {
             "number": 1,
             "chapter_name": "ROM cartridge and host fit",
-            "description": "CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM."
+            "description": "GlyphOS CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM."
           }
         ],
         "parameters": []
@@ -9974,7 +9974,7 @@
     },
     {
       "id": "device.rom_cartridge.cpm_aurelia_networking",
-      "name": "CP/M (Aurelia networking edition) — ROM cartridge",
+      "name": "GlyphOS CP/M (Aurelia networking edition) — ROM cartridge",
       "kind": "rom_cartridge",
       "description": "Physical system cartridge containing the operating-system image and its hardware delivery parts for the qualified host. Software features are defined by the included software edition.",
       "provider_actor_ids": [
@@ -10069,7 +10069,7 @@
           {
             "number": 1,
             "chapter_name": "ROM cartridge and host fit",
-            "description": "CP/M (Aurelia networking edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM. It is intended for {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}."
+            "description": "GlyphOS CP/M (Aurelia networking edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM. It is intended for {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}."
           }
         ],
         "parameters": [
@@ -10088,9 +10088,9 @@
     },
     {
       "id": "device.rom_cartridge.business_tools_aurelia",
-      "name": "Business Tools (CP/M edition) — ROM cartridge",
+      "name": "Business Tools (GlyphOS CP/M edition) — ROM cartridge",
       "kind": "rom_cartridge",
-      "description": "Business Tools (CP/M edition) — ROM cartridge",
+      "description": "Business Tools (GlyphOS CP/M edition) — ROM cartridge",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -10164,7 +10164,7 @@
             {
               "number": 5,
               "kind": "testing",
-              "description": "Preserve the 16 KiB installed allocation. Select and qualify one ROM population; shared CP/M TUI routines are not duplicated in the application image."
+              "description": "Preserve the 16 KiB installed allocation. Select and qualify one ROM population; shared GlyphOS CP/M GlyphUI routines are not duplicated in the application image."
             }
           ]
         }
@@ -10175,7 +10175,7 @@
           {
             "number": 1,
             "chapter_name": "ROM cartridge and host fit",
-            "description": "Business Tools (CP/M edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM."
+            "description": "Business Tools (GlyphOS CP/M edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM."
           }
         ],
         "parameters": []
@@ -10183,9 +10183,9 @@
     },
     {
       "id": "device.rom_cartridge.business_tools_artemis",
-      "name": "Business Tools (AIONix edition) — ROM cartridge",
+      "name": "Business Tools (Kinetix edition) — ROM cartridge",
       "kind": "rom_cartridge",
-      "description": "Business Tools (AIONix edition) — ROM cartridge",
+      "description": "Business Tools (Kinetix edition) — ROM cartridge",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -10265,7 +10265,7 @@
           {
             "number": 1,
             "chapter_name": "ROM cartridge and host fit",
-            "description": "Business Tools (AIONix edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM."
+            "description": "Business Tools (Kinetix edition) — ROM cartridge is a physical ROM cartridge, with its program content supplied by the software edition in its BOM."
           }
         ],
         "parameters": []
@@ -11027,7 +11027,7 @@
                 "record_id": "base_part.aurelia_video_chip"
               },
               "quantity": 1,
-              "element_type": "Shared Aurelia / Aurelia+ video controller"
+              "element_type": "Shared Aurelia / Berenice video controller"
             },
             {
               "id": "line_2",
@@ -11082,9 +11082,9 @@
     },
     {
       "id": "device.base_computer.aurelia_plus",
-      "name": "Logix Aurelia+ — base computer",
+      "name": "Logix Berenice — base computer",
       "kind": "base_computer",
-      "description": "Logix Aurelia+ — base computer",
+      "description": "Logix Berenice — base computer",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -11524,7 +11524,7 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Aurelia+ — base computer is a slim desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. Connector space is reserved for a future 32-bit interface; that is not current bus width.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported."
+            "description": "Logix Berenice — base computer is a slim desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. Connector space is reserved for a future 32-bit interface; that is not current bus width.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported."
           },
           {
             "number": 2,
@@ -11653,9 +11653,9 @@
     },
     {
       "id": "device.subsystem.aurelia_plus.base_memory",
-      "name": "Logix Aurelia+ fixed mainboard RAM",
+      "name": "Logix Berenice fixed mainboard RAM",
       "kind": "internal_subsystem",
-      "description": "Logix Aurelia+ fixed mainboard RAM",
+      "description": "Logix Berenice fixed mainboard RAM",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -11724,9 +11724,9 @@
     },
     {
       "id": "device.subsystem.aurelia_plus.video",
-      "name": "Logix Aurelia+ integrated video subsystem",
+      "name": "Logix Berenice integrated video subsystem",
       "kind": "internal_subsystem",
-      "description": "Logix Aurelia+ integrated video subsystem",
+      "description": "Logix Berenice integrated video subsystem",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -11769,7 +11769,7 @@
                 "record_id": "base_part.aurelia_video_chip"
               },
               "quantity": 1,
-              "element_type": "Shared Aurelia / Aurelia+ video controller"
+              "element_type": "Shared Aurelia / Berenice video controller"
             },
             {
               "id": "line_2",
@@ -11824,9 +11824,9 @@
     },
     {
       "id": "device.base_computer.artemis",
-      "name": "Logix Artemis — base computer",
+      "name": "Logix Corinna — base computer",
       "kind": "base_computer",
-      "description": "Logix Artemis — base computer",
+      "description": "Logix Corinna — base computer",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -12183,12 +12183,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Artemis — base computer is a full desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
+            "description": "Logix Corinna — base computer is a full desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. The system RAM limit is {maximum_ram_kib} KiB. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nNative ERA/AIONix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. The system RAM limit is {maximum_ram_kib} KiB. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
           }
         ],
         "parameters": [
@@ -12275,9 +12275,9 @@
     },
     {
       "id": "device.base_computer.artemis_pro",
-      "name": "Logix Artemis PRO — base computer",
+      "name": "Logix Corinna PRO — base computer",
       "kind": "base_computer",
-      "description": "Logix Artemis PRO — base computer",
+      "description": "Logix Corinna PRO — base computer",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -12658,12 +12658,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Artemis PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
+            "description": "Logix Corinna PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. The system RAM limit is {maximum_ram_kib} KiB. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nQualified AION 64K×1 grades for 256 KB modules: 64/128 chips for the 512 KB/1 MB shipping capacities. The 768 KB target uses paired 128 KB two-rank 16K×1 modules. Shared interface and full-population qualification pending.\n\nNative ERA/AIONix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. The system RAM limit is {maximum_ram_kib} KiB. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nQualified AION 64K×1 grades for 256 KB modules: 64/128 chips for the 512 KB/1 MB shipping capacities. The 768 KB target uses paired 128 KB two-rank 16K×1 modules. Shared interface and full-population qualification pending.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
           },
           {
             "number": 3,
@@ -12838,9 +12838,9 @@
     },
     {
       "id": "device.base_computer.athena",
-      "name": "Logix Athena — base computer",
+      "name": "Logix Danica — base computer",
       "kind": "base_computer",
-      "description": "Logix Athena — base computer",
+      "description": "Logix Danica — base computer",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -12866,7 +12866,7 @@
               "application_rom_cards_supported": false,
               "eeprom_bios": {
                 "included": true,
-                "purpose": "Boot, hardware initialization, diagnostics and selection of ROM-backed AIONix2/recovery or disk patches."
+                "purpose": "Boot, hardware initialization, diagnostics and selection of ROM-backed Kinetix 2/recovery or disk patches."
               }
             },
             "configuration_requirements": {
@@ -12889,11 +12889,11 @@
                 "bank_data_width_bits": 32,
                 "os_rom": {
                   "capacity_bytes": 262144,
-                  "execution": "Directly executable shared read-only AIONix2 code; private writable data and patch overlays in DRAM.",
-                  "implementation": "A replaceable AIONix 2 system cartridge is fitted to every computer; chip organisation, connector, access timing and exchange procedure require qualification."
+                  "execution": "Directly executable shared read-only Kinetix 2 code; private writable data and patch overlays in DRAM.",
+                  "implementation": "A replaceable Kinetix 2 system cartridge is fitted to every computer; chip organisation, connector, access timing and exchange procedure require qualification."
                 }
               },
-              "software_policy": "Preserve documented ERA AIONix binaries through versioned compatibility; individual applications and editions require qualification. External application ROM cartridges are not added by the internal system ROM decision.",
+              "software_policy": "Preserve documented ERA Kinetix binaries through versioned compatibility; individual applications and editions require qualification. External application ROM cartridges are not added by the internal system ROM decision.",
               "network": {
                 "computer_id": "device.base_computer.athena"
               }
@@ -12930,7 +12930,7 @@
                 "version_number": 1
               },
               "quantity": 1,
-              "element_type": "Included AIONix 2 system cartridge"
+              "element_type": "Included Kinetix 2 system cartridge"
             },
             {
               "id": "line_5",
@@ -13061,12 +13061,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Athena — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based AIONix2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
+            "description": "Logix Danica — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. Maximum motherboard RAM and socket count remain unspecified and are distinct from the CPU address-space limit.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable AIONix2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/AIONix binaries through versioned compatibility, with individual editions still requiring qualification."
+            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. Maximum motherboard RAM and socket count remain unspecified and are distinct from the CPU address-space limit.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
           }
         ],
         "parameters": [
@@ -13089,7 +13089,7 @@
     },
     {
       "id": "device.athena.hdd",
-      "name": "Logix Athena internal HDD — MiniScribe 4010",
+      "name": "Logix Danica internal HDD — MiniScribe 4010",
       "kind": "storage_device",
       "description": "Internal MiniScribe 4010 hard-disk assembly.",
       "provider_actor_ids": [
@@ -13169,9 +13169,9 @@
     },
     {
       "id": "device.athena.fdd",
-      "name": "Logix Athena 5.25-inch DS/DD FDD",
+      "name": "Logix Danica 5.25-inch DS/DD FDD",
       "kind": "storage_device",
-      "description": "Logix Athena 5.25-inch DS/DD FDD",
+      "description": "Logix Danica 5.25-inch DS/DD FDD",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -13231,9 +13231,9 @@
     },
     {
       "id": "device.athena.system_rom",
-      "name": "Athena AIONix 2 system cartridge",
+      "name": "Danica Kinetix 2 system cartridge",
       "kind": "rom_cartridge",
-      "description": "Replaceable AIONix 2 system cartridge supplied with the computer. It carries a 256 KiB executable OS ROM bank; the separate BIOS remains responsible for boot and diagnostics.",
+      "description": "Replaceable Kinetix 2 system cartridge supplied with the computer. It carries a 256 KiB executable OS ROM bank; the separate BIOS remains responsible for boot and diagnostics.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -13241,7 +13241,7 @@
       "composition_history": [
         {
           "version_number": 1,
-          "description": "AIONix 2 system cartridge hardware and image",
+          "description": "Kinetix 2 system cartridge hardware and image",
           "effective_from": {
             "kind": "event",
             "event_id": "event.ncc83_athena_premiere"
@@ -13253,7 +13253,7 @@
             "connection": "rom_cartridge",
             "specification": {
               "capacity_bytes": 262144,
-              "execution": "Directly executable shared read-only AIONix2 code; private writable data and patch overlays in DRAM.",
+              "execution": "Directly executable shared read-only Kinetix 2 code; private writable data and patch overlays in DRAM.",
               "implementation": "Replaceable system cartridge; qualify the ROM chip organisation, carrier, connector, enclosure and access timing for this host."
             },
             "compatible_with": [
@@ -13276,7 +13276,7 @@
                 "version_number": 1
               },
               "quantity": 1,
-              "element_type": "AIONix 2 image, software documentation and licence"
+              "element_type": "Kinetix 2 image, software documentation and licence"
             },
             {
               "id": "line_3",
@@ -13310,7 +13310,7 @@
           {
             "number": 1,
             "chapter_name": "Executable system cartridge",
-            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only AIONix2 code for {host_base_computer_athena}. Private writable state and patch overlays remain in DRAM. The ROM organization, carrier, connector, enclosure and access timing require host qualification."
+            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only Kinetix 2 code for {host_base_computer_athena}. Private writable state and patch overlays remain in DRAM. The ROM organization, carrier, connector, enclosure and access timing require host qualification."
           }
         ],
         "parameters": [
@@ -13328,9 +13328,9 @@
     },
     {
       "id": "device.base_computer.athena_server",
-      "name": "Logix Athena Server — base computer",
+      "name": "Logix Danica Server — base computer",
       "kind": "base_computer",
-      "description": "Logix Athena Server — base computer",
+      "description": "Logix Danica Server — base computer",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -13356,7 +13356,7 @@
               "application_rom_cards_supported": false,
               "eeprom_bios": {
                 "included": true,
-                "purpose": "Boot, hardware initialization, diagnostics and selection of ROM-backed AIONix2/recovery or disk patches."
+                "purpose": "Boot, hardware initialization, diagnostics and selection of ROM-backed Kinetix 2/recovery or disk patches."
               }
             },
             "configuration_requirements": {
@@ -13379,11 +13379,11 @@
                 "bank_data_width_bits": 32,
                 "os_rom": {
                   "capacity_bytes": 262144,
-                  "execution": "Directly executable shared read-only AIONix2 code; private writable data and patch overlays in DRAM.",
-                  "implementation": "A replaceable AIONix 2 system cartridge is fitted to every computer; chip organisation, connector, access timing and exchange procedure require qualification."
+                  "execution": "Directly executable shared read-only Kinetix 2 code; private writable data and patch overlays in DRAM.",
+                  "implementation": "A replaceable Kinetix 2 system cartridge is fitted to every computer; chip organisation, connector, access timing and exchange procedure require qualification."
                 }
               },
-              "software_policy": "Preserve documented ERA AIONix binaries through versioned compatibility; individual applications and editions require qualification. External application ROM cartridges are not added by the internal system ROM decision.",
+              "software_policy": "Preserve documented ERA Kinetix binaries through versioned compatibility; individual applications and editions require qualification. External application ROM cartridges are not added by the internal system ROM decision.",
               "network": {
                 "computer_id": "device.base_computer.athena_server"
               }
@@ -13420,7 +13420,7 @@
                 "version_number": 1
               },
               "quantity": 1,
-              "element_type": "Included AIONix 2 system cartridge"
+              "element_type": "Included Kinetix 2 system cartridge"
             },
             {
               "id": "line_5",
@@ -13551,12 +13551,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Athena Server — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based AIONix2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
+            "description": "Logix Danica Server — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. Maximum motherboard RAM and socket count remain unspecified and are distinct from the CPU address-space limit.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable AIONix2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/AIONix binaries through versioned compatibility, with individual editions still requiring qualification."
+            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. Maximum motherboard RAM and socket count remain unspecified and are distinct from the CPU address-space limit.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
           }
         ],
         "parameters": [
@@ -13579,7 +13579,7 @@
     },
     {
       "id": "device.athena_server.hdd",
-      "name": "Logix Athena Server internal HDD — Quantum Q540",
+      "name": "Logix Danica Server internal HDD — Quantum Q540",
       "kind": "storage_device",
       "description": "Internal Quantum Q540 hard-disk assembly.",
       "provider_actor_ids": [
@@ -13659,9 +13659,9 @@
     },
     {
       "id": "device.athena_server.fdd",
-      "name": "Logix Athena Server 5.25-inch DS/DD FDD",
+      "name": "Logix Danica Server 5.25-inch DS/DD FDD",
       "kind": "storage_device",
-      "description": "Logix Athena Server 5.25-inch DS/DD FDD",
+      "description": "Logix Danica Server 5.25-inch DS/DD FDD",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -13721,9 +13721,9 @@
     },
     {
       "id": "device.athena_server.system_rom",
-      "name": "Athena Server AIONix 2 system cartridge",
+      "name": "Danica Server Kinetix 2 system cartridge",
       "kind": "rom_cartridge",
-      "description": "Replaceable AIONix 2 system cartridge supplied with the computer. It carries a 256 KiB executable OS ROM bank; the separate BIOS remains responsible for boot and diagnostics.",
+      "description": "Replaceable Kinetix 2 system cartridge supplied with the computer. It carries a 256 KiB executable OS ROM bank; the separate BIOS remains responsible for boot and diagnostics.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -13731,7 +13731,7 @@
       "composition_history": [
         {
           "version_number": 1,
-          "description": "AIONix 2 system cartridge hardware and image",
+          "description": "Kinetix 2 system cartridge hardware and image",
           "effective_from": {
             "kind": "event",
             "event_id": "event.ncc83_athena_premiere"
@@ -13743,7 +13743,7 @@
             "connection": "rom_cartridge",
             "specification": {
               "capacity_bytes": 262144,
-              "execution": "Directly executable shared read-only AIONix2 code; private writable data and patch overlays in DRAM.",
+              "execution": "Directly executable shared read-only Kinetix 2 code; private writable data and patch overlays in DRAM.",
               "implementation": "Replaceable system cartridge; qualify the ROM chip organisation, carrier, connector, enclosure and access timing for this host."
             },
             "compatible_with": [
@@ -13766,7 +13766,7 @@
                 "version_number": 1
               },
               "quantity": 1,
-              "element_type": "AIONix 2 image, software documentation and licence"
+              "element_type": "Kinetix 2 image, software documentation and licence"
             },
             {
               "id": "line_3",
@@ -13800,7 +13800,7 @@
           {
             "number": 1,
             "chapter_name": "Executable system cartridge",
-            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only AIONix2 code for {host_base_computer_athena_server}. Private writable state and patch overlays remain in DRAM. The ROM organization, carrier, connector, enclosure and access timing require host qualification."
+            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only Kinetix 2 code for {host_base_computer_athena_server}. Private writable state and patch overlays remain in DRAM. The ROM organization, carrier, connector, enclosure and access timing require host qualification."
           }
         ],
         "parameters": [
