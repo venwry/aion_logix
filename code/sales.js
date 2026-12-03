@@ -52,7 +52,7 @@ try{
   for(const segment of a.buyer_segments){
    const parts=selected.map(p=>p.segments.find(s=>s.id===segment.id));
    const buyers=sum(parts,'market');
-   const shares=['Logix','Apple','Tandy','Commodore','IBM and PC-compatible alternatives'].map(name=>{
+   const shares=['Logix','Apple','Tandy','Commodore','IBM','Independent IBM clones'].map(name=>{
     const i=a.vendors.findIndex(v=>v.name===name);
     return pct(parts.reduce((n,s)=>n+s.vendorUnits[i],0)/buyers);
    });

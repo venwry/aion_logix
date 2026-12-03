@@ -1,7 +1,7 @@
 import {pointBounds} from './temporal.js';
 import {parameterValues} from './technical-specification.js';
 
-export const costDates=Array.from({length:6},(_,i)=>[`${1978+i}-06-15`,`${1978+i}-12-15`]).flat();
+export const costDates=Array.from({length:7},(_,i)=>[`${1978+i}-06-15`,`${1978+i}-12-15`]).flat();
 export const costCategories=['purchased_parts','fabricated_parts','aion_chip_markup','assembly_test','factory_overhead','assembly_loss','third_party_licensing','service_delivery'];
 export const costSourceTypes=['product','device','software_edition','base_part','event','process','manufacturing_capability','technology','agreement','assumption'];
 export const costSourceRecords=index=>[...index.values()].filter(r=>costSourceTypes.includes(r.id.split('.')[0])).map(({status,...r})=>r).sort((a,b)=>a.id.localeCompare(b.id,'en'));

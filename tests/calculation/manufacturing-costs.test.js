@@ -8,7 +8,7 @@ const index=readCostFoundation(),assumptions=JSON.parse(fs.readFileSync('data_ca
 const model=createCostEstimator(index,assumptions);
 test('all current products have every eligible June/December estimate, with reproducible source fingerprints',()=>{
  assert.deepEqual(validateManufacturingCosts(costs,assumptions,index).errors,[]);
- assert.equal(costs.manufacturing_costs.length,[...index.keys()].filter(id=>id.startsWith('product.')).length);assert.equal(costDates.length,12);assert.equal(costDates[0],'1978-06-15');assert.equal(costDates.at(-1),'1983-12-15');
+ assert.equal(costs.manufacturing_costs.length,[...index.keys()].filter(id=>id.startsWith('product.')).length);assert.equal(costDates.length,14);assert.equal(costDates[0],'1978-06-15');assert.equal(costDates.at(-1),'1984-12-15');
  for(const r of costs.manufacturing_costs)assert.deepEqual(r.estimates.map(e=>e.date),costDates.filter(d=>d>=r.launch_date));
 });
 test('launch boundary is exact; June 16 Academy courses have no June 15 cost',()=>{

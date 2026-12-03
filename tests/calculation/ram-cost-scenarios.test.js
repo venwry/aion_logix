@@ -33,7 +33,7 @@ test('RAM comparisons preserve foundation, dated module availability, total capa
 });
 test('commercial RAM can beat AION; the exact 2um population never receives the 1.5um route',()=>{
  const early=ram.dates[0].modules.find(m=>m.record_id==='device.subsystem.aurelia.base_memory');assert.equal(early.cheapest_id,'aion16');
- const late=ram.dates.at(-1),m=late.modules.find(m=>m.record_id==='device.ram_64kb_x32');assert.equal(m.cheapest_id,'commercial16');
+ const late=ram.dates.find(d=>d.date==='1983-12-15'),m=late.modules.find(m=>m.record_id==='device.ram_64kb_x32');assert.equal(m.cheapest_id,'commercial16');
  const server=late.configurations.find(c=>c.host_id==='device.base_computer.athena_server');assert(server.candidates.every(c=>c.source_id!=='aion64'));assert.match(server.cheapest_id,/commercial64$/);assert.equal(server.robust_to_chip_range,false);
 });
 test('changing a winner, date or source invalidates saved comparison results',()=>{

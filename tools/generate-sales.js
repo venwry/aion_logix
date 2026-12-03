@@ -84,6 +84,9 @@ export function generateSales(){
     let appeal=1;
     if(totalMix && segment.id!=='entry')appeal=eligible.reduce((sum,p)=>sum+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/totalMix;
     const weights=a.vendors.map(v=>v.weights[i]*v.fit[segment.id]*(v.from?activeFraction(v.from,start,end):1));
+    const openShare=activeFraction(index.get(a.open_oem.event_id).time.value,start,end);
+    const partnerIndex=a.vendors.findIndex(v=>v.name===a.open_oem.vendor);
+    weights[partnerIndex]*=1+a.open_oem.reach_increment*openShare;
     const exposure=eligible.length?Math.max(...eligible.map(p=>activeFraction(p.launch_date,start,end))):0;
     weights[0]=a.vendors[0].weights[i]*a.vendors[0].fit[segment.id]*exposure*s.logix_demand*appeal;
     const units=allocate(segmentSizes[k],weights);

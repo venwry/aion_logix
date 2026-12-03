@@ -7,7 +7,7 @@ The application explores and reviews the alternative history stored in JSON. Dis
 | Page | Purpose |
 | --- | --- |
 | [Timeline](../code/timeline.html) | Chronological exploration of events, processes and campaigns, with details on the left. |
-| [Product Pricing](../code/manufacturing-costs.html) | All internal products against semiannual 1978–1983 manufacturing, provisional competition, retail and profit estimates, with blank pre-launch cells and inspectable breakdowns. |
+| [Product Pricing](../code/manufacturing-costs.html) | All internal products against semiannual 1978–1984 manufacturing, provisional competition, retail and profit estimates, with blank pre-launch cells and inspectable breakdowns. |
 | [Product Catalog](../code/product-catalog.html) | Products grouped chronologically by launch campaign and event, with configuration and BOM tabs. |
 | [Data browser](../code/browser.html) | All foundation datasets, with a sortable record list on the left and details on the right. |
 | [Changes confirm](../code/changes-confirm.html) | Review proposed before/after changes, or provide remarks on problem-only discussions. |
@@ -171,4 +171,4 @@ On Product Pricing, **RAM comparisons** opens a dated comparison of commercial a
 
 Product Pricing uses a ComputerLand fee of 20% of manufacturing cost and sets retail to the 50/50 midpoint of break-even and estimated competition, capped at twice manufacturing cost. Every current comparison is labelled provisional; select a cell for normalized component/service baskets, historical anchors and assumptions. The retained URL is `code/manufacturing-costs.html`. Regenerate with `npm run calculate:pricing`; calculation-layer retail estimates do not introduce foundation price fields.
 
-[Sales & ROI](../code/sales.html) shows US sales, enlarged market demand, rival shares and cumulative programme return through December 1983. Choose a scenario and year to inspect offering purchases, European channel estimates and the return calculation.
+[Sales & ROI](../code/sales.html) shows US sales, enlarged market demand, rival shares and cumulative programme return through December 1984. Choose a scenario and year to inspect offering purchases, European channel estimates and the return calculation.

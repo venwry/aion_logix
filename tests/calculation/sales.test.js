@@ -5,7 +5,7 @@ import {generateSales} from '../../tools/generate-sales.js';
 test('forecast conserves buyers, isolates dated launches and reconciles returns',()=>{
  const {forecast,annual_sales}=generateSales();
  for(const periods of Object.values(forecast)){
-  assert.equal(periods.length,12);
+  assert.equal(periods.length,14);
   for(const p of periods){
    assert.equal(p.vendorUnits.reduce((a,b)=>a+b),p.market);
    assert.equal(p.segments.reduce((n,s)=>n+s.market,0),p.market);
@@ -14,6 +14,7 @@ test('forecast conserves buyers, isolates dated launches and reconciles returns'
    if(p.year===1979)assert.equal(p.segments.find(s=>s.id==='advanced').vendorUnits[0],0);
    assert.equal(p.market-p.historical,p.added);
    assert.equal(p.computers,p.vendorUnits[0]);
+   assert.equal(p.vendorUnits.at(-1),0); // Independent IBM clones cannot license the IBM OS.
    assert(Math.abs(p.earnings/p.capital-p.roi)<1e-6);
    if(p.year<1982)assert.equal(p.vendorUnits[5]+p.vendorUnits[6],0);
   }

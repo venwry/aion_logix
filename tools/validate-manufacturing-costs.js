@@ -48,7 +48,7 @@ export function validateManufacturingCosts(document,assumptions,index){
   }
  }
  for(const p of assumptions.parts){for(const id of p.route_ids||[])if(!routeIds.has(id))errors.push('Unknown route '+id);for(const c of p.components||[])if(!index.has(c.record_id))errors.push('Unknown composite part '+c.record_id);}
- if(JSON.stringify(document.dates)!==JSON.stringify(costDates))errors.push('Require June 15 and December 15 from 1978 through 1983.');
+ if(JSON.stringify(document.dates)!==JSON.stringify(costDates))errors.push('Require June 15 and December 15 from 1978 through 1984.');
  const seen=new Set();for(const r of document.manufacturing_costs){
   if(seen.has(r.product_id))errors.push('Duplicate cost product '+r.product_id);seen.add(r.product_id);
   const product=index.get(r.product_id);if(!product){errors.push('Unknown product '+r.product_id);continue;}

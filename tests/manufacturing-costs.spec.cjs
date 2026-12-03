@@ -1,12 +1,12 @@
 const {test,expect}=require('@playwright/test');const fs=require('node:fs');
 const costs=JSON.parse(fs.readFileSync('data_calculation/manufacturing_costs.json'));
 async function open(page){await page.goto('/code/manufacturing-costs.html');await expect(page.locator('body')).toHaveAttribute('data-ready','true');}
-test('all products and twelve dated columns render, with exact pre-launch blanks',async({page})=>{
+test('all products and fourteen dated columns render, with exact pre-launch blanks',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);
- await expect(page.locator('#cost-table thead th')).toHaveCount(13);await expect(page.locator('#cost-table tbody tr')).toHaveCount(costs.manufacturing_costs.length);
- await expect(page.locator('#cost-table thead th').nth(1)).toHaveText('15 Jun 1978');await expect(page.locator('#cost-table thead th').last()).toHaveText('15 Dec 1983');
+ await expect(page.locator('#cost-table thead th')).toHaveCount(15);await expect(page.locator('#cost-table tbody tr')).toHaveCount(costs.manufacturing_costs.length);
+ await expect(page.locator('#cost-table thead th').nth(1)).toHaveText('15 Jun 1978');await expect(page.locator('#cost-table thead th').last()).toHaveText('15 Dec 1984');
  const course=page.locator('tr[data-product-id="product.academy_course_1"]');await expect(course.locator('td[data-date="1978-06-15"]')).toBeEmpty();await expect(course.locator('td[data-date="1978-12-15"] button')).toContainText('$71.65');
- const athena=page.locator('tr[data-product-id="product.athena"]');await expect(athena.locator('td.prelaunch')).toHaveCount(10);await expect(athena.locator('td button')).toHaveCount(2);
+ const athena=page.locator('tr[data-product-id="product.athena"]');await expect(athena.locator('td.prelaunch')).toHaveCount(10);await expect(athena.locator('td button')).toHaveCount(4);
  await expect(page.locator('#cost-staleness')).toBeHidden();expect(errors).toEqual([]);
 });
 test('cell opens reproducible breakdown, quantities and fabrication inputs; Escape restores the grid',async({page})=>{
@@ -15,7 +15,7 @@ test('cell opens reproducible breakdown, quantities and fabrication inputs; Esca
 });
 test('search, category filter and CSV preserve the date grid and empty cells',async({page})=>{
  await open(page);await page.getByLabel('Find a product').fill('Academy');await page.getByLabel('Offering',{exact:true}).selectOption('service');await expect(page.locator('#cost-table tbody tr')).toHaveCount(4);
- const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'Download CSV'}).click();const download=await downloaded;expect(download.suggestedFilename()).toBe('product-pricing-1978-1983.csv');const csv=fs.readFileSync(await download.path(),'utf8');expect(csv).toContain('"1978-06-15 Manufacturing","1978-06-15 Competition"');expect(csv).toContain('"Nominal USD at column date","","","","","71.65"');
+ const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'Download CSV'}).click();const download=await downloaded;expect(download.suggestedFilename()).toBe('product-pricing-1978-1984.csv');const csv=fs.readFileSync(await download.path(),'utf8');expect(csv).toContain('"1978-06-15 Manufacturing","1978-06-15 Competition"');expect(csv).toContain('"Nominal USD at column date","","","","","71.65"');
 });
 test('stale foundation is visible and disables a misleading live recalculation',async({page})=>{
  await page.route('**/data_foundation/product.json',async route=>{const response=await route.fetch(),d=await response.json();d.product.find(p=>p.id==='product.aurelia_mono').description+=' Changed fixture.';await route.fulfill({json:d});});
@@ -29,8 +29,8 @@ test('saving-service visibility persists and the grid remains usable at a narrow
 
 test('RAM comparisons expose dated sources, complete module costs and host restrictions',async({page})=>{
  await open(page);await page.getByRole('button',{name:'RAM comparisons',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('15% markup');
- const date=page.getByLabel('RAM comparison date');await date.selectOption('1980-06-15');await expect(page.getByRole('dialog')).toContainText('Commercial 16K');await expect(page.getByRole('dialog')).toContainText('Logix Artemis');await expect(page.getByRole('dialog')).not.toContainText('Logix Athena');
- await date.selectOption('1983-12-15');await expect(page.getByRole('dialog')).toContainText('Logix Athena Server');await page.screenshot({path:'/tmp/ram-cost-comparison.png'});await page.getByRole('dialog').locator('details').last().locator('summary').click();await expect(page.getByRole('dialog')).toContainText('qualification');
+ const date=page.getByLabel('RAM comparison date');await date.selectOption('1980-06-15');await expect(page.getByRole('dialog')).toContainText('Commercial 16K');await expect(page.getByRole('dialog')).toContainText('Logix Corinna');await expect(page.getByRole('dialog')).not.toContainText('Logix Danica');
+ await date.selectOption('1983-12-15');await expect(page.getByRole('dialog')).toContainText('Logix Danica Server');await page.screenshot({path:'/tmp/ram-cost-comparison.png'});await page.getByRole('dialog').locator('details').last().locator('summary').click();await expect(page.getByRole('dialog')).toContainText('qualification');
  await page.keyboard.press('Escape');await page.locator('tr[data-product-id="product.aurelia_mono"] td button').first().click();await expect(page.getByRole('dialog')).toContainText('AION Labs 15% chip markup');await page.getByRole('button',{name:'Compare RAM alternatives at this date'}).click();await expect(page.getByLabel('RAM comparison date')).toHaveValue('1978-06-15');
 });
 
