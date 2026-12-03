@@ -948,6 +948,162 @@
           "description": "At March 1978 acceptance, demonstrate at least 31,500 accepted parts per month or equivalent qualified spare capacity; the capacity model assumes 160 candidate die per wafer, 90% wafer completion, 50% accepted electrical yield and 95% assembly/final acceptance. Replace assumptions with the actual route evidence."
         }
       ]
+    },
+    {
+      "id": "manufacturing_capability.cambridge_cmos_150mm",
+      "name": "Cambridge 150 mm CMOS logic line",
+      "actor_id": "actor.labs",
+      "technology_id": "technology.cambridge_cmos",
+      "location_id": "location.aion_cambridge_fab",
+      "description": "Separate logic line at Cambridge, sharing site infrastructure with the legacy 75 mm operation.",
+      "qualification_requirements": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Correlate wafer and package test, independent lots, speed grades and package reliability for the assigned product."
+        }
+      ],
+      "capability_kind": "production_line",
+      "configuration_history": [
+        {
+          "version_number": 1,
+          "effective_from": "1985-12-31",
+          "effective_until": null,
+          "description": "Engineering configuration in service by year end; subsequent product qualification and volume ramp follow the dated programme.",
+          "equipment": [
+            {
+              "id": "lithography",
+              "name": "Matched lithography tools",
+              "quantity": 2,
+              "description": "Matched lithography tools for the 150 mm route; group counts describe installed resources."
+            },
+            {
+              "id": "process",
+              "name": "CMOS processing train",
+              "quantity": 1,
+              "description": "CMOS processing train for the 150 mm route; group counts describe installed resources."
+            },
+            {
+              "id": "metrology",
+              "name": "Overlay and electrical metrology group",
+              "quantity": 1,
+              "description": "Overlay and electrical metrology group for the 150 mm route; group counts describe installed resources."
+            },
+            {
+              "id": "test",
+              "name": "Probe, package and reliability group",
+              "quantity": 1,
+              "description": "Probe, package and reliability group for the 150 mm route; group counts describe installed resources."
+            }
+          ],
+          "technical_specification": {
+            "chapters": [
+              {
+                "number": 1,
+                "chapter_name": "Wafer handling",
+                "description": "The line handles {diameter_mm} mm wafers."
+              }
+            ],
+            "parameters": [
+              {
+                "key": "diameter_mm",
+                "value": 150
+              }
+            ]
+          },
+          "constraints": [
+            {
+              "number": 1,
+              "type": "acceptance_criterion",
+              "description": "Reconcile monthly good packaged parts by speed grade with peak commitments, reserved launch stock and one-tool-down capacity. Count OEM orders and engineering lots once against shared resources."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing_capability.era_third_generation",
+      "name": "Third-generation ERA processor production recipe",
+      "actor_id": "actor.labs",
+      "technology_id": "technology.cambridge_cmos",
+      "location_id": "location.aion_cambridge_fab",
+      "description": "Released ERA-compatible CPU with AIONix, compiler and diagnostics.",
+      "qualification_requirements": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Correlate wafer and package test, independent lots, speed grades and package reliability for the assigned product."
+        }
+      ],
+      "capability_kind": "recipe",
+      "recipe_kind": "logic",
+      "production_line_id": "manufacturing_capability.cambridge_cmos_150mm",
+      "base_part_ids": [
+        "base_part.era_third_generation"
+      ]
+    },
+    {
+      "id": "manufacturing_capability.graphics_2d",
+      "name": "AION 2D graphics processor production recipe",
+      "actor_id": "actor.labs",
+      "technology_id": "technology.cambridge_cmos",
+      "location_id": "location.aion_cambridge_fab",
+      "description": "Merchant 2D accelerator for blits, fills, clipping, scrolling, cursors and text.",
+      "qualification_requirements": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Correlate wafer and package test, independent lots, speed grades and package reliability for the assigned product."
+        }
+      ],
+      "capability_kind": "recipe",
+      "recipe_kind": "logic",
+      "production_line_id": "manufacturing_capability.cambridge_cmos_150mm",
+      "base_part_ids": [
+        "base_part.graphics_2d"
+      ]
+    },
+    {
+      "id": "manufacturing_capability.era_fourth_generation",
+      "name": "Fourth-generation ERA processor production recipe",
+      "actor_id": "actor.labs",
+      "technology_id": "technology.cambridge_cmos_12um",
+      "location_id": "location.aion_cambridge_fab",
+      "description": "Volume ERA processor on the qualified 1.2 µm two-metal CMOS route.",
+      "qualification_requirements": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Correlate wafer and package test, independent lots, speed grades and package reliability for the assigned product."
+        }
+      ],
+      "capability_kind": "recipe",
+      "recipe_kind": "logic",
+      "production_line_id": "manufacturing_capability.cambridge_cmos_150mm",
+      "base_part_ids": [
+        "base_part.era_fourth_generation"
+      ]
+    },
+    {
+      "id": "manufacturing_capability.graphics_2d3d",
+      "name": "AION professional 2D/3D graphics processor production recipe",
+      "actor_id": "actor.labs",
+      "technology_id": "technology.cambridge_cmos_12um",
+      "location_id": "location.aion_cambridge_fab",
+      "description": "Merchant professional accelerator retaining desktop 2D operations and adding 3D rasterization.",
+      "qualification_requirements": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Correlate wafer and package test, independent lots, speed grades and package reliability for the assigned product."
+        }
+      ],
+      "capability_kind": "recipe",
+      "recipe_kind": "logic",
+      "production_line_id": "manufacturing_capability.cambridge_cmos_150mm",
+      "base_part_ids": [
+        "base_part.graphics_2d3d"
+      ]
     }
   ]
 }
