@@ -1,10 +1,10 @@
+import {compare,jsonComparison} from './comparison-diff.js';
 import {el,$,human,loadData,showError,splitter,titleOf} from './shared.js';
 import {stable,digest} from './review-log.js';
 import {saveAuthorization} from './api-client.js';
 import {compactDetails,disposeDetails} from './compact-details.js';
 import {loadEditorial,draftStore,renderOrphanDrafts} from './editorial.js';
 const equal=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
-function diff(before,after){if(before===null||after===null)return [before,after];const keys=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>!equal(before[k],after[k]));return [before,after].map(r=>Object.fromEntries(keys.map(k=>[k,Object.hasOwn(r,k)?r[k]:'(not present)'])));}
 try{
  const data=await loadData(),editorial=await loadEditorial();
  const response=data.remote?null:await fetch('../data_storytelling/change.json',{cache:'no-store'});if(response&&!response.ok)throw Error('Could not load proposed changes.');
@@ -42,11 +42,11 @@ try{
   const grid=el('div','comparison-grid');container.append(grid);
   function draw(){
    for(const host of [...grid.querySelectorAll('.comparison-record')]){disposeDetails(host);detailHosts=detailHosts.filter(h=>h!==host);}grid.replaceChildren();
-   const pair=contexts.map(c=>c.originals.get(linkedId)||null),keys=new Set([...Object.keys(pair[0]||{}),...Object.keys(pair[1]||{})].filter(k=>!equal(pair[0]?.[k],pair[1]?.[k])));
+   const pair=contexts.map(c=>c.originals.get(linkedId)||null),changes=compare(pair[0]??undefined,pair[1]??undefined);
    if(version===undefined)version=(pair[0]?.composition_history?.[0]||pair[1]?.composition_history?.[0])?.version_number;
    pair.forEach((record,i)=>{const column=el('section','comparison-column'),host=el('div','comparison-record compact-details');column.append(el('h3','',i?'After':'Before'),host);grid.append(column);detailHosts.push(host);
     if(!record){host.append(el('p','empty-state',i?'Record removed or not present':'Not present — new element'));return;}
-    compactDetails(record,contexts[i],id=>{linkedId=id;version=undefined;back.hidden=linkedId===e.record_id;draw();},{host,comparison:true,statusLabel:i?'Proposed content':'Before snapshot',changedFields:keys,versionNumber:version,onVersionChange:number=>{version=number;draw();}});
+    compactDetails(record,contexts[i],id=>{linkedId=id;version=undefined;back.hidden=linkedId===e.record_id;draw();},{host,comparison:true,statusLabel:i?'Proposed content':'Before snapshot',comparisonDiff:changes[i],versionNumber:version,onVersionChange:number=>{version=number;draw();}});
    });
   }
   back.onclick=()=>{linkedId=e.record_id;version=undefined;back.hidden=true;draw();};draw();
@@ -82,7 +82,7 @@ try{
   const mode=$('comparison-mode').value;$('full-json-control').hidden=mode!=='json';
   if(mode==='json'||p.category==='schema'){
    const table=el('table','change-table'),head=el('thead'),tr=el('tr'),body=el('tbody');for(const name of ['Subject','Before','After']){const th=el('th','',name);th.scope='col';tr.append(th);}head.append(tr);table.append(head,body);
-   for(const e of p.elements){const row=el('tr'),subject=el('th','',human(e.record_type)+' · '+e.record_id);subject.scope='row';row.append(subject);const pair=p.category==='schema'||$('full-json').checked?[e.before,e.after]:diff(e.before,e.after);pair.forEach((v,i)=>{const cell=el('td');cell.append(v===null?el('p','',i?'Record removed':'Not present — new element'):el('pre','',JSON.stringify(v,null,2)));row.append(cell);});body.append(row);}card.append(table);
+   for(const e of p.elements){const row=el('tr'),subject=el('th','',human(e.record_type)+' · '+e.record_id);subject.scope='row';row.append(subject);const pair=compare(e.before??undefined,e.after??undefined);pair.forEach((node,i)=>{const cell=el('td');cell.append(node.value===undefined?el('p','',i?'Record removed':'Not present — new element'):jsonComparison(node,p.category!=='schema'&&!$('full-json').checked));row.append(cell);});body.append(row);}card.append(table);
   }else{
    const control=$('affected-record-control'),picker=el('select'),previous=el('button','quiet-button','‹'),next=el('button','quiet-button','›');control.hidden=false;picker.setAttribute('aria-label','Affected record');previous.type=next.type='button';previous.setAttribute('aria-label','Previous affected record');next.setAttribute('aria-label','Next affected record');previous.setAttribute('aria-keyshortcuts','ArrowLeft');next.setAttribute('aria-keyshortcuts','ArrowRight');previous.title='Previous affected record (Left arrow)';next.title='Next affected record (Right arrow)';
    p.elements.forEach((e,i)=>{const option=el('option','',titleOf(e.after||e.before||{id:e.record_id})+' — '+e.record_id);option.value=String(i);picker.append(option);});activeElement=Math.min(activeElement,p.elements.length-1);picker.value=String(activeElement);previous.disabled=activeElement===0;next.disabled=activeElement===p.elements.length-1;previous.onclick=()=>{activeElement--;render();};next.onclick=()=>{activeElement++;render();};picker.onchange=()=>{activeElement=Number(picker.value);render();$('affected-record-control').querySelector('select')?.focus({preventScroll:true});};control.append(previous,picker,next);const comparison=el('div');card.append(comparison);renderDetailsPair(p,p.elements[activeElement],comparison);

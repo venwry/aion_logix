@@ -1,0 +1,22 @@
+const {test,expect}=require('@playwright/test');
+test('JSON and Details distinguish edits, insertions and deletions',async({page})=>{
+ const before={id:'actor.example',name:'Original',kind:'group',description:'Removed',aliases:['one','three']};
+ const after={id:before.id,name:'Updated',kind:'group',aliases:['one','two','three']};
+ const change={id:'change.fixture',title:'Compare records',reason:'Fixture',category:'foundation',elements:[{record_id:before.id,record_type:'actor',before,after}]};
+ await page.route('**/data_storytelling/change.json',route=>route.fulfill({json:{change:[change]}}));
+ await page.goto('/code/changes-confirm.html#change.fixture');
+ const cells=page.locator('.change-table td');
+ await expect(cells.first().locator('.change-removed')).toContainText('Removed');
+ await expect(cells.first().locator('.change-modified')).toContainText('Original');
+ await expect(cells.last().locator('.change-modified')).toContainText('Updated');
+ await expect(cells.last().locator('.change-added')).toHaveText('"two"');
+ await page.locator('#full-json').check();
+ expect(JSON.parse(await cells.last().innerText())).toEqual(after);
+ await page.locator('#comparison-mode').selectOption('details');
+ const cols=page.locator('.comparison-column');
+ await expect(cols.first().locator('.change-removed')).toContainText('Removed');
+ await expect(cols.first().locator('.change-modified')).toContainText('Original');
+ await expect(cols.last().locator('.change-modified')).toContainText('Updated');
+ await expect(cols.last().locator('.change-added')).toHaveText('two');
+ await expect(cols.last().locator('[data-field="kind"]')).not.toHaveClass(/changed-field/);
+});
