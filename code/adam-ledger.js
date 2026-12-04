@@ -1,7 +1,7 @@
 import {$,el,human,loadData,titleOf} from './shared.js';
-import {resolvePoint} from './temporal.js';
+import {pointBounds,resolvePoint} from './temporal.js';
 import {resizeColumns} from './table-columns.js';
-import {capitalSnapshots} from './adam-capital.js';
+import {capitalSnapshots,transactionBalances} from './adam-capital.js';
 
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function select(tab) {
@@ -60,15 +60,21 @@ function renderChart(snapshots,index) {
   }
   $('chart').append(legend);
   for (const [i,s] of snapshots.entries()) {
+    function stakeDetail(key) {
+      const stake=s.stakes.get(key);
+      if (!stake?.quote) return '';
+      const {holding,quote}=stake;
+      return ' · '+(holding.economic_ppm/10000)+'% of '+money(quote.equity_value_usd_cents)+(holding.estimated?' (ownership proxy)':'');
+    }
     const row = el('div','cap-row'),bar = el('div','cap-track');
     row.append(el('span','',s.date),bar,el('strong','cap-total',money(totals[i])));
     for (const [key,value] of positiveAssets(s)) {
-      const segment = el('span');segment.title = label(key)+' '+money(value)+(s.atCost.has(key)?' (at cost)':'');
+      const segment = el('span');segment.title = label(key)+' '+money(value)+stakeDetail(key);
       segment.style.width = (100*value/maximum)+'%';segment.style.backgroundColor = color(key);bar.append(segment);
     }
     $('chart').append(row);
     const tr = body.insertRow(),net = [...s.amounts.values()].reduce((sum,v) => sum+v,0);
-    for (const value of [s.date,...keys.map(k=>s.amounts.has(k)?money(s.amounts.get(k))+(s.atCost.has(k)?' (at cost)':''):'—'),s.missing.length?'Incomplete':money(net),s.missing.join(' · ') || 'Recorded balances']) tr.insertCell().textContent = value;
+    for (const value of [s.date,...keys.map(k=>s.amounts.has(k)?money(s.amounts.get(k))+stakeDetail(k):'—'),s.missing.length?'Incomplete':money(net),s.missing.join(' · ') || 'Recorded balances']) tr.insertCell().textContent = value;
   }
   $('balances').append(table);
 }
@@ -88,6 +94,7 @@ try {
       }
     }
   }
+  const balances=transactionBalances(transactions,data.index,coverage);
   const rows = transactions.map(t => {
     const refs = new Map((t.source_ids || []).map(id=>[id,titleOf(data.index.get(id) || {id})]));
     if (t.time.precision === 'event') refs.set(t.time.value,titleOf(data.index.get(t.time.value)));
@@ -97,20 +104,21 @@ try {
     const narrative = t.description.replace(/\{(\w+)\}/g,(_,key)=>params.get(key) ?? key);
     const amount = t.debit?.reduce((sum,line)=>sum+line.usd_cents,0) ?? null;
     const search = [t.id,t.title,narrative,date,JSON.stringify(t),...[...(t.debit || []),...(t.credit || [])].map(line=>postingLabel(line.account)),...refs.values(),amount===null?'':money(amount)].join(' ').toLowerCase();
-    return {t,title:t.title,date,amount,narrative,refs,search};
+    return {t,title:t.title,date,end:pointBounds(t.time,data.index)?.end ?? 0,balance:balances.get(t.id),amount,narrative,refs,search};
   });
   for (const y of [...new Set(rows.map(r=>r.date.slice(0,4)).filter(Boolean))].sort()) $('year').add(new Option(y,y));
   let sort = 'date', direction = 1;
   function render() {
     const q = $('search').value.trim().toLowerCase();
     const result = rows.filter(r=>r.search.includes(q)&&r.date.startsWith($('year').value));
-    result.sort((a,b)=>direction*(sort==='amount'?(a.amount??-1)-(b.amount??-1):a[sort].localeCompare(b[sort]))||a.t.id.localeCompare(b.t.id));
+    result.sort((a,b)=>direction*(sort==='date'?a.end-b.end:sort==='title'?a.title.localeCompare(b.title):(a[sort]??-Infinity)-(b[sort]??-Infinity))||a.t.id.localeCompare(b.t.id));
     $('rows').replaceChildren();
-    for (const {t,date,title,narrative,amount,refs} of result) {
+    for (const {t,date,title,narrative,amount,balance,refs} of result) {
       const tr = $('rows').insertRow();tr.insertCell().textContent=date;
       const cell=tr.insertCell();cell.append(link(t.id,title),el('span','',narrative));
       for (const side of ['debit','credit']) tr.insertCell().textContent=t[side]?.map(l=>postingLabel(l.account)+' '+money(l.usd_cents)).join(' · ') || '—';
       tr.insertCell().textContent=amount===null?'Ownership only':money(amount);
+      tr.insertCell().textContent=balance===undefined?'—':money(balance);
       const sources=tr.insertCell();for (const [id,name] of refs) sources.append(link(id,name));
     }
     $('count').textContent = rows.length ? result.length+' of '+rows.length+' transactions' : 'No transactions have been recorded yet.';

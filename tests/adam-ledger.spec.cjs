@@ -20,7 +20,7 @@ test('transaction filters, story links and dated stake values',async({page})=>{
  await mock('company_equity_valuation.json',{company_equity_valuation:[{company_id:'actor.labs',occasion:'mid_year',as_of:'1984-06-30',equity_value_usd_cents:20000}]});
  await page.goto('/code/adam-ledger.html');await expect(page.locator('#rows tr')).toHaveCount(2);
  await page.getByRole('button',{name:'Amount (USD)'}).click();await expect(page.locator('#rows tr').first()).toContainText('Initial stake');
- await page.getByLabel('Filter transactions').fill('trading');await expect(page.locator('#rows tr')).toHaveCount(1);
+ await page.getByLabel('Filter transactions').fill('trading');await expect(page.locator('#rows tr')).toHaveCount(1);await expect(page.locator('#rows tr td').nth(5)).toHaveText('$2.00');
  await page.getByLabel('Filter transactions').fill('Initial stake');await expect(page.locator('#rows a').last()).toHaveAttribute('href','browser.html#'+source);
  await page.getByRole('tab',{name:'Capital structure'}).click();await expect(page.locator('#balances tbody tr').first()).toContainText('$100.00');
  await expect(page.locator('#balances tbody tr').last()).toContainText('Valuation missing: AION Labs');

@@ -5,13 +5,30 @@ export function capitalAccount(account) {
   return ['asset.cash','asset.trading_portfolio'].includes(account) ? 'asset.liquid_capital' : account;
 }
 
+export function transactionBalances(transactions,index,coverage=[]) {
+  const resets = new Set(coverage.filter(rule => rule.exclude_prior_postings_to?.some(account => capitalAccount(account)==='asset.liquid_capital')).map(rule=>rule.transaction_id));
+  const ordered = transactions.map(t=>({t,end:pointBounds(t.time,index)?.end}))
+    .filter(row=>row.end!==undefined).sort((a,b)=>a.end-b.end || Number(resets.has(b.t.id))-Number(resets.has(a.t.id)) || a.t.id.localeCompare(b.t.id));
+  const balances=new Map();
+  let liquid=0;
+  for (const {t} of ordered) {
+    if (t.status!=='authorized') continue;
+    if (resets.has(t.id)) liquid=0;
+    for(const [side,sign] of [['debit',1],['credit',-1]]) {
+      for(const line of t[side] || []) if(capitalAccount(line.account)==='asset.liquid_capital') liquid+=sign*line.usd_cents;
+    }
+    balances.set(t.id,liquid);
+  }
+  return balances;
+}
+
 export function capitalSnapshots(transactions, valuations, index, coverage = []) {
   const dated = transactions.filter(t => t.status === 'authorized')
     .map(t => ({t, bounds: pointBounds(t.time, index)})).filter(row => row.bounds);
   if (!dated.length) return [];
   const years = dated.map(row => new Date(row.bounds.end).getUTCFullYear());
   const quotes = new Map(valuations.filter(v => ['mid_year','year_end'].includes(v.occasion))
-    .map(v => [v.as_of + '/' + v.company_id, v.equity_value_usd_cents]));
+    .map(v => [v.as_of + '/' + v.company_id, v]));
   const lastYear = Math.max(...years, ...Array.from(quotes.keys(), key => Number(key.slice(0,4))));
   const byId = new Map(dated.map(row => [row.t.id,row]));
   const boundaries = coverage.filter(rule => byId.has(rule.transaction_id))
@@ -47,25 +64,25 @@ export function capitalSnapshots(transactions, valuations, index, coverage = [])
           }
         }
       }
-      const amounts = new Map(), atCost = new Set();
+      const amounts = new Map(), stakes = new Map();
       for (const [account,balance] of accounts) {
         if (account.startsWith('asset.equity.')) {
           const company = {aion_labs:'actor.labs',aion_software:'actor.aion',logix:'actor.logix',dri:'actor.dri'}[account.split('.').at(-1)];
-          if (balance > 0) {
-            amounts.set(company,balance);
-            atCost.add(company);
+          if (balance && !holdings.has(company)) {
+            const proxy=quotes.get(date+'/'+company)?.ownership_proxy_ppm;
+            if (proxy!==undefined) holdings.set(company,{economic_ppm:proxy,estimated:true});
+            else missing.add('Ownership unknown: ' + account);
           }
-          if (balance && !holdings.has(company)) missing.add('Ownership unknown: ' + account);
         } else if (account.startsWith('asset.') || account.startsWith('liability.')) amounts.set(account,balance);
       }
       for (const [company,holding] of holdings) {
-        const value = quotes.get(date + '/' + company);
-        if (!holding.economic_ppm || value !== undefined) atCost.delete(company);
+        const quote=quotes.get(date+'/'+company);
         if (!holding.economic_ppm) amounts.set(company,0);
-        else if (value === undefined) missing.add('Valuation missing: ' + (index.get(company)?.name || company));
-        else amounts.set(company,Number((BigInt(value)*BigInt(holding.economic_ppm)+500000n)/1000000n));
+        else if (!quote) missing.add('Valuation missing: ' + (index.get(company)?.name || company));
+        else amounts.set(company,Number((BigInt(quote.equity_value_usd_cents)*BigInt(holding.economic_ppm)+500000n)/1000000n));
+        stakes.set(company,{holding,quote});
       }
-      snapshots.push({date,amounts,atCost,missing:[...missing]});
+      snapshots.push({date,amounts,stakes,missing:[...missing]});
     }
   }
   return snapshots;

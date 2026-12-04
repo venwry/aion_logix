@@ -40,7 +40,8 @@
               "transaction_implied",
               "earnings_multiple",
               "net_assets",
-              "discounted_cash_flow"
+              "discounted_cash_flow",
+              "scenario_estimate"
             ]
           },
           "basis": {
@@ -83,6 +84,15 @@
               "pattern": "^(financial_transaction|event|process|agreement|assumption)\\.[a-z0-9][a-z0-9_.-]*$"
             },
             "minItems": 1
+          },
+          "ownership_proxy_ppm": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "ownership_basis": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
@@ -97,7 +107,15 @@
           "parameters",
           "source_ids"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "dependentRequired": {
+          "ownership_proxy_ppm": [
+            "ownership_basis"
+          ],
+          "ownership_basis": [
+            "ownership_proxy_ppm"
+          ]
+        }
       }
     }
   },

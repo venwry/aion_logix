@@ -24,13 +24,22 @@ test('opening coverage carries subsequent cash movements and preserves earlier s
   assert.deepEqual(snapshots.at(-1).missing,['Other opening assets unresolved']);
 });
 
-test('a recorded share cost gives way to the dated valuation and clears on exit',()=>{
+test('a holding with missing valuation is excluded until valued and clears on exit',()=>{
   const cost={id:'cost',status:'authorized',time:{precision:'day',value:'1984-05-01'},
     debit:[{account:'asset.equity.aion_labs',usd_cents:500}],ownership_effects:[{company_id:'actor.labs',sequence:1,economic_ppm:500000}]};
   const exit={id:'sale',status:'authorized',time:{precision:'day',value:'1985-01-01'},ownership_effects:[{company_id:'actor.labs',sequence:2,economic_ppm:0}]};
   const valuation={company_id:'actor.labs',occasion:'year_end',as_of:'1984-12-31',equity_value_usd_cents:2000};
   const [mid,year,sold]=capitalSnapshots([cost,exit],[valuation],new Map());
-  assert.equal(mid.amounts.get('actor.labs'),500);assert(mid.atCost.has('actor.labs'));
-  assert.equal(year.amounts.get('actor.labs'),1000);assert(!year.atCost.has('actor.labs'));
-  assert.equal(sold.amounts.get('actor.labs'),0);assert(!sold.atCost.has('actor.labs'));
+  assert.equal(mid.amounts.has('actor.labs'),false);assert(mid.missing.length);
+  assert.equal(year.amounts.get('actor.labs'),1000);
+  assert.equal(sold.amounts.get('actor.labs'),0);
+});
+
+test('liquid balance uses posting dates, nets transfers and ignores pending entries',async()=>{
+  const {transactionBalances}=await import('../../code/adam-capital.js');
+  const tx=(id,value,precision,cents,status='authorized')=>({id,time:{value,precision},status,debit:[{account:'asset.trading_portfolio',usd_cents:cents}]});
+  const annual=tx('annual','1984','year',200), first=tx('first','1984-05-01','day',100);
+  const spend={...tx('spend','1984-06-30','day',0),credit:[{account:'asset.trading_portfolio',usd_cents:25}]};
+  const balances=transactionBalances([annual,spend,tx('pending','1984','year',99,'unauthorized'),first],new Map());
+  assert.deepEqual([...balances],[['first',100],['spend',75],['annual',275]]);
 });
