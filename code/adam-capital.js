@@ -1,5 +1,10 @@
 import {pointBounds} from './temporal.js';
 
+// Legacy postings remain readable during Changes confirm review.
+export function capitalAccount(account) {
+  return ['asset.cash','asset.trading_portfolio'].includes(account) ? 'asset.liquid_capital' : account;
+}
+
 export function capitalSnapshots(transactions, valuations, index, coverage = []) {
   const dated = transactions.filter(t => t.status === 'authorized')
     .map(t => ({t, bounds: pointBounds(t.time, index)})).filter(row => row.bounds);
@@ -20,7 +25,7 @@ export function capitalSnapshots(transactions, valuations, index, coverage = [])
       const accounts = new Map(), holdings = new Map(), missing = new Set();
       const active = boundaries.filter(rule => rule.end <= end);
       if (active.length) missing.add(active.at(-1).description);
-      const cutoff = new Map(active.flatMap(rule => (rule.exclude_prior_postings_to || []).map(account=>[account,rule.end])));
+      const cutoff = new Map(active.flatMap(rule => (rule.exclude_prior_postings_to || []).map(account=>[capitalAccount(account),rule.end])));
       for (const {t,bounds} of dated) {
         if (bounds.end > end) {
           if (bounds.start <= end) missing.add('Timing unresolved: ' + t.title);
@@ -28,8 +33,9 @@ export function capitalSnapshots(transactions, valuations, index, coverage = [])
         }
         for (const [side,sign] of [['debit',1],['credit',-1]]) {
           for (const line of t[side] || []) {
-            if (bounds.end < cutoff.get(line.account)) continue;
-            accounts.set(line.account,(accounts.get(line.account) || 0) + sign * line.usd_cents);
+            const account = capitalAccount(line.account);
+            if (bounds.end < cutoff.get(account)) continue;
+            accounts.set(account,(accounts.get(account) || 0) + sign * line.usd_cents);
           }
         }
         for (const effect of t.ownership_effects || []) {

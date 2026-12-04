@@ -33,8 +33,7 @@ function renderChart(snapshots,index) {
     return;
   }
   const styles = new Map([
-    ['asset.cash',['Cash','#23685c']],
-    ['asset.trading_portfolio',['Stock market portfolio','#356ba1']],
+    ['asset.liquid_capital',['Liquid capital (cash and investments)','#356ba1']],
     ['actor.labs',['AION Labs shares','#b56821']],
     ['actor.aion',['AION Software shares','#79568e']],
     ['actor.dri',['DRI shares','#b94d69']],

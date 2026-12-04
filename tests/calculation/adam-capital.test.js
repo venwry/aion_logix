@@ -19,9 +19,8 @@ test('opening coverage carries subsequent cash movements and preserves earlier s
   const receipt=entry('receipt','1984-11-19','asset.cash',262500000000);
   const coverage=[{transaction_id:'opening',exclude_prior_postings_to:['asset.cash','asset.trading_portfolio'],description:'Other opening assets unresolved'}];
   const snapshots=capitalSnapshots([early,opening,receipt],[],new Map(),coverage);
-  assert.equal(snapshots[0].amounts.get('asset.cash'),24800000);
-  assert.equal(snapshots.at(-1).amounts.get('asset.cash'),262500000000);
-  assert.equal(snapshots.at(-1).amounts.get('asset.trading_portfolio'),25000000000);
+  assert.equal(snapshots[0].amounts.get('asset.liquid_capital'),24800000);
+  assert.equal(snapshots.at(-1).amounts.get('asset.liquid_capital'),287500000000);
   assert.deepEqual(snapshots.at(-1).missing,['Other opening assets unresolved']);
 });
 
