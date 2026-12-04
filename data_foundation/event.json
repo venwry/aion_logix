@@ -126,7 +126,7 @@
         {
           "number": 2,
           "type": "resource",
-          "description": "The lottery proceeds of DM 800,000 (USD 248,000 equivalent) have been deposited in Adam’s First National City Bank account in New York and provide the starting capital for investment from March 1972.",
+          "description": "The lottery deposit at First National City Bank supplies the starting capital.",
           "event_id": "event.lottery_payout",
           "subject_ids": [
             "actor.first_national_city_bank"
@@ -225,6 +225,12 @@
           "subject_ids": [
             "actor.dri"
           ]
+        },
+        {
+          "number": 2,
+          "type": "financial_transaction",
+          "description": "Adam’s founding subscription in DRI.",
+          "transaction_id": "financial_transaction.dri_founding_subscription_1974"
         }
       ],
       "time": {
@@ -4791,7 +4797,7 @@
       "id": "event.logix_share_transfer_1978",
       "title": "Adam transfers 30% of Logix to four contributors",
       "kind": "agreement_milestone",
-      "description": "Adam transfers 10% each to Gary Kildall and CEO George Comstock, and 5% each to the CFO and Tim Paterson. Kildall and Comstock receive their previously promised interests. Letwin is excluded from this Logix allocation.",
+      "description": "Adam settles the contributor allocations, including the interests previously promised to Kildall and Comstock. Letwin is outside this allocation.",
       "participant": [
         {
           "actor_id": "actor.adam",
@@ -4832,8 +4838,9 @@
       "outcomes": [
         {
           "number": 1,
-          "type": "result",
-          "description": "The four recipients hold 30% in total and Adam retains 70% of issued shares immediately after the transfer."
+          "type": "financial_transaction",
+          "description": "Logix contributor share transfer.",
+          "transaction_id": "financial_transaction.logix_contributor_transfer_1978"
         }
       ],
       "time": {
@@ -4920,7 +4927,7 @@
       "id": "event.lottery_payout",
       "title": "Adam collects the lottery prize and transfers it to New York",
       "kind": "activity",
-      "description": "Adam collects his LOTTO 6aus49 prize of DM 800,000, equivalent to USD 248,000, and deposits the proceeds in his account at First National City Bank in New York.",
+      "description": "Adam collects his LOTTO 6aus49 prize and deposits it in his New York bank account.",
       "participant": [
         {
           "actor_id": "actor.adam",
@@ -4938,11 +4945,9 @@
       "outcomes": [
         {
           "number": 1,
-          "type": "result",
-          "description": "Lottery proceeds of DM 800,000 (USD 248,000 equivalent) are deposited in Adam’s First National City Bank account in New York. This capital is available for the investment activity he begins in March 1972.",
-          "subject_ids": [
-            "actor.first_national_city_bank"
-          ]
+          "type": "financial_transaction",
+          "description": "Collection of the Frankfurt lottery prize.",
+          "transaction_id": "financial_transaction.lottery_payout_1972"
         }
       ],
       "time": {
@@ -5594,7 +5599,7 @@
       "id": "event.cap_acquisition_closed",
       "title": "CAP becomes AION Software in London",
       "kind": "acquisition_closing",
-      "description": "In January 1975, after signing and before the 12 January CP/M development agreement, the parties complete the agreed conditions, share subscription and share purchase. CAP continues as AION Software Ltd in its existing London offices. Adam becomes non-executive chairman and holds 70%; former CAP shareholders collectively hold 30%. Alex d’Agapeyeff continues as CEO. The exact closing day and cash amounts are not specified.",
+      "description": "After signing and before the 12 January CP/M agreement, CAP completes the subscription and share purchase. CAP continues as AION Software Ltd in London under Alex d’Agapeyeff. Adam becomes non-executive chairman.",
       "participant": [
         {
           "actor_id": "actor.adam",
@@ -5641,6 +5646,12 @@
           "number": 2,
           "type": "decision",
           "description": "Approve the dedicated software-product programme and its budget and staffing planning; this is not delivery of a compiler, GlyphUI or application."
+        },
+        {
+          "number": 3,
+          "type": "financial_transaction",
+          "description": "CAP controlling investment closes.",
+          "transaction_id": "financial_transaction.cap_acquisition_closing_1975"
         }
       ]
     },
@@ -5977,7 +5988,14 @@
           "event_id": "event.logix_share_transfer_1978"
         }
       ],
-      "outcomes": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "financial_transaction",
+          "description": "Logix primary issue dilutes Adam’s holding.",
+          "transaction_id": "financial_transaction.logix_primary_issue_dilution_1984"
+        }
+      ],
       "agreement_id": "agreement.logix_nyse_1984"
     },
     {
@@ -6015,7 +6033,14 @@
           "event_id": "event.logix_nyse_1984"
         }
       ],
-      "outcomes": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "financial_transaction",
+          "description": "Adam sells his remaining Logix shares.",
+          "transaction_id": "financial_transaction.logix_final_share_sale_1984"
+        }
+      ],
       "agreement_id": "agreement.logix_separation_1984"
     },
     {

@@ -1,3 +1,973 @@
 {
-  "financial_transaction": []
+  "financial_transaction": [
+    {
+      "id": "financial_transaction.lottery_payout_1972",
+      "title": "Collection of the Frankfurt lottery prize",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.lottery_payout",
+        "precision": "event"
+      },
+      "source_ids": [
+        "event.lottery_payout",
+        "process.frankfurt_stay"
+      ],
+      "description": "Adam deposits {original_prize} at {bank}. The prize and bank deposit form one receipt.",
+      "parameters": [
+        {
+          "key": "original_prize",
+          "value": "DM 800,000"
+        },
+        {
+          "key": "bank",
+          "value": "First National City Bank, New York"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.cash",
+          "usd_cents": 24800000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.lottery",
+          "usd_cents": 24800000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.dri_founding_subscription_1974",
+      "title": "Adam’s founding subscription in DRI",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.dri_founding",
+        "precision": "event"
+      },
+      "source_ids": [
+        "event.dri_founding",
+        "agreement.dri_founding",
+        "process.computer_business_incorporation"
+      ],
+      "description": "Adam pays the formation tranche. The funding agreement grants {interest} on a fully diluted basis and schedules the remaining instalments.",
+      "parameters": [
+        {
+          "key": "interest",
+          "value": "30%"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.dri",
+          "usd_cents": 15000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.cash",
+          "usd_cents": 15000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.cap_acquisition_closing_1975",
+      "title": "CAP controlling investment closes",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.cap_acquisition_closed",
+        "precision": "event"
+      },
+      "source_ids": [
+        "event.cap_acquisition_closed",
+        "agreement.cap_acquisition",
+        "process.computer_business_incorporation"
+      ],
+      "description": "Adam subscribes for new CAP shares and buys shares from existing holders. The two cash amounts remain unspecified. Former CAP shareholders retain {remaining}.",
+      "parameters": [
+        {
+          "key": "remaining",
+          "value": "30%"
+        }
+      ],
+      "ownership_effects": [
+        {
+          "company_id": "actor.aion",
+          "economic_ppm": 700000,
+          "reason": "subscription",
+          "sequence": 1,
+          "voting_ppm": 700000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.logix_contributor_transfer_1978",
+      "title": "Logix contributor share transfer",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.logix_share_transfer_1978",
+        "precision": "event"
+      },
+      "source_ids": [
+        "event.logix_share_transfer_1978",
+        "agreement.logix_share_transfer_1978",
+        "agreement.comstock_appointment"
+      ],
+      "description": "Adam transfers issued shares to Gary Kildall ({kildall}), George Comstock ({comstock}), the CFO ({cfo}) and Tim Paterson ({paterson}).",
+      "parameters": [
+        {
+          "key": "kildall",
+          "value": "10%"
+        },
+        {
+          "key": "comstock",
+          "value": "10%"
+        },
+        {
+          "key": "cfo",
+          "value": "5%"
+        },
+        {
+          "key": "paterson",
+          "value": "5%"
+        }
+      ],
+      "ownership_effects": [
+        {
+          "company_id": "actor.logix",
+          "economic_ppm": 700000,
+          "reason": "transfer",
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.logix_primary_issue_dilution_1984",
+      "title": "Logix primary issue dilutes Adam’s holding",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.logix_nyse_1984",
+        "precision": "event"
+      },
+      "source_ids": [
+        "agreement.logix_nyse_1984",
+        "event.logix_nyse_1984",
+        "process.logix_nyse_1984"
+      ],
+      "description": "Public investors subscribe for {issue} of the enlarged capital before Fall COMDEX. Logix receives the proceeds.",
+      "parameters": [
+        {
+          "key": "issue",
+          "value": "15%"
+        }
+      ],
+      "ownership_effects": [
+        {
+          "company_id": "actor.logix",
+          "economic_ppm": 595000,
+          "reason": "dilution",
+          "sequence": 2,
+          "voting_ppm": 595000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.logix_final_share_sale_1984",
+      "title": "Adam sells his remaining Logix shares",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.logix_separation_1984",
+        "precision": "event"
+      },
+      "source_ids": [
+        "agreement.logix_separation_1984",
+        "event.logix_separation_1984",
+        "process.logix_separation_1984"
+      ],
+      "description": "Adam sells his {block} block for gross cash before fees and taxes. Comstock pays {comstock}, Kildall {kildall}, Paterson {paterson} and institutions {institutions}. The carrying basis remains unresolved.",
+      "parameters": [
+        {
+          "key": "block",
+          "value": "59.5%"
+        },
+        {
+          "key": "comstock",
+          "value": "USD 525 million"
+        },
+        {
+          "key": "kildall",
+          "value": "USD 525 million"
+        },
+        {
+          "key": "paterson",
+          "value": "USD 262.5 million"
+        },
+        {
+          "key": "institutions",
+          "value": "USD 1,312.5 million"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.cash",
+          "usd_cents": 262500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "clearing.disposal_proceeds",
+          "usd_cents": 262500000000
+        }
+      ],
+      "ownership_effects": [
+        {
+          "company_id": "actor.logix",
+          "economic_ppm": 0,
+          "reason": "sale",
+          "sequence": 3,
+          "voting_ppm": 0
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.continuing_portfolio_opening_1979",
+      "title": "Opening capital of the continuing trading portfolio",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-01-01",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "process.stock_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam carries forward the principal allocated through 1978. The predecessor portfolio closed at {prior}; {outside} remains outside the continuing account.",
+      "parameters": [
+        {
+          "key": "prior",
+          "value": "USD 251.6 million"
+        },
+        {
+          "key": "outside",
+          "value": "USD 1.6 million"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 25000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "equity.opening_balance",
+          "usd_cents": 25000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1979",
+      "title": "Net trading gain, 1979",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 25000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 25000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1979",
+      "title": "Equity contribution to AION Labs, 1979",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "site works and pilot capacity"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 2000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 2000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1980",
+      "title": "Net trading gain, 1980",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 30000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 30000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1980",
+      "title": "Equity contribution to AION Labs, 1980",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "site works and pilot capacity"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 3500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 3500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1981",
+      "title": "Net trading gain, 1981",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 32500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 32500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1981",
+      "title": "Equity contribution to AION Labs, 1981",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "site works and pilot capacity"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 5000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 5000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1982",
+      "title": "Net trading gain, 1982",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1982",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 35000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 35000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1982",
+      "title": "Equity contribution to AION Labs, 1982",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1982",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "site works and pilot capacity"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 6500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 6500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1983",
+      "title": "Net trading gain, 1983",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1983",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 35000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 35000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1983",
+      "title": "Equity contribution to AION Labs, 1983",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1983",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "site works and pilot capacity"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 8000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 8000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1984",
+      "title": "Net trading gain, 1984",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1984",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 37500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 37500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1984",
+      "title": "Equity contribution to AION Labs, 1984",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1984",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "logic expansion and display research"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 9500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 9500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1985",
+      "title": "Net trading gain, 1985",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1985",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 35000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 35000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1985",
+      "title": "Equity contribution to AION Labs, 1985",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1985",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "logic expansion and display research"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 12000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 12000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1986",
+      "title": "Net trading gain, 1986",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1986",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 40000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 40000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1986",
+      "title": "Equity contribution to AION Labs, 1986",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1986",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "logic expansion and display research"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 10000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 10000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1987",
+      "title": "Net trading gain, 1987",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1987",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 22500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 22500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1987",
+      "title": "Equity contribution to AION Labs, 1987",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1987",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "logic expansion and display research"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 7000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 7000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1988",
+      "title": "Net trading gain, 1988",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1988",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 42500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 42500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1988",
+      "title": "Equity contribution to AION Labs, 1988",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1988",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "logic expansion and display research"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 6500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 6500000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.trading_gain_1989",
+      "title": "Net trading gain, 1989",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1989",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "assumption.finance"
+      ],
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "parameters": [
+        {
+          "key": "markets",
+          "value": "New York, London, Frankfurt and Hong Kong"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 40000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "income.trading_gain",
+          "usd_cents": 40000000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_labs_contribution_1989",
+      "title": "Equity contribution to AION Labs, 1989",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1989",
+        "precision": "year"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "agreement.cambridge_logic_expansion"
+      ],
+      "description": "Adam transfers portfolio capital into Cambridge as direct equity for {programme}.",
+      "parameters": [
+        {
+          "key": "programme",
+          "value": "logic expansion and display research"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.equity.aion_labs",
+          "usd_cents": 5000000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 5000000000
+        }
+      ]
+    }
+  ]
 }
