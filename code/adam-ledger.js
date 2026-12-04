@@ -1,0 +1,107 @@
+import {$,el,human,loadData,titleOf} from './shared.js';
+import {resolvePoint} from './temporal.js';
+import {capitalSnapshots} from './adam-capital.js';
+
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function select(tab) {
+  for (const button of tabs) {
+    const active = button === tab;
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
+    $(button.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+for (const tab of tabs) {
+  tab.onclick = () => select(tab);
+  tab.onkeydown = event => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(t => t !== tab);
+    select(next); next.focus();
+  };
+}
+const money = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function link(id,label) {
+  const a = el('a','',label);
+  a.href = 'browser.html#'+encodeURIComponent(id);
+  return a;
+}
+function renderChart(snapshots,index) {
+  if (!snapshots.length) {
+    $('chart').textContent = 'Capital history will appear when the first dated transaction is authorized.';
+    return;
+  }
+  const keys = [...new Set(snapshots.flatMap(s => [...s.amounts.keys()]))];
+  const label = key => index.get(key)?.name || human(key.split('.').slice(1).join(' '));
+  const color = key => 'hsl('+((keys.indexOf(key)*137+180)%360)+' 42% 42%)';
+  const legend = el('div','cap-legend');
+  const table = el('table'), head = table.createTHead().insertRow(), body = table.createTBody();
+  for (const name of ['Period',...keys.map(label),'Recorded net assets','Coverage']) head.append(el('th','',name));
+  for (const key of keys) {
+    const item = el('span','cap-key',label(key));item.style.borderColor = color(key);legend.append(item);
+  }
+  $('chart').append(legend);
+  for (const s of snapshots) {
+    const row = el('div','cap-row'),bar = el('div','cap-track');
+    row.append(el('span','',s.date),bar);
+    const total = [...s.amounts.values()].reduce((sum,v) => sum + Math.max(0,v),0);
+    for (const [key,value] of s.amounts) {
+      if (value <= 0) continue;
+      const segment = el('span');segment.title = label(key)+' '+money(value);
+      segment.style.width = (100*value/total)+'%';segment.style.backgroundColor = color(key);bar.append(segment);
+    }
+    $('chart').append(row);
+    const tr = body.insertRow(),net = [...s.amounts.values()].reduce((sum,v) => sum+v,0);
+    for (const value of [s.date,...keys.map(k=>s.amounts.has(k)?money(s.amounts.get(k)):'—'),s.missing.length?'Incomplete':money(net),s.missing.join(' · ') || 'Recorded balances']) tr.insertCell().textContent = value;
+  }
+  $('balances').append(table);
+}
+try {
+  const [data,response] = await Promise.all([loadData(),fetch('../data_calculation/company_equity_valuation.json',{cache:'no-store'})]);
+  if (!response.ok) throw Error('Could not load company valuations.');
+  const valuations = (await response.json()).company_equity_valuation;
+  const transactions = data.collections.financial_transaction;
+  const story = new Map();
+  for (const r of data.records) {
+    for (const [field,items] of [['step',r.steps],['outcome',r.outcomes]]) {
+      for (const item of items || []) if (item.transaction_id) {
+        const refs = story.get(item.transaction_id) || new Map();
+        refs.set(r.id,titleOf(r)+' · '+field+' '+item.number);story.set(item.transaction_id,refs);
+      }
+    }
+  }
+  const rows = transactions.map(t => {
+    const refs = new Map((t.source_ids || []).map(id=>[id,titleOf(data.index.get(id) || {id})]));
+    if (t.time.precision === 'event') refs.set(t.time.value,titleOf(data.index.get(t.time.value)));
+    for (const [id,label] of story.get(t.id) || []) refs.set(id,label);
+    const date = resolvePoint(t.time,data.index)?.value || '';
+    const params = new Map(t.parameters.map(p=>[p.key,p.value]));
+    const narrative = t.description.replace(/\{(\w+)\}/g,(_,key)=>params.get(key) ?? key);
+    const amount = t.debit?.reduce((sum,line)=>sum+line.usd_cents,0) ?? null;
+    const search = [t.id,t.title,narrative,date,JSON.stringify(t),...refs.values(),amount===null?'':money(amount)].join(' ').toLowerCase();
+    return {t,title:t.title,date,amount,narrative,refs,search};
+  });
+  for (const y of [...new Set(rows.map(r=>r.date.slice(0,4)).filter(Boolean))].sort()) $('year').add(new Option(y,y));
+  let sort = 'date', direction = 1;
+  function render() {
+    const q = $('search').value.trim().toLowerCase();
+    const result = rows.filter(r=>r.search.includes(q)&&r.date.startsWith($('year').value));
+    result.sort((a,b)=>direction*(sort==='amount'?(a.amount??-1)-(b.amount??-1):a[sort].localeCompare(b[sort]))||a.t.id.localeCompare(b.t.id));
+    $('rows').replaceChildren();
+    for (const {t,date,title,narrative,amount,refs} of result) {
+      const tr = $('rows').insertRow();tr.insertCell().textContent=date;
+      const cell=tr.insertCell();cell.append(link(t.id,title),el('span','',narrative));
+      for (const side of ['debit','credit']) tr.insertCell().textContent=t[side]?.map(l=>human(l.account)+' '+money(l.usd_cents)).join(' · ') || '—';
+      tr.insertCell().textContent=amount===null?'Ownership only':money(amount);
+      const sources=tr.insertCell();for (const [id,name] of refs) sources.append(link(id,name));
+    }
+    $('count').textContent = rows.length ? result.length+' of '+rows.length+' transactions' : 'No transactions have been recorded yet.';
+    for (const button of document.querySelectorAll('[data-sort]')) button.parentNode.setAttribute('aria-sort',button.dataset.sort===sort?(direction===1?'ascending':'descending'):'none');
+  }
+  for (const button of document.querySelectorAll('[data-sort]')) button.onclick=()=>{
+    direction=sort===button.dataset.sort?-direction:1;sort=button.dataset.sort;render();
+  };
+  $('search').oninput=render;$('year').onchange=render;render();
+  renderChart(capitalSnapshots(transactions,valuations,data.index),data.index);
+  $('status').hidden=true;
+} catch(error) { $('status').textContent=error.message; }

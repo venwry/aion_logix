@@ -91,6 +91,23 @@ export function validateDocuments(documents, { complete = false } = {}) {
     else if (value && typeof value==='object') for (const [key,v] of Object.entries(value)) if (schema.properties?.[key]) walk(v,schema.properties[key],root,`${at}/${key}`);
   }
   for (const [name,doc] of Object.entries(documents)) walk(doc,schemas[name],schemas[name],name);
+  const ownershipOrder = new Set();
+  for (const t of documents.financial_transaction?.financial_transaction || []) {
+    const total = lines => (lines || []).reduce((sum,line) => sum + BigInt(line.usd_cents),0n);
+    if (total(t.debit) !== total(t.credit)) report(t.id+': debits and credits must balance');
+    if (!resolvePoint(t.time,records)?.value) report(t.id+': unresolved transaction date');
+    const keys = new Set(t.parameters.map(p=>p.key));
+    if (keys.size !== t.parameters.length) report(t.id+': duplicate narrative parameter');
+    for (const match of t.description.matchAll(/\{(\w+)\}/g)) {
+      if (!keys.has(match[1])) report(t.id+': missing parameter '+match[1]);
+    }
+    for (const effect of t.ownership_effects || []) {
+      if (records.get(effect.company_id)?.kind !== 'organisation') report(t.id+': issuer must be an organisation');
+      const key = [effect.company_id,pointBounds(t.time,records)?.end,effect.sequence].join('/');
+      if (ownershipOrder.has(key)) report(t.id+': duplicate ownership sequence');
+      ownershipOrder.add(key);
+    }
+  }
   // Only ownership creates category inheritance; causal and context links do not.
   const timelineChildren=new Set();
   for(const record of records.values()){

@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "financial_transaction": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "required": [
+    "financial_transaction"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^financial_transaction\\.[a-z0-9][a-z0-9_.-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_id": {
+          "const": "actor.adam",
+          "x-ref": [
+            "actor"
+          ]
+        },
+        "time": {
+          "allOf": [
+            {
+              "$ref": "https://aion-logix.invalid/schemas/common.schema.json#/$defs/boundary"
+            },
+            {
+              "properties": {
+                "precision": {
+                  "enum": [
+                    "day",
+                    "month",
+                    "year",
+                    "event"
+                  ]
+                }
+              }
+            }
+          ],
+          "x-boundary": true
+        },
+        "source_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(financial_transaction|event|process|agreement|assumption)\\.[a-z0-9][a-z0-9_.-]*$",
+            "x-ref": [
+              "financial_transaction",
+              "event",
+              "process",
+              "agreement",
+              "assumption"
+            ]
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "debit": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/posting"
+          }
+        },
+        "credit": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/posting"
+          }
+        },
+        "ownership_effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "company_id": {
+                "type": "string",
+                "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$",
+                "x-ref": [
+                  "actor"
+                ]
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "economic_ppm": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "voting_ppm": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "reason": {
+                "enum": [
+                  "opening",
+                  "subscription",
+                  "dilution",
+                  "transfer",
+                  "sale",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "company_id",
+              "sequence",
+              "economic_ppm",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "owner_id",
+        "time",
+        "description",
+        "parameters"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "debit",
+            "credit"
+          ]
+        },
+        {
+          "required": [
+            "ownership_effects"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "debit": [
+          "credit"
+        ],
+        "credit": [
+          "debit"
+        ]
+      }
+    },
+    "posting": {
+      "type": "object",
+      "properties": {
+        "account": {
+          "enum": [
+            "asset.cash",
+            "asset.trading_portfolio",
+            "asset.equity.aion_labs",
+            "asset.equity.logix",
+            "asset.equity.dri",
+            "asset.equity.aion_software",
+            "asset.equipment",
+            "asset.other_investments",
+            "liability.payable",
+            "equity.opening_balance",
+            "income.trading_gain",
+            "income.disposal_gain",
+            "expense.trading_loss",
+            "expense.disposal_loss",
+            "expense.fees",
+            "expense.taxes",
+            "expense.personal",
+            "asset.loan_to.aion_labs",
+            "clearing.disposal_proceeds"
+          ]
+        },
+        "usd_cents": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "account",
+        "usd_cents"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$id": "https://aion-logix.invalid/schemas/financial_transaction.schema.json"
+}

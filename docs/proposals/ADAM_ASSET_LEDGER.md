@@ -1,6 +1,6 @@
 # Adam’s asset ledger
 
-Proposed foundation dataset: `data_foundation/financial_transaction.json`. One record describes one economic transaction in Adam’s personal books. The envelope, ID prefix and future registry entry all use `financial_transaction`. The [draft JSON Schema](data_foundation/financial_transaction.schema.json) defines the machine-readable shape. The following example illustrates existing story facts.
+Implemented foundation dataset: `data_foundation/financial_transaction.json`. One record describes one economic transaction in Adam’s personal books. The envelope, ID prefix and future registry entry all use `financial_transaction`. The [active JSON Schema](../../schemas/financial_transaction.schema.json) defines the machine-readable shape. The following example illustrates existing story facts.
 
 ```json
 {
@@ -49,7 +49,7 @@ Register the schema and dataset together with validator, event-date resolution, 
 
 ## Ownership, valuation and investment funding
 
-The sole proposed foundation dataset is the [transaction journal](data_foundation/financial_transaction.schema.json). A paid contribution records its debit and credit. A sale may also carry an ownership effect. A noncash dilution may carry only an ownership effect. Each effect identifies the issuer, sequence, reason and the resulting economic and, if known, voting fraction in parts per million. These are terms of the effective transaction. Adam’s annual positions are reconstructed from those terms.
+The sole ledger foundation dataset is the [transaction journal](../../schemas/financial_transaction.schema.json). A paid contribution records its debit and credit. A sale may also carry an ownership effect. A noncash dilution may carry only an ownership effect. Each effect identifies the issuer, sequence, reason and the resulting economic and, if known, voting fraction in parts per million. These are terms of the effective transaction. Adam’s annual positions are reconstructed from those terms.
 
 | Proposed calculation dataset | Regeneration rule |
 | --- | --- |
@@ -83,3 +83,5 @@ Adam's estimated funding requirement is the investment gap when he covers the re
 Example in millions, illustrative only: a $12m stepper instalment falls due with $16m opening cash, $2m operating inflow, $4m other obligations and an $8m reserve. Labs can use $6m and needs $6m from Adam if there is no other financing. His equity contribution increases his investment account; it changes his percentage only if the share terms change. A loan instead increases his receivable. Link only an evidenced payment to the journal. Compare funding assessments with actuals at project and company level, counting each actual transaction once even if it funds several assessments; any split by project requires a documented allocation.
 
 Changes confirm applies to foundation transactions, including their ownership effects. Calculation assessments, valuations, positions and reports can be regenerated independently. These draft schemas are proposed contracts for review.
+
+The active ledger page and story-link contract are documented in the [application guide](../APPLICATION_GUIDE.md). Midyear and year-end valuations use the [active calculation schema](../../schemas/calculation/company_equity_valuation.schema.json).

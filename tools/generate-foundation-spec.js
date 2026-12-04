@@ -12,6 +12,11 @@ function resolve(value, owner) {
     const variants=value.oneOf.map(b=>resolve(b,owner)[0]);
     return [{type:'object',properties:Object.assign({},...variants.map(v=>v.properties)),required:['key']},owner];
   }
+  if(value.oneOf?.some(b=>b.$ref?.endsWith('/transaction_item'))){
+    const [base,context]=resolve(value.oneOf[0],owner);
+    const transaction=schemas.common.$defs.transaction_item;
+    return [{...base,properties:{...base.properties,transaction_id:transaction.properties.transaction_id}},context];
+  }
   if(value.oneOf?.[0]?.$ref)return resolve(value.oneOf[0],owner);
   if (!value.$ref) return [value, owner];
   const [file, pointer] = value.$ref.split('#');
@@ -58,7 +63,7 @@ const lines = [
   '- Assumptions require topic plus non-empty statements[]. The legacy statement field is retired.',
   '- Composition boundaries are event, unknown, open, or simulation_end. The last resolves to 1995-01-01 and is valid only as the final version end. Adjacent resolved revisions share a boundary; authoring defaults and first-use rules are in MODEL_GUIDE.md.',
   '- Technology specification chapters contain number, chapter_name, description and parameters[] of key/value text pairs. Numbers and chapter-local keys are unique. Description placeholders {key} resolve locally; model validation rejects missing keys. Devices, software editions and base parts instead have root technical_specification chapters with one global parameter table. Each parameter is exactly key/value OR key/ref_id/ref_role; optional-looking union members in the diagram must satisfy one complete variant. Graphics modes have local parameters and typed fixed fields. See MODEL_GUIDE.md for canonical numeric keys, buffer units and transitional legacy support.',
-  '- Campaigns use the timeline shape shown here. The former process_id/presentation/marketing_content shape is retired from the active schema; historical snapshots remain readable. Campaign dates accept calendar precision or explicit unknowns, never event anchors. Marketing presentation parameters are exactly key/value or key/ref_id, with no ref_role. Process steps select at most one event_id, process_id or campaign_id. See CAMPAIGN_TIMELINES.md for the staged ownership contract.',
+  '- Campaigns use the timeline shape shown here. The former process_id/presentation/marketing_content shape is retired from the active schema; historical snapshots remain readable. Campaign dates accept calendar precision or explicit unknowns, never event anchors. Marketing presentation parameters are exactly key/value or key/ref_id, with no ref_role. A financial_transaction step or outcome names a transaction_id. Other process steps select at most one event_id, process_id or campaign_id. See CAMPAIGN_TIMELINES.md for the staged ownership contract.',
   '- These arrows describe permitted references, not SQL ownership or reverse cardinality. No inverse uniqueness is implied.', '',
   '## Entity and reference diagram', '',
   'The diagram is intentionally comprehensive. Use the per-entity trees and reference catalogue below when reading on a narrow screen.', '',
@@ -82,6 +87,7 @@ for (const [pair, paths] of grouped) {
 for (const name of names) lines.push(`  any_foundation -.-> ${name}`);
 lines.push('```', '', '## Dataset specifications', '');
 const purpose = {
+ financial_transaction: "Adam’s dated monetary transactions and ownership changes.",
  actor: 'People and organizations participating in the story.',
  agreement: 'An arrangement with its own identity, parties and lifecycle. Terms are owned in clauses[] and authorized with the whole agreement.',
  assumption: 'Explicit premises of the alternative world and their scope.',

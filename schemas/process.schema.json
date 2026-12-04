@@ -46,7 +46,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|base_part|device|software_edition|external_product)\\.[a-z0-9][a-z0-9_.-]*$",
+            "pattern": "^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|base_part|device|software_edition|external_product|financial_transaction)\\.[a-z0-9][a-z0-9_.-]*$",
             "x-ref": [
               "actor",
               "agreement",
@@ -62,7 +62,8 @@
               "base_part",
               "device",
               "software_edition",
-              "external_product"
+              "external_product",
+              "financial_transaction"
             ]
           },
           "minItems": 0,
@@ -88,7 +89,14 @@
         "steps": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/step"
+            "oneOf": [
+              {
+                "$ref": "#/$defs/step"
+              },
+              {
+                "$ref": "https://aion-logix.invalid/schemas/common.schema.json#/$defs/transaction_item"
+              }
+            ]
           },
           "minItems": 0
         },
@@ -171,7 +179,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|base_part|device|software_edition|external_product)\\.[a-z0-9][a-z0-9_.-]*$",
+            "pattern": "^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|base_part|device|software_edition|external_product|financial_transaction)\\.[a-z0-9][a-z0-9_.-]*$",
             "x-ref": [
               "actor",
               "agreement",
@@ -187,7 +195,8 @@
               "base_part",
               "device",
               "software_edition",
-              "external_product"
+              "external_product",
+              "financial_transaction"
             ]
           },
           "minItems": 0,
@@ -253,7 +262,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|base_part|device|software_edition|external_product)\\.[a-z0-9][a-z0-9_.-]*$",
+            "pattern": "^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|base_part|device|software_edition|external_product|financial_transaction)\\.[a-z0-9][a-z0-9_.-]*$",
             "x-ref": [
               "actor",
               "agreement",
@@ -269,7 +278,8 @@
               "base_part",
               "device",
               "software_edition",
-              "external_product"
+              "external_product",
+              "financial_transaction"
             ]
           },
           "minItems": 0,

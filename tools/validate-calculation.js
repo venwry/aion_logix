@@ -11,6 +11,20 @@ import {resolvePoint} from '../code/temporal.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const ajv=new Ajv2020({allErrors:true,strict:false});addFormats(ajv);
 const check=ajv.compile(JSON.parse(fs.readFileSync(path.join(root,'schemas/calculation/annual_sales.schema.json'))));
+const checkValuations = ajv.compile(JSON.parse(fs.readFileSync(path.join(root,'schemas/calculation/company_equity_valuation.schema.json'))));
+function validateValuations(document,records) {
+ const errors=[], seen=new Set(), ids=new Set();
+ if (!checkValuations(document)) return {errors:[ajv.errorsText(checkValuations.errors)],warnings:[]};
+ for (const v of document.company_equity_valuation) {
+  const key=[v.company_id,v.occasion,v.as_of].join('/');
+  if (seen.has(key) || ids.has(v.id)) errors.push(v.id+': duplicate valuation');
+  seen.add(key);ids.add(v.id);
+  if (records.get(v.company_id)?.kind!=='organisation') errors.push(v.id+': unknown company');
+  for (const id of v.source_ids) if (!records.has(id)) errors.push(v.id+': unknown source '+id);
+  if ((v.occasion==='mid_year'&&!v.as_of.endsWith('-06-30'))||(v.occasion==='year_end'&&!v.as_of.endsWith('-12-31'))) errors.push(v.id+': inconsistent period end');
+ }
+ return {errors,warnings:[]};
+}
 export function validateAnnualSales(document,records){
  const errors=[],warnings=[];
  if(!check(document))return {errors:check.errors.map(e=>e.instancePath+': '+e.message),warnings};
@@ -33,9 +47,10 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  const file=process.argv[2]||path.join(root,'data_calculation/annual_sales.json');
  const document=JSON.parse(fs.readFileSync(file));
  const assumptions=JSON.parse(fs.readFileSync(path.join(root,'data_calculation/manufacturing_cost_assumptions.json')));
- const result=document.manufacturing_costs?validateManufacturingCosts(document,assumptions,records):document.dates&&document.scope?validateRamScenarios(document,assumptions,records):validateAnnualSales(document,records);
+ const result=document.company_equity_valuation?validateValuations(document,records):document.manufacturing_costs?validateManufacturingCosts(document,assumptions,records):document.dates&&document.scope?validateRamScenarios(document,assumptions,records):validateAnnualSales(document,records);
  if(!process.argv[2]){const costs=validateManufacturingCosts(JSON.parse(fs.readFileSync(path.join(root,'data_calculation/manufacturing_costs.json'))),JSON.parse(fs.readFileSync(path.join(root,'data_calculation/manufacturing_cost_assumptions.json'))),records);result.errors.push(...costs.errors);result.warnings.push(...costs.warnings);}
  if(!process.argv[2]){
+  result.errors.push(...validateValuations(JSON.parse(fs.readFileSync(path.join(root,'data_calculation/company_equity_valuation.json'))),records).errors);
   const expected=generateSales();
   const saved=JSON.parse(fs.readFileSync(path.join(root,'data_calculation/sales_forecast.json')));
   if(!isDeepStrictEqual(expected.annual_sales,document.annual_sales)||!isDeepStrictEqual(expected.forecast,saved))result.errors.push('Sales estimates differ from current scenario inputs; run npm run calculate:sales.');
