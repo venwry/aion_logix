@@ -2,24 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
-    "ownership_position": {
+    "investment_funding_assessment": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^ownership_position\\.[a-z0-9][a-z0-9_.-]*$"
-          },
-          "owner_id": {
-            "type": "string",
-            "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$"
+            "pattern": "^investment_funding_assessment\\.[a-z0-9][a-z0-9_.-]*$"
           },
           "company_id": {
             "type": "string",
             "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$"
           },
-          "time": {
+          "payment_due": {
             "allOf": [
               {
                 "$ref": "https://aion-logix.invalid/schemas/common.schema.json#/$defs/boundary"
@@ -38,33 +34,47 @@
               }
             ]
           },
+          "investment_id": {
+            "type": "string",
+            "pattern": "^(process|event)\\.[a-z0-9][a-z0-9_.-]*$"
+          },
           "sequence": {
             "type": "integer",
             "minimum": 1
           },
-          "economic_ppm": {
+          "payment_usd_cents": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 9007199254740991
           },
-          "voting_ppm": {
+          "opening_unrestricted_cash_usd_cents": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 9007199254740991
           },
-          "reason": {
-            "enum": [
-              "opening",
-              "subscription",
-              "dilution",
-              "transfer",
-              "sale",
-              "other"
-            ]
+          "net_operating_cashflow_usd_cents": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
           },
-          "transaction_id": {
+          "other_cash_obligations_usd_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "minimum_cash_reserve_usd_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "committed_non_adam_funding_usd_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "basis": {
             "type": "string",
-            "pattern": "^financial_transaction\\.[a-z0-9][a-z0-9_.-]*$"
+            "minLength": 1
           },
           "description": {
             "type": "string",
@@ -99,19 +109,24 @@
             "items": {
               "type": "string",
               "minLength": 1,
-              "pattern": "^(event|process|agreement|assumption)\\.[a-z0-9][a-z0-9_.-]*$"
+              "pattern": "^(financial_transaction|event|process|agreement|assumption)\\.[a-z0-9][a-z0-9_.-]*$"
             },
             "minItems": 1
           }
         },
         "required": [
           "id",
-          "owner_id",
           "company_id",
-          "time",
+          "payment_due",
+          "investment_id",
           "sequence",
-          "economic_ppm",
-          "reason",
+          "payment_usd_cents",
+          "opening_unrestricted_cash_usd_cents",
+          "net_operating_cashflow_usd_cents",
+          "other_cash_obligations_usd_cents",
+          "minimum_cash_reserve_usd_cents",
+          "committed_non_adam_funding_usd_cents",
+          "basis",
           "description",
           "parameters",
           "source_ids"
@@ -121,7 +136,7 @@
     }
   },
   "required": [
-    "ownership_position"
+    "investment_funding_assessment"
   ],
   "additionalProperties": false
 }

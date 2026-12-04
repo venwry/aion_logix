@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ownership_position": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ownership_position\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "owner_id": {
+            "type": "string",
+            "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "company_id": {
+            "type": "string",
+            "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "economic_ppm": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "voting_ppm": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "transaction_id": {
+            "type": "string",
+            "pattern": "^financial_transaction\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1970
+          }
+        },
+        "required": [
+          "id",
+          "owner_id",
+          "company_id",
+          "economic_ppm",
+          "transaction_id",
+          "year"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "ownership_position"
+  ],
+  "additionalProperties": false
+}

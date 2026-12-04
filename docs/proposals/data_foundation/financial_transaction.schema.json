@@ -55,7 +55,7 @@
           "items": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^(event|process|agreement|assumption)\\.[a-z0-9][a-z0-9_.-]*$"
+            "pattern": "^(financial_transaction|event|process|agreement|assumption)\\.[a-z0-9][a-z0-9_.-]*$"
           }
         },
         "description": {
@@ -99,14 +99,49 @@
             "$ref": "#/$defs/posting"
           }
         },
-        "funding_assessment_ids": {
+        "ownership_effects": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^investment_funding_assessment\\.[a-z0-9][a-z0-9_.-]*$"
-          },
           "minItems": 1,
-          "uniqueItems": true
+          "items": {
+            "type": "object",
+            "properties": {
+              "company_id": {
+                "type": "string",
+                "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "economic_ppm": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "voting_ppm": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "reason": {
+                "enum": [
+                  "opening",
+                  "subscription",
+                  "dilution",
+                  "transfer",
+                  "sale",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "company_id",
+              "sequence",
+              "economic_ppm",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -115,11 +150,30 @@
         "owner_id",
         "time",
         "description",
-        "parameters",
-        "debit",
-        "credit"
+        "parameters"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "debit",
+            "credit"
+          ]
+        },
+        {
+          "required": [
+            "ownership_effects"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "debit": [
+          "credit"
+        ],
+        "credit": [
+          "debit"
+        ]
+      }
     },
     "posting": {
       "type": "object",
@@ -143,7 +197,8 @@
             "expense.fees",
             "expense.taxes",
             "expense.personal",
-            "asset.loan_to.aion_labs"
+            "asset.loan_to.aion_labs",
+            "clearing.disposal_proceeds"
           ]
         },
         "usd_cents": {

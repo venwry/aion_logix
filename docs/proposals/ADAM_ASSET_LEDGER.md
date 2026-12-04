@@ -1,6 +1,6 @@
 # Adam’s asset ledger
 
-Proposed foundation dataset: `data_foundation/financial_transaction.json`. One record describes one economic transaction in Adam’s personal books. The envelope, ID prefix and future registry entry all use `financial_transaction`. The [draft JSON Schema](financial_transaction.schema.json) defines the machine-readable shape. The following example illustrates existing story facts.
+Proposed foundation dataset: `data_foundation/financial_transaction.json`. One record describes one economic transaction in Adam’s personal books. The envelope, ID prefix and future registry entry all use `financial_transaction`. The [draft JSON Schema](data_foundation/financial_transaction.schema.json) defines the machine-readable shape. The following example illustrates existing story facts.
 
 ```json
 {
@@ -39,7 +39,7 @@ Proposed foundation dataset: `data_foundation/financial_transaction.json`. One r
 | Labs orders a pair of steppers | Record only Adam’s evidenced funding in his ledger | Use the actual personal funding account | The order identifies Labs as purchaser. If a Labs contribution already covers the equipment, the order adds no second personal outflow. If Adam pays a supplier directly for Labs as an equity contribution, debit his Labs investment and credit cash on the payment date. |
 | 19 November 1984 Logix exit | Cash $2.625bn gross | Investment in Logix at its carrying amount and gain on sale for the excess | Derecognize the full 59.5% holding. If carrying amount exceeds proceeds, debit the loss. Book evidenced fees and taxes separately. IPO proceeds belong to Logix. |
 
-The sale agreement establishes gross proceeds. Complete the disposal posting once Adam’s carrying amount is supported. Meanwhile the known cash consideration can appear in the review proposal with the outstanding basis question. Treat the affected cash and net-asset reports as incomplete until booked. Never use a zero basis by default.
+The sale agreement establishes gross proceeds. If the carrying amount is unresolved, record the evidenced gross proceeds by debiting cash and crediting disposal proceeds clearing, alongside the zero remaining ownership. Cash and share reports can then reflect the sale immediately. Show the unresolved basis in book reports and leave realized gain unknown. Once a basis is evidenced, clear the balance against the investment and gain or loss in an adjustment citing the original transaction without posting cash again. Exclude clearing from the market-value wealth report and value the disposed holding at zero.
 
 For the longer series, reconcile the 1979 opening portfolio of $250m and the separate $1.6m outside that account against the predecessor process. Loading earlier transactions and a second overlapping opening balance would double count. The international process ends in 1989 with $3.25bn in the trading portfolio after $3.75bn of gains and $750m of Labs contributions. This balance excludes the Logix disposal and the investment in Labs.
 
@@ -49,13 +49,15 @@ Register the schema and dataset together with validator, event-date resolution, 
 
 ## Ownership, valuation and investment funding
 
-Keep the double-entry journal for actual transfers and gains. Add two foundation record types for historical positions and values. Put affordability estimates in a calculation dataset. Each proposed record has a narrative, local key/value parameters and source references. The individual schema files specify the envelopes and field types.
+The sole proposed foundation dataset is the [transaction journal](data_foundation/financial_transaction.schema.json). A paid contribution records its debit and credit. A sale may also carry an ownership effect. A noncash dilution may carry only an ownership effect. Each effect identifies the issuer, sequence, reason and the resulting economic and, if known, voting fraction in parts per million. These are terms of the effective transaction. Adam’s annual positions are reconstructed from those terms.
 
-| Proposed dataset | Granularity | What it records |
-| --- | --- | --- |
-| [ownership_position](ownership_position.schema.json) | One holder, issuer and effective change | Economic interest after the change, optional voting interest, reason, date or event and optional cash transaction. Store parts per million of issued equity, so 595,000 means 59.5%. A dilution can change ownership without a personal cash entry. |
-| [company_equity_valuation](company_equity_valuation.schema.json) | One company and valuation occasion | Total equity value in nominal USD cents, as-of date, method, supporting inputs and rationale. Require one accepted year-end value per covered company and year when evidence or an authorized estimate exists. Keep pre-issue, post-issue and sale-date observations separately. |
-| [investment_funding_assessment](investment_funding_assessment.schema.json) | One company and investment payment deadline | Scheduled cost, unrestricted opening cash, operating cash flow until due, other unavoidable payments, approved liquidity reserve and committed funding available from other sources. Basis and parameters document projected inputs. The journal links paid contributions or loans to the assessments they funded. |
+| Proposed calculation dataset | Regeneration rule |
+| --- | --- |
+| [ownership_position](data_calculation/ownership_position.schema.json) | Replay authorized ownership effects by effective date and sequence. Emit a year-end position for each known holding with the determining transaction ID. |
+| [company_equity_valuation](data_calculation/company_equity_valuation.schema.json) | Refresh company equity values from the selected method, financial inputs and dated deal evidence. Keep issue-date and year-end estimates distinct. |
+| [investment_funding_assessment](data_calculation/investment_funding_assessment.schema.json) | Recalculate the shortfall at each payment date from available cash, obligations, reserve and commitments. Reference actual contributions from the assessment side. |
+
+Maintain estimation inputs in the calculation layer. After an authorized transaction, linked event date, input or method changes, rebuild affected periods forward, including annual trading balances, stake values and net worth. Refreshing a valuation or projected funding gap never writes a transaction or triggers Changes confirm. A projected shortfall becomes a personal outflow only when the payment itself is established and authorized.
 
 ### Ownership and wealth report
 
@@ -80,4 +82,4 @@ Adam's estimated funding requirement is the investment gap when he covers the re
 
 Example in millions, illustrative only: a $12m stepper instalment falls due with $16m opening cash, $2m operating inflow, $4m other obligations and an $8m reserve. Labs can use $6m and needs $6m from Adam if there is no other financing. His equity contribution increases his investment account; it changes his percentage only if the share terms change. A loan instead increases his receivable. Link only an evidenced payment to the journal. Compare funding assessments with actuals at project and company level, counting each actual transaction once even if it funds several assessments; any split by project requires a documented allocation.
 
-Foundation positions, valuations and journal entries would go through Changes confirm. Calculation assessments and annual reports can be regenerated independently. These draft schemas are proposed contracts for review.
+Changes confirm applies to foundation transactions, including their ownership effects. Calculation assessments, valuations, positions and reports can be regenerated independently. These draft schemas are proposed contracts for review.
