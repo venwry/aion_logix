@@ -22,6 +22,9 @@ for (const tab of tabs) {
   };
 }
 const money = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function postingLabel(account) {
+  return account === 'asset.trading_portfolio' ? 'Liquid capital (cash and investments)' : human(account);
+}
 function link(id,label) {
   const a = el('a','',label);
   a.href = 'browser.html#'+encodeURIComponent(id);
@@ -93,7 +96,7 @@ try {
     const params = new Map(t.parameters.map(p=>[p.key,p.value]));
     const narrative = t.description.replace(/\{(\w+)\}/g,(_,key)=>params.get(key) ?? key);
     const amount = t.debit?.reduce((sum,line)=>sum+line.usd_cents,0) ?? null;
-    const search = [t.id,t.title,narrative,date,JSON.stringify(t),...refs.values(),amount===null?'':money(amount)].join(' ').toLowerCase();
+    const search = [t.id,t.title,narrative,date,JSON.stringify(t),...[...(t.debit || []),...(t.credit || [])].map(line=>postingLabel(line.account)),...refs.values(),amount===null?'':money(amount)].join(' ').toLowerCase();
     return {t,title:t.title,date,amount,narrative,refs,search};
   });
   for (const y of [...new Set(rows.map(r=>r.date.slice(0,4)).filter(Boolean))].sort()) $('year').add(new Option(y,y));
@@ -106,7 +109,7 @@ try {
     for (const {t,date,title,narrative,amount,refs} of result) {
       const tr = $('rows').insertRow();tr.insertCell().textContent=date;
       const cell=tr.insertCell();cell.append(link(t.id,title),el('span','',narrative));
-      for (const side of ['debit','credit']) tr.insertCell().textContent=t[side]?.map(l=>human(l.account)+' '+money(l.usd_cents)).join(' · ') || '—';
+      for (const side of ['debit','credit']) tr.insertCell().textContent=t[side]?.map(l=>postingLabel(l.account)+' '+money(l.usd_cents)).join(' · ') || '—';
       tr.insertCell().textContent=amount===null?'Ownership only':money(amount);
       const sources=tr.insertCell();for (const [id,name] of refs) sources.append(link(id,name));
     }
