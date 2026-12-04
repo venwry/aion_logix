@@ -98,6 +98,15 @@
           "items": {
             "$ref": "#/$defs/posting"
           }
+        },
+        "funding_assessment_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^investment_funding_assessment\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -133,7 +142,8 @@
             "expense.disposal_loss",
             "expense.fees",
             "expense.taxes",
-            "expense.personal"
+            "expense.personal",
+            "asset.loan_to.aion_labs"
           ]
         },
         "usd_cents": {

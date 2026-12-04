@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ownership_position": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ownership_position\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "owner_id": {
+            "type": "string",
+            "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "company_id": {
+            "type": "string",
+            "pattern": "^actor\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "time": {
+            "allOf": [
+              {
+                "$ref": "https://aion-logix.invalid/schemas/common.schema.json#/$defs/boundary"
+              },
+              {
+                "properties": {
+                  "precision": {
+                    "enum": [
+                      "day",
+                      "month",
+                      "year",
+                      "event"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "economic_ppm": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "voting_ppm": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "reason": {
+            "enum": [
+              "opening",
+              "subscription",
+              "dilution",
+              "transfer",
+              "sale",
+              "other"
+            ]
+          },
+          "transaction_id": {
+            "type": "string",
+            "pattern": "^financial_transaction\\.[a-z0-9][a-z0-9_.-]*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameters": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "key",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(event|process|agreement|assumption)\\.[a-z0-9][a-z0-9_.-]*$"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "owner_id",
+          "company_id",
+          "time",
+          "sequence",
+          "economic_ppm",
+          "reason",
+          "description",
+          "parameters",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "ownership_position"
+  ],
+  "additionalProperties": false
+}

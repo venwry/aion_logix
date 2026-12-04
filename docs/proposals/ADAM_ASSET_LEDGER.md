@@ -46,3 +46,38 @@ For the longer series, reconcile the 1979 opening portfolio of $250m and the sep
 ## Adoption
 
 Register the schema and dataset together with validator, event-date resolution, browser detail presentation and Changes confirm support. Add semantic checks for posting equality, account balances, source references and template keys before enabling authorization. Test event rescheduling, coarse dates, split disposals, cash transfers and year-end reconciliation. Submit actual foundation entries via Changes confirm. A schema proposal or illustrative example creates no authorized transactions.
+
+## Ownership, valuation and investment funding
+
+Keep the double-entry journal for actual transfers and gains. Add two foundation record types for historical positions and values. Put affordability estimates in a calculation dataset. Each proposed record has a narrative, local key/value parameters and source references. The individual schema files specify the envelopes and field types.
+
+| Proposed dataset | Granularity | What it records |
+| --- | --- | --- |
+| [ownership_position](ownership_position.schema.json) | One holder, issuer and effective change | Economic interest after the change, optional voting interest, reason, date or event and optional cash transaction. Store parts per million of issued equity, so 595,000 means 59.5%. A dilution can change ownership without a personal cash entry. |
+| [company_equity_valuation](company_equity_valuation.schema.json) | One company and valuation occasion | Total equity value in nominal USD cents, as-of date, method, supporting inputs and rationale. Require one accepted year-end value per covered company and year when evidence or an authorized estimate exists. Keep pre-issue, post-issue and sale-date observations separately. |
+| [investment_funding_assessment](investment_funding_assessment.schema.json) | One company and investment payment deadline | Scheduled cost, unrestricted opening cash, operating cash flow until due, other unavoidable payments, approved liquidity reserve and committed funding available from other sources. Basis and parameters document projected inputs. The journal links paid contributions or loans to the assessments they funded. |
+
+### Ownership and wealth report
+
+Apply the latest effective position per holder and company at each reporting date, ordered by sequence for same-date changes. Reject duplicate sequence numbers for the same holder, company and time. Carry positions forward until changed. An explicit zero closes the holding. Missing opening percentages or intervening changes with ambiguous order leave the result unknown. Keep contingent options outside issued ownership until exercised. Control alone gives no exact economic percentage. Do not equate missing voting interest to zero.
+
+Compute annual stake value as company equity value × economic_ppm / 1,000,000 using exact arithmetic and round once to cents. Record year-end valuations as of December 31. For a private company, document an estimate with its financial inputs and method. Record missing valuations as gaps. A dated deal price can anchor an estimate if changes since the deal are addressed. The 1984 Logix IPO implies about $4.412bn post-money. The 59.5% stake sold on 19 November falls to zero at closing, so its year-end value for Adam is zero even if Logix’s December valuation is unknown.
+
+Calculate personal net worth from personal cash, aggregate trading capital, market value of direct stakes and other assets less liabilities. Substitute each direct stake’s estimated value for its book investment balance once. For holding companies, value the directly owned parent including its subsidiaries, or use a documented look-through calculation eliminating the parent interest. Never add corporate cash or controlled subsidiaries a second time.
+
+Derive one trading summary per year from the journal: opening trading capital + net market gain (signed) + personal transfers in − transfers out = closing trading capital. Record one aggregate annual net result across all exchanges, inclusive of retained portfolio gains under the source convention. Separate personal cash and strategic direct shareholdings from that account. Reinvestment inside the portfolio requires no separate posting. Do not generate security trades. The 1981 summary reconciles to $1.020bn. Annual wealth reports should expose trading gains separately from changes in private-company valuations.
+
+### Labs cash available at the investment deadline
+
+Use nominal USD cents. Opening cash is the unrestricted balance immediately after the previous assessment (or a documented opening date). Measure operating cash and obligations over the intervening interval. Exclude the current investment payment and any flows counted in another input. Existing commitments count only if drawable by the deadline. Cash from later sales cannot fund an earlier deposit.
+
+    cash_before_investment = opening_cash + net_operating_cashflow + committed_non_Adam_funding − other_cash_obligations
+    cash_available_for_investment = max(0, cash_before_investment − minimum_cash_reserve)
+    investment_gap = max(0, scheduled_payment − cash_available_for_investment)
+    existing_liquidity_deficit = max(0, minimum_cash_reserve − cash_before_investment)
+
+Adam's estimated funding requirement is the investment gap when he covers the residual. Show any pre-existing liquidity deficit separately. For sequential or simultaneous payments use one ordered company cash roll-forward. Carry forward the post-payment balance including actual funding or explicitly identified projected funding. Separate deposit, installation and acceptance payments if the contract distinguishes them. If inputs are missing, report an incomplete estimate. Retain the approved $95m 1984 contribution independently and reconcile it to project gaps, general working capital and any unallocated remainder. Never fit cash assumptions to force a match.
+
+Example in millions, illustrative only: a $12m stepper instalment falls due with $16m opening cash, $2m operating inflow, $4m other obligations and an $8m reserve. Labs can use $6m and needs $6m from Adam if there is no other financing. His equity contribution increases his investment account; it changes his percentage only if the share terms change. A loan instead increases his receivable. Link only an evidenced payment to the journal. Compare funding assessments with actuals at project and company level, counting each actual transaction once even if it funds several assessments; any split by project requires a documented allocation.
+
+Foundation positions, valuations and journal entries would go through Changes confirm. Calculation assessments and annual reports can be regenerated independently. These draft schemas are proposed contracts for review.
