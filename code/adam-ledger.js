@@ -57,8 +57,10 @@ function renderChart(snapshots,index) {
   $('balances').append(table);
 }
 try {
-  const [data,response] = await Promise.all([loadData(),fetch('../data_calculation/company_equity_valuation.json',{cache:'no-store'})]);
+  const [data,response,coverageResponse] = await Promise.all([loadData(),fetch('../data_calculation/company_equity_valuation.json',{cache:'no-store'}),fetch('../data_calculation/adam_ledger_coverage.json',{cache:'no-store'})]);
   if (!response.ok) throw Error('Could not load company valuations.');
+  if (!coverageResponse.ok) throw Error('Could not load ledger coverage.');
+  const {coverage} = await coverageResponse.json();
   const valuations = (await response.json()).company_equity_valuation;
   const transactions = data.collections.financial_transaction;
   const story = new Map();
@@ -102,6 +104,6 @@ try {
     direction=sort===button.dataset.sort?-direction:1;sort=button.dataset.sort;render();
   };
   $('search').oninput=render;$('year').onchange=render;render();
-  renderChart(capitalSnapshots(transactions,valuations,data.index),data.index);
+  renderChart(capitalSnapshots(transactions,valuations,data.index,coverage),data.index);
   $('status').hidden=true;
 } catch(error) { $('status').textContent=error.message; }
