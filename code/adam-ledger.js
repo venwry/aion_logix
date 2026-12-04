@@ -1,5 +1,6 @@
 import {$,el,human,loadData,titleOf} from './shared.js';
 import {resolvePoint} from './temporal.js';
+import {resizeColumns} from './table-columns.js';
 import {capitalSnapshots} from './adam-capital.js';
 
 const tabs = [...document.querySelectorAll('[role=tab]')];
@@ -31,28 +32,41 @@ function renderChart(snapshots,index) {
     $('chart').textContent = 'Capital history will appear when the first dated transaction is authorized.';
     return;
   }
+  const styles = new Map([
+    ['asset.cash',['Cash','#23685c']],
+    ['asset.trading_portfolio',['Stock market portfolio','#356ba1']],
+    ['actor.labs',['AION Labs shares','#b56821']],
+    ['actor.aion',['AION Software shares','#79568e']],
+    ['actor.dri',['DRI shares','#b94d69']],
+    ['actor.logix',['Logix shares','#648036']],
+    ['asset.loan_to.aion_labs',['Loan to AION Labs','#418f99']],
+    ['asset.equipment',['Equipment','#72695d']],
+    ['asset.other_investments',['Other investments','#577489']]
+  ]);
   const keys = [...new Set(snapshots.flatMap(s => [...s.amounts.keys()]))];
-  const label = key => index.get(key)?.name || human(key.split('.').slice(1).join(' '));
-  const color = key => 'hsl('+((keys.indexOf(key)*137+180)%360)+' 42% 42%)';
+  const label = key => styles.get(key)?.[0] || index.get(key)?.name || human(key.split('.').slice(1).join(' '));
+  const color = key => styles.get(key)?.[1] || '#656375';
+  const positiveAssets = snapshot => [...snapshot.amounts].filter(([key,value]) => !key.startsWith('liability.') && value > 0);
+  const totals = snapshots.map(snapshot => positiveAssets(snapshot).reduce((sum,[,value]) => sum + value,0));
+  const maximum = Math.max(...totals);
   const legend = el('div','cap-legend');
   const table = el('table'), head = table.createTHead().insertRow(), body = table.createTBody();
   for (const name of ['Period',...keys.map(label),'Recorded net assets','Coverage']) head.append(el('th','',name));
-  for (const key of keys) {
+  for (const key of styles.keys()) {
+    if (!keys.includes(key) && !key.startsWith('actor.')) continue;
     const item = el('span','cap-key',label(key));item.style.borderColor = color(key);legend.append(item);
   }
   $('chart').append(legend);
-  for (const s of snapshots) {
+  for (const [i,s] of snapshots.entries()) {
     const row = el('div','cap-row'),bar = el('div','cap-track');
-    row.append(el('span','',s.date),bar);
-    const total = [...s.amounts.values()].reduce((sum,v) => sum + Math.max(0,v),0);
-    for (const [key,value] of s.amounts) {
-      if (value <= 0) continue;
-      const segment = el('span');segment.title = label(key)+' '+money(value);
-      segment.style.width = (100*value/total)+'%';segment.style.backgroundColor = color(key);bar.append(segment);
+    row.append(el('span','',s.date),bar,el('strong','cap-total',money(totals[i])));
+    for (const [key,value] of positiveAssets(s)) {
+      const segment = el('span');segment.title = label(key)+' '+money(value)+(s.atCost.has(key)?' (at cost)':'');
+      segment.style.width = (100*value/maximum)+'%';segment.style.backgroundColor = color(key);bar.append(segment);
     }
     $('chart').append(row);
     const tr = body.insertRow(),net = [...s.amounts.values()].reduce((sum,v) => sum+v,0);
-    for (const value of [s.date,...keys.map(k=>s.amounts.has(k)?money(s.amounts.get(k)):'—'),s.missing.length?'Incomplete':money(net),s.missing.join(' · ') || 'Recorded balances']) tr.insertCell().textContent = value;
+    for (const value of [s.date,...keys.map(k=>s.amounts.has(k)?money(s.amounts.get(k))+(s.atCost.has(k)?' (at cost)':''):'—'),s.missing.length?'Incomplete':money(net),s.missing.join(' · ') || 'Recorded balances']) tr.insertCell().textContent = value;
   }
   $('balances').append(table);
 }
@@ -104,6 +118,19 @@ try {
     direction=sort===button.dataset.sort?-direction:1;sort=button.dataset.sort;render();
   };
   $('search').oninput=render;$('year').onchange=render;render();
+  const table = $('rows').closest('table');
+  const headers = [...table.tHead.rows[0].cells];
+  const columns = headers.map(th => th.textContent);
+  const group = document.createElement('colgroup');
+  const weights = headers.map((th,i) => {
+    group.append(el('col'));
+    const title = el('span','column-title');
+    title.append(...th.childNodes);th.append(title);
+    const cells = [...$('rows').rows].map(row => row.cells[i].textContent.length);
+    return Math.max(columns[i].length,cells.reduce((sum,n)=>sum+n,0)/Math.max(1,cells.length));
+  });
+  table.prepend(group);
+  resizeColumns(table,columns,weights);
   renderChart(capitalSnapshots(transactions,valuations,data.index,coverage),data.index);
   $('status').hidden=true;
 } catch(error) { $('status').textContent=error.message; }

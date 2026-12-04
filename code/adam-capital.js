@@ -41,20 +41,25 @@ export function capitalSnapshots(transactions, valuations, index, coverage = [])
           }
         }
       }
-      const amounts = new Map();
+      const amounts = new Map(), atCost = new Set();
       for (const [account,balance] of accounts) {
         if (account.startsWith('asset.equity.')) {
           const company = {aion_labs:'actor.labs',aion_software:'actor.aion',logix:'actor.logix',dri:'actor.dri'}[account.split('.').at(-1)];
+          if (balance > 0) {
+            amounts.set(company,balance);
+            atCost.add(company);
+          }
           if (balance && !holdings.has(company)) missing.add('Ownership unknown: ' + account);
         } else if (account.startsWith('asset.') || account.startsWith('liability.')) amounts.set(account,balance);
       }
       for (const [company,holding] of holdings) {
         const value = quotes.get(date + '/' + company);
+        if (!holding.economic_ppm || value !== undefined) atCost.delete(company);
         if (!holding.economic_ppm) amounts.set(company,0);
         else if (value === undefined) missing.add('Valuation missing: ' + (index.get(company)?.name || company));
         else amounts.set(company,Number((BigInt(value)*BigInt(holding.economic_ppm)+500000n)/1000000n));
       }
-      snapshots.push({date,amounts,missing:[...missing]});
+      snapshots.push({date,amounts,atCost,missing:[...missing]});
     }
   }
   return snapshots;

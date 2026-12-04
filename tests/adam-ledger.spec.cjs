@@ -1,6 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const {createHash}=require('node:crypto');
 test('unpopulated ledger and capital views are available from sales',async({page})=>{
+ await page.route('**/financial_transaction.json',route=>route.fulfill({json:{financial_transaction:[]}}));
  await page.goto('/code/sales.html');await page.getByRole('link',{name:'Adam’s ledger'}).click();
  await expect(page.getByText('No transactions have been recorded yet.')).toBeVisible();
  await page.getByRole('tab',{name:'Capital structure'}).click();
@@ -23,5 +24,17 @@ test('transaction filters, story links and dated stake values',async({page})=>{
  await page.getByLabel('Filter transactions').fill('Initial stake');await expect(page.locator('#rows a').last()).toHaveAttribute('href','browser.html#'+source);
  await page.getByRole('tab',{name:'Capital structure'}).click();await expect(page.locator('#balances tbody tr').first()).toContainText('$100.00');
  await expect(page.locator('#balances tbody tr').last()).toContainText('Valuation missing: AION Labs');
- await expect(page.locator('.cap-track')).toHaveCount(2);
+ await expect(page.locator('.cap-total')).toHaveText(['$100.00','$2.00']);
+ const widths=await page.locator('.cap-track span').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width));
+ expect(widths[1]/widths[0]).toBeCloseTo(.02,2);
+ await expect(page.locator('.cap-key').filter({hasText:'AION Labs shares'})).toHaveCount(1);
+});
+
+test('journal fills a wide viewport and preserves manually resized columns on filter',async({page})=>{
+ await page.setViewportSize({width:1680,height:900});await page.goto('/code/adam-ledger.html');
+ const handle=page.getByRole('separator',{name:'Resize Date column',exact:true});await expect(handle).toBeVisible();
+ const table=page.locator('#journal table');expect((await table.boundingBox()).width).toBeGreaterThan(1600);
+ const headers=table.locator('th');expect((await headers.nth(1).boundingBox()).width).toBeGreaterThan((await headers.first().boundingBox()).width);
+ const before=Number(await handle.getAttribute('aria-valuenow'));await handle.focus();await handle.press('ArrowRight');
+ await page.getByLabel('Filter transactions').fill('Logix');expect(Number(await handle.getAttribute('aria-valuenow'))).toBe(before+16);
 });
