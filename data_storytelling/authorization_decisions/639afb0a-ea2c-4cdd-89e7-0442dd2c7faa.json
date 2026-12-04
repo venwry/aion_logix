@@ -1,0 +1,1834 @@
+{
+  "authorization_decision": [
+    {
+      "id": "authorization_decision.e41c1b8e-69af-4661-98d4-ed112dfb8aca",
+      "action": "approve_change",
+      "actor": "author",
+      "decided_at": "2026-12-04T14:58:09.310Z",
+      "change_id": "change.adam_expense_analysis_office",
+      "proposal_sha256": "181ea0de1bd328741626503d4f323f38933a2f83b12af7acd645871c53cf0740",
+      "proposal": {
+        "id": "change.adam_expense_analysis_office",
+        "category": "story",
+        "title": "Stock-market analysis office equipment and operations, 1973–77",
+        "reason": "The PDP-11/40 installation is equipment. Operating payments cover three staff, premises and data services. Clarify the early trading gain convention in assumption.finance; later net gains keep their existing treatment.",
+        "elements": [
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_equipment_1973",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_equipment_1973",
+              "title": "Purchase of analysis-office equipment",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "event.office",
+                "precision": "event"
+              },
+              "source_ids": [
+                "event.office",
+                "process.stock_market_investment"
+              ],
+              "description": "Adam equips his investment office with {equipment}.",
+              "parameters": [
+                {
+                  "key": "equipment",
+                  "value": "an installed PDP-11/40, storage and three terminals"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "asset.equipment",
+                  "usd_cents": 4500000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 4500000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "event",
+            "record_id": "event.office",
+            "before": {
+              "id": "event.office",
+              "title": "Investment-data office established",
+              "kind": "founding",
+              "description": "Starts an office with three workers, a PDP-11/40 and three terminals. Workers manually capture New York Times stock prices, sales, other statistics and company/market sentiment measures.",
+              "participant": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "founder"
+                }
+              ],
+              "subject_ids": [],
+              "inputs": [],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "result",
+                  "description": "Data supports analysis and prediction; algorithms serve as a cover for unusual investment success."
+                }
+              ],
+              "time": {
+                "value": "1973-01-01",
+                "precision": "day"
+              }
+            },
+            "after": {
+              "id": "event.office",
+              "title": "Investment-data office established",
+              "kind": "founding",
+              "description": "Starts an office with three workers, a PDP-11/40 and three terminals. Workers manually capture New York Times stock prices, sales, other statistics and company/market sentiment measures.",
+              "participant": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "founder"
+                }
+              ],
+              "subject_ids": [],
+              "inputs": [],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "result",
+                  "description": "Data supports analysis and prediction; algorithms serve as a cover for unusual investment success."
+                },
+                {
+                  "number": 2,
+                  "type": "financial_transaction",
+                  "description": "Purchase of analysis-office equipment.",
+                  "transaction_id": "financial_transaction.analysis_office_equipment_1973"
+                }
+              ],
+              "time": {
+                "value": "1973-01-01",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1973_h1",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1973_h1",
+              "title": "Analysis-office operations, 1973 H1",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1973-06-30",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 3000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 3000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "process",
+            "record_id": "process.stock_market_investment",
+            "before": {
+              "id": "process.stock_market_investment",
+              "title": "Stock market investment",
+              "kind": "investment",
+              "description": "Adam invests and speculates using his knowledge of the original future, beginning with the lottery capital held at First National City Bank. He develops a supporting investment-data office and spreads his assets across New York, London, Frankfurt and Hong Kong while maintaining a low public profile.",
+              "participant": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "investor and investment organiser"
+                }
+              ],
+              "period": {
+                "start": {
+                  "value": "event.us_nyse_start",
+                  "precision": "event"
+                },
+                "end": {
+                  "value": "1977-12-31",
+                  "precision": "day"
+                }
+              },
+              "inputs": [
+                {
+                  "number": 1,
+                  "type": "resource",
+                  "description": "The lottery deposit at First National City Bank supplies the starting capital.",
+                  "event_id": "event.lottery_payout",
+                  "subject_ids": [
+                    "actor.first_national_city_bank"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "type": "resource",
+                  "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                  "subject_ids": [
+                    "assumption.finance"
+                  ]
+                }
+              ],
+              "steps": [
+                {
+                  "number": 1,
+                  "type": "action",
+                  "description": "Adam begins speculating with USD 230,000 of his available funds at First National City Bank. All funds remain available for investment and spending."
+                },
+                {
+                  "number": 2,
+                  "type": "action",
+                  "description": "Invest in stocks, futures and commodities."
+                },
+                {
+                  "number": 3,
+                  "type": "action",
+                  "description": "Speculate on rapid market changes to generate substantial profits."
+                },
+                {
+                  "number": 4,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1972 Q2.",
+                  "transaction_id": "financial_transaction.trading_gain_1972_q2"
+                },
+                {
+                  "number": 5,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1972 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1972_h2"
+                },
+                {
+                  "number": 6,
+                  "type": "milestone",
+                  "description": "Establish the investment-data office to gather market information and support analysis.",
+                  "event_id": "event.office"
+                },
+                {
+                  "number": 7,
+                  "type": "action",
+                  "description": "Expand investment activity to the London Stock Exchange and markets in Frankfurt and Hong Kong, spreading assets across markets and keeping a low public profile."
+                },
+                {
+                  "number": 8,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1973 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1973_h1"
+                },
+                {
+                  "number": 9,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1973 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1973_h2"
+                },
+                {
+                  "number": 10,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1974 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1974_h1"
+                },
+                {
+                  "number": 11,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1974 Q3.",
+                  "transaction_id": "financial_transaction.trading_gain_1974_q3"
+                },
+                {
+                  "number": 12,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1974 Q4.",
+                  "transaction_id": "financial_transaction.trading_gain_1974_q4"
+                },
+                {
+                  "number": 13,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1975 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1975_h1"
+                },
+                {
+                  "number": 14,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1975 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1975_h2"
+                },
+                {
+                  "number": 15,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1976 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1976_h1"
+                },
+                {
+                  "number": 16,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1976 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1976_h2"
+                },
+                {
+                  "number": 17,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1977 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1977_h1"
+                },
+                {
+                  "number": 18,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1977 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1977_h2"
+                }
+              ],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "result",
+                  "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                  "subject_ids": [
+                    "actor.adam"
+                  ]
+                }
+              ],
+              "subject_ids": [
+                "assumption.finance",
+                "actor.first_national_city_bank"
+              ],
+              "category": "Adam's personal"
+            },
+            "after": {
+              "id": "process.stock_market_investment",
+              "title": "Stock market investment",
+              "kind": "investment",
+              "description": "Adam invests and speculates using his knowledge of the original future, beginning with the lottery capital held at First National City Bank. He develops a supporting investment-data office and spreads his assets across New York, London, Frankfurt and Hong Kong while maintaining a low public profile.",
+              "participant": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "investor and investment organiser"
+                }
+              ],
+              "period": {
+                "start": {
+                  "value": "event.us_nyse_start",
+                  "precision": "event"
+                },
+                "end": {
+                  "value": "1977-12-31",
+                  "precision": "day"
+                }
+              },
+              "inputs": [
+                {
+                  "number": 1,
+                  "type": "resource",
+                  "description": "The lottery deposit at First National City Bank supplies the starting capital.",
+                  "event_id": "event.lottery_payout",
+                  "subject_ids": [
+                    "actor.first_national_city_bank"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "type": "resource",
+                  "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                  "subject_ids": [
+                    "assumption.finance"
+                  ]
+                }
+              ],
+              "steps": [
+                {
+                  "number": 1,
+                  "type": "action",
+                  "description": "Adam begins speculating with USD 230,000 of his available funds at First National City Bank. All funds remain available for investment and spending."
+                },
+                {
+                  "number": 2,
+                  "type": "action",
+                  "description": "Invest in stocks, futures and commodities."
+                },
+                {
+                  "number": 3,
+                  "type": "action",
+                  "description": "Speculate on rapid market changes to generate substantial profits."
+                },
+                {
+                  "number": 4,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1972 Q2.",
+                  "transaction_id": "financial_transaction.trading_gain_1972_q2"
+                },
+                {
+                  "number": 5,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1972 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1972_h2"
+                },
+                {
+                  "number": 6,
+                  "type": "milestone",
+                  "description": "Establish the investment-data office to gather market information and support analysis.",
+                  "event_id": "event.office"
+                },
+                {
+                  "number": 7,
+                  "type": "action",
+                  "description": "Expand investment activity to the London Stock Exchange and markets in Frankfurt and Hong Kong, spreading assets across markets and keeping a low public profile."
+                },
+                {
+                  "number": 8,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1973 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1973_h1"
+                },
+                {
+                  "number": 9,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1973 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1973_h2"
+                },
+                {
+                  "number": 10,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1974 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1974_h1"
+                },
+                {
+                  "number": 11,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1974 Q3.",
+                  "transaction_id": "financial_transaction.trading_gain_1974_q3"
+                },
+                {
+                  "number": 12,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1974 Q4.",
+                  "transaction_id": "financial_transaction.trading_gain_1974_q4"
+                },
+                {
+                  "number": 13,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1975 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1975_h1"
+                },
+                {
+                  "number": 14,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1975 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1975_h2"
+                },
+                {
+                  "number": 15,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1976 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1976_h1"
+                },
+                {
+                  "number": 16,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1976 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1976_h2"
+                },
+                {
+                  "number": 17,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1977 H1.",
+                  "transaction_id": "financial_transaction.trading_gain_1977_h1"
+                },
+                {
+                  "number": 18,
+                  "type": "financial_transaction",
+                  "description": "Stock-market gain, 1977 H2.",
+                  "transaction_id": "financial_transaction.trading_gain_1977_h2"
+                },
+                {
+                  "number": 19,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1973 H1.",
+                  "transaction_id": "financial_transaction.analysis_office_1973_h1"
+                },
+                {
+                  "number": 20,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1973 H2.",
+                  "transaction_id": "financial_transaction.analysis_office_1973_h2"
+                },
+                {
+                  "number": 21,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1974 H1.",
+                  "transaction_id": "financial_transaction.analysis_office_1974_h1"
+                },
+                {
+                  "number": 22,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1974 H2.",
+                  "transaction_id": "financial_transaction.analysis_office_1974_h2"
+                },
+                {
+                  "number": 23,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1975 H1.",
+                  "transaction_id": "financial_transaction.analysis_office_1975_h1"
+                },
+                {
+                  "number": 24,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1975 H2.",
+                  "transaction_id": "financial_transaction.analysis_office_1975_h2"
+                },
+                {
+                  "number": 25,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1976 H1.",
+                  "transaction_id": "financial_transaction.analysis_office_1976_h1"
+                },
+                {
+                  "number": 26,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1976 H2.",
+                  "transaction_id": "financial_transaction.analysis_office_1976_h2"
+                },
+                {
+                  "number": 27,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1977 H1.",
+                  "transaction_id": "financial_transaction.analysis_office_1977_h1"
+                },
+                {
+                  "number": 28,
+                  "type": "financial_transaction",
+                  "description": "Analysis-office operations, 1977 H2.",
+                  "transaction_id": "financial_transaction.analysis_office_1977_h2"
+                }
+              ],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "result",
+                  "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                  "subject_ids": [
+                    "actor.adam"
+                  ]
+                }
+              ],
+              "subject_ids": [
+                "assumption.finance",
+                "actor.first_national_city_bank"
+              ],
+              "category": "Adam's personal"
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1973_h2",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1973_h2",
+              "title": "Analysis-office operations, 1973 H2",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1973-12-31",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 3000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 3000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1974_h1",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1974_h1",
+              "title": "Analysis-office operations, 1974 H1",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1974-06-30",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 3300000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 3300000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1974_h2",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1974_h2",
+              "title": "Analysis-office operations, 1974 H2",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1974-12-31",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 3300000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 3300000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1975_h1",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1975_h1",
+              "title": "Analysis-office operations, 1975 H1",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1975-06-30",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 3650000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 3650000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1975_h2",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1975_h2",
+              "title": "Analysis-office operations, 1975 H2",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1975-12-31",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 3650000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 3650000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1976_h1",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1976_h1",
+              "title": "Analysis-office operations, 1976 H1",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1976-06-30",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 4000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 4000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1976_h2",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1976_h2",
+              "title": "Analysis-office operations, 1976 H2",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1976-12-31",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 4000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 4000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1977_h1",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1977_h1",
+              "title": "Analysis-office operations, 1977 H1",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1977-06-30",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 4400000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 4400000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.analysis_office_1977_h2",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.analysis_office_1977_h2",
+              "title": "Analysis-office operations, 1977 H2",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1977-12-31",
+                "precision": "day"
+              },
+              "source_ids": [
+                "process.stock_market_investment",
+                "event.office"
+              ],
+              "description": "Adam funds {scope} for his private analysis office.",
+              "parameters": [
+                {
+                  "key": "scope",
+                  "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 4400000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 4400000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "assumption",
+            "record_id": "assumption.finance",
+            "before": {
+              "id": "assumption.finance",
+              "kind": "world_premise",
+              "scope_ids": [
+                "actor.adam",
+                "actor.logix",
+                "actor.labs",
+                "actor.aion"
+              ],
+              "topic": "Foresight and finance",
+              "statements": [
+                "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+                "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+                "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+                "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+                "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+                "Equipment utilisation and protection against a failed production tool are planned separately.",
+                "Inventory for anticipated demand peaks is funded a quarter in advance.",
+                "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+                "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+                "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return."
+              ]
+            },
+            "after": {
+              "id": "assumption.finance",
+              "kind": "world_premise",
+              "scope_ids": [
+                "actor.adam",
+                "actor.logix",
+                "actor.labs",
+                "actor.aion"
+              ],
+              "topic": "Foresight and finance",
+              "statements": [
+                "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+                "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+                "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+                "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+                "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+                "Equipment utilisation and protection against a failed production tool are planned separately.",
+                "Inventory for anticipated demand peaks is funded a quarter in advance.",
+                "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+                "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+                "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return.",
+                "For 1972–77 the recorded market gains are after brokerage costs and before the separately paid investment-data office overhead and equipment purchases."
+              ]
+            }
+          }
+        ]
+      },
+      "target": [
+        {
+          "record_id": "financial_transaction.analysis_office_equipment_1973",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_equipment_1973",
+            "title": "Purchase of analysis-office equipment",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.office",
+              "precision": "event"
+            },
+            "source_ids": [
+              "event.office",
+              "process.stock_market_investment"
+            ],
+            "description": "Adam equips his investment office with {equipment}.",
+            "parameters": [
+              {
+                "key": "equipment",
+                "value": "an installed PDP-11/40, storage and three terminals"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equipment",
+                "usd_cents": 4500000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 4500000
+              }
+            ]
+          },
+          "content_sha256": "158a40576d6b6606f02368b84c38299a07477ca7abd55b24af8a53aabeb804be"
+        },
+        {
+          "record_id": "event.office",
+          "before": {
+            "id": "event.office",
+            "title": "Investment-data office established",
+            "kind": "founding",
+            "description": "Starts an office with three workers, a PDP-11/40 and three terminals. Workers manually capture New York Times stock prices, sales, other statistics and company/market sentiment measures.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "founder"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Data supports analysis and prediction; algorithms serve as a cover for unusual investment success."
+              }
+            ],
+            "time": {
+              "value": "1973-01-01",
+              "precision": "day"
+            }
+          },
+          "after": {
+            "id": "event.office",
+            "title": "Investment-data office established",
+            "kind": "founding",
+            "description": "Starts an office with three workers, a PDP-11/40 and three terminals. Workers manually capture New York Times stock prices, sales, other statistics and company/market sentiment measures.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "founder"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Data supports analysis and prediction; algorithms serve as a cover for unusual investment success."
+              },
+              {
+                "number": 2,
+                "type": "financial_transaction",
+                "description": "Purchase of analysis-office equipment.",
+                "transaction_id": "financial_transaction.analysis_office_equipment_1973"
+              }
+            ],
+            "time": {
+              "value": "1973-01-01",
+              "precision": "day"
+            }
+          },
+          "content_sha256": "250376d2509db91b521172ea8957c63f5c3884fc3b2d3bccc70c384d72664f3e"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1973_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1973_h1",
+            "title": "Analysis-office operations, 1973 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1973-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3000000
+              }
+            ]
+          },
+          "content_sha256": "13e0ba46dd0b546af783a96895c2a2d78cc30ded703e7c7888c932fb1a261458"
+        },
+        {
+          "record_id": "process.stock_market_investment",
+          "before": {
+            "id": "process.stock_market_investment",
+            "title": "Stock market investment",
+            "kind": "investment",
+            "description": "Adam invests and speculates using his knowledge of the original future, beginning with the lottery capital held at First National City Bank. He develops a supporting investment-data office and spreads his assets across New York, London, Frankfurt and Hong Kong while maintaining a low public profile.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and investment organiser"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.us_nyse_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "1977-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery deposit at First National City Bank supplies the starting capital.",
+                "event_id": "event.lottery_payout",
+                "subject_ids": [
+                  "actor.first_national_city_bank"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                "subject_ids": [
+                  "assumption.finance"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Adam begins speculating with USD 230,000 of his available funds at First National City Bank. All funds remain available for investment and spending."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Invest in stocks, futures and commodities."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Speculate on rapid market changes to generate substantial profits."
+              },
+              {
+                "number": 4,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1972 Q2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_q2"
+              },
+              {
+                "number": 5,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1972 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_h2"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Establish the investment-data office to gather market information and support analysis.",
+                "event_id": "event.office"
+              },
+              {
+                "number": 7,
+                "type": "action",
+                "description": "Expand investment activity to the London Stock Exchange and markets in Frankfurt and Hong Kong, spreading assets across markets and keeping a low public profile."
+              },
+              {
+                "number": 8,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1973 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h1"
+              },
+              {
+                "number": 9,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1973 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h2"
+              },
+              {
+                "number": 10,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1974 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1974_h1"
+              },
+              {
+                "number": 11,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1974 Q3.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q3"
+              },
+              {
+                "number": 12,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1974 Q4.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q4"
+              },
+              {
+                "number": 13,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h1"
+              },
+              {
+                "number": 14,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h2"
+              },
+              {
+                "number": 15,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h1"
+              },
+              {
+                "number": 16,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h2"
+              },
+              {
+                "number": 17,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h1"
+              },
+              {
+                "number": 18,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h2"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                "subject_ids": [
+                  "actor.adam"
+                ]
+              }
+            ],
+            "subject_ids": [
+              "assumption.finance",
+              "actor.first_national_city_bank"
+            ],
+            "category": "Adam's personal"
+          },
+          "after": {
+            "id": "process.stock_market_investment",
+            "title": "Stock market investment",
+            "kind": "investment",
+            "description": "Adam invests and speculates using his knowledge of the original future, beginning with the lottery capital held at First National City Bank. He develops a supporting investment-data office and spreads his assets across New York, London, Frankfurt and Hong Kong while maintaining a low public profile.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and investment organiser"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.us_nyse_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "1977-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery deposit at First National City Bank supplies the starting capital.",
+                "event_id": "event.lottery_payout",
+                "subject_ids": [
+                  "actor.first_national_city_bank"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                "subject_ids": [
+                  "assumption.finance"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Adam begins speculating with USD 230,000 of his available funds at First National City Bank. All funds remain available for investment and spending."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Invest in stocks, futures and commodities."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Speculate on rapid market changes to generate substantial profits."
+              },
+              {
+                "number": 4,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1972 Q2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_q2"
+              },
+              {
+                "number": 5,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1972 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_h2"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Establish the investment-data office to gather market information and support analysis.",
+                "event_id": "event.office"
+              },
+              {
+                "number": 7,
+                "type": "action",
+                "description": "Expand investment activity to the London Stock Exchange and markets in Frankfurt and Hong Kong, spreading assets across markets and keeping a low public profile."
+              },
+              {
+                "number": 8,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1973 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h1"
+              },
+              {
+                "number": 9,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1973 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h2"
+              },
+              {
+                "number": 10,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1974 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1974_h1"
+              },
+              {
+                "number": 11,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1974 Q3.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q3"
+              },
+              {
+                "number": 12,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1974 Q4.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q4"
+              },
+              {
+                "number": 13,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h1"
+              },
+              {
+                "number": 14,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h2"
+              },
+              {
+                "number": 15,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h1"
+              },
+              {
+                "number": 16,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h2"
+              },
+              {
+                "number": 17,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h1"
+              },
+              {
+                "number": 18,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h2"
+              },
+              {
+                "number": 19,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h1"
+              },
+              {
+                "number": 20,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h2"
+              },
+              {
+                "number": 21,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h1"
+              },
+              {
+                "number": 22,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h2"
+              },
+              {
+                "number": 23,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h1"
+              },
+              {
+                "number": 24,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h2"
+              },
+              {
+                "number": 25,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h1"
+              },
+              {
+                "number": 26,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h2"
+              },
+              {
+                "number": 27,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h1"
+              },
+              {
+                "number": 28,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h2"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                "subject_ids": [
+                  "actor.adam"
+                ]
+              }
+            ],
+            "subject_ids": [
+              "assumption.finance",
+              "actor.first_national_city_bank"
+            ],
+            "category": "Adam's personal"
+          },
+          "content_sha256": "598962f8e8373ef1aac80dc52cd993b7de18f0ab0a408db09daee66749895124"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1973_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1973_h2",
+            "title": "Analysis-office operations, 1973 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1973-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3000000
+              }
+            ]
+          },
+          "content_sha256": "dacfe2815cdb8f62159031db5efd33c0fa64aa4ede2062ebbb56112810ca97a1"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1974_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1974_h1",
+            "title": "Analysis-office operations, 1974 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3300000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3300000
+              }
+            ]
+          },
+          "content_sha256": "8644952ea192036686f3abfac382f2bd63c9d91aa2b7d7ad88aa3e5807c17fbf"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1974_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1974_h2",
+            "title": "Analysis-office operations, 1974 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3300000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3300000
+              }
+            ]
+          },
+          "content_sha256": "3b029a7e56009ac597f3ff5d2a283df27f405198932121ebca43b4894649cd75"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1975_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1975_h1",
+            "title": "Analysis-office operations, 1975 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3650000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3650000
+              }
+            ]
+          },
+          "content_sha256": "7e671f2f2dc373d6c59240683ed85120560233f3b6a9374220b2970204d0a0f6"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1975_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1975_h2",
+            "title": "Analysis-office operations, 1975 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3650000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3650000
+              }
+            ]
+          },
+          "content_sha256": "007d32360d4216425a568425d4cf9abdd2c7a515cf0e2798c80f360edae543df"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1976_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1976_h1",
+            "title": "Analysis-office operations, 1976 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1976-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 4000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 4000000
+              }
+            ]
+          },
+          "content_sha256": "8ee2611dce38db42b30ceede1a7d7f03484cf981c5f573f78b7928e189e1af48"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1976_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1976_h2",
+            "title": "Analysis-office operations, 1976 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1976-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 4000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 4000000
+              }
+            ]
+          },
+          "content_sha256": "b24ca13b29268b6206b1e0d4c7dc3bbcf7eaef8f91f618c768d5443975fabf52"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1977_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1977_h1",
+            "title": "Analysis-office operations, 1977 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1977-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 4400000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 4400000
+              }
+            ]
+          },
+          "content_sha256": "9a0fa9d30cf78b9f77c59db37825254019821cd0674cba7042db9723d0aac338"
+        },
+        {
+          "record_id": "financial_transaction.analysis_office_1977_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1977_h2",
+            "title": "Analysis-office operations, 1977 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1977-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 4400000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 4400000
+              }
+            ]
+          },
+          "content_sha256": "d385426e7d4d728c5350f1cbf48b6e137144a22824f3f400087dc200585fdada"
+        },
+        {
+          "record_id": "assumption.finance",
+          "before": {
+            "id": "assumption.finance",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam",
+              "actor.logix",
+              "actor.labs",
+              "actor.aion"
+            ],
+            "topic": "Foresight and finance",
+            "statements": [
+              "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+              "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+              "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+              "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+              "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+              "Equipment utilisation and protection against a failed production tool are planned separately.",
+              "Inventory for anticipated demand peaks is funded a quarter in advance.",
+              "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+              "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+              "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return."
+            ]
+          },
+          "after": {
+            "id": "assumption.finance",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam",
+              "actor.logix",
+              "actor.labs",
+              "actor.aion"
+            ],
+            "topic": "Foresight and finance",
+            "statements": [
+              "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+              "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+              "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+              "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+              "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+              "Equipment utilisation and protection against a failed production tool are planned separately.",
+              "Inventory for anticipated demand peaks is funded a quarter in advance.",
+              "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+              "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+              "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return.",
+              "For 1972–77 the recorded market gains are after brokerage costs and before the separately paid investment-data office overhead and equipment purchases."
+            ]
+          },
+          "content_sha256": "7c9be7d3bcce4a2a0e8844b3aff88c632e569416a62c0badfbb79fd49ca88a16"
+        }
+      ]
+    }
+  ]
+}
