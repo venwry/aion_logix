@@ -1,0 +1,622 @@
+{
+  "authorization_decision": [
+    {
+      "id": "authorization_decision.bffc3982-5230-4c8c-b122-336e0298066e",
+      "action": "approve_change",
+      "actor": "author",
+      "decided_at": "2026-12-04T14:59:22.310Z",
+      "change_id": "change.adam_expense_dri_instalments",
+      "proposal_sha256": "60f4b2a28b75da2d4c94863341f3dac6a1d6da49018157327c39ea4180813c25",
+      "proposal": {
+        "id": "change.adam_expense_dri_instalments",
+        "category": "story",
+        "title": "Settlement of the remaining DRI subscription, 1975–76",
+        "reason": "Settle the USD 100,000 remaining after the recorded USD 150,000 formation tranche in two equal anniversary instalments. Keep the existing ownership interest.",
+        "elements": [
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.dri_subscription_instalment_1975",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.dri_subscription_instalment_1975",
+              "title": "DRI subscription instalment, 1975",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1975-12-07",
+                "precision": "day"
+              },
+              "source_ids": [
+                "agreement.dri_founding",
+                "event.dri_founding"
+              ],
+              "description": "Adam pays {tranche} under his founding commitment.",
+              "parameters": [
+                {
+                  "key": "tranche",
+                  "value": "the first scheduled instalment"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "asset.equity.dri",
+                  "usd_cents": 5000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 5000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "agreement",
+            "record_id": "agreement.dri_founding",
+            "before": {
+              "id": "agreement.dri_founding",
+              "title": "Independent DRI founding, funding and founder buyback agreement",
+              "kind": "founding",
+              "state": "executed",
+              "party": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "Minority investor and strategic partner; no day-to-day management authority"
+                },
+                {
+                  "actor_id": "actor.kildall",
+                  "role": "Independent co-founder and engineering leader"
+                },
+                {
+                  "actor_id": "actor.dorothy",
+                  "role": "Independent co-founder and operations leader"
+                },
+                {
+                  "actor_id": "actor.dri",
+                  "role": "Independent CP/M developer, software owner and licensor"
+                }
+              ],
+              "description": "Gary Kildall and Dorothy McEwen establish and independently manage Digital Research. Adam supplies minority investment and strategic cooperation to support a new approach to personal computing compatible with CP/M. DRI retains CP/M ownership and its independent licensing business. Gary and Dorothy may buy back Adam’s shares at any time at a price assessed by an independent valuation agency.",
+              "clauses": [
+                {
+                  "id": "clause.dri_ip_rights",
+                  "kind": "rights",
+                  "statement": "DRI owns CP/M and DRI-funded software improvements and licenses competing manufacturers on predictable, non-exclusive terms. Logix pays the applicable OEM licence and platform-engineering charges for later cooperation.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_joint_equity",
+                  "kind": "equity",
+                  "statement": "Gary Kildall and Dorothy McEwen jointly retain 60% of DRI on a fully diluted basis. Their individual allocations remain unspecified.",
+                  "value": 60,
+                  "unit": "percent of DRI fully diluted shares"
+                },
+                {
+                  "id": "clause.dri_adam_equity",
+                  "kind": "equity",
+                  "statement": "Adam receives a 30% fully diluted minority interest in DRI for his capital commitment and founding contribution. This stake supports his plan for a new approach to personal computing compatible with CP/M; it does not give him day-to-day control of DRI.",
+                  "value": 30,
+                  "unit": "percent of DRI fully diluted shares"
+                },
+                {
+                  "id": "clause.dri_employee_reserve",
+                  "kind": "equity",
+                  "statement": "DRI reserves 10% of its fully diluted equity for future employees. The reserve is unallocated and is not an issued voting block.",
+                  "value": 10,
+                  "unit": "percent of DRI fully diluted shares"
+                },
+                {
+                  "id": "clause.dri_capital",
+                  "kind": "funding",
+                  "statement": "Adam commits USD 250,000 in nominal 1974 money over two years: USD 150,000 at formation and USD 100,000 in scheduled instalments. This funds DRI’s business and does not purchase CP/M ownership.",
+                  "value": 250000,
+                  "unit": "USD"
+                },
+                {
+                  "id": "clause.dri_responsibilities",
+                  "kind": "responsibility",
+                  "statement": "Gary and Dorothy manage DRI independently. Transactions with Logix receive independent review, and DRI remains free to serve other manufacturers. Expansion cards and chip licensing remain Logix and AION responsibilities.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_role_kildall_dri",
+                  "kind": "responsibility",
+                  "statement": "Gary leads DRI’s engineering and CP/M technical development as an independent co-founder.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_role_dorothy_dri",
+                  "kind": "responsibility",
+                  "statement": "Dorothy leads DRI’s operations and business administration as an independent co-founder.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_role_adam_dri",
+                  "kind": "responsibility",
+                  "statement": "Adam supplies the agreed capital, strategic advice and OEM relationships as a minority investor. He supports collaboration with Logix while respecting Gary and Dorothy’s independent management and DRI’s CP/M ownership.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_founder_buyback",
+                  "kind": "rights",
+                  "statement": "Gary Kildall and Dorothy McEwen have the right to buy back Adam’s DRI shares at any time. The purchase price is assessed by an independent valuation agency when the right is exercised.",
+                  "value": null,
+                  "unit": null
+                }
+              ],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "financial_transaction",
+                  "description": "Adam’s founding subscription in DRI.",
+                  "transaction_id": "financial_transaction.dri_founding_subscription_1974"
+                }
+              ]
+            },
+            "after": {
+              "id": "agreement.dri_founding",
+              "title": "Independent DRI founding, funding and founder buyback agreement",
+              "kind": "founding",
+              "state": "executed",
+              "party": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "Minority investor and strategic partner; no day-to-day management authority"
+                },
+                {
+                  "actor_id": "actor.kildall",
+                  "role": "Independent co-founder and engineering leader"
+                },
+                {
+                  "actor_id": "actor.dorothy",
+                  "role": "Independent co-founder and operations leader"
+                },
+                {
+                  "actor_id": "actor.dri",
+                  "role": "Independent CP/M developer, software owner and licensor"
+                }
+              ],
+              "description": "Gary Kildall and Dorothy McEwen establish and independently manage Digital Research. Adam supplies minority investment and strategic cooperation to support a new approach to personal computing compatible with CP/M. DRI retains CP/M ownership and its independent licensing business. Gary and Dorothy may buy back Adam’s shares at any time at a price assessed by an independent valuation agency.",
+              "clauses": [
+                {
+                  "id": "clause.dri_ip_rights",
+                  "kind": "rights",
+                  "statement": "DRI owns CP/M and DRI-funded software improvements and licenses competing manufacturers on predictable, non-exclusive terms. Logix pays the applicable OEM licence and platform-engineering charges for later cooperation.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_joint_equity",
+                  "kind": "equity",
+                  "statement": "Gary Kildall and Dorothy McEwen jointly retain 60% of DRI on a fully diluted basis. Their individual allocations remain unspecified.",
+                  "value": 60,
+                  "unit": "percent of DRI fully diluted shares"
+                },
+                {
+                  "id": "clause.dri_adam_equity",
+                  "kind": "equity",
+                  "statement": "Adam receives a 30% fully diluted minority interest in DRI for his capital commitment and founding contribution. This stake supports his plan for a new approach to personal computing compatible with CP/M; it does not give him day-to-day control of DRI.",
+                  "value": 30,
+                  "unit": "percent of DRI fully diluted shares"
+                },
+                {
+                  "id": "clause.dri_employee_reserve",
+                  "kind": "equity",
+                  "statement": "DRI reserves 10% of its fully diluted equity for future employees. The reserve is unallocated and is not an issued voting block.",
+                  "value": 10,
+                  "unit": "percent of DRI fully diluted shares"
+                },
+                {
+                  "id": "clause.dri_capital",
+                  "kind": "funding",
+                  "statement": "Adam commits USD 250,000 in nominal 1974 money over two years: USD 150,000 at formation and USD 100,000 in scheduled instalments. This funds DRI’s business and does not purchase CP/M ownership.",
+                  "value": 250000,
+                  "unit": "USD"
+                },
+                {
+                  "id": "clause.dri_responsibilities",
+                  "kind": "responsibility",
+                  "statement": "Gary and Dorothy manage DRI independently. Transactions with Logix receive independent review, and DRI remains free to serve other manufacturers. Expansion cards and chip licensing remain Logix and AION responsibilities.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_role_kildall_dri",
+                  "kind": "responsibility",
+                  "statement": "Gary leads DRI’s engineering and CP/M technical development as an independent co-founder.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_role_dorothy_dri",
+                  "kind": "responsibility",
+                  "statement": "Dorothy leads DRI’s operations and business administration as an independent co-founder.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_role_adam_dri",
+                  "kind": "responsibility",
+                  "statement": "Adam supplies the agreed capital, strategic advice and OEM relationships as a minority investor. He supports collaboration with Logix while respecting Gary and Dorothy’s independent management and DRI’s CP/M ownership.",
+                  "value": null,
+                  "unit": null
+                },
+                {
+                  "id": "clause.dri_founder_buyback",
+                  "kind": "rights",
+                  "statement": "Gary Kildall and Dorothy McEwen have the right to buy back Adam’s DRI shares at any time. The purchase price is assessed by an independent valuation agency when the right is exercised.",
+                  "value": null,
+                  "unit": null
+                }
+              ],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "financial_transaction",
+                  "description": "Adam’s founding subscription in DRI.",
+                  "transaction_id": "financial_transaction.dri_founding_subscription_1974"
+                },
+                {
+                  "number": 2,
+                  "type": "financial_transaction",
+                  "description": "DRI subscription instalment, 1975.",
+                  "transaction_id": "financial_transaction.dri_subscription_instalment_1975"
+                },
+                {
+                  "number": 3,
+                  "type": "financial_transaction",
+                  "description": "DRI subscription instalment, 1976.",
+                  "transaction_id": "financial_transaction.dri_subscription_instalment_1976"
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.dri_subscription_instalment_1976",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.dri_subscription_instalment_1976",
+              "title": "DRI subscription instalment, 1976",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1976-12-07",
+                "precision": "day"
+              },
+              "source_ids": [
+                "agreement.dri_founding",
+                "event.dri_founding"
+              ],
+              "description": "Adam pays {tranche} under his founding commitment.",
+              "parameters": [
+                {
+                  "key": "tranche",
+                  "value": "the final scheduled instalment"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "asset.equity.dri",
+                  "usd_cents": 5000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 5000000
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "target": [
+        {
+          "record_id": "financial_transaction.dri_subscription_instalment_1975",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.dri_subscription_instalment_1975",
+            "title": "DRI subscription instalment, 1975",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-12-07",
+              "precision": "day"
+            },
+            "source_ids": [
+              "agreement.dri_founding",
+              "event.dri_founding"
+            ],
+            "description": "Adam pays {tranche} under his founding commitment.",
+            "parameters": [
+              {
+                "key": "tranche",
+                "value": "the first scheduled instalment"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.dri",
+                "usd_cents": 5000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 5000000
+              }
+            ]
+          },
+          "content_sha256": "fa6829b7a0e5fecc51f88c50b767785d485272e46ffbfb17ffe004b914c44cb8"
+        },
+        {
+          "record_id": "agreement.dri_founding",
+          "before": {
+            "id": "agreement.dri_founding",
+            "title": "Independent DRI founding, funding and founder buyback agreement",
+            "kind": "founding",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "Minority investor and strategic partner; no day-to-day management authority"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "Independent co-founder and engineering leader"
+              },
+              {
+                "actor_id": "actor.dorothy",
+                "role": "Independent co-founder and operations leader"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "Independent CP/M developer, software owner and licensor"
+              }
+            ],
+            "description": "Gary Kildall and Dorothy McEwen establish and independently manage Digital Research. Adam supplies minority investment and strategic cooperation to support a new approach to personal computing compatible with CP/M. DRI retains CP/M ownership and its independent licensing business. Gary and Dorothy may buy back Adam’s shares at any time at a price assessed by an independent valuation agency.",
+            "clauses": [
+              {
+                "id": "clause.dri_ip_rights",
+                "kind": "rights",
+                "statement": "DRI owns CP/M and DRI-funded software improvements and licenses competing manufacturers on predictable, non-exclusive terms. Logix pays the applicable OEM licence and platform-engineering charges for later cooperation.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_joint_equity",
+                "kind": "equity",
+                "statement": "Gary Kildall and Dorothy McEwen jointly retain 60% of DRI on a fully diluted basis. Their individual allocations remain unspecified.",
+                "value": 60,
+                "unit": "percent of DRI fully diluted shares"
+              },
+              {
+                "id": "clause.dri_adam_equity",
+                "kind": "equity",
+                "statement": "Adam receives a 30% fully diluted minority interest in DRI for his capital commitment and founding contribution. This stake supports his plan for a new approach to personal computing compatible with CP/M; it does not give him day-to-day control of DRI.",
+                "value": 30,
+                "unit": "percent of DRI fully diluted shares"
+              },
+              {
+                "id": "clause.dri_employee_reserve",
+                "kind": "equity",
+                "statement": "DRI reserves 10% of its fully diluted equity for future employees. The reserve is unallocated and is not an issued voting block.",
+                "value": 10,
+                "unit": "percent of DRI fully diluted shares"
+              },
+              {
+                "id": "clause.dri_capital",
+                "kind": "funding",
+                "statement": "Adam commits USD 250,000 in nominal 1974 money over two years: USD 150,000 at formation and USD 100,000 in scheduled instalments. This funds DRI’s business and does not purchase CP/M ownership.",
+                "value": 250000,
+                "unit": "USD"
+              },
+              {
+                "id": "clause.dri_responsibilities",
+                "kind": "responsibility",
+                "statement": "Gary and Dorothy manage DRI independently. Transactions with Logix receive independent review, and DRI remains free to serve other manufacturers. Expansion cards and chip licensing remain Logix and AION responsibilities.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_role_kildall_dri",
+                "kind": "responsibility",
+                "statement": "Gary leads DRI’s engineering and CP/M technical development as an independent co-founder.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_role_dorothy_dri",
+                "kind": "responsibility",
+                "statement": "Dorothy leads DRI’s operations and business administration as an independent co-founder.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_role_adam_dri",
+                "kind": "responsibility",
+                "statement": "Adam supplies the agreed capital, strategic advice and OEM relationships as a minority investor. He supports collaboration with Logix while respecting Gary and Dorothy’s independent management and DRI’s CP/M ownership.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_founder_buyback",
+                "kind": "rights",
+                "statement": "Gary Kildall and Dorothy McEwen have the right to buy back Adam’s DRI shares at any time. The purchase price is assessed by an independent valuation agency when the right is exercised.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Adam’s founding subscription in DRI.",
+                "transaction_id": "financial_transaction.dri_founding_subscription_1974"
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.dri_founding",
+            "title": "Independent DRI founding, funding and founder buyback agreement",
+            "kind": "founding",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "Minority investor and strategic partner; no day-to-day management authority"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "Independent co-founder and engineering leader"
+              },
+              {
+                "actor_id": "actor.dorothy",
+                "role": "Independent co-founder and operations leader"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "Independent CP/M developer, software owner and licensor"
+              }
+            ],
+            "description": "Gary Kildall and Dorothy McEwen establish and independently manage Digital Research. Adam supplies minority investment and strategic cooperation to support a new approach to personal computing compatible with CP/M. DRI retains CP/M ownership and its independent licensing business. Gary and Dorothy may buy back Adam’s shares at any time at a price assessed by an independent valuation agency.",
+            "clauses": [
+              {
+                "id": "clause.dri_ip_rights",
+                "kind": "rights",
+                "statement": "DRI owns CP/M and DRI-funded software improvements and licenses competing manufacturers on predictable, non-exclusive terms. Logix pays the applicable OEM licence and platform-engineering charges for later cooperation.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_joint_equity",
+                "kind": "equity",
+                "statement": "Gary Kildall and Dorothy McEwen jointly retain 60% of DRI on a fully diluted basis. Their individual allocations remain unspecified.",
+                "value": 60,
+                "unit": "percent of DRI fully diluted shares"
+              },
+              {
+                "id": "clause.dri_adam_equity",
+                "kind": "equity",
+                "statement": "Adam receives a 30% fully diluted minority interest in DRI for his capital commitment and founding contribution. This stake supports his plan for a new approach to personal computing compatible with CP/M; it does not give him day-to-day control of DRI.",
+                "value": 30,
+                "unit": "percent of DRI fully diluted shares"
+              },
+              {
+                "id": "clause.dri_employee_reserve",
+                "kind": "equity",
+                "statement": "DRI reserves 10% of its fully diluted equity for future employees. The reserve is unallocated and is not an issued voting block.",
+                "value": 10,
+                "unit": "percent of DRI fully diluted shares"
+              },
+              {
+                "id": "clause.dri_capital",
+                "kind": "funding",
+                "statement": "Adam commits USD 250,000 in nominal 1974 money over two years: USD 150,000 at formation and USD 100,000 in scheduled instalments. This funds DRI’s business and does not purchase CP/M ownership.",
+                "value": 250000,
+                "unit": "USD"
+              },
+              {
+                "id": "clause.dri_responsibilities",
+                "kind": "responsibility",
+                "statement": "Gary and Dorothy manage DRI independently. Transactions with Logix receive independent review, and DRI remains free to serve other manufacturers. Expansion cards and chip licensing remain Logix and AION responsibilities.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_role_kildall_dri",
+                "kind": "responsibility",
+                "statement": "Gary leads DRI’s engineering and CP/M technical development as an independent co-founder.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_role_dorothy_dri",
+                "kind": "responsibility",
+                "statement": "Dorothy leads DRI’s operations and business administration as an independent co-founder.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_role_adam_dri",
+                "kind": "responsibility",
+                "statement": "Adam supplies the agreed capital, strategic advice and OEM relationships as a minority investor. He supports collaboration with Logix while respecting Gary and Dorothy’s independent management and DRI’s CP/M ownership.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.dri_founder_buyback",
+                "kind": "rights",
+                "statement": "Gary Kildall and Dorothy McEwen have the right to buy back Adam’s DRI shares at any time. The purchase price is assessed by an independent valuation agency when the right is exercised.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Adam’s founding subscription in DRI.",
+                "transaction_id": "financial_transaction.dri_founding_subscription_1974"
+              },
+              {
+                "number": 2,
+                "type": "financial_transaction",
+                "description": "DRI subscription instalment, 1975.",
+                "transaction_id": "financial_transaction.dri_subscription_instalment_1975"
+              },
+              {
+                "number": 3,
+                "type": "financial_transaction",
+                "description": "DRI subscription instalment, 1976.",
+                "transaction_id": "financial_transaction.dri_subscription_instalment_1976"
+              }
+            ]
+          },
+          "content_sha256": "38f491bbcf81ed612c0e5cfe532e6641231ae8631f5e34e5e6d78472680e1239"
+        },
+        {
+          "record_id": "financial_transaction.dri_subscription_instalment_1976",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.dri_subscription_instalment_1976",
+            "title": "DRI subscription instalment, 1976",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1976-12-07",
+              "precision": "day"
+            },
+            "source_ids": [
+              "agreement.dri_founding",
+              "event.dri_founding"
+            ],
+            "description": "Adam pays {tranche} under his founding commitment.",
+            "parameters": [
+              {
+                "key": "tranche",
+                "value": "the final scheduled instalment"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.dri",
+                "usd_cents": 5000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 5000000
+              }
+            ]
+          },
+          "content_sha256": "a708da01fed39afaa6510522fdf59cd0d1b02f924841aa28f11151c21695507f"
+        }
+      ]
+    }
+  ]
+}
