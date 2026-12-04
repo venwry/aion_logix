@@ -38,3 +38,20 @@ test('journal fills a wide viewport and preserves manually resized columns on fi
  const before=Number(await handle.getAttribute('aria-valuenow'));await handle.focus();await handle.press('ArrowRight');
  await page.getByLabel('Filter transactions').fill('Logix');expect(Number(await handle.getAttribute('aria-valuenow'))).toBe(before+16);
 });
+
+test('stale header markup is replaced and both populated views initialize',async({page})=>{
+ await page.route('**/adam-ledger.html',async route=>{
+  const response=await route.fetch();
+  await route.fulfill({response,body:(await response.text()).replace('<thead><tr></tr></thead>','<thead><tr><th>Legacy column</th></tr></thead>')});
+ });
+ await page.goto('/code/adam-ledger.html');
+ await expect(page.locator('#status')).toBeHidden();
+ await expect(page.locator('#journal th')).toHaveCount(7);
+ expect(await page.locator('#rows tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>row.cells.length===7))).toBe(true);
+ const autofit=page.getByRole('button',{name:'Autofit all columns'});
+ await page.getByRole('separator',{name:'Resize Date column',exact:true}).press('ArrowRight');
+ await autofit.click();await expect(page.locator('#journal table')).toHaveAttribute('data-sizing','auto');
+ await page.getByRole('tab',{name:'Capital structure'}).click();
+ await expect(page.locator('.cap-track span').first()).toBeVisible();
+ await expect(page.locator('.cap-total').last()).toContainText('$');
+});
