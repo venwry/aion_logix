@@ -1,4 +1,4 @@
-import {pointBounds} from './temporal.js';
+import {pointBounds,resolvePoint} from './temporal.js';
 
 // Legacy postings remain readable during Changes confirm review.
 export function capitalAccount(account) {
@@ -20,6 +20,39 @@ export function transactionBalances(transactions,index,coverage=[]) {
     balances.set(t.id,liquid);
   }
   return balances;
+}
+
+// Cash-flow view: split only year-precision market gains between reporting halves.
+export function halfYearTransactions(transactions,index) {
+  const periods = Array.from({length:36},(_,i)=>({
+    period:(1972+Math.floor(i/2))+' H'+(1+i%2),income:0,expenses:0,balance:0
+  }));
+  function apply(i,flow) {
+    if (flow>=0) periods[i].income+=flow;
+    else periods[i].expenses-=flow;
+  }
+  for(const t of transactions) {
+    if(t.status!=='authorized') continue;
+    const date=resolvePoint(t.time,index);
+    if(!date?.value) continue;
+    const first=(Number(date.value.slice(0,4))-1972)*2;
+    if(first<0 || first>=periods.length) continue;
+    const amount=(side,match)=>(t[side]||[]).reduce((sum,line)=>sum+(match(line.account)?line.usd_cents:0),0);
+    const liquid=account=>capitalAccount(account)==='asset.liquid_capital';
+    const flow=amount('debit',liquid)-amount('credit',liquid);
+    if(date.precision==='year') {
+      const gain=amount('credit',account=>account==='income.trading_gain');
+      const firstHalf=Math.floor(Math.min(gain,Math.max(0,flow))/2);
+      apply(first,firstHalf);
+      apply(first+1,flow-firstHalf);
+    } else apply(first+Number(Number(date.value.slice(5,7))>6),flow);
+  }
+  let balance=0;
+  for(const row of periods) {
+    balance+=row.income-row.expenses;
+    row.balance=balance;
+  }
+  return periods;
 }
 
 export function capitalSnapshots(transactions, valuations, index, coverage = []) {

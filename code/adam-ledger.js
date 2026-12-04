@@ -1,7 +1,7 @@
 import {$,el,human,loadData,titleOf} from './shared.js';
 import {pointBounds,resolvePoint} from './temporal.js';
 import {resizeColumns} from './table-columns.js';
-import {capitalSnapshots,transactionBalances} from './adam-capital.js?v=2';
+import {capitalSnapshots,transactionBalances,halfYearTransactions} from './adam-capital.js?v=3';
 
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function select(tab) {
@@ -17,7 +17,8 @@ for (const tab of tabs) {
   tab.onkeydown = event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
-    const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(t => t !== tab);
+    const offset=event.key==='ArrowRight'?1:-1;
+    const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs[(tabs.indexOf(tab)+offset+tabs.length)%tabs.length];
     select(next); next.focus();
   };
 }
@@ -97,6 +98,10 @@ try {
   const {coverage} = await coverageResponse.json();
   const valuations = (await response.json()).company_equity_valuation;
   const transactions = data.collections.financial_transaction;
+  for(const summary of halfYearTransactions(transactions,data.index)) {
+    const row=$('half-year-rows').insertRow();
+    for(const text of [summary.period,money(summary.income),money(summary.expenses),money(summary.balance)]) row.insertCell().textContent=text;
+  }
   const story = new Map();
   for (const r of data.records) {
     for (const [field,items] of [['step',r.steps],['outcome',r.outcomes]]) {

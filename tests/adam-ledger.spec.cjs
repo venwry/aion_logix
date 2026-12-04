@@ -55,3 +55,11 @@ test('stale header markup is replaced and both populated views initialize',async
  await expect(page.locator('.cap-track span').first()).toBeVisible();
  await expect(page.locator('.cap-total').last()).toContainText('$');
 });
+
+test('half-year summary covers 1972–89 and keyboard tabs wrap',async({page})=>{
+ await page.goto('/code/adam-ledger.html');
+ const tab=page.getByRole('tab',{name:'Half-year summary'});await tab.click();
+ const rows=page.locator('#half-year-rows tr');await expect(rows).toHaveCount(36);
+ await expect(rows.first()).toContainText('1972 H1');await expect(rows.last()).toContainText('1989 H2');
+ await tab.press('ArrowRight');await expect(page.getByRole('tab',{name:'Transactions'})).toBeFocused();
+});
