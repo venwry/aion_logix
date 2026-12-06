@@ -15245,7 +15245,7 @@
                         "id": "expansion",
                         "name": "General expansion slots",
                         "connection": "expansion_card",
-                        "capacity": null,
+                        "capacity": 5,
                         "compatible_device_ids": [
                           "device.network_card_artemis",
                           "device.artemis_professional_video_128kb"
@@ -15314,7 +15314,7 @@
                 {
                   "number": 1,
                   "chapter_name": "System architecture",
-                  "description": "Logix Danica — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the dedicated video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+                  "description": "Logix Danica — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the dedicated video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card. The November 1984 router configuration accommodates five independently addressed network cards, including the normally supplied card."
                 },
                 {
                   "number": 2,
@@ -16305,13 +16305,17 @@
           "before": null,
           "after": {
             "id": "event.aion_graphics_comdex_1984",
-            "title": "AION Labs releases its 256 KiB graphics card at Fall COMDEX",
+            "title": "AION opens Fall COMDEX with FrescoUI and its 256 KiB graphics card",
             "kind": "launch",
-            "description": "AION Labs introduces its independently sold replacement graphics card at Fall COMDEX 1984.",
+            "description": "AION Labs presents its independently sold 256 KiB graphics card for Kinetix-compatible hosts. AION Software demonstrates FrescoUI on Kinetix using the bitmap display and blitter.",
             "participant": [
               {
                 "actor_id": "actor.labs",
                 "role": "manufacturer and seller"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "FrescoUI presenter"
               }
             ],
             "inputs": [],
@@ -16319,14 +16323,14 @@
               {
                 "number": 1,
                 "type": "deliverable",
-                "description": "Release the standalone card for Corinna and Danica systems.",
+                "description": "Release the card for computers implementing the Kinetix-compatible primary video interface.",
                 "subject_ids": [
                   "product.aion_graphics_256kib"
                 ]
               }
             ],
             "time": {
-              "value": "1984-11-18",
+              "value": "1984-11-14",
               "precision": "day"
             }
           }
@@ -16339,7 +16343,7 @@
             "id": "device.aion_graphics_256kib",
             "name": "AION Labs 256 KiB graphics card",
             "kind": "expansion_card",
-            "description": "AION Labs primary graphics card for Corinna and Danica systems.",
+            "description": "Standalone AION Labs primary graphics card for computers implementing the compatible Kinetix 32-bit video interface, including third-party OEM systems.",
             "provider_actor_ids": [
               "actor.labs"
             ],
@@ -16363,7 +16367,8 @@
                     "device.base_computer.artemis_pro",
                     "device.base_computer.athena",
                     "device.base_computer.athena_server"
-                  ]
+                  ],
+                  "compatibility_note": "Listed hosts are known examples. Other Kinetix computers with the compatible primary video slot and driver can use the card."
                 },
                 "composition_definition": []
               }
@@ -16454,7 +16459,7 @@
             "id": "product.aion_graphics_256kib",
             "name": "AION Labs 256 KiB graphics card",
             "kind": "hardware",
-            "description": "AION Labs sells this standalone replacement for the primary video card in Corinna and Danica family computers.",
+            "description": "Standalone AION Labs primary graphics card for computers implementing the compatible Kinetix 32-bit video interface, including third-party OEM systems.",
             "provider_actor_ids": [
               "actor.labs"
             ],
@@ -16494,7 +16499,9 @@
                   }
                 ]
               }
-            ]
+            ],
+            "launch_campaign_id": "campaign.aion_comdex_1984",
+            "launch_event_id": "event.aion_graphics_comdex_1984"
           }
         },
         {
@@ -16539,6 +16546,10 @@
               {
                 "actor_id": "actor.labs",
                 "role": "graphics card developer and supplier"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "FrescoUI demonstration"
               }
             ],
             "period": {
@@ -16555,15 +16566,2006 @@
               {
                 "number": 1,
                 "type": "milestone",
-                "description": "AION Labs releases the graphics card at the close of the programme.",
-                "event_id": "event.aion_graphics_comdex_1984"
+                "description": "On opening day, 14 November, AION presents the graphics card and FrescoUI. The development programme closes on 18 November.",
+                "campaign_id": "campaign.aion_comdex_1984"
               }
             ],
             "inputs": [],
             "outcomes": [],
             "category": "Product dev & launch"
           }
+        },
+        {
+          "record_type": "campaign",
+          "record_id": "campaign.aion_comdex_1984",
+          "before": null,
+          "after": {
+            "id": "campaign.aion_comdex_1984",
+            "title": "Fall COMDEX 1984 AION opening showcase",
+            "objective": "Present the AION Labs display card and demonstrate FrescoUI running on Kinetix.",
+            "lead_actor_ids": [
+              "actor.labs",
+              "actor.aion"
+            ],
+            "period": {
+              "start": {
+                "value": "1984-11-14",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1984-11-14",
+                "precision": "day"
+              }
+            },
+            "marketing_steps": [
+              {
+                "id": "live-demonstration",
+                "number": 1,
+                "type": "presentation",
+                "description": "AION Labs presents the card and AION Software runs the FrescoUI demonstration.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Show indexed colour, grayscale and bitmap operations used by FrescoUI.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.aion_graphics_comdex_1984"
+              }
+            ]
+          }
         }
+      ]
+    },
+    {
+      "id": "change.tesler_logix_appointment",
+      "title": "Recruit Larry Tesler and carry his grant through the Logix sale",
+      "reason": "Record the recruiting sequence, public demonstrations and five percentage points transferred from Adam. Preserve primary issue terms and the three managers’ voting agreement by reducing the institutional secondary allocation.",
+      "category": "story",
+      "elements": [
+        {
+          "record_type": "actor",
+          "record_id": "actor.larry_tesler",
+          "before": null,
+          "after": {
+            "id": "actor.larry_tesler",
+            "kind": "person",
+            "name": "Larry Tesler",
+            "aliases": [
+              "Lawrence Tesler"
+            ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.tesler_recruitment",
+          "before": null,
+          "after": {
+            "id": "process.tesler_recruitment",
+            "title": "Recruit Larry Tesler to lead Logix product development",
+            "kind": "development",
+            "description": "Logix recruits the Apple Lisa applications leader for a board-backed product role reporting to George Comstock.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "recruiter and grantor"
+              },
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "appointing CEO"
+              },
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "director of innovation and product development"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1982-09",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1982-11",
+                "precision": "month"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "In September Adam invites Tesler to observe an Academy class and identify barriers facing first-time users."
+              },
+              {
+                "number": 2,
+                "type": "decision",
+                "description": "In October Logix offers product roadmap and usability authority, a small prototyping team and engineering scheduling support. Adam explains the planned separation and future supplier relationships."
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "description": "In November Tesler joins Logix as Director of Innovation and Product Development. His first assignment tests whether Academy learners can move from Abacus to a partner application without another lesson."
+              },
+              {
+                "number": 4,
+                "type": "financial_transaction",
+                "description": "Adam grants Tesler issued Logix voting shares on appointment.",
+                "transaction_id": "financial_transaction.logix_tesler_grant_1982"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "category": "Product dev & launch"
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.logix_tesler_grant_1982",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.logix_tesler_grant_1982",
+            "title": "Adam grants Larry Tesler five percent of Logix",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1982-11",
+              "precision": "month"
+            },
+            "source_ids": [
+              "process.tesler_recruitment"
+            ],
+            "description": "Adam transfers {stake} of outstanding Logix voting shares to Larry Tesler upon appointment. This is a noncash transfer of existing shares.",
+            "parameters": [
+              {
+                "key": "stake",
+                "value": "5%"
+              }
+            ],
+            "ownership_effects": [
+              {
+                "company_id": "actor.logix",
+                "economic_ppm": 650000,
+                "voting_ppm": 650000,
+                "reason": "transfer",
+                "sequence": 2
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.autodesk_comdex",
+          "before": {
+            "id": "event.autodesk_comdex",
+            "title": "COMDEX 1982 — Logix professional graphics and Autodesk AutoCAD",
+            "kind": "launch",
+            "description": "Logix and Autodesk jointly present AutoCAD for Corinna with the professional dual-display configuration. Demonstrate the same drawing from entry through saving and reopening to plotted output, offer supervised trials and book dealer evaluations. Present the November professional graphics upgrade and explain the support and delivery arrangements. Commercial shipment remains conditional on acceptance.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.autodesk",
+                "role": "programme_partner"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The release-quality Corinna/Kinetix build supplies the demonstrated drawing workflow; commercial shipment still depends on acceptance.",
+                "subject_ids": [
+                  "software_edition.autocad_1_artemis"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The drawing demonstration requires the professional dual-display hardware, mouse and operating-system environment, rather than the development tools used to build the application.",
+                "subject_ids": [
+                  "device.artemis_professional_video_128kb",
+                  "device.mono_pro_17",
+                  "device.artemis_video_card_64kb",
+                  "device.color_pro_14",
+                  "device.logix_mouse",
+                  "software_edition.aionix"
+                ]
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Joint drawing-workflow demonstrations, supervised trials and booked dealer evaluations support the professional offering launch."
+              }
+            ],
+            "time": {
+              "value": "1982-11-29",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.las_vegas"
+            ],
+            "subject_ids": [
+              "external_product.autocad_1_artemis"
+            ]
+          },
+          "after": {
+            "id": "event.autodesk_comdex",
+            "title": "COMDEX 1982 — Logix professional graphics and Autodesk AutoCAD",
+            "kind": "launch",
+            "description": "Logix and Autodesk jointly present AutoCAD for Corinna with the professional dual-display configuration. Demonstrate the same drawing from entry through saving and reopening to plotted output, offer supervised trials and book dealer evaluations. Present the November professional graphics upgrade and explain the support and delivery arrangements. Commercial shipment remains conditional on acceptance. At his first Logix showcase, Tesler demonstrates how the colour command display and monochrome drawing canvas work together. Autodesk leads the AutoCAD demonstration.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.autodesk",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "director of innovation and product development"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The release-quality Corinna/Kinetix build supplies the demonstrated drawing workflow; commercial shipment still depends on acceptance.",
+                "subject_ids": [
+                  "software_edition.autocad_1_artemis"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The drawing demonstration requires the professional dual-display hardware, mouse and operating-system environment, rather than the development tools used to build the application.",
+                "subject_ids": [
+                  "device.artemis_professional_video_128kb",
+                  "device.mono_pro_17",
+                  "device.artemis_video_card_64kb",
+                  "device.color_pro_14",
+                  "device.logix_mouse",
+                  "software_edition.aionix"
+                ]
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Joint drawing-workflow demonstrations, supervised trials and booked dealer evaluations support the professional offering launch."
+              }
+            ],
+            "time": {
+              "value": "1982-11-29",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.las_vegas"
+            ],
+            "subject_ids": [
+              "external_product.autocad_1_artemis"
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ncc83_athena_premiere",
+          "before": {
+            "id": "event.ncc83_athena_premiere",
+            "title": "NCC 1983: planned ERA² and Logix Danica premiere",
+            "kind": "activity",
+            "description": "Present ERA² at 12 MHz target (16 MHz stretch), Danica 256 KiB with a MiniScribe 4010 HDD (10 MB unformatted) and Danica Server 1 MiB with a Quantum Q540 HDD (approximately 43 MB unformatted). Usable capacity is lower after formatting. Both include 64 KiB graphics, one 5.25-inch DS/DD floppy and one network card. EEPROM BIOS plus 256 KiB directly executable Kinetix 2 system ROM. Protected multitasking, legacy ERA ABI, recoverable HDD storage, users and layered GlyphUI are accepted design targets, pending implementation qualification. Conference runs 16–19 May in Anaheim; premiere does not certify volume shipments.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "programme_partner"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "An ERA² implementation suitable for the demonstrated Danica configuration is required for the premiere. The wider development programme continues through the subsequent production review; this input does not claim that programme completion or volume-shipment qualification precedes the premiere.",
+                "subject_ids": [
+                  "base_part.era2_12mhz"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "Present the Kinetix 2 design targets and implementation status for Danica, explicitly distinguishing them from qualified production availability.",
+                "subject_ids": [
+                  "software_edition.aionix2"
+                ]
+              }
+            ],
+            "outcomes": [],
+            "time": {
+              "value": "1983-05-16",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.anaheim"
+            ]
+          },
+          "after": {
+            "id": "event.ncc83_athena_premiere",
+            "title": "NCC 1983: planned ERA² and Logix Danica premiere",
+            "kind": "activity",
+            "description": "Present ERA² at 12 MHz target (16 MHz stretch), Danica 256 KiB with a MiniScribe 4010 HDD (10 MB unformatted) and Danica Server 1 MiB with a Quantum Q540 HDD (approximately 43 MB unformatted). Usable capacity is lower after formatting. Both include 64 KiB graphics, one 5.25-inch DS/DD floppy and one network card. EEPROM BIOS plus 256 KiB directly executable Kinetix 2 system ROM. Protected multitasking, legacy ERA ABI, recoverable HDD storage, users and layered GlyphUI are accepted design targets, pending implementation qualification. Conference runs 16–19 May in Anaheim; premiere does not certify volume shipments. Tesler leads the Danica product demonstration, showing how a Corinna customer can carry the 64 KiB graphics card and familiar applications forward.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "director of innovation and product development"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "An ERA² implementation suitable for the demonstrated Danica configuration is required for the premiere. The wider development programme continues through the subsequent production review; this input does not claim that programme completion or volume-shipment qualification precedes the premiere.",
+                "subject_ids": [
+                  "base_part.era2_12mhz"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "Present the Kinetix 2 design targets and implementation status for Danica, explicitly distinguishing them from qualified production availability.",
+                "subject_ids": [
+                  "software_edition.aionix2"
+                ]
+              }
+            ],
+            "outcomes": [],
+            "time": {
+              "value": "1983-05-16",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.anaheim"
+            ]
+          }
+        },
+        {
+          "record_type": "campaign",
+          "record_id": "campaign.ncc1983",
+          "before": {
+            "id": "campaign.ncc1983",
+            "title": "NCC 1983: planned ERA² and Logix Danica premiere",
+            "objective": "Communicate the launch, qualify demonstrations and coordinate follow-up described by the source campaign.",
+            "lead_actor_ids": [
+              "actor.logix"
+            ],
+            "period": {
+              "start": {
+                "value": "1983-05-16",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1983-05-16",
+                "precision": "day"
+              }
+            },
+            "marketing_steps": [
+              {
+                "id": "planned-premiere",
+                "number": 1,
+                "type": "presentation",
+                "description": "Plan the ERA² and Logix Danica premiere at NCC 1983.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "The programme concerns the planned ERA² and Logix Danica premiere. Presentation blocks and timings have not been specified.",
+                    "parameters": []
+                  }
+                ]
+              }
+            ]
+          },
+          "after": {
+            "id": "campaign.ncc1983",
+            "title": "NCC 1983: planned ERA² and Logix Danica premiere",
+            "objective": "Communicate the launch, qualify demonstrations and coordinate follow-up described by the source campaign.",
+            "lead_actor_ids": [
+              "actor.logix"
+            ],
+            "period": {
+              "start": {
+                "value": "1983-05-16",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1983-05-16",
+                "precision": "day"
+              }
+            },
+            "marketing_steps": [
+              {
+                "id": "planned-premiere",
+                "number": 1,
+                "type": "presentation",
+                "description": "Plan the ERA² and Logix Danica premiere at NCC 1983.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Tesler presents the Danica configuration and demonstrates the upgrade path for Corinna owners.",
+                    "parameters": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.logix_nyse_1984",
+          "before": {
+            "id": "agreement.logix_nyse_1984",
+            "title": "Logix primary NYSE offering",
+            "kind": "other",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "controlling shareholder"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "issuer"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.logix_nyse_1984_1",
+                "kind": "funding",
+                "statement": "The common equity valuation immediately before the primary issue is USD 3.750 billion.",
+                "value": 3750000000,
+                "unit": "nominal 1984 USD"
+              },
+              {
+                "id": "clause.logix_nyse_1984_2",
+                "kind": "equity",
+                "statement": "Public subscribers acquire 15% of enlarged ordinary shares. Each share carries one vote.",
+                "value": 15,
+                "unit": "percent of shares after issue"
+              },
+              {
+                "id": "clause.logix_nyse_1984_3",
+                "kind": "funding",
+                "statement": "Gross subscription proceeds accrue to Logix. At the issue price they are 15/85 of pre-money equity, approximately USD 661.76 million.",
+                "value": 661.76,
+                "unit": "million nominal USD, rounded"
+              },
+              {
+                "id": "clause.logix_nyse_1984_4",
+                "kind": "equity",
+                "statement": "After issuance Adam holds 59.50%, Comstock and Kildall 8.50% each, Paterson and the CFO 4.25% each, and IPO investors 15%.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.logix_nyse_1984_5",
+                "kind": "term",
+                "statement": "The offering discloses the planned separation and dependence on AION intellectual property. Gross post-money equity is approximately USD 4.41176 billion.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Logix primary issue dilutes Adam’s holding.",
+                "transaction_id": "financial_transaction.logix_primary_issue_dilution_1984"
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.logix_nyse_1984",
+            "title": "Logix primary NYSE offering",
+            "kind": "other",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "controlling shareholder"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "issuer"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.logix_nyse_1984_1",
+                "kind": "funding",
+                "statement": "The common equity valuation immediately before the primary issue is USD 3.750 billion.",
+                "value": 3750000000,
+                "unit": "nominal 1984 USD"
+              },
+              {
+                "id": "clause.logix_nyse_1984_2",
+                "kind": "equity",
+                "statement": "Public subscribers acquire 15% of enlarged ordinary shares. Each share carries one vote.",
+                "value": 15,
+                "unit": "percent of shares after issue"
+              },
+              {
+                "id": "clause.logix_nyse_1984_3",
+                "kind": "funding",
+                "statement": "Gross subscription proceeds accrue to Logix. At the issue price they are 15/85 of pre-money equity, approximately USD 661.76 million.",
+                "value": 661.76,
+                "unit": "million nominal USD, rounded"
+              },
+              {
+                "id": "clause.logix_nyse_1984_4",
+                "kind": "equity",
+                "statement": "After issuance Adam holds 55.25%, Comstock and Kildall 8.50% each, Paterson, Tesler and the CFO 4.25% each, and IPO investors 15%.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.logix_nyse_1984_5",
+                "kind": "term",
+                "statement": "The offering discloses the planned separation and dependence on AION intellectual property. Gross post-money equity is approximately USD 4.41176 billion.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Logix primary issue dilutes Adam’s holding.",
+                "transaction_id": "financial_transaction.logix_primary_issue_dilution_1984"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.logix_nyse_1984",
+          "before": {
+            "id": "event.logix_nyse_1984",
+            "title": "Logix completes its primary NYSE offering",
+            "kind": "agreement_milestone",
+            "description": "Before Fall COMDEX opens, Logix raises new capital on the NYSE. Adam retains his diluted block through the exhibition.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "controlling shareholder"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "issuer"
+              }
+            ],
+            "time": {
+              "value": "1984-11",
+              "precision": "month"
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "The October 1978 allocation establishes the ownership percentages diluted by the primary issue.",
+                "event_id": "event.logix_share_transfer_1978"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Logix primary issue dilutes Adam’s holding.",
+                "transaction_id": "financial_transaction.logix_primary_issue_dilution_1984"
+              }
+            ],
+            "agreement_id": "agreement.logix_nyse_1984"
+          },
+          "after": {
+            "id": "event.logix_nyse_1984",
+            "title": "Logix completes its primary NYSE offering",
+            "kind": "agreement_milestone",
+            "description": "Before Fall COMDEX opens, Logix raises new capital on the NYSE. Adam retains his diluted block through the exhibition.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "controlling shareholder"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "issuer"
+              }
+            ],
+            "time": {
+              "value": "1984-11",
+              "precision": "month"
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "The October 1978 allocation establishes the ownership percentages diluted by the primary issue.",
+                "event_id": "event.logix_share_transfer_1978"
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "The Tesler grant reduced Adam’s pre-issue holding from 70% to 65%.",
+                "process_id": "process.tesler_recruitment"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Logix primary issue dilutes Adam’s holding.",
+                "transaction_id": "financial_transaction.logix_primary_issue_dilution_1984"
+              }
+            ],
+            "agreement_id": "agreement.logix_nyse_1984"
+          }
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.logix_separation_1984",
+          "before": {
+            "id": "agreement.logix_separation_1984",
+            "title": "Logix cash sale and management voting agreement",
+            "kind": "other",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "seller"
+              },
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "George Comstock, management buyer"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "management buyer"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "management buyer"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.logix_separation_1984_1",
+                "kind": "equity",
+                "statement": "Adam transfers his entire remaining block for cash on 19 November. Each share carries one vote.",
+                "value": 59.5,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_2",
+                "kind": "funding",
+                "statement": "Adam receives USD 2.625 billion gross before fees and taxes.",
+                "value": 2625000000,
+                "unit": "nominal USD"
+              },
+              {
+                "id": "clause.logix_separation_1984_3",
+                "kind": "term",
+                "statement": "Adam retains no shares, board seat, voting rights, seller loan, earn-out or guarantee. Existing customer and commercial obligations continue.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.logix_separation_1984_4",
+                "kind": "equity",
+                "statement": "Comstock acquires 11.9% for USD 525 million and closes with 20.4%.",
+                "value": 11.9,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_5",
+                "kind": "equity",
+                "statement": "Kildall acquires 11.9% for USD 525 million and closes with 20.4%.",
+                "value": 11.9,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_6",
+                "kind": "equity",
+                "statement": "Paterson acquires 5.95% for USD 262.5 million and closes with 10.2%.",
+                "value": 5.95,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_7",
+                "kind": "equity",
+                "statement": "Institutional purchasers acquire a further 29.75% for USD 1312.5 million and close with 29.75%.",
+                "value": 29.75,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_8",
+                "kind": "rights",
+                "statement": "Comstock, Kildall and Paterson pool 51% of votes under a voting agreement and arrange third-party financing for their USD 1.3125 billion purchase.",
+                "value": 51,
+                "unit": "percent of votes"
+              },
+              {
+                "id": "clause.logix_separation_1984_9",
+                "kind": "equity",
+                "statement": "The CFO retains 4.25% and IPO investors retain 15%. Logix retains the primary proceeds.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Adam sells his remaining Logix shares.",
+                "transaction_id": "financial_transaction.logix_final_share_sale_1984"
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.logix_separation_1984",
+            "title": "Logix cash sale and management voting agreement",
+            "kind": "other",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "seller"
+              },
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "George Comstock, management buyer"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "management buyer"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "management buyer"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.logix_separation_1984_1",
+                "kind": "equity",
+                "statement": "Adam transfers his entire remaining block for cash on 19 November. Each share carries one vote.",
+                "value": 55.25,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_2",
+                "kind": "funding",
+                "statement": "Adam receives USD 2.4375 billion gross before fees and taxes.",
+                "value": 2437500000,
+                "unit": "nominal USD"
+              },
+              {
+                "id": "clause.logix_separation_1984_3",
+                "kind": "term",
+                "statement": "Adam retains no shares, board seat, voting rights, seller loan, earn-out or guarantee. Existing customer and commercial obligations continue.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.logix_separation_1984_4",
+                "kind": "equity",
+                "statement": "Comstock acquires 11.9% for USD 525 million and closes with 20.4%.",
+                "value": 11.9,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_5",
+                "kind": "equity",
+                "statement": "Kildall acquires 11.9% for USD 525 million and closes with 20.4%.",
+                "value": 11.9,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_6",
+                "kind": "equity",
+                "statement": "Paterson acquires 5.95% for USD 262.5 million and closes with 10.2%.",
+                "value": 5.95,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_7",
+                "kind": "equity",
+                "statement": "Institutional purchasers acquire 25.50% for USD 1.125 billion and close with 25.50%.",
+                "value": 25.5,
+                "unit": "percent of Logix"
+              },
+              {
+                "id": "clause.logix_separation_1984_8",
+                "kind": "rights",
+                "statement": "Comstock, Kildall and Paterson pool 51% of votes under a voting agreement and arrange third-party financing for their USD 1.3125 billion purchase.",
+                "value": 51,
+                "unit": "percent of votes"
+              },
+              {
+                "id": "clause.logix_separation_1984_9",
+                "kind": "equity",
+                "statement": "Tesler and the CFO retain 4.25% each, IPO investors retain 15%, and Logix retains the primary proceeds.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Adam sells his remaining Logix shares.",
+                "transaction_id": "financial_transaction.logix_final_share_sale_1984"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.logix_primary_issue_dilution_1984",
+          "before": {
+            "id": "financial_transaction.logix_primary_issue_dilution_1984",
+            "title": "Logix primary issue dilutes Adam’s holding",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.logix_nyse_1984",
+              "precision": "event"
+            },
+            "source_ids": [
+              "agreement.logix_nyse_1984",
+              "event.logix_nyse_1984",
+              "process.logix_nyse_1984"
+            ],
+            "description": "Public investors subscribe for {issue} of the enlarged capital before Fall COMDEX. Logix receives the proceeds.",
+            "parameters": [
+              {
+                "key": "issue",
+                "value": "15%"
+              }
+            ],
+            "ownership_effects": [
+              {
+                "company_id": "actor.logix",
+                "economic_ppm": 595000,
+                "reason": "dilution",
+                "sequence": 2,
+                "voting_ppm": 595000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.logix_primary_issue_dilution_1984",
+            "title": "Logix primary issue dilutes Adam’s holding",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.logix_nyse_1984",
+              "precision": "event"
+            },
+            "source_ids": [
+              "agreement.logix_nyse_1984",
+              "event.logix_nyse_1984",
+              "process.logix_nyse_1984"
+            ],
+            "description": "Public investors subscribe for {issue} of the enlarged capital before Fall COMDEX. Logix receives the proceeds.",
+            "parameters": [
+              {
+                "key": "issue",
+                "value": "15%"
+              }
+            ],
+            "ownership_effects": [
+              {
+                "company_id": "actor.logix",
+                "economic_ppm": 552500,
+                "reason": "dilution",
+                "sequence": 3,
+                "voting_ppm": 552500
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.logix_final_share_sale_1984",
+          "before": {
+            "id": "financial_transaction.logix_final_share_sale_1984",
+            "title": "Adam sells his remaining Logix shares",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.logix_separation_1984",
+              "precision": "event"
+            },
+            "source_ids": [
+              "agreement.logix_separation_1984",
+              "event.logix_separation_1984",
+              "process.logix_separation_1984"
+            ],
+            "description": "Adam sells his {block} block for gross cash before fees and taxes. Comstock pays {comstock}, Kildall {kildall}, Paterson {paterson} and institutions {institutions}. The carrying basis remains unresolved.",
+            "parameters": [
+              {
+                "key": "block",
+                "value": "59.5%"
+              },
+              {
+                "key": "comstock",
+                "value": "USD 525 million"
+              },
+              {
+                "key": "kildall",
+                "value": "USD 525 million"
+              },
+              {
+                "key": "paterson",
+                "value": "USD 262.5 million"
+              },
+              {
+                "key": "institutions",
+                "value": "USD 1,312.5 million"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 262500000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "clearing.disposal_proceeds",
+                "usd_cents": 262500000000
+              }
+            ],
+            "ownership_effects": [
+              {
+                "company_id": "actor.logix",
+                "economic_ppm": 0,
+                "reason": "sale",
+                "sequence": 3,
+                "voting_ppm": 0
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.logix_final_share_sale_1984",
+            "title": "Adam sells his remaining Logix shares",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.logix_separation_1984",
+              "precision": "event"
+            },
+            "source_ids": [
+              "agreement.logix_separation_1984",
+              "event.logix_separation_1984",
+              "process.logix_separation_1984"
+            ],
+            "description": "Adam sells his {block} block for gross cash before fees and taxes. Comstock pays {comstock}, Kildall {kildall}, Paterson {paterson} and institutions {institutions}. The carrying basis remains unresolved.",
+            "parameters": [
+              {
+                "key": "block",
+                "value": "55.25%"
+              },
+              {
+                "key": "comstock",
+                "value": "USD 525 million"
+              },
+              {
+                "key": "kildall",
+                "value": "USD 525 million"
+              },
+              {
+                "key": "paterson",
+                "value": "USD 262.5 million"
+              },
+              {
+                "key": "institutions",
+                "value": "USD 1,125 million"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 243750000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "clearing.disposal_proceeds",
+                "usd_cents": 243750000000
+              }
+            ],
+            "ownership_effects": [
+              {
+                "company_id": "actor.logix",
+                "economic_ppm": 0,
+                "reason": "sale",
+                "sequence": 4,
+                "voting_ppm": 0
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.adam_comdex_departure_1984",
+          "before": null,
+          "after": {
+            "id": "event.adam_comdex_departure_1984",
+            "title": "Adam announces his departure in the COMDEX closing session",
+            "kind": "activity",
+            "description": "Adam announces his departure from Logix and the cash settlement scheduled for the following day. Logix management directs product development independently.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "departing shareholder"
+              }
+            ],
+            "time": {
+              "value": "1984-11-18",
+              "precision": "day"
+            },
+            "inputs": [],
+            "outcomes": []
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.logix_separation_1984",
+          "before": {
+            "id": "event.logix_separation_1984",
+            "title": "Adam announces separation and closes the Logix sale",
+            "kind": "agreement_milestone",
+            "description": "The day after Fall COMDEX closes, Adam announces his complete cash exit from Logix. He retains control of AION Labs and AION Software. ERA remains with Labs; Kinetix and Abacus remain with AION Software. Logix continues independently as a computer manufacturer.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "seller and speaker"
+              },
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "George Comstock, management buyer"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "management buyer"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "management buyer"
+              }
+            ],
+            "time": {
+              "value": "1984-11-19",
+              "precision": "day"
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "The primary issue establishes the share count and Adam’s remaining 59.5% block.",
+                "event_id": "event.logix_nyse_1984"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Adam sells his remaining Logix shares.",
+                "transaction_id": "financial_transaction.logix_final_share_sale_1984"
+              }
+            ],
+            "agreement_id": "agreement.logix_separation_1984"
+          },
+          "after": {
+            "id": "event.logix_separation_1984",
+            "title": "Adam closes the Logix share sale",
+            "kind": "agreement_milestone",
+            "description": "The day after Fall COMDEX closes, Adam settles his previously announced cash exit from Logix. He retains control of AION Labs and AION Software. ERA remains with Labs; Kinetix and Abacus remain with AION Software. Logix continues independently as a computer manufacturer.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "seller"
+              },
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "George Comstock, management buyer"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "management buyer"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "management buyer"
+              }
+            ],
+            "time": {
+              "value": "1984-11-19",
+              "precision": "day"
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "The primary issue establishes the share count and Adam’s remaining 55.25% block.",
+                "event_id": "event.logix_nyse_1984"
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "Closing-session announcement precedes settlement.",
+                "event_id": "event.adam_comdex_departure_1984"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "Adam sells his remaining Logix shares.",
+                "transaction_id": "financial_transaction.logix_final_share_sale_1984"
+              }
+            ],
+            "agreement_id": "agreement.logix_separation_1984"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.logix_separation_1984",
+          "before": {
+            "id": "process.logix_separation_1984",
+            "title": "Logix management acquisition",
+            "kind": "development",
+            "description": "Management and institutional investors settle the private purchase.",
+            "participant": [
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "George Comstock, management buyer"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "management buyer"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "management buyer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1984-11-19",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1984-11-19",
+                "precision": "day"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "Complete the share transfer and announce the independent businesses.",
+                "event_id": "event.logix_separation_1984"
+              },
+              {
+                "number": 2,
+                "type": "financial_transaction",
+                "description": "Adam sells his remaining Logix shares.",
+                "transaction_id": "financial_transaction.logix_final_share_sale_1984"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "category": "Logix/AION investment"
+          },
+          "after": {
+            "id": "process.logix_separation_1984",
+            "title": "Logix management acquisition",
+            "kind": "development",
+            "description": "Management and institutional investors settle the private purchase.",
+            "participant": [
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "George Comstock, management buyer"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "management buyer"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "management buyer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1984-11-18",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1984-11-19",
+                "precision": "day"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "Adam announces departure at COMDEX.",
+                "event_id": "event.adam_comdex_departure_1984"
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "description": "Complete the cash transfer and establish management voting control.",
+                "event_id": "event.logix_separation_1984"
+              },
+              {
+                "number": 3,
+                "type": "financial_transaction",
+                "description": "Adam sells his remaining Logix shares.",
+                "transaction_id": "financial_transaction.logix_final_share_sale_1984"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "category": "Logix/AION investment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.logix_comdex_network_workstations_1984",
+      "title": "Tesler, Kildall and Paterson present the Logix network and Light workstations",
+      "reason": "Document the independent second-day Logix product presentation, both switch sizes, the FlexiBUS wireless kit and the diskless systems. The five-interface router is a demonstrated Danica configuration.",
+      "category": "story",
+      "elements": [
+        {
+          "record_type": "event",
+          "record_id": "event.logix_comdex_products_1984",
+          "before": null,
+          "after": {
+            "id": "event.logix_comdex_products_1984",
+            "title": "Logix demonstrates networked workstations on day two of Fall COMDEX",
+            "kind": "launch",
+            "description": "Tesler presents each Logix product with Gary Kildall and Tim Paterson. Adam is absent. They demonstrate the switch family, wireless input and both diskless Light workstations. A central Danica routes IP between five subnets through five network cards. Each card connects to one 16-port switch, leaving fifteen workstation ports on each subnet and 75 in total.",
+            "participant": [
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "lead presenter for all products"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "co-presenter, software and network services"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "co-presenter, hardware and integration"
+              }
+            ],
+            "time": {
+              "value": "1984-11-15",
+              "precision": "day"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "Logix 8-port network switch",
+                "subject_ids": [
+                  "product.network_switch_8"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "deliverable",
+                "description": "Logix 16-port network switch",
+                "subject_ids": [
+                  "product.network_switch_16"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "deliverable",
+                "description": "Logix FlexiBUS wireless mouse and keyboard kit",
+                "subject_ids": [
+                  "product.flexibus_wireless_input"
+                ]
+              },
+              {
+                "number": 4,
+                "type": "deliverable",
+                "description": "Logix Berenice Light",
+                "subject_ids": [
+                  "product.berenice_light"
+                ]
+              },
+              {
+                "number": 5,
+                "type": "deliverable",
+                "description": "Logix Corinna Light",
+                "subject_ids": [
+                  "product.corinna_light"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "campaign",
+          "record_id": "campaign.logix_comdex_1984",
+          "before": null,
+          "after": {
+            "id": "campaign.logix_comdex_1984",
+            "title": "Fall COMDEX 1984 Logix product showcase",
+            "objective": "Demonstrate the Logix product line under its own leadership.",
+            "lead_actor_ids": [
+              "actor.logix"
+            ],
+            "period": {
+              "start": {
+                "value": "1984-11-15",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1984-11-15",
+                "precision": "day"
+              }
+            },
+            "marketing_steps": [
+              {
+                "id": "live-demonstration",
+                "number": 1,
+                "type": "presentation",
+                "description": "Tesler presents each Logix product with Gary Kildall and Tim Paterson. Adam is absent. They demonstrate the switch family, wireless input and both diskless Light workstations. A central Danica routes IP between five subnets through five network cards. Each card connects to one 16-port switch, leaving fifteen workstation ports on each subnet and 75 in total.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Tesler leads both network topology and workstation demonstrations with Kildall and Paterson.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.logix_comdex_products_1984"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.network_switch_8",
+          "before": null,
+          "after": {
+            "id": "device.network_switch_8",
+            "name": "Logix 8-port network switch",
+            "kind": "network_device",
+            "description": "Managed by a Motorola MC68000 and compatible with existing LogixLAN station adapters.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Operation and configuration",
+                  "description": "The {processor} controls forwarding between {port_count} LogixLAN ports. Each port supplies the existing station clock and transmit grant. The switch buffers frames, verifies their checksums and forwards valid frames according to destination address. Broadcasts and unknown destinations reach the other ports. A Danica uplink uses one ordinary port."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 8
+                },
+                {
+                  "key": "processor",
+                  "value": "Motorola MC68000"
+                }
+              ]
+            },
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "technical_definition": {},
+                "composition_definition": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.network_switch_8",
+          "before": null,
+          "after": {
+            "id": "product.network_switch_8",
+            "name": "Logix 8-port network switch",
+            "kind": "hardware",
+            "description": "Managed by a Motorola MC68000 and compatible with existing LogixLAN station adapters.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "technical_identity": {
+              "record_id": "device.network_switch_8"
+            },
+            "launch_event_id": "event.logix_comdex_products_1984",
+            "launch_campaign_id": "campaign.logix_comdex_1984",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.network_switch_8",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.network_switch_16",
+          "before": null,
+          "after": {
+            "id": "device.network_switch_16",
+            "name": "Logix 16-port network switch",
+            "kind": "network_device",
+            "description": "Managed by a Motorola MC68000 and compatible with existing LogixLAN station adapters.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Operation and configuration",
+                  "description": "The {processor} controls forwarding between {port_count} LogixLAN ports. Each port supplies the existing station clock and transmit grant. The switch buffers frames, verifies their checksums and forwards valid frames according to destination address. Broadcasts and unknown destinations reach the other ports. A Danica uplink uses one ordinary port."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 16
+                },
+                {
+                  "key": "processor",
+                  "value": "Motorola MC68000"
+                }
+              ]
+            },
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "technical_definition": {},
+                "composition_definition": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.network_switch_16",
+          "before": null,
+          "after": {
+            "id": "product.network_switch_16",
+            "name": "Logix 16-port network switch",
+            "kind": "hardware",
+            "description": "Managed by a Motorola MC68000 and compatible with existing LogixLAN station adapters.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "technical_identity": {
+              "record_id": "device.network_switch_16"
+            },
+            "launch_event_id": "event.logix_comdex_products_1984",
+            "launch_campaign_id": "campaign.logix_comdex_1984",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.network_switch_16",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.flexibus_wireless_input",
+          "before": null,
+          "after": {
+            "id": "device.flexibus_wireless_input",
+            "name": "Logix FlexiBUS wireless mouse and keyboard kit",
+            "kind": "network_device",
+            "description": "A FlexiBUS host plug and peripheral-side wireless adapters connect the existing Logix Mouse and keyboard.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.flexibus"
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Operation and configuration",
+                  "description": "The powered host plug exposes the usual mouse and keyboard input to the computer. Matching powered adapters on the peripherals carry pointer motion, button changes and keyboard press and release events over the wireless link. The existing wired peripherals can be used with the kit."
+                }
+              ],
+              "parameters": []
+            },
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "technical_definition": {},
+                "composition_definition": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.flexibus_wireless_input",
+          "before": null,
+          "after": {
+            "id": "product.flexibus_wireless_input",
+            "name": "Logix FlexiBUS wireless mouse and keyboard kit",
+            "kind": "hardware",
+            "description": "A FlexiBUS host plug and peripheral-side wireless adapters connect the existing Logix Mouse and keyboard.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "technical_identity": {
+              "record_id": "device.flexibus_wireless_input"
+            },
+            "launch_event_id": "event.logix_comdex_products_1984",
+            "launch_campaign_id": "campaign.logix_comdex_1984",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.flexibus_wireless_input",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.berenice_light",
+          "before": null,
+          "after": {
+            "id": "device.berenice_light",
+            "name": "Logix Berenice Light",
+            "kind": "base_computer",
+            "description": "Compact diskless network workstation in the Berenice line.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Operation and configuration",
+                  "description": "The smaller chassis contains {system_ram_kib} KiB of system RAM and {display_ram_kib} KiB of separate graphics memory. Boot from local system ROM, initialize the fitted network card and use a server for applications and persistent files. The workstation has no floppy or hard drive."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "system_ram_kib",
+                  "value": 64
+                },
+                {
+                  "key": "display_ram_kib",
+                  "value": 16
+                }
+              ]
+            },
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "technical_definition": {},
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.z80b"
+                    },
+                    "quantity": 1,
+                    "element_type": "Host processor"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "device.subsystem.aurelia_plus.base_memory",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "Installed system RAM"
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "device.subsystem.aurelia_plus.video",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "Display subsystem"
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "device.network_card_aurelia",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "Installed network interface"
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "device.rom_cartridge.cpm_aurelia_networking",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "System ROM"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.berenice_light",
+          "before": null,
+          "after": {
+            "id": "product.berenice_light",
+            "name": "Logix Berenice Light",
+            "kind": "computer",
+            "description": "Compact diskless network workstation in the Berenice line.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "technical_identity": {
+              "record_id": "device.berenice_light"
+            },
+            "launch_event_id": "event.logix_comdex_products_1984",
+            "launch_campaign_id": "campaign.logix_comdex_1984",
+            "offering_category": "computer",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.berenice_light",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "main_product"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.corinna_light",
+          "before": null,
+          "after": {
+            "id": "device.corinna_light",
+            "name": "Logix Corinna Light",
+            "kind": "base_computer",
+            "description": "Compact diskless network workstation in the Corinna line.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Operation and configuration",
+                  "description": "The smaller chassis contains {system_ram_kib} KiB of system RAM and {display_ram_kib} KiB of separate graphics memory. Boot from local system ROM, initialize the fitted network card and use a server for applications and persistent files. The workstation has no floppy or hard drive."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "system_ram_kib",
+                  "value": 128
+                },
+                {
+                  "key": "display_ram_kib",
+                  "value": 32
+                }
+              ]
+            },
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "technical_definition": {},
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.erav1_6mhz"
+                    },
+                    "quantity": 1,
+                    "element_type": "Host processor"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "device.ram_64kb_x32",
+                      "version_number": 1
+                    },
+                    "quantity": 2,
+                    "element_type": "Installed system RAM"
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "device.artemis_video_card",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "Display subsystem"
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "device.network_card_artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "Installed network interface"
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "device.rom_cartridge.aionix",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "System ROM"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.corinna_light",
+          "before": null,
+          "after": {
+            "id": "product.corinna_light",
+            "name": "Logix Corinna Light",
+            "kind": "computer",
+            "description": "Compact diskless network workstation in the Corinna line.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "technical_identity": {
+              "record_id": "device.corinna_light"
+            },
+            "launch_event_id": "event.logix_comdex_products_1984",
+            "launch_campaign_id": "campaign.logix_comdex_1984",
+            "offering_category": "computer",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Fall COMDEX 1984 configuration",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.logix_comdex_products_1984"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "assembly_requirements": [],
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.corinna_light",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "main_product"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "depends_on_change_ids": [
+        "change.tesler_logix_appointment",
+        "change.shared_32bit_video_cards"
       ]
     }
   ]
