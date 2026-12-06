@@ -16374,12 +16374,17 @@
                 {
                   "number": 1,
                   "chapter_name": "Primary display and framebuffer",
-                  "description": "Fit the card in place of the installed primary video card. The {video_ram_kib} KiB display memory holds one full page in either mode. The monitor determines which mode is usable."
+                  "description": "Fit the card in place of the installed primary video card. The {video_ram_kib} KiB display memory holds one full page in either mode. The monitor determines which mode is usable. FrescoUI renders text and controls into the bitmap. The card has no hardware glyph or character-cell mode."
                 },
                 {
                   "number": 2,
                   "chapter_name": "Indexed colour and grayscale output",
                   "description": "For colour, the display interface conveys an eight-bit palette index per pixel. The monitor holds {palette_entries} programmable {palette_entry_bits}-bit RGB registers and converts the selected red, green and blue components to analog levels. This requires an indexed-colour receiver beyond the earlier four-bit colour interface. In grayscale mode each four-bit pixel selects one of sixteen intensities on a compatible 800 × 600 monitor."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Rectangle copies and two-source raster operations",
+                  "description": "In either bitmap mode, the blitter copies a rectangular pixel area to another screen position. A copy with overlapping source and destination preserves the original source pixels, allowing FrescoUI to scroll a window in place.\n\nFor a merge, the blitter reads corresponding pixels from two source rectangles, applies a bitwise raster operation such as AND, OR or XOR, and writes the result to the destination rectangle. It operates on stored colour indices or grayscale values. In packed grayscale mode, a rectangle ending or starting mid-byte preserves the adjacent pixel outside the rectangle."
                 }
               ],
               "parameters": [
