@@ -14026,6 +14026,331 @@
           "description": "Two pixels per byte provide sixteen simultaneous shades. The {width} × {height} bitmap uses {bits_per_pixel} bits per pixel and {stride_bytes} bytes per line, occupying {framebuffer_size} bytes."
         }
       ]
+    },
+    {
+      "id": "device.network_switch_8",
+      "name": "Logix 8-port network switch",
+      "kind": "network_device",
+      "description": "Managed by a Motorola MC68000 and compatible with existing LogixLAN station adapters.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [
+        "technology.logix_lan100_link",
+        "technology.logix_tcpip_lan"
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Operation and configuration",
+            "description": "The {processor} controls forwarding between {port_count} LogixLAN ports. Each port supplies the existing station clock and transmit grant. The switch buffers frames, verifies their checksums and forwards valid frames according to destination address. Broadcasts and unknown destinations reach the other ports. A Danica uplink uses one ordinary port."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "port_count",
+            "value": 8
+          },
+          {
+            "key": "processor",
+            "value": "Motorola MC68000"
+          }
+        ]
+      },
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Fall COMDEX 1984 configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "assembly_requirements": [],
+          "technical_definition": {},
+          "composition_definition": []
+        }
+      ]
+    },
+    {
+      "id": "device.network_switch_16",
+      "name": "Logix 16-port network switch",
+      "kind": "network_device",
+      "description": "Managed by a Motorola MC68000 and compatible with existing LogixLAN station adapters.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [
+        "technology.logix_lan100_link",
+        "technology.logix_tcpip_lan"
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Operation and configuration",
+            "description": "The {processor} controls forwarding between {port_count} LogixLAN ports. Each port supplies the existing station clock and transmit grant. The switch buffers frames, verifies their checksums and forwards valid frames according to destination address. Broadcasts and unknown destinations reach the other ports. A Danica uplink uses one ordinary port."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "port_count",
+            "value": 16
+          },
+          {
+            "key": "processor",
+            "value": "Motorola MC68000"
+          }
+        ]
+      },
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Fall COMDEX 1984 configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "assembly_requirements": [],
+          "technical_definition": {},
+          "composition_definition": []
+        }
+      ]
+    },
+    {
+      "id": "device.flexibus_wireless_input",
+      "name": "Logix FlexiBUS wireless mouse and keyboard kit",
+      "kind": "network_device",
+      "description": "A FlexiBUS host plug and peripheral-side wireless adapters connect the existing Logix Mouse and keyboard.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [
+        "technology.flexibus"
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Operation and configuration",
+            "description": "The powered host plug exposes the usual mouse and keyboard input to the computer. Matching powered adapters on the peripherals carry pointer motion, button changes and keyboard press and release events over the wireless link. The existing wired peripherals can be used with the kit."
+          }
+        ],
+        "parameters": []
+      },
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Fall COMDEX 1984 configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "assembly_requirements": [],
+          "technical_definition": {},
+          "composition_definition": []
+        }
+      ]
+    },
+    {
+      "id": "device.berenice_light",
+      "name": "Logix Berenice Light",
+      "kind": "base_computer",
+      "description": "Compact diskless network workstation in the Berenice line.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [
+        "technology.logix_lan100_link",
+        "technology.logix_tcpip_lan"
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Operation and configuration",
+            "description": "The smaller chassis contains {system_ram_kib} KiB of system RAM and {display_ram_kib} KiB of separate graphics memory. Boot from local system ROM, initialize the fitted network card and use a server for applications and persistent files. The workstation has no floppy or hard drive."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "system_ram_kib",
+            "value": 64
+          },
+          {
+            "key": "display_ram_kib",
+            "value": 16
+          }
+        ]
+      },
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Fall COMDEX 1984 configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "assembly_requirements": [],
+          "technical_definition": {},
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.z80b"
+              },
+              "quantity": 1,
+              "element_type": "Host processor"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "device.subsystem.aurelia_plus.base_memory",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "Installed system RAM"
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "device.subsystem.aurelia_plus.video",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "Display subsystem"
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.network_card_aurelia",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "Installed network interface"
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "device.rom_cartridge.cpm_aurelia_networking",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "System ROM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "device.corinna_light",
+      "name": "Logix Corinna Light",
+      "kind": "base_computer",
+      "description": "Compact diskless network workstation in the Corinna line.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [
+        "technology.logix_lan100_link",
+        "technology.logix_tcpip_lan"
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Operation and configuration",
+            "description": "The smaller chassis contains {system_ram_kib} KiB of system RAM and {display_ram_kib} KiB of separate graphics memory. Boot from local system ROM, initialize the fitted network card and use a server for applications and persistent files. The workstation has no floppy or hard drive."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "system_ram_kib",
+            "value": 128
+          },
+          {
+            "key": "display_ram_kib",
+            "value": 32
+          }
+        ]
+      },
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Fall COMDEX 1984 configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "assembly_requirements": [],
+          "technical_definition": {},
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.erav1_6mhz"
+              },
+              "quantity": 1,
+              "element_type": "Host processor"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "device.ram_64kb_x32",
+                "version_number": 1
+              },
+              "quantity": 2,
+              "element_type": "Installed system RAM"
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "device.artemis_video_card",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "Display subsystem"
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.network_card_artemis",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "Installed network interface"
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "device.rom_cartridge.aionix",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "System ROM"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
