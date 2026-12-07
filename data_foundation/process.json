@@ -2381,7 +2381,7 @@
       "id": "process.birmingham_estate",
       "title": "Birmingham, an accident and its aftermath",
       "kind": "personal_affairs",
-      "description": "Operating as Adam Pleskot, Vincent spends 2 January to 2 February 1972 in Birmingham arranging the parents’ funeral, settling inheritance formalities and disposing of the family estate. After expenses he holds approximately GBP 6,000 and his remaining belongings for departure.",
+      "description": "Operating as Adam Pleskot, Vincent spends 2 January to 2 February 1972 in Birmingham. He arranges the parents’ funeral, obtains a passport and instructs a solicitor to settle the estate. He leaves before the house is sold, which limits his contact with people who knew Adam. The net estate is approximately GBP 6,000.",
       "participant": [
         {
           "actor_id": "actor.adam",
@@ -2425,24 +2425,35 @@
         {
           "number": 3,
           "type": "action",
-          "description": "Handle the formalities connected with inheriting the parents’ wealth."
+          "description": "Apply for and receive a full passport."
         },
         {
           "number": 4,
           "type": "action",
-          "description": "Sell the house and saleable possessions, settle the insurance claim for the destroyed family car and receive its payout, handle any salvage formalities, and settle estate and funeral expenses. Retain approximately GBP 6,000 net and the remaining belongings for departure."
+          "description": "Instruct a Birmingham solicitor under power of attorney to obtain the grant of administration, sell the house and saleable possessions, settle the insurance claim for the destroyed family car, handle any salvage formalities, and pay estate and funeral expenses."
+        },
+        {
+          "number": 5,
+          "type": "action",
+          "description": "Declare his emigration to his bank so that estate proceeds can later follow him abroad within the emigrant’s allowance."
+        },
+        {
+          "number": 6,
+          "type": "financial_transaction",
+          "description": "Estate inherited from Adam’s parents.",
+          "transaction_id": "financial_transaction.estate_opening_1972"
         }
       ],
       "outcomes": [
         {
           "number": 1,
           "type": "result",
-          "description": "The parents’ funeral has been arranged and inheritance formalities handled."
+          "description": "The parents’ funeral has been held and the estate is in the solicitor’s hands."
         },
         {
           "number": 2,
           "type": "result",
-          "description": "Adam holds approximately GBP 6,000 in net estate proceeds, including the crashed car’s insurance payout, and his remaining belongings after disposal and expenses. The car is not sold as a usable vehicle. The insurance amount is unspecified and is included in, rather than added to, the GBP 6,000 total."
+          "description": "Adam leaves with travel money and his remaining belongings. The net estate of approximately GBP 6,000 remains to be realised by the solicitor. The car is not sold as a usable vehicle. The insurance amount is unspecified and is included in, rather than added to, the GBP 6,000 total."
         }
       ],
       "subject_ids": [
@@ -2453,9 +2464,9 @@
     },
     {
       "id": "process.frankfurt_stay",
-      "title": "Frankfurt stay, lottery win and preparation for New York",
+      "title": "Frankfurt base: lottery win, first accounts and preparation for Harvard",
       "kind": "personal_affairs",
-      "description": "Adam stays in an apartment at the Leonardo Royal Hotel Frankfurt until his departure for New York. During the stay he wins LOTTO 6aus49 using foreknowledge and transfers the proceeds to his New York bank account.",
+      "description": "Adam lives in an apartment at the Holiday Inn Frankfurt from February until he leaves for Harvard in September. During the stay he wins LOTTO 6aus49, opens his first accounts, visits New York, is admitted to Harvard and receives the estate proceeds from Birmingham.",
       "participant": [
         {
           "actor_id": "actor.adam",
@@ -2468,7 +2479,7 @@
           "precision": "event"
         },
         "end": {
-          "value": "event.new_york_flight",
+          "value": "event.boston_move",
           "precision": "event"
         }
       },
@@ -2481,9 +2492,9 @@
         {
           "number": 2,
           "type": "resource",
-          "description": "Adam has money and remaining belongings from Birmingham, accommodation in Frankfurt, and knowledge of the lottery result.",
+          "description": "Adam has travel money and remaining belongings from Birmingham, accommodation in Frankfurt, and knowledge of the lottery result.",
           "subject_ids": [
-            "assumption.identity",
+            "assumption.jump_ability",
             "location.leonardo_royal_frankfurt"
           ]
         }
@@ -2492,7 +2503,7 @@
         {
           "number": 1,
           "type": "action",
-          "description": "Stay in the Frankfurt hotel apartment until departure."
+          "description": "Stay in the Frankfurt hotel apartment and register with the city authorities for a stay beyond three months."
         },
         {
           "number": 2,
@@ -2502,35 +2513,50 @@
         },
         {
           "number": 3,
+          "type": "milestone",
+          "description": "Collect the prize and open a bank and securities account at a Frankfurt bank.",
+          "event_id": "event.lottery_payout"
+        },
+        {
+          "number": 4,
           "type": "financial_transaction",
           "description": "Collection of the Frankfurt lottery prize.",
           "transaction_id": "financial_transaction.lottery_payout_1972"
         },
         {
-          "number": 4,
-          "type": "milestone",
-          "description": "Leave Frankfurt by air for New York."
-        },
-        {
           "number": 5,
           "type": "milestone",
-          "description": "Milestone during this process: Adam collects the lottery prize and transfers it to New York.",
-          "event_id": "event.lottery_payout"
+          "description": "Visit New York to open accounts there, then return to Frankfurt.",
+          "event_id": "event.new_york_flight"
+        },
+        {
+          "number": 6,
+          "type": "milestone",
+          "description": "Receive Harvard’s admission.",
+          "event_id": "event.harvard_admission"
+        },
+        {
+          "number": 7,
+          "type": "financial_transaction",
+          "description": "Estate proceeds transferred to Frankfurt.",
+          "transaction_id": "financial_transaction.estate_remittance_1972"
+        },
+        {
+          "number": 8,
+          "type": "action",
+          "description": "Obtain the student visa at the United States consulate in Frankfurt with Harvard’s certificate."
         }
       ],
       "outcomes": [
         {
           "number": 1,
           "type": "result",
-          "description": "The Frankfurt stay is complete and Adam departs for New York."
+          "description": "The Frankfurt stay ends with Adam’s departure for Boston."
         },
         {
           "number": 2,
           "type": "result",
-          "description": "Lottery proceeds have been sent to Adam’s account at First National City Bank in New York.",
-          "subject_ids": [
-            "actor.first_national_city_bank"
-          ]
+          "description": "Adam holds a bank and securities account in Frankfurt, funded by the lottery prize and the estate transfer."
         }
       ],
       "subject_ids": [
@@ -3153,7 +3179,8 @@
         {
           "number": 1,
           "type": "requirement",
-          "description": "Admission and enrolment in Harvard’s undergraduate economics programme allow Adam to begin the first academic year; no separate admission-event date is established."
+          "description": "Harvard’s admission of Adam allows him to begin the first academic year.",
+          "event_id": "event.harvard_admission"
         }
       ],
       "steps": [

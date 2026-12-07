@@ -12,27 +12,31 @@
         "event.lottery_payout",
         "process.frankfurt_stay"
       ],
-      "description": "Adam deposits {original_prize} at {bank}. The prize and bank deposit form one receipt.",
+      "description": "Adam deposits {original_prize} at {bank}, converted at {rate}. The prize and bank deposit form one receipt.",
       "parameters": [
         {
           "key": "original_prize",
-          "value": "DM 800,000"
+          "value": "DM 500,000"
         },
         {
           "key": "bank",
-          "value": "First National City Bank, New York"
+          "value": "a Frankfurt bank"
+        },
+        {
+          "key": "rate",
+          "value": "DM 3.2225 per dollar"
         }
       ],
       "debit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 24800000
+          "usd_cents": 15515904
         }
       ],
       "credit": [
         {
           "account": "income.lottery",
-          "usd_cents": 24800000
+          "usd_cents": 15515904
         }
       ]
     },
@@ -1352,19 +1356,19 @@
       "parameters": [
         {
           "key": "scope",
-          "value": "housing, meals, clothing and ordinary travel, including his Frankfurt stay and flight to New York"
+          "value": "the Frankfurt hotel apartment, meals, clothing and travel, including his flight from Birmingham and his visit to New York"
         }
       ],
       "debit": [
         {
           "account": "expense.personal",
-          "usd_cents": 300000
+          "usd_cents": 450000
         }
       ],
       "credit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 300000
+          "usd_cents": 450000
         }
       ]
     },
@@ -1377,26 +1381,26 @@
         "precision": "day"
       },
       "source_ids": [
-        "process.stock_market_investment",
+        "process.frankfurt_stay",
         "process.harvard_education"
       ],
       "description": "Adam pays for {scope} during the half-year.",
       "parameters": [
         {
           "key": "scope",
-          "value": "housing, meals, clothing and ordinary travel"
+          "value": "the Frankfurt hotel apartment until September, his flight to Boston, Harvard room and board for the autumn term, meals, clothing and ordinary travel"
         }
       ],
       "debit": [
         {
           "account": "expense.personal",
-          "usd_cents": 300000
+          "usd_cents": 450000
         }
       ],
       "credit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 300000
+          "usd_cents": 450000
         }
       ]
     },
@@ -1738,13 +1742,13 @@
       "debit": [
         {
           "account": "expense.fees",
-          "usd_cents": 280000
+          "usd_cents": 300000
         }
       ],
       "credit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 280000
+          "usd_cents": 300000
         }
       ]
     },
@@ -3561,6 +3565,93 @@
           "voting_ppm": 650000,
           "reason": "transfer",
           "sequence": 2
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.estate_opening_1972",
+      "title": "Estate inherited from Adam’s parents",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.frankfurt_move",
+        "precision": "event"
+      },
+      "source_ids": [
+        "process.birmingham_estate"
+      ],
+      "description": "Adam’s net estate of {estate} is recognised when he leaves Birmingham. He carries {travel_money}; the solicitor holds the remaining {held} until the house is sold. Sterling is converted at {rate}.",
+      "parameters": [
+        {
+          "key": "estate",
+          "value": "GBP 6,000"
+        },
+        {
+          "key": "travel_money",
+          "value": "GBP 300"
+        },
+        {
+          "key": "held",
+          "value": "GBP 5,700"
+        },
+        {
+          "key": "rate",
+          "value": "USD 2.6057 per pound"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 78171
+        },
+        {
+          "account": "asset.other_investments",
+          "usd_cents": 1485249
+        }
+      ],
+      "credit": [
+        {
+          "account": "equity.opening_balance",
+          "usd_cents": 1563420
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.estate_remittance_1972",
+      "title": "Estate proceeds transferred to Frankfurt",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1972-05",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.frankfurt_stay",
+        "financial_transaction.estate_opening_1972"
+      ],
+      "description": "After the house is sold, the solicitor transfers {amount} to Adam’s Frankfurt account. With his travel money this reaches the emigrant’s allowance of {allowance}. The remaining {blocked} stays in his United Kingdom account.",
+      "parameters": [
+        {
+          "key": "amount",
+          "value": "GBP 4,700"
+        },
+        {
+          "key": "allowance",
+          "value": "GBP 5,000"
+        },
+        {
+          "key": "blocked",
+          "value": "GBP 1,000"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 1224679
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.other_investments",
+          "usd_cents": 1224679
         }
       ]
     }
