@@ -6,7 +6,7 @@
       "kind": "hardware_standard",
       "description": "Shared peripheral transport, discovery and device-class contracts; pointing devices are a later optional class, not another core standard.",
       "owner_actor_ids": [
-        "actor.logix"
+        "actor.labs"
       ],
       "related_technology_ids": [
         "technology.logix_tui_standard"
@@ -197,11 +197,11 @@
     },
     {
       "id": "technology.logix_digital_video",
-      "name": "Logix digital video standard",
+      "name": "AION Video Link",
       "kind": "hardware_standard",
-      "description": "Logix 4-bit digital video link",
+      "description": "AION Labs digital computer-to-monitor link with generation-specific raster, palette and signalling profiles.",
       "owner_actor_ids": [
-        "actor.logix"
+        "actor.labs"
       ],
       "related_technology_ids": [
         "technology.scanline_palette_list"
@@ -369,13 +369,12 @@
     },
     {
       "id": "technology.logix_tui_standard",
-      "name": "Logix GlyphUI interaction standard",
+      "name": "GlyphUI interaction standard",
       "kind": "software_standard",
       "description": "Common controls, keyboard/editing conventions and later pointer interaction, with explicit host and terminal profiles.",
       "owner_actor_ids": [
-        "actor.logix",
-        "actor.dri",
-        "actor.aion"
+        "actor.aion",
+        "actor.dri"
       ],
       "related_technology_ids": [
         "technology.aion_c_portability_framework",
@@ -436,7 +435,7 @@
         {
           "number": 5,
           "chapter_name": "Common interaction — Development, implementation ownership and reuse",
-          "description": "Common contract across supported hosts. Mouse references apply only from June 1982; ERA/Kinetix-specific capabilities apply to the later host profile, not the 1978 Aurelia baseline.\n\nLogix, DRI and AION jointly maintain the interface specification. AION develops the GlyphOS CP/M GlyphUI and delivers source, tests and documentation to DRI. DRI owns, integrates and maintains the accepted CP/M implementation and licenses it non-exclusively. AION retains explicit rights to reuse and adapt the shared source and technology on other processors and operating systems. Pre-existing AION components remain AION-owned with perpetual CP/M maintenance and redistribution rights for DRI. The interface contract distinguishes implementation rights from ownership of applications using it.",
+          "description": "Common contract across supported hosts. Mouse references apply only from June 1982; ERA/Kinetix-specific capabilities apply to the later host profile, not the 1978 Aurelia baseline.\n\nAION Software and DRI co-own and maintain the GlyphUI specification and ABI. Logix supplies host integration and acceptance evidence. AION develops the GlyphOS CP/M GlyphUI and delivers source, tests and documentation to DRI. DRI owns, integrates and maintains the accepted CP/M implementation and licenses it non-exclusively. AION retains explicit rights to reuse and adapt the shared source and technology on other processors and operating systems. Pre-existing AION components remain AION-owned with perpetual CP/M maintenance and redistribution rights for DRI. The interface contract distinguishes implementation rights from ownership of applications using it.",
           "parameters": []
         },
         {
@@ -1134,11 +1133,11 @@
     },
     {
       "id": "technology.era1_isa",
-      "name": "ERA1 / Extreme RISC Architecture",
+      "name": "ERA1 — Extreme RISC Architecture",
       "kind": "architecture",
       "description": "ERA1 / Extreme RISC Architecture",
       "owner_actor_ids": [
-        "actor.logix"
+        "actor.labs"
       ],
       "related_technology_ids": [],
       "specification": [
@@ -1320,7 +1319,7 @@
       "kind": "architecture",
       "description": "Kinetix operating-system and ABI model The June 1982 display update preserves GlyphUI compatibility and selects Mosaic UI on eligible outputs.",
       "owner_actor_ids": [
-        "actor.dri"
+        "actor.aion"
       ],
       "related_technology_ids": [
         "technology.aion_c_portability_framework",
@@ -2276,7 +2275,9 @@
       "name": "ERA² architecture and compatibility targets",
       "kind": "architecture",
       "description": "ERA² architecture and compatibility targets",
-      "owner_actor_ids": [],
+      "owner_actor_ids": [
+        "actor.labs"
+      ],
       "related_technology_ids": [
         "technology.era1_isa"
       ],
@@ -3216,6 +3217,125 @@
           "number": 4,
           "chapter_name": "Controller implementations",
           "description": "The June card expands two-bit glyph rows into four-bit output indices using each cell’s palette. The November 1982 professional controller adds the same logical mode on its independent display with monitor-specific grayscale mapping. In November 1984 the Kinetix driver renders Mosaic into the 256 KiB primary card’s existing bitmap modes. FrescoUI uses the same later card for a separate graphical desktop.",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "technology.cpm_alliance",
+      "name": "CP/M Alliance",
+      "kind": "hardware_standard",
+      "description": "DRI’s licensable eight-bit computer platform, first implemented by Logix Aurelia and subsequently by Berenice.",
+      "owner_actor_ids": [
+        "actor.dri"
+      ],
+      "related_technology_ids": [
+        "technology.logix_tui_standard",
+        "technology.logix_digital_video",
+        "technology.flexibus"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "chapter_name": "Required configuration",
+          "description": "A licensed DRI CP/M edition incorporates the GlyphUI application binary interface. The configured host provides AION Video Link digital monitor output and a working FlexiBUS serial peripheral port. Manufacturers may supply their own boards, firmware, display controllers and enclosures. DRI and AION Software co-own the GlyphUI specification and ABI. AION Labs owns the two hardware interface specifications.",
+          "parameters": []
+        },
+        {
+          "number": 2,
+          "chapter_name": "Manufacturer qualification",
+          "description": "DRI owns the platform specification and CP/M Alliance Certified mark. Any manufacturer can apply under non-exclusive terms. Test a named hardware configuration, fitted options, OS build, GlyphUI binary calls, monitor output and peripheral discovery and I/O. Record the tested revisions, limits and result. Component qualification may be published separately. Full certification requires every mandatory element. The TRS-80 Model II cooperation configuration demonstrates partial compatibility using its native display.",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "technology.pcbus32",
+      "name": "PCbus32",
+      "kind": "hardware_standard",
+      "description": "ERAline-32 general-purpose 32-bit Plug and Execute expansion bus.",
+      "owner_actor_ids": [
+        "actor.labs"
+      ],
+      "related_technology_ids": [
+        "technology.plug_and_execute"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "chapter_name": "Card and host qualification",
+          "description": "Apply Plug and Execute identification and configuration to the general 32-bit expansion slots. Match the connector and electrical revision and qualify address decoding, byte enables, wait states, interrupts and bus mastering where implemented. A qualified card declares its resources and supported host revisions. The 128 KiB professional graphics card drives a separate display from a general slot.",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "technology.vpcbus32",
+      "name": "VPCbus32",
+      "kind": "hardware_standard",
+      "description": "Video Port Controller Bus, 32-bit. Dedicated host slot for the primary display controller.",
+      "owner_actor_ids": [
+        "actor.labs"
+      ],
+      "related_technology_ids": [
+        "technology.logix_digital_video"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "chapter_name": "Host to controller",
+          "description": "Match the keyed slot revision, power and signalling, address resources, transfer width, byte enables, READY/backpressure and supported DMA behaviour. The monitor connects to the controller through AION Video Link. The local display-memory width and supported rasters depend on the card. The 16, 32, 64 and 256 KiB primary cards use this slot in their respective generations.",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "technology.memsocket32",
+      "name": "MemSocket32",
+      "kind": "hardware_standard",
+      "description": "ERAline-32 interface for removable memory modules installed in matched pairs.",
+      "owner_actor_ids": [
+        "actor.labs"
+      ],
+      "related_technology_ids": [],
+      "specification": [
+        {
+          "number": 1,
+          "chapter_name": "Bank configuration and acceptance",
+          "description": "Two matched 32-bit modules form a capacity bank. The controller selects the modules independently on its 32-bit bus. An implementer declares the connector revision, voltage, organisation, capacity, access and cycle times, refresh, loading and supported pair populations. Test the actual host, module revision and pair at the specified timing. Board capacity, socket count and qualified populations belong to each implementation. Cross-generation interchange requires matching electrical specifications and qualification.",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "technology.eraline_32",
+      "name": "ERAline-32",
+      "kind": "hardware_standard",
+      "description": "AION’s licensable family of ERA/Kinetix computers, introduced by Logix Corinna and continued by Danica.",
+      "owner_actor_ids": [
+        "actor.aion",
+        "actor.labs"
+      ],
+      "related_technology_ids": [
+        "technology.aionix_os_model",
+        "technology.era1_isa",
+        "technology.flexibus",
+        "technology.logix_digital_video",
+        "technology.pcbus32",
+        "technology.vpcbus32",
+        "technology.memsocket32"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "chapter_name": "Platform contract",
+          "description": "Run AION Software’s Unix-style Kinetix and its documented application ABI on a supported AION Labs Extreme RISC Architecture processor. Implement FlexiBUS, AION Video Link, PCbus32 general expansion, VPCbus32 primary video and MemSocket32 paired memory. Report the ERA generation, card and monitor capabilities. Mosaic UI is an optional Kinetix capability on the 64, 128 and 256 KiB controllers. The 16 and 32 KiB cards use GlyphUI. Non-ERA Kinetix ports remain separately licensed.",
+          "parameters": []
+        },
+        {
+          "number": 2,
+          "chapter_name": "Certification and licensing",
+          "description": "AION Software and AION Labs jointly administer the ERAline-32 specification and certification mark. Software qualifies the Kinetix edition and ABI; Labs qualifies the ERA processor and host interfaces. Test the named OEM hardware, firmware, memory pairs, display configuration, expansion and OS build. Publish the exact scope and record material revisions for reassessment. Logix supplies reference implementations. The 1981 partner programme precedes the wider royalty-free interface grant effective in November 1984.",
           "parameters": []
         }
       ]

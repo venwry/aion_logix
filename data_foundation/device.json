@@ -3864,11 +3864,13 @@
       "id": "device.artemis_video_card",
       "name": "AION 32 KiB professional video card",
       "kind": "expansion_card",
-      "description": "AION 32 KiB professional video card",
+      "description": "AION 32 KiB professional video card Installs in the ERAline-32 VPCbus32 primary video slot.",
       "provider_actor_ids": [
         "actor.labs"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.vpcbus32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -4464,7 +4466,7 @@
           {
             "number": 1,
             "chapter_name": "Display architecture",
-            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the dedicated 32-bit video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
+            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
           },
           {
             "number": 2,
@@ -5192,11 +5194,13 @@
       "id": "device.artemis_video_card_16kb",
       "name": "AION 16 KiB economy video card",
       "kind": "expansion_card",
-      "description": "AION 16 KiB economy video card",
+      "description": "AION 16 KiB economy video card Installs in the ERAline-32 VPCbus32 primary video slot.",
       "provider_actor_ids": [
         "actor.labs"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.vpcbus32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -5678,7 +5682,7 @@
           {
             "number": 1,
             "chapter_name": "Display architecture",
-            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the dedicated 32-bit video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
+            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
           },
           {
             "number": 2,
@@ -6004,12 +6008,13 @@
       "id": "device.artemis_video_card_64kb",
       "name": "AION 64 KiB video controller card",
       "kind": "expansion_card",
-      "description": "AION 64 KiB video controller card",
+      "description": "AION 64 KiB video controller card Installs in the ERAline-32 VPCbus32 primary video slot.",
       "provider_actor_ids": [
         "actor.labs"
       ],
       "technology_ids": [
-        "technology.mosaic_ui"
+        "technology.mosaic_ui",
+        "technology.vpcbus32"
       ],
       "composition_history": [
         {
@@ -6725,7 +6730,7 @@
           {
             "number": 1,
             "chapter_name": "Display architecture",
-            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nIt extends {previous_card_id}; {palette_list_id} adds scanline palette changes.\n\nThe card fits the dedicated 32-bit video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
+            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nIt extends {previous_card_id}; {palette_list_id} adds scanline palette changes.\n\nThe card fits the VPCbus32 primary video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
           },
           {
             "number": 2,
@@ -7709,12 +7714,13 @@
       "id": "device.artemis_professional_video_128kb",
       "name": "AION 128 KiB professional video card",
       "kind": "expansion_card",
-      "description": "AION 128 KiB professional video card",
+      "description": "AION 128 KiB professional video card Installs in a PCbus32 general expansion slot for independent display output.",
       "provider_actor_ids": [
         "actor.labs"
       ],
       "technology_ids": [
-        "technology.mosaic_ui"
+        "technology.mosaic_ui",
+        "technology.pcbus32"
       ],
       "composition_history": [
         {
@@ -7802,7 +7808,7 @@
               "redraw": "Retain vector geometry; regenerate dirty regions and exposed pan strips. XOR may serve temporary simple cursors, not deletion of overlapping antialiased geometry. No 800x600 2bpp full-frame double buffering.",
               "sprites": "Five legacy sprites use separate 1 KiB SRAM (two AION 2114 chips), outside the 128 KiB framebuffer/list allocation. Extend coordinate/addressing and line-budget validation to the 800x600 raster; no automatic sixth pointer sprite.",
               "monitor_modes": "Mono Pro 17 uses a qualified fixed 800x600 raster. Older modes can be centered without scaling; the card reports presentation geometry and logical/output coordinate mapping. Older full-screen timings are enabled only for a monitor profile explicitly supporting them. No automatic multisync claim.",
-              "host_integration": "One compatible general-purpose 32-bit expansion slot for the additional professional card; the primary 64 KiB colour card keeps the dedicated video slot. Independent display handles, palettes, clocks, DMA/address resources and input focus."
+              "host_integration": "One compatible general-purpose 32-bit expansion slot for the additional professional card; the primary 64 KiB colour card keeps the VPCbus32 primary video slot. Independent display handles, palettes, clocks, DMA/address resources and input focus."
             }
           },
           "composition_definition": [
@@ -7903,7 +7909,7 @@
           {
             "number": 1,
             "chapter_name": "Professional display engine",
-            "description": "The card implements {graphics_design_id} with {controller_id} for {host_base_computer_artemis}, {host_base_computer_artemis_pro}, {host_base_computer_athena} and {host_base_computer_athena_server}. It uses one general 32-bit slot alongside the primary card in the dedicated video slot, with independent display handles, palettes, clocks, DMA/address resources and input focus.\n\n{monitor_id} uses a fixed 800 × 600 raster. The card retains the text/bitmap capabilities of {legacy_card_id}; older logical modes are centered without scaling. Older full-screen timings require an explicitly compatible monitor profile, with logical/output coordinate mapping reported to software. Other Kinetix-compatible systems providing the same general-purpose expansion interface and display resources can use the card."
+            "description": "The card implements {graphics_design_id} with {controller_id} for {host_base_computer_artemis}, {host_base_computer_artemis_pro}, {host_base_computer_athena} and {host_base_computer_athena_server}. It uses one PCbus32 general expansion slot alongside the primary card in the VPCbus32 primary video slot, with independent display handles, palettes, clocks, DMA/address resources and input focus.\n\n{monitor_id} uses a fixed 800 × 600 raster. The card retains the text/bitmap capabilities of {legacy_card_id}; older logical modes are centered without scaling. Older full-screen timings require an explicitly compatible monitor profile, with logical/output coordinate mapping reported to software. Other Kinetix-compatible systems providing the same general-purpose expansion interface and display resources can use the card."
           },
           {
             "number": 2,
@@ -8801,7 +8807,9 @@
       "provider_actor_ids": [
         "actor.logix"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.memsocket32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -8972,7 +8980,9 @@
       "provider_actor_ids": [
         "actor.logix"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.memsocket32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -10431,7 +10441,7 @@
       "id": "device.base_computer.aurelia",
       "name": "Logix Aurelia — base computer",
       "kind": "base_computer",
-      "description": "Logix Aurelia — base computer",
+      "description": "Logix Aurelia — base computer This computer implements CP/M Alliance.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -10442,7 +10452,8 @@
         "technology.logix_digital_video",
         "technology.logix_tui_standard",
         "technology.aurelia_memory_model",
-        "technology.aion_c_portability_framework"
+        "technology.aion_c_portability_framework",
+        "technology.cpm_alliance"
       ],
       "composition_history": [
         {
@@ -11240,7 +11251,7 @@
       "id": "device.base_computer.aurelia_plus",
       "name": "Logix Berenice — base computer",
       "kind": "base_computer",
-      "description": "Logix Berenice — base computer",
+      "description": "Logix Berenice — base computer This computer implements CP/M Alliance.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -11251,7 +11262,8 @@
         "technology.logix_digital_video",
         "technology.logix_tui_standard",
         "technology.aurelia_memory_model",
-        "technology.aion_c_portability_framework"
+        "technology.aion_c_portability_framework",
+        "technology.cpm_alliance"
       ],
       "composition_history": [
         {
@@ -11982,7 +11994,7 @@
       "id": "device.base_computer.artemis",
       "name": "Logix Corinna — base computer",
       "kind": "base_computer",
-      "description": "Logix Corinna — base computer",
+      "description": "Logix Corinna — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -11997,7 +12009,11 @@
         "technology.cpm80_virtual_peripheral_bridge",
         "technology.aion_c_portability_framework",
         "technology.logix_tcpip_lan",
-        "technology.logix_lan100_link"
+        "technology.logix_lan100_link",
+        "technology.eraline_32",
+        "technology.pcbus32",
+        "technology.vpcbus32",
+        "technology.memsocket32"
       ],
       "composition_history": [
         {
@@ -12255,7 +12271,7 @@
               "sockets": [
                 {
                   "id": "video_card",
-                  "name": "Dedicated video slot",
+                  "name": "VPCbus32 primary video slot",
                   "connection": "dedicated_video",
                   "capacity": 1,
                   "compatible_device_ids": [
@@ -12340,7 +12356,7 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Corinna — base computer is a full desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the dedicated video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+            "description": "Logix Corinna — base computer is a full desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
           },
           {
             "number": 2,
@@ -12434,7 +12450,7 @@
       "id": "device.base_computer.artemis_pro",
       "name": "Logix Corinna PRO — base computer",
       "kind": "base_computer",
-      "description": "Logix Corinna PRO — base computer",
+      "description": "Logix Corinna PRO — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -12449,7 +12465,11 @@
         "technology.aion_c_portability_framework",
         "technology.logix_tcpip_lan",
         "technology.logix_lan100_link",
-        "technology.nmos_3um"
+        "technology.nmos_3um",
+        "technology.eraline_32",
+        "technology.pcbus32",
+        "technology.vpcbus32",
+        "technology.memsocket32"
       ],
       "composition_history": [
         {
@@ -12732,7 +12752,7 @@
               "sockets": [
                 {
                   "id": "video_card",
-                  "name": "Dedicated video slot",
+                  "name": "VPCbus32 primary video slot",
                   "connection": "dedicated_video",
                   "capacity": 1,
                   "compatible_device_ids": [
@@ -12817,7 +12837,7 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Corinna PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the dedicated video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+            "description": "Logix Corinna PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
           },
           {
             "number": 2,
@@ -12999,11 +13019,16 @@
       "id": "device.base_computer.athena",
       "name": "Logix Danica — base computer",
       "kind": "base_computer",
-      "description": "Logix Danica — base computer",
+      "description": "Logix Danica — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
       "provider_actor_ids": [
         "actor.logix"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.eraline_32",
+        "technology.pcbus32",
+        "technology.vpcbus32",
+        "technology.memsocket32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -13169,7 +13194,7 @@
               "sockets": [
                 {
                   "id": "video_card",
-                  "name": "Dedicated video slot",
+                  "name": "VPCbus32 primary video slot",
                   "connection": "dedicated_video",
                   "capacity": 1,
                   "compatible_device_ids": [
@@ -13224,7 +13249,7 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Danica — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the dedicated video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card. The November 1984 router configuration accommodates five independently addressed network cards, including the normally supplied card."
+            "description": "Logix Danica — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card. The November 1984 router configuration accommodates five independently addressed network cards, including the normally supplied card."
           },
           {
             "number": 2,
@@ -13493,11 +13518,16 @@
       "id": "device.base_computer.athena_server",
       "name": "Logix Danica Server — base computer",
       "kind": "base_computer",
-      "description": "Logix Danica Server — base computer",
+      "description": "Logix Danica Server — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
       "provider_actor_ids": [
         "actor.logix"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.eraline_32",
+        "technology.pcbus32",
+        "technology.vpcbus32",
+        "technology.memsocket32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -13663,7 +13693,7 @@
               "sockets": [
                 {
                   "id": "video_card",
-                  "name": "Dedicated video slot",
+                  "name": "VPCbus32 primary video slot",
                   "connection": "dedicated_video",
                   "capacity": 1,
                   "compatible_device_ids": [
@@ -13718,7 +13748,7 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Danica Server — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the dedicated video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+            "description": "Logix Danica Server — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
           },
           {
             "number": 2,
@@ -14066,12 +14096,13 @@
       "id": "device.aion_graphics_256kib",
       "name": "AION Labs 256 KiB graphics card",
       "kind": "expansion_card",
-      "description": "Standalone AION Labs primary graphics card for computers implementing the compatible Kinetix 32-bit video interface, including third-party OEM systems.",
+      "description": "Standalone AION Labs primary graphics card for computers implementing the compatible Kinetix 32-bit video interface, including third-party OEM systems. Installs in the ERAline-32 VPCbus32 primary video slot.",
       "provider_actor_ids": [
         "actor.labs"
       ],
       "technology_ids": [
-        "technology.mosaic_ui"
+        "technology.mosaic_ui",
+        "technology.vpcbus32"
       ],
       "composition_history": [
         {
@@ -14086,7 +14117,7 @@
           },
           "assembly_requirements": [],
           "technical_definition": {
-            "connection": "Dedicated 32-bit video slot",
+            "connection": "VPCbus32 primary video slot",
             "compatible_computers": [
               "device.base_computer.artemis",
               "device.base_computer.artemis_pro",
