@@ -5,7 +5,10 @@ Prepared 2026-12-07 for the proposals `change.y1972_identity_and_ability`, `chan
 ## Author decisions recorded in the conversation
 
 - The jump ability has three dimensions (time, place, reality). Cargo is what he wears, carries or touches with a bare hand.
-- He re-enters a reality only at or after the moment he left. He can scout a few days ahead and return to the moment he left.
+- Only one Vincent in any reality can jump. He may jump to an earlier moment of his current reality; this starts a new branch, and two of him can then exist at once. He uses this with care.
+- Scouting routine: printed notes left around 8 pm in a dedicated room he avoids between 9 and 10 pm; he jumps to 9:30 pm on a later day, collects them and returns. Never twice to the same day.
+- Choosing an alternative reality directly is a last resort, used only for the first jump.
+- Trading stays diverse so that it does not move the prices he has scouted.
 - Adam's money must come from known, official sources. He travels by plane where a journey leaves records and uses jumps only for meetings with people outside his circle.
 - Vincent and the original Adam are twenty-one. Vincent gains the ability at nineteen and prepares for two years.
 - The original Adam applied to Harvard before he died.
