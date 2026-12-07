@@ -2,6 +2,19 @@
 
 Contract 0.22.0 includes `software_standard` and `hardware_standard` technology kinds. Stable technology IDs identify available standards. Approved core standards are eligible for `impacted_standards`; other technology kinds remain ineligible.
 
+## Computer platform names and certification
+
+The platform definitions and historical certification decisions are submitted together in Changes confirm under `change.platform_standards_and_certification`. Consult the live foundation and authorization records for their approval status.
+
+| Platform | Required elements | Certification authority |
+| --- | --- | --- |
+| CP/M Alliance | DRI CP/M with the integrated GlyphUI ABI, FlexiBUS and AION Video Link | DRI licenses the platform and certifies named configurations. DRI and AION Software co-own the GlyphUI specification and ABI. AION Labs owns both hardware interfaces. |
+| ERAline-32 | ERA processor, Kinetix and its ABI, FlexiBUS, AION Video Link, PCbus32, VPCbus32 and MemSocket32 | AION Software and AION Labs jointly administer the mark. Software owns Kinetix and Labs owns ERA and the hardware interface specifications. |
+
+Use the platform name for a portable requirement and the computer name for a specific implementation or measured result. Aurelia and Berenice implement CP/M Alliance. Corinna and Danica implement ERAline-32. A full certification identifies the manufacturer, board and firmware revisions, fitted options, OS build and tested scope. The Tandy TRS-80 Model II cooperation configuration is partially compatible with CP/M Alliance. It retains its native display and lacks AION Video Link.
+
+PCbus32 carries general-purpose expansion cards, including the independent 128 KiB professional display. VPCbus32 connects the host to its primary video controller. AION Video Link connects that controller to the monitor. MemSocket32 covers matched memory-module pairs. Declare optional capabilities separately, such as Mosaic UI on a Kinetix configuration with a supported 64, 128 or 256 KiB display.
+
 ## External products
 
 `external_product` requires `id`, `name`, `description`, `specification`, `kind` (`computer`, `peripheral`, `software`, `service`, `other`) and nonempty unique `provider_actor_ids`. Direct `release` date, `impacted_standards` and `impacted_products` are optional. The required top-level `description` may be empty: consolidate unique descriptive content into specification chapters, and remove repeated summaries. Do not leave product or standards impact prose in intrinsic specification chapters.
