@@ -3069,7 +3069,9 @@
       ],
       "manufacturer_part_number": null,
       "manufacturer_name": "AION Labs",
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.mosaic_ui"
+      ],
       "technical_definition": {
         "specification": {
           "card_id": "device.artemis_video_card_64kb",
@@ -3078,7 +3080,8 @@
           "additions": [
             "64 KiB display DRAM addressing",
             "640x400x2 and 640x200x4 bitmap modes",
-            "bounded palette-list prefetch and horizontal-retrace command sequencer"
+            "bounded palette-list prefetch and horizontal-retrace command sequencer",
+            "Native Mosaic UI cell fetch, four-index selection and enlarged row caches"
           ],
           "continuity": "Retain prior modes, five sprites with independent SRAM, pixel FIFO, character caches, refresh and host/DMA arbitration. Canonical detailed layout resides in the card specification.",
           "pixel_buffer": {
@@ -3099,9 +3102,9 @@
           },
           "character_row_cache": {
             "banks": 2,
-            "bytes_per_bank": 160,
-            "total_bytes": 320,
-            "purpose": "Current and next 80-column character/attribute row; separate from 640-byte pixel FIFO."
+            "bytes_per_bank": 320,
+            "total_bytes": 640,
+            "purpose": "Current and next 80-cell Mosaic rows; legacy rows occupy the first 160 bytes of each bank."
           }
         }
       },
@@ -3129,6 +3132,11 @@
             "number": 2,
             "chapter_name": "Scanout pipeline",
             "description": "The ASIC pixel pipeline contains {pixel_buffer_pages} banks of {pixel_buffer_page_bytes} bytes, holding {pixel_depth_bits}-bit pixels. Separate ownership states prevent the renderer from overwriting a bank being scanned out: {pixel_bank_states}. Completed banks feed output latches and a serializer; the pipeline is prefetched before active display and preserves sync on underrun.\n\nEach bank comprises 40 × 32-bit words and holds 320 pixels, so a 640-pixel line consumes two banks. The renderer expands eight pixels at a time while a separate serializer latch drains ready banks. Underrun blanks pixels and sets a sticky fault.\n\nTwo {character_cache_bytes}-byte row caches hold current and next character/attribute rows independently of the pixel FIFO.\n\nThe serializer shifts at 21.504 MHz, loading eight pixels every eight dot clocks; SRAM latch reads therefore run at 2.688 MHz with filler and drain on different banks."
+          },
+          {
+            "number": 3,
+            "chapter_name": "Mosaic cell scanout",
+            "description": "The renderer prefetches four bytes per cell into paired 320-byte row caches. Each aligned 16-bit glyph-row read supplies eight two-bit selectors. Four nibbles cached with the glyph index supply the output palette indices for the existing eight-pixel renderer and serializer. At a 250 ns memory cycle, forty glyph reads take 10 µs per 320-pixel bank against a 14.881 µs drain time. Fetch the next 320-byte descriptor row across ten scanlines. Qualification must cover row transitions, worst-case refresh, all five sprites, palette traffic and sustained host/DMA requests with zero underruns. Bound host bursts and use READY backpressure. These budgets do not establish measured redraw latency."
           }
         ],
         "parameters": [
@@ -3165,7 +3173,7 @@
           },
           {
             "key": "character_cache_bytes",
-            "value": 160
+            "value": 320
           }
         ]
       }
@@ -3296,7 +3304,9 @@
       ],
       "manufacturer_part_number": null,
       "manufacturer_name": "AION Labs",
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.mosaic_ui"
+      ],
       "technical_definition": {
         "specification": {
           "technology_id": "technology.artemis_professional_graphics",
@@ -3323,6 +3333,11 @@
             "number": 1,
             "chapter_name": "Professional graphics implementation",
             "description": "The controller implements {graphics_architecture_id} with {addressable_memory_bytes} bytes of memory addressing. Engineering prototypes may use discrete or microcoded logic. Production custom silicon, timing and arbitration must be qualified before release; no performance or process-node qualification is implied."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Mosaic cell rendering",
+            "description": "For the professional display, retain the June controller’s four-byte cell decoder, staged row fetch and per-cell colour selection. Give scanout and refresh bounded service ahead of blitter work and qualify the centered image at the professional raster timing."
           }
         ],
         "parameters": [

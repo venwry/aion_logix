@@ -379,13 +379,14 @@
       ],
       "related_technology_ids": [
         "technology.aion_c_portability_framework",
-        "technology.flexibus"
+        "technology.flexibus",
+        "technology.mosaic_ui"
       ],
       "specification": [
         {
           "number": 1,
           "chapter_name": "Scope, chronology and compatibility",
-          "description": "The Aurelia launch on 5 June 1978 establishes the commercial keyboard/control baseline. The developer launch follows on 6 June. Keyboard conventions are core GlyphUI requirements, not a separate ecosystem standard. External CP/M extension qualification begins on 10 November 1978 and portable extensions are released on 5 May 1979. ERA/Kinetix is a later platform implementation at the Corinna launch on 19 May 1980; it does not retroactively give Aurelia multiple concurrent applications. Pointer interaction is an optional extension introduced on 7 June 1982, retaining keyboard operation. No separately released GlyphUI 2.0 is established by these records. Software editions and qualified builds implement the standard; optional terminal profiles do not redefine native GlyphUI shortcuts. The June 1979 Apple II and S-100 Logix video-card profiles implement the contemporary Aurelia GlyphUI through host-specific ROM code and libraries; later pointer and multi-application services are not introduced by those cards.",
+          "description": "The Aurelia launch on 5 June 1978 establishes the commercial keyboard/control baseline. The developer launch follows on 6 June. Keyboard conventions are core GlyphUI requirements, not a separate ecosystem standard. External CP/M extension qualification begins on 10 November 1978 and portable extensions are released on 5 May 1979. ERA/Kinetix is a later platform implementation at the Corinna launch on 19 May 1980; it does not retroactively give Aurelia multiple concurrent applications. Pointer interaction is an optional extension introduced on 7 June 1982, retaining keyboard operation. No separately released GlyphUI 2.0 is established by these records. Software editions and qualified builds implement the standard; optional terminal profiles do not redefine native GlyphUI shortcuts. The June 1979 Apple II and S-100 Logix video-card profiles implement the contemporary Aurelia GlyphUI through host-specific ROM code and libraries; later pointer and multi-application services are not introduced by those cards. Mosaic UI succeeds GlyphUI on eligible Kinetix displays from the June 1982 premiere. The GlyphUI pointer extension also serves CP/M and other Kinetix configurations.",
           "parameters": []
         },
         {
@@ -1317,12 +1318,13 @@
       "id": "technology.aionix_os_model",
       "name": "Kinetix operating-system and ABI model",
       "kind": "architecture",
-      "description": "Kinetix operating-system and ABI model",
+      "description": "Kinetix operating-system and ABI model The June 1982 display update preserves GlyphUI compatibility and selects Mosaic UI on eligible outputs.",
       "owner_actor_ids": [
         "actor.dri"
       ],
       "related_technology_ids": [
-        "technology.aion_c_portability_framework"
+        "technology.aion_c_portability_framework",
+        "technology.mosaic_ui"
       ],
       "specification": [
         {
@@ -3177,6 +3179,43 @@
           "number": 1,
           "chapter_name": "Process scope",
           "description": "150 mm engineering route. Pilot lots provide timing and interconnect data by December 1989.",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "technology.mosaic_ui",
+      "name": "Mosaic UI",
+      "kind": "software_standard",
+      "description": "Kinetix successor to GlyphUI for colour-indexed, mouse-operable character-cell controls.",
+      "owner_actor_ids": [],
+      "related_technology_ids": [
+        "technology.logix_tui_standard",
+        "technology.aionix_os_model"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "chapter_name": "Availability and interaction",
+          "description": "Mosaic UI premieres on 7 June 1982 at NCC in Houston with the Logix Mouse and the 64 KiB controller. Kinetix exposes Mosaic UI per display on the AION 64 KiB, 128 KiB professional and 256 KiB graphics cards from their respective introductions. CP/M and Kinetix displays driven by the 16 or 32 KiB cards retain GlyphUI. Software queries the selected display and monitor before choosing the presentation. Keyboard commands, caret, selection, focus, clipping, drag capture and roller scrolling carry forward from GlyphUI. Existing GlyphUI applications retain their compatibility path; a pointer update alone does not grant Mosaic rendering.",
+          "parameters": []
+        },
+        {
+          "number": 2,
+          "chapter_name": "Cell and glyph encoding",
+          "description": "The launch grid is 80 columns by 40 rows. Each four-byte cell stores an unsigned 16-bit glyph index in little-endian order, followed by two palette bytes. Their low and high nibbles select colours for mask values 0 and 1, then 2 and 3. Each nibble selects one of sixteen logical palette entries. All four values are opaque, including zero. Each 8 × 10 glyph uses ten two-byte rows, top to bottom. Within each byte the most significant pixel pair is leftmost. Bold and italic forms occupy separate glyph IDs.",
+          "parameters": []
+        },
+        {
+          "number": 3,
+          "chapter_name": "Library residency and presentation",
+          "description": "The logical library has 65,536 possible IDs. The driver reports the resident capacity and maps application glyphs to contiguous hardware slots before publishing a screen map. The launch profile uses 1,024 slots including a replacement glyph at slot zero. Reduced libraries may use 512 entries; a single-map layout on the 64 KiB card can hold 2,048. Missing entries display the replacement glyph. The renderer performs no extra off-card lookup during scanout. Stage palette and glyph changes before exposing dependent cells. Swap complete map and palette state at vertical blank; defer changes to glyphs referenced by the visible map until safe.",
+          "parameters": []
+        },
+        {
+          "number": 4,
+          "chapter_name": "Controller implementations",
+          "description": "The June card expands two-bit glyph rows into four-bit output indices using each cell’s palette. The November 1982 professional controller adds the same logical mode on its independent display with monitor-specific grayscale mapping. In November 1984 the Kinetix driver renders Mosaic into the 256 KiB primary card’s existing bitmap modes. FrescoUI uses the same later card for a separate graphical desktop.",
           "parameters": []
         }
       ]

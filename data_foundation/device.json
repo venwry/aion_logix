@@ -6008,7 +6008,9 @@
       "provider_actor_ids": [
         "actor.labs"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.mosaic_ui"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -6028,7 +6030,7 @@
               "memory_layout": {
                 "policy_id": "technology.aion_c_portability_framework",
                 "mode_exclusivity": "With palette-list mode enabled reserve 0xFA00–0xFFFF (1536 bytes); framebuffer/text/font allocations use 0x0000–0xF9FF. Text/font and bitmap layouts remain exclusive. Five sprites retain separate 1 KiB SRAM.",
-                "font_policy": "One shared 256-glyph bank per mode. Font allocation 2048 bytes at 8×8, 4096 at 8×16 or 8×10 (16-byte glyph stride). Font writes affect both pages.",
+                "font_policy": "Legacy text modes: One shared 256-glyph bank per mode. Font allocation 2048 bytes at 8×8, 4096 at 8×16 or 8×10 (16-byte glyph stride). Font writes affect both pages. Mosaic uses a separate packed two-bit glyph layout.",
                 "page_flip": "Latch selected page during vertical blank; drawing throughput is not guaranteed by double buffering."
               },
               "controller_id": "base_part.artemis_graphics_chip_64kb",
@@ -6178,6 +6180,42 @@
                   "sprites_available": 5,
                   "required_raster_ids": [
                     "raster_640_400"
+                  ]
+                },
+                {
+                  "id": "mosaic_80_40",
+                  "columns": 80,
+                  "rows": 40,
+                  "width": 640,
+                  "height": 400,
+                  "glyph_width": 8,
+                  "glyph_height": 10,
+                  "character_count": 1024,
+                  "character_map_bytes_per_buffer": 6400,
+                  "attribute_map_bytes_per_buffer": 6400,
+                  "attribute_format": "Interleaved 16-bit glyph index and four 4-bit colour selectors",
+                  "font_bytes": 20480,
+                  "ram_bytes_per_page": 12800,
+                  "double_buffering": true,
+                  "sprites_available": 5,
+                  "required_raster_ids": [
+                    "raster_640_400"
+                  ],
+                  "configurations": [
+                    {
+                      "text_buffer_count": 1,
+                      "sprite_count": 5,
+                      "allocated_bytes": 34816,
+                      "remaining_video_ram_bytes": 30720,
+                      "palette_list_bytes": 1536
+                    },
+                    {
+                      "text_buffer_count": 2,
+                      "sprite_count": 5,
+                      "allocated_bytes": 47616,
+                      "remaining_video_ram_bytes": 17920,
+                      "palette_list_bytes": 1536
+                    }
                   ]
                 }
               ],
@@ -6552,9 +6590,9 @@
               },
               "character_row_cache": {
                 "banks": 2,
-                "bytes_per_bank": 160,
-                "total_bytes": 320,
-                "purpose": "Current and next 80-column character/attribute row; separate from 640-byte pixel FIFO."
+                "bytes_per_bank": 320,
+                "total_bytes": 640,
+                "purpose": "Current and next 80-cell Mosaic rows; legacy rows occupy the first 160 bytes of each bank."
               },
               "timing_budget": {
                 "pixel_clock_mhz": 21.504,
@@ -6692,7 +6730,7 @@
           {
             "number": 2,
             "chapter_name": "Display memory and sprites",
-            "description": "Display storage is {video_ram_kib} KiB, built from {display_chip_count} {display_chip_id} devices on a {display_bus_bits}-bit bus. Two 16K × 16-bit banks use ordinary DRAM, not dual-port VRAM. Text/font and bitmap allocations are alternative uses of this memory. Sprite storage is independent: {sprite_ram_bytes} bytes from {sprite_chip_count} {sprite_chip_id} chips on a separate {sprite_bus_bits}-bit bus.\n\nWhen palette lists are enabled, reserve 0xFA00–0xFFFF (1536 bytes); text, fonts and framebuffers occupy 0x0000–0xF9FF.\n\nOne shared 256-glyph bank per mode. Font allocation 2048 bytes at 8×8, 4096 at 8×16 or 8×10 (16-byte glyph stride). Font writes affect both pages.\n\nPage selection latches during vertical blank. Double buffering does not guarantee drawing throughput.\n\nSprite geometry and compositing follow {sprite_protocol_id} {sprite_profile}."
+            "description": "Display storage is {video_ram_kib} KiB, built from {display_chip_count} {display_chip_id} devices on a {display_bus_bits}-bit bus. Two 16K × 16-bit banks use ordinary DRAM, not dual-port VRAM. Text/font and bitmap allocations are alternative uses of this memory. Sprite storage is independent: {sprite_ram_bytes} bytes from {sprite_chip_count} {sprite_chip_id} chips on a separate {sprite_bus_bits}-bit bus.\n\nWhen palette lists are enabled, reserve 0xFA00–0xFFFF (1536 bytes); text, fonts and framebuffers occupy 0x0000–0xF9FF.\n\nLegacy text modes use one shared 256-glyph bank. Font allocation 2048 bytes at 8×8, 4096 at 8×16 or 8×10 (16-byte glyph stride). Font writes affect both pages.\n\nPage selection latches during vertical blank. Double buffering does not guarantee drawing throughput.\n\nSprite geometry and compositing follow {sprite_protocol_id} {sprite_profile}."
           },
           {
             "number": 3,
@@ -6703,6 +6741,11 @@
             "number": 4,
             "chapter_name": "Memory arbitration and display qualification",
             "description": "Card-local sequencer arbitrates display fetch and deadline-reserved independent DRAM refresh before bounded host/DMA transfers with READY. Sprite SRAM has its own 8-bit bus. System DMA/MMU remain dedicated host components; the card does not replace system-memory refresh.\n\nRequalify existing renderer/FIFO and 16-bit DRAM organization for 640x400x2 and 640x200x4, refresh, sprite fetches, list prefetch and host/DMA stalls together. No greater upload throughput is promised by added capacity.\n\nAll earlier modes and sprite/host/API features retained subject to monitor capabilities. Color Pro 14 and Mono Pro support the 640x400 raster; older displays retain their declared raster limits. Horizontal-retrace palette lists require explicit monitor capability; otherwise use static/vertical-retrace palette updates. No forced high scan rate on old monitors.\n\nUse on {planned_base_computer_athena} and {planned_base_computer_athena_server} requires electrical and firmware qualification; selection of the existing baseline does not establish that these hosts are ready."
+          },
+          {
+            "number": 5,
+            "chapter_name": "Mosaic cell scanout",
+            "description": "The renderer prefetches four bytes per cell into paired 320-byte row caches. Each aligned 16-bit glyph-row read supplies eight two-bit selectors. Four nibbles cached with the glyph index supply the output palette indices for the existing eight-pixel renderer and serializer. At a 250 ns memory cycle, forty glyph reads take 10 µs per 320-pixel bank against a 14.881 µs drain time. Fetch the next 320-byte descriptor row across ten scanlines. Qualification must cover row transitions, worst-case refresh, all five sprites, palette traffic and sustained host/DMA requests with zero underruns. Bound host bursts and use READY backpressure. These budgets do not establish measured redraw latency."
           }
         ],
         "parameters": [
@@ -6792,7 +6835,7 @@
           },
           {
             "key": "character_cache_bytes",
-            "value": 160
+            "value": 320
           },
           {
             "key": "pixel_clock_mhz",
@@ -7250,6 +7293,54 @@
             }
           ],
           "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 65536 bytes, leaving 0 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "mosaic_80_40",
+          "type": "text",
+          "width": 640,
+          "height": 400,
+          "framebuffer_size": 12800,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "columns",
+              "value": 80
+            },
+            {
+              "key": "rows",
+              "value": 40
+            },
+            {
+              "key": "glyph_width",
+              "value": 8
+            },
+            {
+              "key": "glyph_height",
+              "value": 10
+            },
+            {
+              "key": "character_count",
+              "value": 1024
+            },
+            {
+              "key": "bytes_per_cell",
+              "value": 4
+            },
+            {
+              "key": "character_map_bytes_per_buffer",
+              "value": 6400
+            },
+            {
+              "key": "attribute_map_bytes_per_buffer",
+              "value": 6400
+            },
+            {
+              "key": "font_bytes",
+              "value": 20480
+            }
+          ],
+          "description": "The {columns} × {rows} grid stores {bytes_per_cell} bytes per cell. Each interleaved map contains {character_map_bytes_per_buffer} bytes of indices and {attribute_map_bytes_per_buffer} bytes of colours. Two 12,800-byte maps share a {font_bytes}-byte library of {character_count} glyphs measuring {glyph_width} × {glyph_height} pixels. Each cell selects four indices from sixteen; each glyph pixel selects one of the four. The five sprites have separate SRAM."
         }
       ]
     },
@@ -7622,7 +7713,9 @@
       "provider_actor_ids": [
         "actor.labs"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.mosaic_ui"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -7821,6 +7914,11 @@
             "number": 3,
             "chapter_name": "Palette sequencing and qualification",
             "description": "Reserve {palette_list_bytes} bytes at {palette_list_address_range} for up to {palette_command_count} three-byte commands. Byte 0 is an unsigned scanline delta; byte 1 combines palette-register index and red, and byte 2 combines green and blue, each colour component occupying four bits. The palette has sixteen registers.\n\nDeltas accumulate from active output line zero; zero permits another write at the same boundary. Execute in preceding horizontal blank and latch before the line. A 10-bit count distinguishes 0–512 entries. Split gaps over 255 lines with harmless writes, which still consume entries. At vertical blank restore the initial palette and list position; edit or swap only in a defined safe interval.\n\nThe target is at most four writes per output-line boundary, subject to transfer/settling qualification at the faster raster. Reject over-budget lists. Static grayscale is the CAD default; 512 commands neither imply 512 distinct scanlines nor sixteen simultaneous shades in a 2bpp mode."
+          },
+          {
+            "number": 4,
+            "chapter_name": "Mosaic UI on the professional output",
+            "description": "The native 80 × 40 mode uses the inherited four-index cell decoder. Center its logical 640 × 400 image on the fixed 800 × 600 output and translate pointer coordinates into that rectangle. On Mono Pro 17 the sixteen logical palette entries map to available intensities. Qualify line prefetch at the actual output clock with independent display, blitter, sprite and DMA traffic before enabling the mode. Two maps, the standard glyph bank and the 1,536-byte list occupy 47,616 bytes."
           }
         ],
         "parameters": [
@@ -8456,6 +8554,54 @@
             }
           ],
           "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nGeometry and baseline buffering are inherited from {inherited_from_id}. The professional display centers older modes in its fixed 800 × 600 raster without scaling. Qualify monitor support, palette allocation and sprite timing; the source board’s allocation totals do not describe the professional board."
+        },
+        {
+          "id": "mosaic_80_40",
+          "type": "text",
+          "width": 640,
+          "height": 400,
+          "framebuffer_size": 12800,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "columns",
+              "value": 80
+            },
+            {
+              "key": "rows",
+              "value": 40
+            },
+            {
+              "key": "glyph_width",
+              "value": 8
+            },
+            {
+              "key": "glyph_height",
+              "value": 10
+            },
+            {
+              "key": "character_count",
+              "value": 1024
+            },
+            {
+              "key": "bytes_per_cell",
+              "value": 4
+            },
+            {
+              "key": "character_map_bytes_per_buffer",
+              "value": 6400
+            },
+            {
+              "key": "attribute_map_bytes_per_buffer",
+              "value": 6400
+            },
+            {
+              "key": "font_bytes",
+              "value": 20480
+            }
+          ],
+          "description": "The {columns} × {rows} grid stores {bytes_per_cell} bytes per cell. Each interleaved map contains {character_map_bytes_per_buffer} bytes of indices and {attribute_map_bytes_per_buffer} bytes of colours. Two 12,800-byte maps share a {font_bytes}-byte library of {character_count} glyphs measuring {glyph_width} × {glyph_height} pixels. Each cell selects four indices from sixteen; each glyph pixel selects one of the four. The five sprites have separate SRAM."
         }
       ]
     },
@@ -13924,7 +14070,9 @@
       "provider_actor_ids": [
         "actor.labs"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.mosaic_ui"
+      ],
       "composition_history": [
         {
           "version_number": 1,
@@ -13967,6 +14115,11 @@
             "number": 3,
             "chapter_name": "Rectangle copies and two-source raster operations",
             "description": "In either bitmap mode, the blitter copies a rectangular pixel area to another screen position. A copy with overlapping source and destination preserves the original source pixels, allowing FrescoUI to scroll a window in place.\n\nFor a merge, the blitter reads corresponding pixels from two source rectangles, applies a bitwise raster operation such as AND, OR or XOR, and writes the result to the destination rectangle. It operates on stored colour indices or grayscale values. In packed grayscale mode, a rectangle ending or starting mid-byte preserves the adjacent pixel outside the rectangle."
+          },
+          {
+            "number": 4,
+            "chapter_name": "Kinetix Mosaic compatibility",
+            "description": "Kinetix keeps cell maps and glyphs in host RAM. The driver expands changed cells into the 640 × 400 indexed bitmap, or centers them on the 800 × 600 grayscale output using four-bit intensities. Use sixteen palette entries for the indexed presentation. The card scans a single framebuffer; schedule visible writes in safe intervals and bound blitter work against scanout. Full-screen atomic updates and double buffering are not promised. FrescoUI retains its independent bitmap drawing path."
           }
         ],
         "parameters": [
