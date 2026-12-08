@@ -15,6 +15,9 @@ authorized in that order.
 - Comstock: 10% founder shares from November 1974, not saleable for six years.
 - Kildall and McEwen: no buyback of Adam's DRI shares for six years.
 - Jet: a Gulfstream II leased by Logix; Logix funding raised as needed. Adam takes Kildall or others on trips to London.
+- Foundings move from Saturdays to Mondays: 25 November and 9 December 1974. Lock-up and buyback dates follow (25 November and 9 December 1980).
+- Adam rents a small flat near Harvard for appearances.
+- The initial share split and its changes are kept in foundation agreements: `agreement.logix_labs_founding` is added (Logix 90/10, AION Labs 100% Adam, shareholder control without office).
 
 ## Historical checks
 
@@ -49,7 +52,21 @@ End-1974 liquid balance stays 9,398,183.33 once all four proposals are authorize
 
 1975–1976: the aircraft costs 500,000 per half-year instead of 275,000. Liquid balance is 450,000 lower at end-1975 and 675,000 lower from mid-1976. Not rebalanced here; see the discussion entry.
 
-Logix ownership: Adam 90% and Comstock 10% from 23 November 1974; after the October 1978 transfer of 20% Adam holds 70%, as before.
+Logix ownership: Adam 90% and Comstock 10% from 25 November 1974; after the October 1978 transfer of 20% Adam holds 70%, as before.
+
+## Tax timing
+
+No tax is withheld on trades. A foreign student reports the year's net gains on an annual return in the following year. The ledger simplifies this to one provision on 31 December of the gain year, which is conservative: in practice the money would stay invested a few months longer.
+
+## Calculation and storytelling files that no longer match the foundation
+
+These are outside Changes confirm and were not changed.
+
+- `data_calculation/company_equity_valuation.json` and `EQUITY_VALUATIONS.md`: Logix ownership is inferred as 100% at founding from a later 30% transfer; the proposals make it 90% at founding and a 20% transfer. The Labs percentage is described as not established; the proposals record 100%.
+- `data_calculation/adam_ledger_coverage.json`: says early estate proceeds are only partially documented; the estate opening and remittance are now recorded.
+- `data_storytelling/reconciliation_issue.json`, `reconciliation_issue.dri_paid_in`: says the DRI agreement has no dated payments; the ledger holds dated payments for 1974, 1975 and 1976.
+- `docs/proposals/ADAM_ASSET_LEDGER.md`: gives the Logix holding sold in 1984 as 59.5%; the foundation has 55.25% after the 1982 Tesler grant and the offering.
+- For reference: the valuation series puts DRI at USD 20 million in December 1980, so a buyback of Adam's 30% when the right opens would cost about USD 6 million.
 
 ## Validation
 
