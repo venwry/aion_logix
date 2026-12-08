@@ -3690,7 +3690,7 @@
     },
     {
       "id": "financial_transaction.tax_provision_1973",
-      "title": "Tax provision on 1973 trading gains",
+      "title": "Tax owed on 1973 trading gains",
       "owner_id": "actor.adam",
       "time": {
         "value": "1973-12-31",
@@ -3699,7 +3699,7 @@
       "source_ids": [
         "process.stock_market_investment"
       ],
-      "description": "Adam sets aside {rate} of the year’s recorded trading gains of {gains} for tax, leaving {net}.",
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
       "parameters": [
         {
           "key": "rate",
@@ -3722,14 +3722,14 @@
       ],
       "credit": [
         {
-          "account": "asset.trading_portfolio",
+          "account": "liability.payable",
           "usd_cents": 110258571
         }
       ]
     },
     {
       "id": "financial_transaction.tax_provision_1974",
-      "title": "Tax provision on 1974 trading gains",
+      "title": "Tax owed on 1974 trading gains",
       "owner_id": "actor.adam",
       "time": {
         "value": "1974-12-31",
@@ -3738,7 +3738,7 @@
       "source_ids": [
         "process.stock_market_investment"
       ],
-      "description": "Adam sets aside {rate} of the year’s recorded trading gains of {gains} for tax, leaving {net}.",
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
       "parameters": [
         {
           "key": "rate",
@@ -3756,6 +3756,70 @@
       "debit": [
         {
           "account": "expense.taxes",
+          "usd_cents": 330130714
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 330130714
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1973",
+      "title": "Payment of tax on 1973 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1974-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "financial_transaction.tax_provision_1973"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1973"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 110258571
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 110258571
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1974",
+      "title": "Payment of tax on 1974 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1975-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "financial_transaction.tax_provision_1974"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1974"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
           "usd_cents": 330130714
         }
       ],
