@@ -938,7 +938,7 @@
     },
     {
       "id": "financial_transaction.trading_gain_1972_q2",
-      "title": "Stock-market gain, 1972 Q2",
+      "title": "Trading gain, 1972 Q2",
       "owner_id": "actor.adam",
       "time": {
         "value": "1972-06-30",
@@ -947,7 +947,7 @@
       "source_ids": [
         "process.stock_market_investment"
       ],
-      "description": "Adam retains the {period} trading gain in the stock-market account.",
+      "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account.",
       "parameters": [
         {
           "key": "period",
@@ -957,19 +957,19 @@
       "debit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 11500000
+          "usd_cents": 11000000
         }
       ],
       "credit": [
         {
           "account": "income.trading_gain",
-          "usd_cents": 11500000
+          "usd_cents": 11000000
         }
       ]
     },
     {
       "id": "financial_transaction.trading_gain_1972_h2",
-      "title": "Stock-market gain, 1972 H2",
+      "title": "Trading gain, 1972 H2",
       "owner_id": "actor.adam",
       "time": {
         "value": "1972-12-31",
@@ -978,7 +978,7 @@
       "source_ids": [
         "process.stock_market_investment"
       ],
-      "description": "Adam retains the {period} trading gain in the stock-market account.",
+      "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account.",
       "parameters": [
         {
           "key": "period",
@@ -988,13 +988,13 @@
       "debit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 51750000
+          "usd_cents": 91216066
         }
       ],
       "credit": [
         {
           "account": "income.trading_gain",
-          "usd_cents": 51750000
+          "usd_cents": 91216066
         }
       ]
     },
@@ -3652,6 +3652,41 @@
         {
           "account": "asset.other_investments",
           "usd_cents": 1224679
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1972",
+      "title": "Tax provision on 1972 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1972-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "Adam sets aside {rate} of the year’s recorded trading gains of {gains} for tax.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 1,022,160.66"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 30664820
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 30664820
         }
       ]
     }
