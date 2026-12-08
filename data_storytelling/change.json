@@ -5119,95 +5119,3320 @@
       ]
     },
     {
-      "id": "change.y1972_open_points",
-      "category": "discussion",
-      "title": "1972 review: open points for the author",
-      "reason": "Points from the 1972 review that need a decision or checking before a concrete change can be proposed.",
-      "elements": [],
-      "affected_record_ids": [
-        "location.leonardo_royal_frankfurt",
-        "event.lottery_payout",
-        "process.stock_market_investment",
-        "process.frankfurt_stay",
-        "actor.original_adam"
-      ],
-      "findings": [
+      "id": "change.y1972_hong_kong_stay",
+      "category": "Adam's personal",
+      "title": "1972: four months in Frankfurt, then Hong Kong until Harvard; no 1972 tax; parents arrive June 1940",
+      "reason": "Author decision. Adam leaves Frankfurt for Hong Kong in June 1972, opens his Hong Kong account in person and flies from there to Boston. With under six months in Germany and under 183 days in the United States the 1972 tax provision is removed, and the 1972 H2 gain is lowered by the same amount so the liquid balance at the end of 1972 stays USD 871,700. The finance assumption records the German limits on non-residents. The parents’ arrival moves to 20 June 1940. Evidence: data_storytelling/review_evidence/year-1973-1974/followup.md.",
+      "elements": [
         {
-          "record_id": "location.leonardo_royal_frankfurt",
-          "path": "name",
-          "description": "The building opened in 1972 as a Holiday Inn; the opening month is not confirmed. If it opened after 2 February 1972, choose another Frankfurt hotel."
+          "record_type": "location",
+          "record_id": "location.hong_kong",
+          "before": null,
+          "after": {
+            "id": "location.hong_kong",
+            "name": "Hong Kong",
+            "kind": "city",
+            "description": "British colony where Adam lives from June to September 1972 and keeps a brokerage account."
+          }
         },
         {
-          "record_id": "event.lottery_payout",
-          "path": "description",
-          "description": "The prize is assumed to reach the DM 500,000 ceiling. The actual class-one quota of the draw dated 6 February 1972 has not been found."
+          "record_type": "event",
+          "record_id": "event.hong_kong_move",
+          "before": null,
+          "after": {
+            "id": "event.hong_kong_move",
+            "title": "Adam moves from Frankfurt to Hong Kong",
+            "kind": "activity",
+            "description": "After four months in Frankfurt Adam flies to Hong Kong, before a stay of six months could make him resident in Germany for tax. He already holds his United States student visa. His Frankfurt accounts remain open.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "protagonist; Vincent operating as Adam Pleskot after the identity takeover"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "Harvard’s admission and the student visa obtained in Frankfurt settle his move to the United States in September.",
+                "event_id": "event.harvard_admission"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam lives in Hong Kong."
+              }
+            ],
+            "time": {
+              "value": "1972-06",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.frankfurt",
+              "location.hong_kong"
+            ]
+          }
         },
         {
-          "record_id": "process.stock_market_investment",
-          "path": "steps",
-          "description": "Trading gains for 1973–1978 are still recorded without a tax provision. Add provisions when those years are reviewed and raise the gains so the balance path is kept."
-        },
-        {
+          "record_type": "process",
           "record_id": "process.frankfurt_stay",
-          "path": "period",
-          "description": "A stay of more than six months may make Adam resident in Germany for tax. The 30% provision is a planning figure; decide whether to shorten the stay or accept German tax."
+          "before": {
+            "id": "process.frankfurt_stay",
+            "title": "Frankfurt base: lottery win, first accounts and preparation for Harvard",
+            "kind": "personal_affairs",
+            "description": "Adam lives in an apartment at the Holiday Inn Frankfurt from February until he leaves for Harvard in September. During the stay he wins LOTTO 6aus49, opens his first accounts, visits New York, is admitted to Harvard and receives the estate proceeds from Birmingham.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "protagonist; Vincent operating as Adam Pleskot after the identity takeover"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.frankfurt_move",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.boston_move",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Adam’s permanent departure from Birmingham and arrival in Frankfurt establish this temporary stay."
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam has travel money and remaining belongings from Birmingham, accommodation in Frankfurt, and knowledge of the lottery result.",
+                "subject_ids": [
+                  "assumption.jump_ability",
+                  "location.leonardo_royal_frankfurt"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Stay in the Frankfurt hotel apartment and register with the city authorities for a stay beyond three months."
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "description": "Enter LOTTO 6aus49 and match six winning numbers.",
+                "event_id": "event.lottery"
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "description": "Collect the prize and open a bank and securities account at a Frankfurt bank.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 4,
+                "type": "financial_transaction",
+                "description": "Collection of the Frankfurt lottery prize.",
+                "transaction_id": "financial_transaction.lottery_payout_1972"
+              },
+              {
+                "number": 5,
+                "type": "milestone",
+                "description": "Visit New York to open accounts there, then return to Frankfurt.",
+                "event_id": "event.new_york_flight"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Receive Harvard’s admission.",
+                "event_id": "event.harvard_admission"
+              },
+              {
+                "number": 7,
+                "type": "financial_transaction",
+                "description": "Estate proceeds transferred to Frankfurt.",
+                "transaction_id": "financial_transaction.estate_remittance_1972"
+              },
+              {
+                "number": 8,
+                "type": "action",
+                "description": "Obtain the student visa at the United States consulate in Frankfurt with Harvard’s certificate."
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "The Frankfurt stay ends with Adam’s departure for Boston."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "Adam holds a bank and securities account in Frankfurt, funded by the lottery prize and the estate transfer."
+              }
+            ],
+            "subject_ids": [
+              "location.frankfurt",
+              "location.leonardo_royal_frankfurt"
+            ],
+            "category": "Adam's personal"
+          },
+          "after": {
+            "id": "process.frankfurt_stay",
+            "title": "Frankfurt base: lottery win, first accounts and preparation for Harvard",
+            "kind": "personal_affairs",
+            "description": "Adam lives in an apartment at the Holiday Inn Frankfurt from February until he leaves for Hong Kong in June. During the stay he wins LOTTO 6aus49, opens his first accounts, visits New York, is admitted to Harvard, receives the estate proceeds from Birmingham and obtains his student visa.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "protagonist; Vincent operating as Adam Pleskot after the identity takeover"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.frankfurt_move",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.hong_kong_move",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Adam’s permanent departure from Birmingham and arrival in Frankfurt establish this temporary stay."
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam has travel money and remaining belongings from Birmingham, accommodation in Frankfurt, and knowledge of the lottery result.",
+                "subject_ids": [
+                  "assumption.jump_ability",
+                  "location.leonardo_royal_frankfurt"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Stay in the Frankfurt hotel apartment and register with the city authorities for a stay beyond three months."
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "description": "Enter LOTTO 6aus49 and match six winning numbers.",
+                "event_id": "event.lottery"
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "description": "Collect the prize and open a bank and securities account at a Frankfurt bank.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 4,
+                "type": "financial_transaction",
+                "description": "Collection of the Frankfurt lottery prize.",
+                "transaction_id": "financial_transaction.lottery_payout_1972"
+              },
+              {
+                "number": 5,
+                "type": "milestone",
+                "description": "Visit New York to open accounts there, then return to Frankfurt.",
+                "event_id": "event.new_york_flight"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Receive Harvard’s admission.",
+                "event_id": "event.harvard_admission"
+              },
+              {
+                "number": 7,
+                "type": "financial_transaction",
+                "description": "Estate proceeds transferred to Frankfurt.",
+                "transaction_id": "financial_transaction.estate_remittance_1972"
+              },
+              {
+                "number": 8,
+                "type": "action",
+                "description": "Obtain the student visa at the United States consulate in Frankfurt with Harvard’s certificate."
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "The Frankfurt stay ends after four months with Adam’s departure for Hong Kong."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "Adam holds a bank and securities account in Frankfurt, funded by the lottery prize and the estate transfer."
+              }
+            ],
+            "subject_ids": [
+              "location.frankfurt",
+              "location.leonardo_royal_frankfurt"
+            ],
+            "category": "Adam's personal"
+          }
         },
         {
+          "record_type": "process",
+          "record_id": "process.hong_kong_stay",
+          "before": null,
+          "after": {
+            "id": "process.hong_kong_stay",
+            "title": "Hong Kong stay: brokers and the last months before Harvard",
+            "kind": "personal_affairs",
+            "description": "Adam lives in Hong Kong from June until he leaves for Harvard in September. He opens his brokerage account in person, gets to know the brokers who will act on his instructions, and directs his other accounts from there.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "protagonist; Vincent operating as Adam Pleskot after the identity takeover"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1972-06",
+                "precision": "month"
+              },
+              "end": {
+                "value": "event.boston_move",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Adam’s arrival from Frankfurt begins the stay.",
+                "event_id": "event.hong_kong_move"
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Rent a furnished flat and open a local bank account."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Open the brokerage account in person and meet the brokers who will later execute his instructions by telex and telephone."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Direct the New York and Frankfurt accounts from Hong Kong, including the wheat position in July."
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam has working relationships with his Hong Kong brokers."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "In 1972 Adam spends less than six months in Germany and fewer than 183 days in the United States, and Hong Kong does not tax trading gains. No tax provision is made for the year.",
+                "subject_ids": [
+                  "process.stock_market_investment"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "result",
+                "description": "The stay ends with Adam’s departure for Boston."
+              }
+            ],
+            "subject_ids": [
+              "location.hong_kong"
+            ],
+            "category": "Adam's personal"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.hong_kong_account",
+          "before": {
+            "id": "event.hong_kong_account",
+            "title": "Adam opens a Hong Kong brokerage account",
+            "kind": "activity",
+            "description": "Adam jumps to Hong Kong for a single meeting with a local broker and opens an account that only executes his instructions. He funds it from Frankfurt with about three tenths of the lottery prize and returns the same day; no journey is recorded.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery prize held in Frankfurt supplies the capital.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The jump ability allows a meeting without a recorded journey.",
+                "subject_ids": [
+                  "assumption.jump_ability"
+                ]
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam holds a Hong Kong brokerage account."
+              }
+            ],
+            "time": {
+              "value": "1972-03",
+              "precision": "month"
+            }
+          },
+          "after": {
+            "id": "event.hong_kong_account",
+            "title": "Adam opens a Hong Kong brokerage account",
+            "kind": "activity",
+            "description": "Soon after arriving in Hong Kong Adam opens an account with a local broker that only executes his instructions. He funds it from Frankfurt with about three tenths of the lottery prize.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery prize held in Frankfurt supplies the capital.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam’s move to Hong Kong lets him open the account in person.",
+                "event_id": "event.hong_kong_move"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam holds a Hong Kong brokerage account."
+              }
+            ],
+            "time": {
+              "value": "1972-06",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.hong_kong"
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.boston_move",
+          "before": {
+            "id": "event.boston_move",
+            "title": "Adam flies from Frankfurt to Boston",
+            "kind": "activity",
+            "description": "Adam ends his Frankfurt stay and flies to Boston on his student visa to take up his place at Harvard. His Frankfurt accounts remain open. He rents a small flat near Harvard Square, which gives him an ordinary address.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "protagonist; Vincent operating as Adam Pleskot after the identity takeover"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "Admission and the student visa allow Adam to enter the United States as a student.",
+                "event_id": "event.harvard_admission"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam has moved to the United States."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "The flat near Harvard serves as Adam’s visible home during his studies."
+              }
+            ],
+            "time": {
+              "value": "1972-09",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.frankfurt",
+              "location.cambridge_ma"
+            ]
+          },
+          "after": {
+            "id": "event.boston_move",
+            "title": "Adam flies from Hong Kong to Boston",
+            "kind": "activity",
+            "description": "Adam ends his Hong Kong stay and flies to Boston on his student visa to take up his place at Harvard. His Frankfurt and Hong Kong accounts remain open. He rents a small flat near Harvard Square, which gives him an ordinary address.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "protagonist; Vincent operating as Adam Pleskot after the identity takeover"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "Admission and the student visa allow Adam to enter the United States as a student.",
+                "event_id": "event.harvard_admission"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam has moved to the United States."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "The flat near Harvard serves as Adam’s visible home during his studies."
+              }
+            ],
+            "time": {
+              "value": "1972-09",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.hong_kong",
+              "location.cambridge_ma"
+            ]
+          }
+        },
+        {
+          "record_type": "location",
+          "record_id": "location.frankfurt",
+          "before": {
+            "id": "location.frankfurt",
+            "name": "Frankfurt am Main",
+            "kind": "city",
+            "parent_location_id": "location.germany",
+            "description": "Adam’s temporary base between Birmingham and New York."
+          },
+          "after": {
+            "id": "location.frankfurt",
+            "name": "Frankfurt am Main",
+            "kind": "city",
+            "parent_location_id": "location.germany",
+            "description": "Adam’s base from February to June 1972 and the home of his German accounts."
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_provision_1972",
+          "before": {
+            "id": "financial_transaction.tax_provision_1972",
+            "title": "Tax provision on 1972 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1972-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam sets aside {rate} of the year’s recorded trading gains of {gains} for tax.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 1,022,160.66"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 30664820
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 30664820
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.trading_gain_1972_h2",
+          "before": {
+            "id": "financial_transaction.trading_gain_1972_h2",
+            "title": "Trading gain, 1972 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1972-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1972 H2"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 91216066
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 91216066
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.trading_gain_1972_h2",
+            "title": "Trading gain, 1972 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1972-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1972 H2"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 60551246
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 60551246
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.stock_market_investment",
+          "before": {
+            "id": "process.stock_market_investment",
+            "title": "Stock market investment",
+            "kind": "investment",
+            "description": "Adam invests and speculates using foreknowledge and scouting jumps, beginning with the lottery prize. He divides his capital between New York, Frankfurt and Hong Kong, later develops a supporting investment-data office, and keeps a low public profile.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and investment organiser"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.us_nyse_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "1978-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery prize deposited in Frankfurt supplies the starting capital.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                "subject_ids": [
+                  "assumption.finance"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Adam places about half of the lottery prize in New York, three tenths in Hong Kong and keeps two tenths in Frankfurt. All funds remain available for investment and spending."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Invest in stocks, futures and commodities."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Speculate on rapid market changes to generate substantial profits."
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "description": "Open the Hong Kong brokerage account.",
+                "event_id": "event.hong_kong_account"
+              },
+              {
+                "number": 5,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 Q2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_q2"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Buy wheat futures ahead of the Soviet grain purchases.",
+                "event_id": "event.wheat_position_1972"
+              },
+              {
+                "number": 7,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_h2"
+              },
+              {
+                "number": 8,
+                "type": "financial_transaction",
+                "description": "Tax provision on 1972 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1972"
+              },
+              {
+                "number": 9,
+                "type": "milestone",
+                "description": "Establish the investment-data office to gather market information and support analysis.",
+                "event_id": "event.office"
+              },
+              {
+                "number": 10,
+                "type": "action",
+                "description": "Keep assets spread across New York, Frankfurt and Hong Kong and maintain a low public profile."
+              },
+              {
+                "number": 11,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h1"
+              },
+              {
+                "number": 12,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h2"
+              },
+              {
+                "number": 13,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1974_h1"
+              },
+              {
+                "number": 14,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q3.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q3"
+              },
+              {
+                "number": 15,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q4.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q4"
+              },
+              {
+                "number": 16,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h1"
+              },
+              {
+                "number": 17,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h2"
+              },
+              {
+                "number": 18,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h1"
+              },
+              {
+                "number": 19,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h2"
+              },
+              {
+                "number": 20,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h1"
+              },
+              {
+                "number": 21,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h2"
+              },
+              {
+                "number": 22,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h1"
+              },
+              {
+                "number": 23,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h2"
+              },
+              {
+                "number": 24,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h1"
+              },
+              {
+                "number": 25,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h2"
+              },
+              {
+                "number": 26,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h1"
+              },
+              {
+                "number": 27,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h2"
+              },
+              {
+                "number": 28,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h1"
+              },
+              {
+                "number": 29,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h2"
+              },
+              {
+                "number": 30,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h1"
+              },
+              {
+                "number": 31,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h2"
+              },
+              {
+                "number": 32,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h1"
+              },
+              {
+                "number": 33,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h2"
+              },
+              {
+                "number": 34,
+                "type": "financial_transaction",
+                "description": "Tax provision on 1973 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1973"
+              },
+              {
+                "number": 35,
+                "type": "financial_transaction",
+                "description": "Tax provision on 1974 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1974"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                "subject_ids": [
+                  "actor.adam"
+                ]
+              }
+            ],
+            "subject_ids": [
+              "assumption.finance",
+              "actor.first_national_city_bank"
+            ],
+            "category": "Adam's personal"
+          },
+          "after": {
+            "id": "process.stock_market_investment",
+            "title": "Stock market investment",
+            "kind": "investment",
+            "description": "Adam invests and speculates using foreknowledge and scouting jumps, beginning with the lottery prize. He divides his capital between New York, Frankfurt and Hong Kong, later develops a supporting investment-data office, and keeps a low public profile.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and investment organiser"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.us_nyse_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "1978-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery prize deposited in Frankfurt supplies the starting capital.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                "subject_ids": [
+                  "assumption.finance"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Adam places about half of the lottery prize in New York, three tenths in Hong Kong and keeps two tenths in Frankfurt. All funds remain available for investment and spending."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Invest in stocks, futures and commodities."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Speculate on rapid market changes to generate substantial profits."
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "description": "Open the Hong Kong brokerage account.",
+                "event_id": "event.hong_kong_account"
+              },
+              {
+                "number": 5,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 Q2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_q2"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Buy wheat futures ahead of the Soviet grain purchases.",
+                "event_id": "event.wheat_position_1972"
+              },
+              {
+                "number": 7,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_h2"
+              },
+              {
+                "number": 9,
+                "type": "milestone",
+                "description": "Establish the investment-data office to gather market information and support analysis.",
+                "event_id": "event.office"
+              },
+              {
+                "number": 10,
+                "type": "action",
+                "description": "Keep assets spread across New York, Frankfurt and Hong Kong and maintain a low public profile."
+              },
+              {
+                "number": 11,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h1"
+              },
+              {
+                "number": 12,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h2"
+              },
+              {
+                "number": 13,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1974_h1"
+              },
+              {
+                "number": 14,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q3.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q3"
+              },
+              {
+                "number": 15,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q4.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q4"
+              },
+              {
+                "number": 16,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h1"
+              },
+              {
+                "number": 17,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h2"
+              },
+              {
+                "number": 18,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h1"
+              },
+              {
+                "number": 19,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h2"
+              },
+              {
+                "number": 20,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h1"
+              },
+              {
+                "number": 21,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h2"
+              },
+              {
+                "number": 22,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h1"
+              },
+              {
+                "number": 23,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h2"
+              },
+              {
+                "number": 24,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h1"
+              },
+              {
+                "number": 25,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h2"
+              },
+              {
+                "number": 26,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h1"
+              },
+              {
+                "number": 27,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h2"
+              },
+              {
+                "number": 28,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h1"
+              },
+              {
+                "number": 29,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h2"
+              },
+              {
+                "number": 30,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h1"
+              },
+              {
+                "number": 31,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h2"
+              },
+              {
+                "number": 32,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h1"
+              },
+              {
+                "number": 33,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h2"
+              },
+              {
+                "number": 34,
+                "type": "financial_transaction",
+                "description": "Tax provision on 1973 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1973"
+              },
+              {
+                "number": 35,
+                "type": "financial_transaction",
+                "description": "Tax provision on 1974 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1974"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                "subject_ids": [
+                  "actor.adam"
+                ]
+              }
+            ],
+            "subject_ids": [
+              "assumption.finance",
+              "actor.first_national_city_bank"
+            ],
+            "category": "Adam's personal"
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.finance",
+          "before": {
+            "id": "assumption.finance",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam",
+              "actor.logix",
+              "actor.labs",
+              "actor.aion"
+            ],
+            "topic": "Foresight and finance",
+            "statements": [
+              "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+              "For trading he confirms short-term price moves by scouting ahead.",
+              "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+              "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+              "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+              "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+              "Equipment utilisation and protection against a failed production tool are planned separately.",
+              "Inventory for anticipated demand peaks is funded a quarter in advance.",
+              "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+              "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+              "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return.",
+              "For 1972–77 the recorded market gains are after brokerage costs and before tax, the separately paid investment-data office overhead and equipment purchases.",
+              "Adam trades in his own name through accounts that only execute his instructions, spread over several brokers in New York, Frankfurt and Hong Kong. London is left out until 1975.",
+              "He trades broad markets rather than company events, spreads his positions widely, accepts occasional losses and keeps each order small against market volume, so that his trading does not shift the prices he has scouted."
+            ]
+          },
+          "after": {
+            "id": "assumption.finance",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam",
+              "actor.logix",
+              "actor.labs",
+              "actor.aion"
+            ],
+            "topic": "Foresight and finance",
+            "statements": [
+              "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+              "For trading he confirms short-term price moves by scouting ahead.",
+              "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+              "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+              "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+              "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+              "Equipment utilisation and protection against a failed production tool are planned separately.",
+              "Inventory for anticipated demand peaks is funded a quarter in advance.",
+              "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+              "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+              "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return.",
+              "For 1972–77 the recorded market gains are after brokerage costs and before tax, the separately paid investment-data office overhead and equipment purchases.",
+              "Adam trades in his own name through accounts that only execute his instructions, spread over several brokers in New York, Frankfurt and Hong Kong. London is left out until 1975.",
+              "He trades broad markets rather than company events, spreads his positions widely, accepts occasional losses and keeps each order small against market volume, so that his trading does not shift the prices he has scouted.",
+              "After leaving Germany in June 1972 Adam is a non-resident there. He buys no German bonds, adds no German shares between February 1973 and February 1974 while purchases by non-residents need approval, and holds Deutsche Mark balances without interest.",
+              "No tax provision is made for 1972. From 1973 he provides 30% of each year’s recorded trading gains for tax at the year end."
+            ]
+          }
+        },
+        {
+          "record_type": "actor",
           "record_id": "actor.original_adam",
-          "path": "description",
-          "description": "The parents’ move to the United Kingdom in December 1939 is unusual for Polish arrivals; confirm or change the date."
+          "before": {
+            "id": "actor.original_adam",
+            "kind": "person",
+            "name": "Adam Pleskot (original identity holder)",
+            "aliases": [],
+            "description": "The original Adam Pleskot was twenty-one years old and had been educated in Birmingham, where he lived with his Polish parents. His parents moved to the United Kingdom in December 1939 during World War II. After finishing school Adam worked in Birmingham for three years. In autumn 1971 he sat the entrance tests and applied to Harvard College. He and both parents died when their car fell off a cliff during a trip to Great Orme."
+          },
+          "after": {
+            "id": "actor.original_adam",
+            "kind": "person",
+            "name": "Adam Pleskot (original identity holder)",
+            "aliases": [],
+            "description": "The original Adam Pleskot was twenty-one years old and had been educated in Birmingham, where he lived with his Polish parents. His parents reached the United Kingdom on 20 June 1940 with the Polish evacuation from France. After finishing school Adam worked in Birmingham for three years. In autumn 1971 he sat the entrance tests and applied to Harvard College. He and both parents died when their car fell off a cliff during a trip to Great Orme."
+          }
         }
       ]
     },
     {
-      "id": "change.y1973_1974_open_points",
+      "id": "change.y1973_1974_tax_paid_in_june",
+      "category": "Adam's personal",
+      "title": "1973–1974: tax owed at the year end and paid the following June",
+      "reason": "Author decision. The 1973 and 1974 tax is recorded as owed on 31 December and paid in June of the following year, so the money stays in the liquid account until then. Gains are unchanged. Evidence: data_storytelling/review_evidence/year-1973-1974/followup.md.",
+      "depends_on_change_ids": [
+        "change.y1972_hong_kong_stay"
+      ],
+      "elements": [
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_provision_1973",
+          "before": {
+            "id": "financial_transaction.tax_provision_1973",
+            "title": "Tax provision on 1973 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1973-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam sets aside {rate} of the year’s recorded trading gains of {gains} for tax, leaving {net}.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 3,675,285.71"
+              },
+              {
+                "key": "net",
+                "value": "USD 2,572,700.00"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 110258571
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 110258571
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.tax_provision_1973",
+            "title": "Tax owed on 1973 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1973-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}. He pays it with his return the following June.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 3,675,285.71"
+              },
+              {
+                "key": "net",
+                "value": "USD 2,572,700.00"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 110258571
+              }
+            ],
+            "credit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 110258571
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_payment_1973",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.tax_payment_1973",
+            "title": "Payment of tax on 1973 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-06",
+              "precision": "month"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "financial_transaction.tax_provision_1973"
+            ],
+            "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+            "parameters": [
+              {
+                "key": "year",
+                "value": "1973"
+              }
+            ],
+            "debit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 110258571
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 110258571
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_provision_1974",
+          "before": {
+            "id": "financial_transaction.tax_provision_1974",
+            "title": "Tax provision on 1974 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam sets aside {rate} of the year’s recorded trading gains of {gains} for tax, leaving {net}.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 11,004,357.14"
+              },
+              {
+                "key": "net",
+                "value": "USD 7,703,050.00"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 330130714
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 330130714
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.tax_provision_1974",
+            "title": "Tax owed on 1974 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}. He pays it with his return the following June.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 11,004,357.14"
+              },
+              {
+                "key": "net",
+                "value": "USD 7,703,050.00"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 330130714
+              }
+            ],
+            "credit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 330130714
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_payment_1974",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.tax_payment_1974",
+            "title": "Payment of tax on 1974 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-06",
+              "precision": "month"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "financial_transaction.tax_provision_1974"
+            ],
+            "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+            "parameters": [
+              {
+                "key": "year",
+                "value": "1974"
+              }
+            ],
+            "debit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 330130714
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 330130714
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.stock_market_investment",
+          "before": {
+            "id": "process.stock_market_investment",
+            "title": "Stock market investment",
+            "kind": "investment",
+            "description": "Adam invests and speculates using foreknowledge and scouting jumps, beginning with the lottery prize. He divides his capital between New York, Frankfurt and Hong Kong, later develops a supporting investment-data office, and keeps a low public profile.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and investment organiser"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.us_nyse_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "1978-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery prize deposited in Frankfurt supplies the starting capital.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                "subject_ids": [
+                  "assumption.finance"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Adam places about half of the lottery prize in New York, three tenths in Hong Kong and keeps two tenths in Frankfurt. All funds remain available for investment and spending."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Invest in stocks, futures and commodities."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Speculate on rapid market changes to generate substantial profits."
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "description": "Open the Hong Kong brokerage account.",
+                "event_id": "event.hong_kong_account"
+              },
+              {
+                "number": 5,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 Q2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_q2"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Buy wheat futures ahead of the Soviet grain purchases.",
+                "event_id": "event.wheat_position_1972"
+              },
+              {
+                "number": 7,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_h2"
+              },
+              {
+                "number": 9,
+                "type": "milestone",
+                "description": "Establish the investment-data office to gather market information and support analysis.",
+                "event_id": "event.office"
+              },
+              {
+                "number": 10,
+                "type": "action",
+                "description": "Keep assets spread across New York, Frankfurt and Hong Kong and maintain a low public profile."
+              },
+              {
+                "number": 11,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h1"
+              },
+              {
+                "number": 12,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h2"
+              },
+              {
+                "number": 13,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1974_h1"
+              },
+              {
+                "number": 14,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q3.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q3"
+              },
+              {
+                "number": 15,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q4.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q4"
+              },
+              {
+                "number": 16,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h1"
+              },
+              {
+                "number": 17,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h2"
+              },
+              {
+                "number": 18,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h1"
+              },
+              {
+                "number": 19,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h2"
+              },
+              {
+                "number": 20,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h1"
+              },
+              {
+                "number": 21,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h2"
+              },
+              {
+                "number": 22,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h1"
+              },
+              {
+                "number": 23,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h2"
+              },
+              {
+                "number": 24,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h1"
+              },
+              {
+                "number": 25,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h2"
+              },
+              {
+                "number": 26,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h1"
+              },
+              {
+                "number": 27,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h2"
+              },
+              {
+                "number": 28,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h1"
+              },
+              {
+                "number": 29,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h2"
+              },
+              {
+                "number": 30,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h1"
+              },
+              {
+                "number": 31,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h2"
+              },
+              {
+                "number": 32,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h1"
+              },
+              {
+                "number": 33,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h2"
+              },
+              {
+                "number": 34,
+                "type": "financial_transaction",
+                "description": "Tax provision on 1973 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1973"
+              },
+              {
+                "number": 35,
+                "type": "financial_transaction",
+                "description": "Tax provision on 1974 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1974"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                "subject_ids": [
+                  "actor.adam"
+                ]
+              }
+            ],
+            "subject_ids": [
+              "assumption.finance",
+              "actor.first_national_city_bank"
+            ],
+            "category": "Adam's personal"
+          },
+          "after": {
+            "id": "process.stock_market_investment",
+            "title": "Stock market investment",
+            "kind": "investment",
+            "description": "Adam invests and speculates using foreknowledge and scouting jumps, beginning with the lottery prize. He divides his capital between New York, Frankfurt and Hong Kong, later develops a supporting investment-data office, and keeps a low public profile.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and investment organiser"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.us_nyse_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "1978-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The lottery prize deposited in Frankfurt supplies the starting capital.",
+                "event_id": "event.lottery_payout"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Adam uses secret foreknowledge to identify investment opportunities, combining it with contemporary research as his actions change markets.",
+                "subject_ids": [
+                  "assumption.finance"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Adam places about half of the lottery prize in New York, three tenths in Hong Kong and keeps two tenths in Frankfurt. All funds remain available for investment and spending."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Invest in stocks, futures and commodities."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Speculate on rapid market changes to generate substantial profits."
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "description": "Open the Hong Kong brokerage account.",
+                "event_id": "event.hong_kong_account"
+              },
+              {
+                "number": 5,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 Q2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_q2"
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "Buy wheat futures ahead of the Soviet grain purchases.",
+                "event_id": "event.wheat_position_1972"
+              },
+              {
+                "number": 7,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1972 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1972_h2"
+              },
+              {
+                "number": 9,
+                "type": "milestone",
+                "description": "Establish the investment-data office to gather market information and support analysis.",
+                "event_id": "event.office"
+              },
+              {
+                "number": 10,
+                "type": "action",
+                "description": "Keep assets spread across New York, Frankfurt and Hong Kong and maintain a low public profile."
+              },
+              {
+                "number": 11,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h1"
+              },
+              {
+                "number": 12,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1973 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1973_h2"
+              },
+              {
+                "number": 13,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1974_h1"
+              },
+              {
+                "number": 14,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q3.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q3"
+              },
+              {
+                "number": 15,
+                "type": "financial_transaction",
+                "description": "Trading gain, 1974 Q4.",
+                "transaction_id": "financial_transaction.trading_gain_1974_q4"
+              },
+              {
+                "number": 16,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h1"
+              },
+              {
+                "number": 17,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1975 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1975_h2"
+              },
+              {
+                "number": 18,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h1"
+              },
+              {
+                "number": 19,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1976 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1976_h2"
+              },
+              {
+                "number": 20,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h1"
+              },
+              {
+                "number": 21,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1977 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1977_h2"
+              },
+              {
+                "number": 22,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h1"
+              },
+              {
+                "number": 23,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1973 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1973_h2"
+              },
+              {
+                "number": 24,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h1"
+              },
+              {
+                "number": 25,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1974 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1974_h2"
+              },
+              {
+                "number": 26,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h1"
+              },
+              {
+                "number": 27,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1975 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1975_h2"
+              },
+              {
+                "number": 28,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h1"
+              },
+              {
+                "number": 29,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1976 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1976_h2"
+              },
+              {
+                "number": 30,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H1.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h1"
+              },
+              {
+                "number": 31,
+                "type": "financial_transaction",
+                "description": "Analysis-office operations, 1977 H2.",
+                "transaction_id": "financial_transaction.analysis_office_1977_h2"
+              },
+              {
+                "number": 32,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H1.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h1"
+              },
+              {
+                "number": 33,
+                "type": "financial_transaction",
+                "description": "Stock-market gain, 1978 H2.",
+                "transaction_id": "financial_transaction.trading_gain_1978_h2"
+              },
+              {
+                "number": 34,
+                "type": "financial_transaction",
+                "description": "Tax owed on 1973 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1973"
+              },
+              {
+                "number": 35,
+                "type": "financial_transaction",
+                "description": "Tax owed on 1974 trading gains.",
+                "transaction_id": "financial_transaction.tax_provision_1974"
+              },
+              {
+                "number": 36,
+                "type": "financial_transaction",
+                "description": "Payment of tax on 1973 trading gains.",
+                "transaction_id": "financial_transaction.tax_payment_1973"
+              },
+              {
+                "number": 37,
+                "type": "financial_transaction",
+                "description": "Payment of tax on 1974 trading gains.",
+                "transaction_id": "financial_transaction.tax_payment_1974"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam carries his accumulated investment capital into the next phase of his market activity.",
+                "subject_ids": [
+                  "actor.adam"
+                ]
+              }
+            ],
+            "subject_ids": [
+              "assumption.finance",
+              "actor.first_national_city_bank"
+            ],
+            "category": "Adam's personal"
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.finance",
+          "before": {
+            "id": "assumption.finance",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam",
+              "actor.logix",
+              "actor.labs",
+              "actor.aion"
+            ],
+            "topic": "Foresight and finance",
+            "statements": [
+              "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+              "For trading he confirms short-term price moves by scouting ahead.",
+              "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+              "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+              "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+              "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+              "Equipment utilisation and protection against a failed production tool are planned separately.",
+              "Inventory for anticipated demand peaks is funded a quarter in advance.",
+              "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+              "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+              "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return.",
+              "For 1972–77 the recorded market gains are after brokerage costs and before tax, the separately paid investment-data office overhead and equipment purchases.",
+              "Adam trades in his own name through accounts that only execute his instructions, spread over several brokers in New York, Frankfurt and Hong Kong. London is left out until 1975.",
+              "He trades broad markets rather than company events, spreads his positions widely, accepts occasional losses and keeps each order small against market volume, so that his trading does not shift the prices he has scouted.",
+              "After leaving Germany in June 1972 Adam is a non-resident there. He buys no German bonds, adds no German shares between February 1973 and February 1974 while purchases by non-residents need approval, and holds Deutsche Mark balances without interest.",
+              "No tax provision is made for 1972. From 1973 he provides 30% of each year’s recorded trading gains for tax at the year end."
+            ]
+          },
+          "after": {
+            "id": "assumption.finance",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam",
+              "actor.logix",
+              "actor.labs",
+              "actor.aion"
+            ],
+            "topic": "Foresight and finance",
+            "statements": [
+              "Adam used knowledge of the original timeline to identify investment opportunities and anticipate emerging demand.",
+              "For trading he confirms short-term price moves by scouting ahead.",
+              "As his companies changed markets, he combined that knowledge with contemporary research, customer evidence and production planning.",
+              "His public explanation was disciplined data analysis; the origin of his advantage remained secret.",
+              "Throughout the story, Adam uses his foresight to anticipate demand and always maintains supply capacity at forecast demand plus 5%, keeping that reserve available to respond to demand.",
+              "This is good-output supply headroom, not an increase in forecast sales or a requirement to hold permanent excess stock.",
+              "Equipment utilisation and protection against a failed production tool are planned separately.",
+              "Inventory for anticipated demand peaks is funded a quarter in advance.",
+              "Wafer supply, tool redundancy and supplier lead times are planned and funded as separate protections.",
+              "Adam manages all available personal money as one liquid investment account. Receipts and recorded trading gains increase this balance. Expenses and equity contributions draw on it directly. The USD 250 million allocation for the continuing strategy through 1978 is part of the existing capital.",
+              "From 1979 through 1989 Adam realizes USD 200–500 million annually across the four markets combined. The scenario measures annual gains in nominal USD after trading expenses and provision for personal taxes. As the portfolio grows, liquidity, market impact and public visibility limit how rapidly he can reinvest at the early percentage return.",
+              "For 1972–77 the recorded market gains are after brokerage costs and before tax, the separately paid investment-data office overhead and equipment purchases.",
+              "Adam trades in his own name through accounts that only execute his instructions, spread over several brokers in New York, Frankfurt and Hong Kong. London is left out until 1975.",
+              "He trades broad markets rather than company events, spreads his positions widely, accepts occasional losses and keeps each order small against market volume, so that his trading does not shift the prices he has scouted.",
+              "After leaving Germany in June 1972 Adam is a non-resident there. He buys no German bonds, adds no German shares between February 1973 and February 1974 while purchases by non-residents need approval, and holds Deutsche Mark balances without interest.",
+              "No tax provision is made for 1972. From 1973 he provides 30% of each year’s recorded trading gains for tax at the year end and pays it with his return the following June."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.y1974_jet_cost",
+      "category": "Logix/AION investment",
+      "title": "1974–1976: Gulfstream II cost for about 30,000 miles a month",
+      "reason": "Author request to estimate the aircraft for an average of 30,000 miles a month. The all-in rate rises from USD 1,000,000 to USD 1,250,000 a year. The 1974 gains and tax are raised so that the 1974 year-end position after tax owed is unchanged; 1975–1976 are left for their review. Evidence: data_storytelling/review_evidence/year-1973-1974/followup.md.",
+      "depends_on_change_ids": [
+        "change.y1973_1974_tax_paid_in_june"
+      ],
+      "elements": [
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.jet_lease_1974_h2",
+          "before": {
+            "id": "financial_transaction.jet_lease_1974_h2",
+            "title": "Logix funding for the Gulfstream II lease, 1974 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate}.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "2"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,000,000 per year"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 16666667
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 16666667
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.jet_lease_1974_h2",
+            "title": "Logix funding for the Gulfstream II lease, 1974 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate} for about {miles} miles of flying a month.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "2"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,250,000 per year"
+              },
+              {
+                "key": "miles",
+                "value": "30,000"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 20833333
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 20833333
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.jet_lease_1975_h1",
+          "before": {
+            "id": "financial_transaction.jet_lease_1975_h1",
+            "title": "Logix funding for the Gulfstream II lease, 1975 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate}.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "6"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,000,000 per year"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 50000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 50000000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.jet_lease_1975_h1",
+            "title": "Logix funding for the Gulfstream II lease, 1975 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate} for about {miles} miles of flying a month.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "6"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,250,000 per year"
+              },
+              {
+                "key": "miles",
+                "value": "30,000"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 62500000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 62500000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.jet_lease_1975_h2",
+          "before": {
+            "id": "financial_transaction.jet_lease_1975_h2",
+            "title": "Logix funding for the Gulfstream II lease, 1975 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate}.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "6"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,000,000 per year"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 50000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 50000000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.jet_lease_1975_h2",
+            "title": "Logix funding for the Gulfstream II lease, 1975 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate} for about {miles} miles of flying a month.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "6"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,250,000 per year"
+              },
+              {
+                "key": "miles",
+                "value": "30,000"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 62500000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 62500000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.jet_lease_1976_h1",
+          "before": {
+            "id": "financial_transaction.jet_lease_1976_h1",
+            "title": "Logix funding for the Gulfstream II lease, 1976 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1976-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate}.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "6"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,000,000 per year"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 50000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 50000000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.jet_lease_1976_h1",
+            "title": "Logix funding for the Gulfstream II lease, 1976 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1976-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.companies",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam adds equity to Logix to cover {months} months of its Gulfstream II lease at an estimated all-in rate of {rate} for about {miles} miles of flying a month.",
+            "parameters": [
+              {
+                "key": "months",
+                "value": "6"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,250,000 per year"
+              },
+              {
+                "key": "miles",
+                "value": "30,000"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.logix",
+                "usd_cents": 62500000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 62500000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.trading_gain_1974_h1",
+          "before": {
+            "id": "financial_transaction.trading_gain_1974_h1",
+            "title": "Trading gain, 1974 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account. The main sources were {sources}.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1974 H1"
+              },
+              {
+                "key": "sources",
+                "value": "wheat and other commodity futures up to their early-year peaks, sugar futures and continued short positions in US shares"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 447938554
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 447938554
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.trading_gain_1974_h1",
+            "title": "Trading gain, 1974 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account. The main sources were {sources}.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1974 H1"
+              },
+              {
+                "key": "sources",
+                "value": "wheat and other commodity futures up to their early-year peaks, sugar futures and continued short positions in US shares"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 450361504
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 450361504
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.trading_gain_1974_q3",
+          "before": {
+            "id": "financial_transaction.trading_gain_1974_q3",
+            "title": "Trading gain, 1974 Q3",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-09-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account. The main sources were {sources}.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1974 Q3"
+              },
+              {
+                "key": "sources",
+                "value": "short positions in US shares during the steep summer and autumn decline, and rising sugar futures"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 283694417
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 283694417
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.trading_gain_1974_q3",
+            "title": "Trading gain, 1974 Q3",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-09-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account. The main sources were {sources}.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1974 Q3"
+              },
+              {
+                "key": "sources",
+                "value": "short positions in US shares during the steep summer and autumn decline, and rising sugar futures"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 285228952
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 285228952
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.trading_gain_1974_q4",
+          "before": {
+            "id": "financial_transaction.trading_gain_1974_q4",
+            "title": "Trading gain, 1974 Q4",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account. The main sources were {sources}.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1974 Q4"
+              },
+              {
+                "key": "sources",
+                "value": "sugar futures sold near the November peak, short positions closed near the December low in New York, and shares bought at depressed prices in New York and Hong Kong"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 368802743
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 368802743
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.trading_gain_1974_q4",
+            "title": "Trading gain, 1974 Q4",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam retains the {period} trading gain, after brokerage costs, in his liquid account. The main sources were {sources}.",
+            "parameters": [
+              {
+                "key": "period",
+                "value": "1974 Q4"
+              },
+              {
+                "key": "sources",
+                "value": "sugar futures sold near the November peak, short positions closed near the December low in New York, and shares bought at depressed prices in New York and Hong Kong"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 370797638
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 370797638
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_provision_1974",
+          "before": {
+            "id": "financial_transaction.tax_provision_1974",
+            "title": "Tax owed on 1974 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}. He pays it with his return the following June.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 11,004,357.14"
+              },
+              {
+                "key": "net",
+                "value": "USD 7,703,050.00"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 330130714
+              }
+            ],
+            "credit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 330130714
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.tax_provision_1974",
+            "title": "Tax owed on 1974 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1974-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}. He pays it with his return the following June.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 11,063,880.94"
+              },
+              {
+                "key": "net",
+                "value": "USD 7,744,716.66"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 331916428
+              }
+            ],
+            "credit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 331916428
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_payment_1974",
+          "before": {
+            "id": "financial_transaction.tax_payment_1974",
+            "title": "Payment of tax on 1974 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-06",
+              "precision": "month"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "financial_transaction.tax_provision_1974"
+            ],
+            "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+            "parameters": [
+              {
+                "key": "year",
+                "value": "1974"
+              }
+            ],
+            "debit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 330130714
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 330130714
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.tax_payment_1974",
+            "title": "Payment of tax on 1974 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1975-06",
+              "precision": "month"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "financial_transaction.tax_provision_1974"
+            ],
+            "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+            "parameters": [
+              {
+                "key": "year",
+                "value": "1974"
+              }
+            ],
+            "debit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 331916428
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 331916428
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.y1975_no_office_at_aion_software",
+      "category": "Logix/AION investment",
+      "title": "1975: Adam holds no office at AION Software; a nominee chairs the board",
+      "reason": "Author decision to keep the rule that Adam holds no position. The CAP agreement and its signing and closing events no longer make him non-executive chairman; one of his three board nominees takes the chair. The rule is stated in the identity assumption. Evidence: data_storytelling/review_evidence/year-1973-1974/followup.md.",
+      "elements": [
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.cap_acquisition",
+          "before": {
+            "id": "agreement.cap_acquisition",
+            "title": "CAP controlling investment, AION Software identity and CEO continuity",
+            "kind": "other",
+            "state": "executed",
+            "description": "Adam, CAP and its participating shareholders sign a controlling-investment agreement. CAP continues as the operating company and adopts the AION Software name at closing. Signature creates commitments; the separate closing milestone establishes the ownership change and leadership arrangements.",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor, purchaser and incoming non-executive chairman"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "CAP operating company, renamed AION Software at closing"
+              },
+              {
+                "actor_id": "actor.alex_dagapeyeff",
+                "role": "continuing CEO, director and participating shareholder"
+              },
+              {
+                "actor_id": "actor.cap_shareholders",
+                "role": "existing shareholders approving the transaction and conveying the agreed shares"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.cap_control",
+                "kind": "equity",
+                "statement": "Adam obtains 70% of voting and economic rights immediately after closing through subscription for new shares and purchase of existing shares. No superior-voting share class is created.",
+                "value": 70,
+                "unit": "percent of issued shares at closing"
+              },
+              {
+                "id": "clause.cap_retained_shares",
+                "kind": "equity",
+                "statement": "Former CAP shareholders collectively retain 30% immediately after closing. Alex retains a meaningful personal interest within this block, with individual allocations agreed against the verified share register.",
+                "value": 30,
+                "unit": "percent of issued shares at closing"
+              },
+              {
+                "id": "clause.cap_financing",
+                "kind": "funding",
+                "statement": "Adam funds a new-share subscription providing development capital and working capital to the company, plus separate consideration paid to selling shareholders. Amounts and the split require the agreed accounts, valuation and investment schedule; neither company funding nor seller consideration is inferred from the ownership percentages.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_closing_conditions",
+                "kind": "qualification",
+                "statement": "Closing requires shareholder consent, verified accounts and ownership, intellectual-property rights, existing corporate commitments, and necessary customer or other change-of-control approvals. The parties settle the subscription and purchase documents and record their completion separately from signature.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_identity",
+                "kind": "term",
+                "statement": "CAP continues its operating legal entity as AION Software Ltd, subject to registration of the name. The trading transition may use AION Software, formerly CAP. There is no separately founded Danish software company or acquired Danish subsidiary.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_london",
+                "kind": "term",
+                "statement": "Retain headquarters, contract teams and software development in CAP’s London offices. Coordinate through regular engineering visits with AION Labs in Cambridge; co-operation does not merge the companies or their ownership.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_ceo",
+                "kind": "responsibility",
+                "statement": "Alex d’Agapeyeff continues as CEO and director, with authority over staffing, organisation, existing customer work and new initiatives within the approved business plan. Adam serves as non-executive chairman. The board retains authority over major financing, acquisitions, strategy and CEO appointment; removal without cause carries agreed severance, without guaranteeing tenure regardless of performance.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_board",
+                "kind": "rights",
+                "statement": "The five-member board comprises three Adam nominees and two former-CAP shareholder nominees, including Alex. Minority holders receive regular accounts, information rights and proportionate participation rights in later share issues, subject to the agreed employee award.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_customer_continuity",
+                "kind": "responsibility",
+                "statement": "Preserve existing customer obligations, specialist teams and commercially sound initiatives. No acquisition-driven redundancies are planned. Allocate customer delivery management separately from the product programme and agree retention arrangements for key staff.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_programme",
+                "kind": "responsibility",
+                "statement": "Maintain a separately budgeted product programme for the GlyphOS CP/M GlyphUI API, AION C IDE and Abacus, with capacity for independently owned application ports. Continuing CAP work and Alex’s initiatives must preserve the programme’s agreed staffing and delivery commitments. Any later SSG General Ledger work is governed by a separate agreement, not by this acquisition.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_staffing",
+                "kind": "funding",
+                "statement": "Approve an initial development budget and recruitment plan separately from seller consideration. Plan initially for 15–25 experienced staff, subject to the actual available team and customer commitments; this planning range is not a claim that those staff have already been hired or released from existing contracts. Review capacity, milestones and funding quarterly.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_rights",
+                "kind": "rights",
+                "statement": "Existing customer and third-party intellectual-property obligations survive. The investment does not grant rights in CP/M or SSG General Ledger. Define delivery, reuse and licensing rights in the separate partner agreements; retain the company’s compiler, application and reusable-component rights as specified there.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_employee_awards",
+                "kind": "equity",
+                "statement": "Any later employee award must specify its share source, vesting and dilution. The closing percentages exclude ungranted awards; no undisclosed employee pool or automatic percentage protection is created.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "CAP controlling investment closes.",
+                "transaction_id": "financial_transaction.cap_acquisition_closing_1975"
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.cap_acquisition",
+            "title": "CAP controlling investment, AION Software identity and CEO continuity",
+            "kind": "other",
+            "state": "executed",
+            "description": "Adam, CAP and its participating shareholders sign a controlling-investment agreement. CAP continues as the operating company and adopts the AION Software name at closing. Signature creates commitments; the separate closing milestone establishes the ownership change and leadership arrangements.",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and purchaser; holds no office"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "CAP operating company, renamed AION Software at closing"
+              },
+              {
+                "actor_id": "actor.alex_dagapeyeff",
+                "role": "continuing CEO, director and participating shareholder"
+              },
+              {
+                "actor_id": "actor.cap_shareholders",
+                "role": "existing shareholders approving the transaction and conveying the agreed shares"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.cap_control",
+                "kind": "equity",
+                "statement": "Adam obtains 70% of voting and economic rights immediately after closing through subscription for new shares and purchase of existing shares. No superior-voting share class is created.",
+                "value": 70,
+                "unit": "percent of issued shares at closing"
+              },
+              {
+                "id": "clause.cap_retained_shares",
+                "kind": "equity",
+                "statement": "Former CAP shareholders collectively retain 30% immediately after closing. Alex retains a meaningful personal interest within this block, with individual allocations agreed against the verified share register.",
+                "value": 30,
+                "unit": "percent of issued shares at closing"
+              },
+              {
+                "id": "clause.cap_financing",
+                "kind": "funding",
+                "statement": "Adam funds a new-share subscription providing development capital and working capital to the company, plus separate consideration paid to selling shareholders. Amounts and the split require the agreed accounts, valuation and investment schedule; neither company funding nor seller consideration is inferred from the ownership percentages.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_closing_conditions",
+                "kind": "qualification",
+                "statement": "Closing requires shareholder consent, verified accounts and ownership, intellectual-property rights, existing corporate commitments, and necessary customer or other change-of-control approvals. The parties settle the subscription and purchase documents and record their completion separately from signature.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_identity",
+                "kind": "term",
+                "statement": "CAP continues its operating legal entity as AION Software Ltd, subject to registration of the name. The trading transition may use AION Software, formerly CAP. There is no separately founded Danish software company or acquired Danish subsidiary.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_london",
+                "kind": "term",
+                "statement": "Retain headquarters, contract teams and software development in CAP’s London offices. Coordinate through regular engineering visits with AION Labs in Cambridge; co-operation does not merge the companies or their ownership.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_ceo",
+                "kind": "responsibility",
+                "statement": "Alex d’Agapeyeff continues as CEO and director, with authority over staffing, organisation, existing customer work and new initiatives within the approved business plan. One of Adam’s nominees serves as non-executive chairman; Adam himself holds no office. The board retains authority over major financing, acquisitions, strategy and CEO appointment; removal without cause carries agreed severance, without guaranteeing tenure regardless of performance.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_board",
+                "kind": "rights",
+                "statement": "The five-member board comprises three Adam nominees and two former-CAP shareholder nominees, including Alex. Minority holders receive regular accounts, information rights and proportionate participation rights in later share issues, subject to the agreed employee award.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_customer_continuity",
+                "kind": "responsibility",
+                "statement": "Preserve existing customer obligations, specialist teams and commercially sound initiatives. No acquisition-driven redundancies are planned. Allocate customer delivery management separately from the product programme and agree retention arrangements for key staff.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_programme",
+                "kind": "responsibility",
+                "statement": "Maintain a separately budgeted product programme for the GlyphOS CP/M GlyphUI API, AION C IDE and Abacus, with capacity for independently owned application ports. Continuing CAP work and Alex’s initiatives must preserve the programme’s agreed staffing and delivery commitments. Any later SSG General Ledger work is governed by a separate agreement, not by this acquisition.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_staffing",
+                "kind": "funding",
+                "statement": "Approve an initial development budget and recruitment plan separately from seller consideration. Plan initially for 15–25 experienced staff, subject to the actual available team and customer commitments; this planning range is not a claim that those staff have already been hired or released from existing contracts. Review capacity, milestones and funding quarterly.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_rights",
+                "kind": "rights",
+                "statement": "Existing customer and third-party intellectual-property obligations survive. The investment does not grant rights in CP/M or SSG General Ledger. Define delivery, reuse and licensing rights in the separate partner agreements; retain the company’s compiler, application and reusable-component rights as specified there.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.cap_employee_awards",
+                "kind": "equity",
+                "statement": "Any later employee award must specify its share source, vesting and dilution. The closing percentages exclude ungranted awards; no undisclosed employee pool or automatic percentage protection is created.",
+                "value": null,
+                "unit": null
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "description": "CAP controlling investment closes.",
+                "transaction_id": "financial_transaction.cap_acquisition_closing_1975"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.cap_acquisition_signed",
+          "before": {
+            "id": "event.cap_acquisition_signed",
+            "title": "CAP controlling-investment agreement signed",
+            "kind": "agreement_milestone",
+            "description": "In January 1975 Adam, Alex and the participating CAP shareholders sign the controlling-investment agreement, preserving customer work and Alex’s leadership while committing capital and protected capacity to the AION software programme. Signing precedes closing and does not itself establish share transfer.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor, purchaser and incoming non-executive chairman"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "CAP operating company, renamed AION Software at closing"
+              },
+              {
+                "actor_id": "actor.alex_dagapeyeff",
+                "role": "continuing CEO, director and participating shareholder"
+              },
+              {
+                "actor_id": "actor.cap_shareholders",
+                "role": "existing shareholders approving the transaction and conveying the agreed shares"
+              }
+            ],
+            "time": {
+              "value": "1975-01",
+              "precision": "month"
+            },
+            "agreement_id": "agreement.cap_acquisition",
+            "location_ids": [
+              "location.aion_software_london"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "decision",
+                "description": "Agree the controlling investment, continued London operation, CEO continuity and protected AION product programme."
+              }
+            ]
+          },
+          "after": {
+            "id": "event.cap_acquisition_signed",
+            "title": "CAP controlling-investment agreement signed",
+            "kind": "agreement_milestone",
+            "description": "In January 1975 Adam, Alex and the participating CAP shareholders sign the controlling-investment agreement, preserving customer work and Alex’s leadership while committing capital and protected capacity to the AION software programme. Signing precedes closing and does not itself establish share transfer.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and purchaser; holds no office"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "CAP operating company, renamed AION Software at closing"
+              },
+              {
+                "actor_id": "actor.alex_dagapeyeff",
+                "role": "continuing CEO, director and participating shareholder"
+              },
+              {
+                "actor_id": "actor.cap_shareholders",
+                "role": "existing shareholders approving the transaction and conveying the agreed shares"
+              }
+            ],
+            "time": {
+              "value": "1975-01",
+              "precision": "month"
+            },
+            "agreement_id": "agreement.cap_acquisition",
+            "location_ids": [
+              "location.aion_software_london"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "decision",
+                "description": "Agree the controlling investment, continued London operation, CEO continuity and protected AION product programme."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.cap_acquisition_closed",
+          "before": {
+            "id": "event.cap_acquisition_closed",
+            "title": "CAP becomes AION Software in London",
+            "kind": "acquisition_closing",
+            "description": "After signing and before the 12 January CP/M agreement, CAP completes the subscription and share purchase. CAP continues as AION Software Ltd in London under Alex d’Agapeyeff. Adam becomes non-executive chairman.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor, purchaser and incoming non-executive chairman"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "CAP operating company, renamed AION Software at closing"
+              },
+              {
+                "actor_id": "actor.alex_dagapeyeff",
+                "role": "continuing CEO, director and participating shareholder"
+              },
+              {
+                "actor_id": "actor.cap_shareholders",
+                "role": "existing shareholders approving the transaction and conveying the agreed shares"
+              }
+            ],
+            "time": {
+              "value": "1975-01",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.aion_software_london"
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "The signed agreement and satisfaction of its closing conditions enable completion.",
+                "event_id": "event.cap_acquisition_signed"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "CAP continues as AION Software in London with the agreed ownership and Alex as CEO.",
+                "subject_ids": [
+                  "actor.aion"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "decision",
+                "description": "Approve the dedicated software-product programme and its budget and staffing planning; this is not delivery of a compiler, GlyphUI or application."
+              },
+              {
+                "number": 3,
+                "type": "financial_transaction",
+                "description": "CAP controlling investment closes.",
+                "transaction_id": "financial_transaction.cap_acquisition_closing_1975"
+              }
+            ]
+          },
+          "after": {
+            "id": "event.cap_acquisition_closed",
+            "title": "CAP becomes AION Software in London",
+            "kind": "acquisition_closing",
+            "description": "After signing and before the 12 January CP/M agreement, CAP completes the subscription and share purchase. CAP continues as AION Software Ltd in London under Alex d’Agapeyeff. A nominee of Adam becomes non-executive chairman; Adam holds no office.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "investor and purchaser; holds no office"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "CAP operating company, renamed AION Software at closing"
+              },
+              {
+                "actor_id": "actor.alex_dagapeyeff",
+                "role": "continuing CEO, director and participating shareholder"
+              },
+              {
+                "actor_id": "actor.cap_shareholders",
+                "role": "existing shareholders approving the transaction and conveying the agreed shares"
+              }
+            ],
+            "time": {
+              "value": "1975-01",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.aion_software_london"
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "The signed agreement and satisfaction of its closing conditions enable completion.",
+                "event_id": "event.cap_acquisition_signed"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "CAP continues as AION Software in London with the agreed ownership and Alex as CEO.",
+                "subject_ids": [
+                  "actor.aion"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "decision",
+                "description": "Approve the dedicated software-product programme and its budget and staffing planning; this is not delivery of a compiler, GlyphUI or application."
+              },
+              {
+                "number": 3,
+                "type": "financial_transaction",
+                "description": "CAP controlling investment closes.",
+                "transaction_id": "financial_transaction.cap_acquisition_closing_1975"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.identity",
+          "before": {
+            "id": "assumption.identity",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam"
+            ],
+            "topic": "Secret identity",
+            "statements": [
+              "Vincent operates in his chosen 1972 reality as Adam Pleskot.",
+              "His ability and his foreknowledge remain secret.",
+              "Where a journey leaves records he travels by ordinary transport. He uses jumps only for brief meetings with people outside his own circle and returns before anyone close to him can notice."
+            ]
+          },
+          "after": {
+            "id": "assumption.identity",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.adam"
+            ],
+            "topic": "Secret identity",
+            "statements": [
+              "Vincent operates in his chosen 1972 reality as Adam Pleskot.",
+              "His ability and his foreknowledge remain secret.",
+              "Where a journey leaves records he travels by ordinary transport. He uses jumps only for brief meetings with people outside his own circle and returns before anyone close to him can notice.",
+              "Adam holds no office and draws no salary in any company he funds. He directs them as shareholder, through the directors he nominates and the consent rights in the founding and investment agreements."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.y1972_1974_followup_open_points",
       "category": "discussion",
-      "title": "1973–1974 review: open points for the author",
-      "reason": "Points from the 1973–1974 review that need a decision or checking before a concrete change can be proposed. Evidence: data_storytelling/review_evidence/year-1973-1974/.",
+      "title": "1972–1974 review: remaining open points",
+      "reason": "Points still open after the author’s replies of 8 December 2026. Evidence: data_storytelling/review_evidence/year-1973-1974/followup.md.",
       "elements": [],
       "affected_record_ids": [
-        "agreement.cap_acquisition",
-        "financial_transaction.dri_subscription_instalment_1975",
-        "financial_transaction.founding_equity_logix_1974",
+        "agreement.dri_founding",
         "financial_transaction.jet_lease_1974_h2",
         "financial_transaction.jet_lease_1975_h1",
+        "process.frankfurt_stay",
         "process.stock_market_investment"
       ],
       "findings": [
         {
-          "record_id": "financial_transaction.jet_lease_1974_h2",
-          "path": "parameters",
-          "description": "The all-in lease rate of USD 1,000,000 a year for a Gulfstream II is an estimate and has not been checked against a 1974 source. The westbound London–Boston leg may need a fuel stop."
-        },
-        {
           "record_id": "financial_transaction.jet_lease_1975_h1",
           "path": "debit",
-          "description": "The higher jet cost lowers Adam’s liquid balance by USD 225,000 per half-year in 1975 and the first half of 1976, USD 675,000 in total. Rebalance when 1975–1976 are reviewed."
+          "description": "At USD 1,250,000 a year the aircraft costs USD 350,000 more per half-year than the original record. The liquid balance is USD 1,050,000 lower from mid-1976 than on the original path. Rebalance when 1975–1976 are reviewed."
         },
         {
-          "record_id": "agreement.cap_acquisition",
-          "path": "party",
-          "description": "Adam becomes non-executive chairman of AION Software in January 1975. This is a British post and does not touch his US student status, but it conflicts with the rule that he holds no office. Decide in the 1975 review."
+          "record_id": "financial_transaction.jet_lease_1974_h2",
+          "path": "parameters",
+          "description": "Only the fuel burn of the Gulfstream II is sourced. Aircraft value, lease factor, fuel price, crew, maintenance and insurance are assumptions."
         },
         {
-          "record_id": "financial_transaction.dri_subscription_instalment_1975",
-          "path": "time",
-          "description": "The DRI founding moves to 9 December 1974. The 1975 and 1976 instalments are still dated 7 December; move them if they should fall on the anniversary."
+          "record_id": "process.frankfurt_stay",
+          "path": "period",
+          "description": "Three tax rules behind the 1972 result are not verified against 1972 law: the German six-month rule, the United States 183-day rule for a foreign student, and the absence of Hong Kong tax on trading gains."
         },
         {
-          "record_id": "process.stock_market_investment",
-          "path": "steps/tax provisions",
-          "description": "The ledger books each year’s tax as one provision on 31 December. In practice no tax is withheld on trades; it is paid through an annual return in the following year, so the money would stay invested for some months longer."
+          "record_id": "agreement.dri_founding",
+          "path": "clauses",
+          "description": "The DRI instalments of 1975 and 1976 are still dated 7 December although the founding moved to 9 December. The open reconciliation issue dri_paid_in says no dated payments exist; the ledger now holds them."
         },
         {
           "record_id": "process.stock_market_investment",
           "path": "steps",
-          "description": "Gains for 1975–1978 are still recorded without a tax provision. The 30% rate is applied to all gains; whether gains made through Frankfurt and Hong Kong were taxable in the United States in the 1970s has not been verified, nor has the extent of German limits on share purchases by non-residents in 1973–1974."
-        },
-        {
-          "record_id": "financial_transaction.founding_equity_logix_1974",
-          "path": "ownership_effects",
-          "description": "With Comstock’s founder shares Adam holds 90% of Logix from the founding. The Logix entries in data_calculation/company_equity_valuation.json still describe a 100% ownership proxy for 1974–1977, and EQUITY_VALUATIONS.md says the Labs percentage is not established. Other outdated notes: adam_ledger_coverage.json calls the estate proceeds undocumented, reconciliation_issue.dri_paid_in says no dated DRI payments exist, and docs/proposals/ADAM_ASSET_LEDGER.md gives the 1984 Logix holding as 59.5% where the foundation has 55.25%. These files are outside Changes confirm."
+          "description": "Gains for 1975–1978 are still recorded without tax."
         }
       ]
     }
