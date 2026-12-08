@@ -1467,10 +1467,6 @@
           "role": "share recipient"
         },
         {
-          "actor_id": "actor.logix_ceo",
-          "role": "share recipient"
-        },
-        {
           "actor_id": "actor.logix_cfo",
           "role": "share recipient"
         },
@@ -1483,19 +1479,12 @@
           "role": "Company whose issued shares are transferred to management and engineering participants"
         }
       ],
-      "description": "On 12 October 1978 Adam transfers 30% of Logix issued shares: 10% each to Gary Kildall and George Comstock, and 5% each to the CFO and Tim Paterson. Kildall and Comstock receive the interests previously promised to them; Letwin receives no Logix shares under this allocation.",
+      "description": "On 12 October 1978 Adam transfers 20% of Logix issued shares: 10% to Gary Kildall and 5% each to the CFO and Tim Paterson. Kildall receives the interest previously promised to him; Comstock already holds his 10% founder shares; Letwin receives no Logix shares under this allocation.",
       "clauses": [
         {
           "id": "clause.logix_transfer_kildall",
           "kind": "equity",
           "statement": "Gary Kildall receives 10% of Logix issued shares from Adam on 12 October 1978. This is the sole allocation to this recipient under the contributor transfer.",
-          "value": 10,
-          "unit": "percent of LOGIX issued shares"
-        },
-        {
-          "id": "clause.logix_transfer_logix_ceo",
-          "kind": "equity",
-          "statement": "George Comstock receives 10% of Logix issued shares from Adam on 12 October 1978. This is the sole allocation to this recipient under the contributor transfer.",
           "value": 10,
           "unit": "percent of LOGIX issued shares"
         },
@@ -1516,7 +1505,7 @@
         {
           "id": "clause.logix_transfer_balance",
           "kind": "equity",
-          "statement": "The four allocations total 30% of issued shares; Adam retains 70% immediately after this transfer, before any separately agreed later issuance. No new shares or employee pool are created.",
+          "statement": "The three allocations total 20% of issued shares. With Comstock’s 10% founder shares, Adam retains 70% immediately after this transfer, before any separately agreed later issuance. No new shares or employee pool are created.",
           "value": 70,
           "unit": "percent of Logix issued shares"
         },
@@ -1539,14 +1528,14 @@
     },
     {
       "id": "agreement.comstock_appointment",
-      "title": "Comstock Logix CEO appointment and equity commitment",
+      "title": "Comstock Logix co-founding, CEO appointment and founder shares",
       "kind": "employment",
       "state": "executed",
-      "description": "Executive appointment following an agreed release from prior employer obligations.",
+      "description": "Comstock co-founds Logix in November 1974 and takes up the executive appointment following an agreed release from prior employer obligations.",
       "party": [
         {
           "actor_id": "actor.adam",
-          "role": "sponsor and equity transferor"
+          "role": "founding shareholder"
         },
         {
           "actor_id": "actor.logix",
@@ -1554,7 +1543,7 @@
         },
         {
           "actor_id": "actor.logix_ceo",
-          "role": "chief executive"
+          "role": "co-founder and chief executive"
         }
       ],
       "clauses": [
@@ -1575,17 +1564,9 @@
         {
           "id": "clause.comstock_equity",
           "kind": "equity",
-          "statement": "Adam promises Comstock 10% of Logix issued shares, fulfilled in the single contributor transfer of 12 October 1978; this is not an additional grant.",
+          "statement": "Comstock holds 10% of Logix issued shares as founder shares from 25 November 1974. He may not sell them before 25 November 1980.",
           "value": 10,
           "unit": "percent of Logix issued shares"
-        }
-      ],
-      "outcomes": [
-        {
-          "number": 1,
-          "type": "financial_transaction",
-          "description": "Logix contributor share transfer.",
-          "transaction_id": "financial_transaction.logix_contributor_transfer_1978"
         }
       ]
     },
@@ -2415,6 +2396,75 @@
           "statement": "The parties assign existing delivery obligations, employee responsibilities, maintenance and operating losses; the operator may seek renewal or compensation for the remaining approved value of improvements at expiry.",
           "value": null,
           "unit": null
+        }
+      ]
+    },
+    {
+      "id": "agreement.logix_labs_founding",
+      "title": "Founding shareholdings and control of Logix Tech and AION Labs",
+      "kind": "founding",
+      "state": "executed",
+      "party": [
+        {
+          "actor_id": "actor.adam",
+          "role": "founding shareholder of both companies; holds no office"
+        },
+        {
+          "actor_id": "actor.logix_ceo",
+          "role": "co-founder and shareholder of Logix"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "company formed"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "company formed"
+        }
+      ],
+      "description": "On 25 November 1974 Adam founds Logix Tech with George Comstock and AION Labs alone. The founding documents fix the initial share split and give Adam control as shareholder without a board seat or a post in either company. Later changes to the split are recorded in their own agreements.",
+      "clauses": [
+        {
+          "id": "clause.founding_logix_split",
+          "kind": "equity",
+          "statement": "At founding Adam holds 90% of Logix issued shares and George Comstock 10% as founder shares under his appointment agreement.",
+          "value": 90,
+          "unit": "percent of Logix issued shares held by Adam"
+        },
+        {
+          "id": "clause.founding_labs_split",
+          "kind": "equity",
+          "statement": "Adam holds 100% of AION Labs issued shares at founding.",
+          "value": 100,
+          "unit": "percent of AION Labs issued shares"
+        },
+        {
+          "id": "clause.founding_funding",
+          "kind": "funding",
+          "statement": "Adam supplies the founding capital of both companies and later capital as further equity. These contributions do not change the Logix share split. Comstock contributes his service and is not required to add capital.",
+          "value": null,
+          "unit": null
+        },
+        {
+          "id": "clause.founding_control",
+          "kind": "rights",
+          "statement": "Adam holds no office and draws no salary. As controlling shareholder he appoints and removes the directors of both companies, and each board includes directors he nominates. Budgets, share issues, borrowing, major contracts, the appointment of the chief executive and any sale of the business need his written consent.",
+          "value": null,
+          "unit": null
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "financial_transaction",
+          "description": "Founding equity for Logix Tech.",
+          "transaction_id": "financial_transaction.founding_equity_logix_1974"
+        },
+        {
+          "number": 2,
+          "type": "financial_transaction",
+          "description": "Founding equity for AION Labs.",
+          "transaction_id": "financial_transaction.founding_equity_labs_1974"
         }
       ]
     }
