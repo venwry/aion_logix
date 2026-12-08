@@ -50,3 +50,22 @@ Changed in `tools/generate-equity-valuations.js` and regenerated:
 - DRI, December 1974: 833,000 (implied by 250,000 for 30%) instead of 750,000.
 
 Because values between anchors are interpolated, 1975–1977 figures also moved (Logix to mid-1977, Labs to mid-1976, DRI to mid-1978). Later anchors are untouched. The Logix figure assumes the aircraft proposal is authorized.
+
+## Record-purpose pass (8 December 2026)
+
+Author request: assumptions hold rules, events hold what happened, processes hold sequences of actions, transactions hold money and its sources, and nothing is stated in several places. All records to the end of 1974 were reviewed; proposal `change.y1972_1974_record_purpose` carries the changes to authorized records, and the four pending follow-up proposals were rewritten to the same standard.
+
+Single home of each fact after the pass:
+
+- Split of the lottery prize between markets: step 1 of the investment process.
+- German limits on non-residents: one step of the investment process.
+- No tax for 1972: outcome of the Hong Kong stay.
+- Tax rule (30%, paid the following June): finance assumption. Amounts: the tax transactions.
+- No office, no salary: identity assumption. Legal form: control clause of the founding agreement.
+- Logix and AION Labs share split: founding agreement. Comstock's lock-up: his appointment agreement.
+- DRI terms and buyback: clauses of the DRI agreement.
+- Aircraft: decision in the founding event; cost in the four transactions.
+- Supply-planning rules (5% headroom and related): new `assumption.supply_planning`, moved out of the finance assumption; the two events that cite the rule now point to it.
+- Sources of each trading gain: the transaction description. The 1973 first-half gain is split into Q1 (40%) and Q2 (60%) so each names two sources.
+
+No amount changes in this pass. Living costs now cite the stay they belong to; the 1972 second-half scope names the Hong Kong flat and the flat near Harvard instead of the Frankfurt hotel and Harvard room and board.
