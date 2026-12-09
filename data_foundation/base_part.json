@@ -3849,7 +3849,26 @@
           "kind": "testing",
           "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
         }
-      ]
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Key scanning",
+            "description": "One Intel {mcu_family} single-chip microcontroller scans the key matrix, removes contact bounce, resolves rollover and reports key transitions to the keyboard’s FlexiBUS device controller. Its program is held in on-chip ROM of {program_rom_kib} KiB; pilot builds use the EPROM version of the same part."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "mcu_family",
+            "value": "8048"
+          },
+          {
+            "key": "program_rom_kib",
+            "value": 1
+          }
+        ]
+      }
     },
     {
       "id": "base_part.device.flexibus_keyboard.flexibus_interface_electronics",
@@ -3877,7 +3896,17 @@
           "kind": "testing",
           "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
         }
-      ]
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Line interface",
+            "description": "The set holds the differential line driver and receiver, the keyed connector and the current-limited power input for one FlexiBUS port. Framing, identification and flow control are performed by the separate FlexiBUS device controller, not by this set."
+          }
+        ],
+        "parameters": []
+      }
     },
     {
       "id": "base_part.device.flexibus_keyboard.keyboard_pcb",
@@ -4799,7 +4828,26 @@
           "kind": "testing",
           "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
         }
-      ]
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Print sequencer",
+            "description": "One Intel {mcu_family}-family microcontroller sequences the carriage, paper feed and print-head drivers of the 40-column mechanism. A character-font ROM supplies the dot patterns, and {buffer_ram_kib} KiB of static RAM holds the bounded output blocks received through the FlexiBUS device controller."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "mcu_family",
+            "value": "8048"
+          },
+          {
+            "key": "buffer_ram_kib",
+            "value": 1
+          }
+        ]
+      }
     },
     {
       "id": "base_part.device.flexiprint40.printer_psu",
@@ -4972,7 +5020,26 @@
           "kind": "testing",
           "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
         }
-      ]
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Controller and drive interface",
+            "description": "The set is built around one Western Digital {controller_part} single-chip floppy formatter/controller, which records in single density (FM). A discrete data separator recovers clock and data from the drive, and TTL buffers drive the interface of the {drive_part} mechanism. The controller is operated by the drive’s own local processor, not by the host computer."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "controller_part",
+            "value": "FD1771"
+          },
+          {
+            "key": "drive_part",
+            "value": "Shugart SA400"
+          }
+        ]
+      }
     },
     {
       "id": "base_part.device.flexidisk.local_firmware_processor_and_sector_ram",
@@ -5000,7 +5067,26 @@
           "kind": "testing",
           "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
         }
-      ]
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Local processor and sector buffer",
+            "description": "One Intel {mcu_family}-family microcontroller with external program ROM runs the drive: it steps the head, operates the floppy controller and answers disk requests arriving through the FlexiBUS device controller. {buffer_ram_kib} KiB of static RAM from two 2114-class chips holds complete sectors, so the host need not keep pace with the disk bit rate."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "mcu_family",
+            "value": "8048"
+          },
+          {
+            "key": "buffer_ram_kib",
+            "value": 1
+          }
+        ]
+      }
     },
     {
       "id": "base_part.device.flexidisk.drive_psu",
@@ -6498,7 +6584,26 @@
           "kind": "testing",
           "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
         }
-      ]
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Controller and drive interface",
+            "description": "The set is built around one Western Digital {controller_part} single-chip floppy formatter/controller, which records in single density (FM). A discrete data separator recovers clock and data from the drive, and TTL buffers drive the interface of the {drive_part} mechanism. The controller sits on the Aurelia system bus and serves the internal drive."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "controller_part",
+            "value": "FD1771"
+          },
+          {
+            "key": "drive_part",
+            "value": "Shugart SA400"
+          }
+        ]
+      }
     },
     {
       "id": "base_part.computer.aurelia.mainboard_pcb",

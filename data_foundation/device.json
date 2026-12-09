@@ -66,6 +66,14 @@
               "quantity": 1
             },
             {
+              "id": "line_11",
+              "target": {
+                "record_id": "base_part.flexibus_device_controller"
+              },
+              "quantity": 1,
+              "element_type": "FlexiBUS device controller, the same chip as in the disk and printer"
+            },
+            {
               "id": "line_5",
               "target": {
                 "record_id": "base_part.device.flexibus_keyboard.flexibus_interface_electronics"
@@ -149,7 +157,7 @@
           {
             "number": 1,
             "chapter_name": "Keyboard layout and interface",
-            "description": "The keyboard connects over {connection} and provides {key_count} keys, including {function_keys}, a numeric keypad and separate cursor keys. Its navigation section contains {navigation_keys}. Key assignments and editing conventions follow {keyboard_standard_id}."
+            "description": "The keyboard connects over {connection} and provides {key_count} keys, including {function_keys}, a numeric keypad and separate cursor keys. Its navigation section contains {navigation_keys}. Key assignments and editing conventions follow {keyboard_standard_id}. An 8048-family microcontroller scans the keys, and {bus_controller_id} carries the key events to the host."
           }
         ],
         "parameters": [
@@ -173,6 +181,11 @@
             "key": "keyboard_standard_id",
             "ref_id": "technology.logix_tui_standard",
             "ref_role": "Shared keyboard command and assignment standard"
+          },
+          {
+            "key": "bus_controller_id",
+            "ref_id": "base_part.flexibus_device_controller",
+            "ref_role": "FlexiBUS device controller fitted in the keyboard"
           }
         ]
       }
