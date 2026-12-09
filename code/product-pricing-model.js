@@ -1,10 +1,22 @@
 import {costComposition,roundCost} from './manufacturing-cost-model.js';
 export const pricingFields=[['manufacturing_cost','Manufacturing'],['competition_price','Competition'],['retail_price','Retail'],['profit','Profit']];
-export function pricingAmounts(cost,competition){
+export function channelPolicy(assumptions,record){
+ const policy=assumptions?.channel_policy,kind=record?.kind;
+ if(!policy||!(kind in policy.dealer_margin_of_retail))throw Error('No channel policy for offering kind '+kind);
+ return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_of_cost,floor:policy.break_even_floor};
+}
+// The dealer margin is a share of retail, so break-even = cost + margin × retail.
+// Retail halfway between break-even and competition therefore solves to (competition + cost) / (2 − margin).
+export function pricingAmounts(cost,competition,policy={margin:.25,capped:true,cap:2}){
  if(!Number.isFinite(cost)||cost<0||competition!==null&&(!Number.isFinite(competition)||competition<0))throw Error('Invalid pricing input');
- const fee=roundCost(cost*.20),breakEven=roundCost(cost+fee);
- const retail=competition===null?null:roundCost(Math.min((breakEven+competition)/2,2*cost));
- return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:retail===null?null:roundCost(retail-breakEven)};
+ if(!(policy.margin>=0&&policy.margin<1))throw Error('Invalid dealer margin');
+ if(competition===null)return {manufacturing_cost:cost,computerland_fee:0,break_even:cost,competition_price:null,retail_price:null,profit:null};
+ const target=(competition+cost)/(2-policy.margin);
+ // Self-funding floor (author decision, 9 December 2026): no offering sells below break-even, i.e. below cost / (1 − margin).
+ const floor=policy.floor===false?0:Math.ceil(cost/(1-policy.margin)*100)/100;
+ const retail=Math.max(roundCost(policy.capped?Math.min(target,(policy.cap??2)*cost):target),floor);
+ const fee=roundCost(retail*policy.margin),breakEven=roundCost(cost+fee);
+ return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:roundCost(retail-breakEven)};
 }
 export function competitionBasket(index,assumptions,productId,date){
  const mappings=new Map(assumptions.records.map(r=>[r.record_id,r])),profiles=new Map(assumptions.profiles.map(r=>[r.id,r]));const lines=[],missing=[];
@@ -26,4 +38,4 @@ export function competitionBasket(index,assumptions,productId,date){
  visit(productId,undefined,1,[]);
  return {competition_price:missing.length?null:roundCost(lines.reduce((s,l)=>s+l.total,0)),status:missing.length?'unpriced':lines.some(l=>l.status==='planning')?'planning':'normalized',lines,missing};
 }
-export function buildProductPricing(index,costs,assumptions){return costs.manufacturing_costs.map(row=>({product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const comparison=competitionBasket(index,assumptions,row.product_id,e.date);return {date:e.date,composition_version:e.composition_version,...pricingAmounts(e.total,comparison.competition_price),comparison};})}));}
+export function buildProductPricing(index,costs,assumptions){return costs.manufacturing_costs.map(row=>({product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const comparison=competitionBasket(index,assumptions,row.product_id,e.date);return {date:e.date,composition_version:e.composition_version,...pricingAmounts(e.total,comparison.competition_price,channelPolicy(assumptions,index.get(row.product_id))),comparison};})}));}

@@ -1,15 +1,19 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {pricingAmounts,competitionBasket} from '../../code/product-pricing-model.js';
 import {validateProductPricing} from '../../tools/validate-product-pricing.js';
-test('20 percent fee is on cost, retail midpoint and losses are retained',()=>{
- assert.deepEqual(pricingAmounts(100,200),{manufacturing_cost:100,computerland_fee:20,break_even:120,competition_price:200,retail_price:160,profit:40});assert.equal(pricingAmounts(100,80).profit,-20);assert.equal(pricingAmounts(0,0).profit,0);assert.equal(pricingAmounts(100,null).retail_price,null);assert.throws(()=>pricingAmounts(100,NaN));
+test('dealer margin is a share of retail, retail is the midpoint and losses are retained',()=>{
+ assert.deepEqual(pricingAmounts(100,200,{margin:.25,capped:false}),{manufacturing_cost:100,computerland_fee:42.86,break_even:142.86,competition_price:200,retail_price:171.43,profit:28.57});
+ assert.ok(pricingAmounts(100,80,{margin:.25,capped:true,cap:2,floor:false}).profit<0);assert.equal(pricingAmounts(100,80).retail_price,133.34);assert.ok(pricingAmounts(100,80).profit>=0);assert.equal(pricingAmounts(0,0).profit,0);assert.equal(pricingAmounts(100,null).retail_price,null);assert.throws(()=>pricingAmounts(100,NaN));
+ assert.deepEqual(pricingAmounts(100,200,{margin:0,capped:true,cap:2}),{manufacturing_cost:100,computerland_fee:0,break_even:100,competition_price:200,retail_price:150,profit:50});
 });
-test('retail is capped at twice manufacturing cost and profit uses the capped price',()=>{
+test('retail is capped at twice manufacturing cost except where the policy exempts the offering',()=>{
  const capped=pricingAmounts(10.21,100);
  assert.equal(capped.retail_price,20.42);
- assert.equal(capped.profit,8.17);
+ assert.equal(capped.computerland_fee,5.11);
+ assert.equal(capped.profit,5.1);
  assert.equal(pricingAmounts(100,280).retail_price,200);
  assert.equal(pricingAmounts(0,100).retail_price,0);
+ assert.equal(pricingAmounts(14.67,150,{margin:.35,capped:false}).retail_price,99.8);
 });
 const version=(number,from,quantity,target='device.disk')=>({version_number:number,effective_from:{kind:'date',value:from},effective_until:{kind:'simulation_end'},composition_definition:[{target:{record_id:target,version_number:1},quantity}]});
 test('competition follows quantities, pinned descendants, and stops at priced scope',()=>{

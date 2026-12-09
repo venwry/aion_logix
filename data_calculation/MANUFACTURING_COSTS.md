@@ -95,17 +95,19 @@ The comparison covers DRAM modules and Aurelia/Berenice main-memory subsystems. 
 
 The page is now **Product Pricing**; `code/manufacturing-costs.html` remains its stable URL. Each eligible date shows manufacturing cost, competition price, retail price and profit. The existing manufacturing breakdown and RAM alternatives remain available. `npm run calculate:pricing` (or the retained `calculate:manufacturing` alias) regenerates manufacturing, RAM and pricing datasets together. `npm run validate:calculation` checks all three outputs.
 
-The author confirmed that the ComputerLand fee is **20% of manufacturing cost**, not 20% of retail price:
+Since 9 December 2026 the dealer margin is a share of **retail value**, as in the authorized ComputerLand agreement: 25% on computers, bundles and other hardware, 35% on packaged software. Services are sold by Logix and its Academy directly and carry no dealer margin in this model. The earlier rule (a fee of 20% of manufacturing cost) is retired. Rates and the cap exemption are stored in `channel_policy` of `product_pricing_assumptions.json`.
 
 ```text
-fee = round(manufacturing cost × 0.20, 2)
-break-even = manufacturing cost + fee
+margin = dealer share of retail for the offering kind
+break-even = manufacturing cost + margin × retail
 competition = arithmetic mean of normalized comparable retail baskets
-retail = round(min((competition + break-even) / 2, 2 × manufacturing cost), 2)
-profit = retail − break-even
+retail halfway between break-even and competition  =>  retail = (competition + manufacturing cost) / (2 − margin)
+retail is capped at 2 × manufacturing cost, except for packaged software
+retail is never below manufacturing cost ÷ (1 − margin)
+fee = round(margin × retail, 2); profit = retail − manufacturing cost − fee
 ```
 
-Amounts are nominal USD, rounded to cents. Profit is unit contribution before the excluded corporate expenses, development, financing and tax; it is not accounting net profit. A retail estimate is capped at twice manufacturing cost. Competition below break-even still produces a negative contribution. With a comparator, a zero-cost offering has zero retail and contribution. Pre-launch dates remain empty.
+Amounts are nominal USD, rounded to cents. Profit is unit contribution before the excluded corporate expenses, development, financing and tax; it is not accounting net profit. Packaged software is outside the cap by author decision, because its manufacturing cost is only media and manuals; its development cost is still not in the unit cost and must be recovered from contribution in the company statements. No offering is priced below break-even: where the comparison basket is too cheap, retail is raised to cost ÷ (1 − margin) and the contribution is zero. Pre-launch dates remain empty. The output field keeps the name `computerland_fee`.
 
 `product_pricing_assumptions.json` stores independently editable, dated competition profiles, evidence links and explicit scope mappings. `product_pricing.json` stores the four amounts, fee, break-even and full comparison basket for each product/date. Their schemas are in `schemas/calculation/`. These files are calculation data and do not create foundation prices or require Changes confirm. Fingerprints cover the foundation, manufacturing output and pricing assumptions; stale inputs produce a page warning, and stale pricing files are not paired with new costs. CSV includes all four fields for every date.
 

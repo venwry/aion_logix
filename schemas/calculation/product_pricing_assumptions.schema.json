@@ -4,16 +4,13 @@
   "additionalProperties": false,
   "properties": {
     "model_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "allow_planning": {
       "type": "boolean"
     },
     "currency": {
       "const": "USD"
-    },
-    "fee_fraction_of_cost": {
-      "const": 0.2
     },
     "competition_weight": {
       "const": 0.5
@@ -177,13 +174,88 @@
           "basis"
         ]
       }
+    },
+    "channel_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "dealer_margin_of_retail",
+        "retail_cap_multiple_of_cost",
+        "cap_exempt_kinds",
+        "break_even_floor"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dealer_margin_of_retail": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "computer",
+            "bundle",
+            "hardware",
+            "software",
+            "service"
+          ],
+          "properties": {
+            "computer": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "bundle": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "hardware": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "software": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "service": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            }
+          }
+        },
+        "retail_cap_multiple_of_cost": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cap_exempt_kinds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "computer",
+              "bundle",
+              "hardware",
+              "software",
+              "service"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "break_even_floor": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "required": [
     "model_version",
     "allow_planning",
     "currency",
-    "fee_fraction_of_cost",
+    "channel_policy",
     "competition_weight",
     "method",
     "date_policy",

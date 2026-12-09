@@ -28,7 +28,7 @@ The Sales page reports combined CP/M Alliance and ERAline-32 platform adoption a
 
 ## Financial scope
 
-Revenue is complete offerings sold times dated retail. Contribution deducts recorded recurring supply costs and the 20%-of-cost ComputerLand fee. The model measures the US Logix programme at transfer prices and excludes external chip profits, clone royalties without priced contracts, independent publisher income, Adam's securities portfolio and unrealised equity valuations.
+Revenue is complete offerings sold times dated retail. Contribution deducts recorded recurring supply costs and the dealer margin on retail (25% hardware, 35% packaged software, none on services). The model measures the US Logix programme at transfer prices and excludes external chip profits, clone royalties without priced contracts, independent publisher income, Adam's securities portfolio and unrealised equity valuations.
 
 Cumulative operating earnings start with a $6.5m pre-launch development/organisation expense provision. Deduct separately budgeted fixed operations, a variable 14% of retail for programme administration, selling, logistics and ongoing development, and promotional purchase credits. Expected redemption is 35% of qualifying standalone Academy enrolments, once per course sale: half tuition for Fundamentals, $150 for the other three. This is a period-average proxy for redemption timing. Recurring service fulfilment, manufacturing overhead and channel fees are already charged in the pricing model. Fixed programme expenses cover central staff, marketing/Academy infrastructure and engineering outside unit fulfilment. The annual 1981 envelope includes Team engineering; its development provision is not added twice.
 

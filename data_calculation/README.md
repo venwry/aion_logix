@@ -35,4 +35,4 @@ A partial launch year remains that calendar year; explain the selling period in 
 
 Manufacturing model 1.1.0 includes AION chip costs with a 15% markup, equivalent-part cost checks and dated RAM alternatives in `ram_cost_scenarios.json`. The [cost guide](MANUFACTURING_COSTS.md) explains the market evidence, qualification limits and regeneration.
 
-Product Pricing adds `product_pricing_assumptions.json` and generated `product_pricing.json`, with calculation-only schemas. Use `npm run calculate:pricing` to refresh costs, RAM alternatives and all four pricing values together. See [the pricing guide](MANUFACTURING_COSTS.md#product-pricing-and-competition-reassessment) for provisional comparisons and the author-confirmed 20%-of-cost fee.
+Product Pricing adds `product_pricing_assumptions.json` and generated `product_pricing.json`, with calculation-only schemas. Use `npm run calculate:pricing` to refresh costs, RAM alternatives and all four pricing values together. See [the pricing guide](MANUFACTURING_COSTS.md#product-pricing-and-competition-reassessment) for provisional comparisons and the dealer margin on retail value.

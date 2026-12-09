@@ -1,8 +1,22 @@
 {
-  "model_version": "1.0.0",
+  "model_version": "1.1.0",
   "allow_planning": true,
   "currency": "USD",
-  "fee_fraction_of_cost": 0.2,
+  "channel_policy": {
+    "basis": "Dealer gross margin as a share of retail value: 25% on computers, bundles and other hardware and 35% on packaged software, as in clause.retail_retailer_margin_1 of agreement.retail (authorized 9 December 2026). Services are sold by Logix and its Academy directly and carry no dealer margin; this is a calculation choice, not an agreement term. Retail is capped at twice manufacturing cost except for packaged software, by author decision of 9 December 2026. No offering is priced below break-even (cost divided by one minus the margin), by author decision of 9 December 2026.",
+    "dealer_margin_of_retail": {
+      "computer": 0.25,
+      "bundle": 0.25,
+      "hardware": 0.25,
+      "software": 0.35,
+      "service": 0
+    },
+    "retail_cap_multiple_of_cost": 2,
+    "cap_exempt_kinds": [
+      "software"
+    ],
+    "break_even_floor": true
+  },
   "competition_weight": 0.5,
   "method": "Arithmetic mean of normalized equivalent retail alternatives per supplied element, summed using approved dated composition quantities. This equals the mean of complete baskets formed from all combinations of independent component alternatives. All current baskets are provisional; historical anchors are not presented as exact matched quotations. No competitor price is derived from our cost.",
   "date_policy": "Annual nominal planning snapshots effective January 1, used at June/December dates. Historical anchors may inform earlier retrospective scenarios, explicitly not evidence of early availability. No extra CPI is applied. Profiles remain unchanged within a year unless observations are edited. For 1984 apply a 5% nominal decline to comparable hosts, drives, RAM and video. Hold other nominal comparable baskets flat. These are planning estimates.",
