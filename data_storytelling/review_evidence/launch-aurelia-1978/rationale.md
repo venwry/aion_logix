@@ -26,6 +26,39 @@ Proposals, in file order:
 - Video controller: two chips (option B).
 - Dealer fee: propose a rate adequate to the period.
 
+## Revision after author feedback (9 December 2026, evening)
+
+Proposals 1, 2, 4 and 5 are authorized. Proposals 3 and 7 were revised before authorization; their hashes changed.
+
+Author feedback: no sales assumptions in the foundation, no bill-of-materials detail in an assumption, and the event `event.aion_aurelia_memory_supply` does not describe a meaningful occurrence.
+
+Assessment of the event: it recorded an internal review on 15 May 1978 at which AION and Logix "accepted" memory in the boards and a reserved stock of 344,000 DRAMs. The stock figure was one month of the removed 10,000-computer case. The board tests are engineering work, not a dated story event. The real memory milestone is the sustained-output acceptance of 31 March 1978, which stays.
+
+Where each statement of the old assumption went:
+
+| Old statement | Now |
+| --- | --- |
+| Adam funds equipment and staff; early revenue does not set the pace | Rule 2 keeps the principle. Amounts become loan transactions in the finance step. |
+| Compact 4116 die | Already in the DRAM development process. |
+| Memory offered to outside customers | Rule 1. |
+| 10,000 and 20,000 computers a month; 30% card attachment; derived chip totals | Removed. Volumes are estimated in the calculation layer. |
+| 32 DRAMs and two SRAMs per computer | Removed. The device compositions hold it. |
+| 100,000 DRAMs a month for outside customers | Removed; it is a sales estimate. |
+| One month of launch stock (344,000 DRAMs) | Removed with the event. |
+| 8,000 wafer starts and their split | Already in step 4 of `process.aion_yield_engineering`. |
+| 575,000 DRAMs a month at the March acceptance | Already in `event.aion_3um_repeatable`. |
+| Shared factory; allocations move only after checks | Rule 3. |
+| Demonstrated output, not forecasts | Rule 4. |
+| Stock for Logix held apart | Rule 5. |
+| Recruitment conveys no trade secrets | Rule 6. |
+| Research must not consume committed output | Rule 7. |
+
+Proposal 7 now also removes the event, ends `process.aion_yield_engineering` at the March acceptance (its April–May stock step, its May milestone and its board-qualification outcome go), points the launch at the March acceptance, adds the memory board tests to hardware development, and rewords one acceptance criterion of the Cambridge line. The discussions `change.closeout_capacity_model` and `change.closeout_aurelia_ram_first_use` no longer name the event.
+
+Still sized for the removed case and to be proposed again after the sales estimate: 8,000 wafer starts a month and 575,000 DRAMs a month. `data_calculation` documents and the dram16 cost route still cite 344,000 internal and 100,000 external chips a month as a reference demand.
+
+Checks repeated on commit 07810fa for the three proposals still pending (3, 6 and 7; 4 and 5 were authorized meanwhile): JSON Schema after each step 0 errors; server approval code in order, alone and together accepted (7 now stands alone because 5 is approved).
+
 ## Schema change (outside Changes confirm)
 
 `schemas/financial_transaction.schema.json` gains three posting accounts: `asset.loan_to.logix`, `asset.loan_to.aion_software`, `income.dividends`. `asset.loan_to.aion_labs` already existed. `code/adam-ledger.js` gains chart labels for the two loan accounts, and `docs/data_model/FOUNDATION_SPECIFICATION.md` was regenerated. The schema version stays 0.22.0 because the change only adds permitted values; say if you want it raised.
