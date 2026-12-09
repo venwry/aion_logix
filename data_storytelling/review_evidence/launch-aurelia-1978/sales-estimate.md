@@ -44,3 +44,21 @@ Demand is not the limit in either case: a complete system with disk, display, CP
 ## Recommendation
 
 Case B: Logix signs independent dealers from the launch, on the same terms as ComputerLand (the agreement is already non-exclusive). Mid case 8,000 computers in 1978 and 42,000 in 1979, with low and high cases of 5,000/22,000 and 11,000/55,000. It needs one foundation change, an event or agreement opening the channel to independent dealers, and a channel limit in the sales model for 1978–79.
+
+## Addendum: could hype lift a store to three sales a day? (9 December 2026)
+
+Author question: with "a computer like no other", Abacus as the killer application and a price far below an equivalent Apple, could ComputerLand stores sell more than three a day instead of three a week?
+
+Analogues:
+
+| Case | What happened | Source |
+| --- | --- | --- |
+| Osborne 1 (1981), a complete system with bundled software at a breakthrough price | 11,000 units in the first eight months, 50,000 on backorder, peak of 10,000 a month about a year later | https://en.wikipedia.org/wiki/Osborne_Computer_Corporation |
+| VisiCalc (1979), the first killer application | 1,293, 1,077, 1,888 and 1,903 copies in its first four months; more than a quarter of Apple IIs sold in 1979 were reportedly bought for it | https://benlo.com/visicalc/visicalc4.html ; https://en.wikipedia.org/wiki/VisiCalc |
+| IBM PC (1981), with the IBM name | fewer than 100,000 in the first year | https://fr.slideshare.net/posselist/40-years-later-lessons-from-the-rise-and-quick-decline-of-the-first-killer-app |
+
+Arithmetic: three a day in 50 ComputerLand stores from 14 June is about 25,000 computers in 1978 from that chain alone, equal to Apple's whole year and about a seventh of the US market in units.
+
+Assessment (judgement, not measurement): a chain average of three a day in 1978 is very unlikely, under 5%. An average of one a day by the second half of 1979 is plausible in a hype case, perhaps 30–40%. Three a day is plausible for flagship stores in peak weeks. Reasons: even a killer application spreads over months; the ticket price of about USD 2,035 is above Apple's entry price of USD 1,298 and far above the TRS-80's USD 599, although far below an equivalent Apple configuration; a first-time business buyer needs hours of demonstration; in June 1978 there is no installed base to spread the word. In Logix's favour: heavy advertising, the Academy's try-before-buy courses, a complete package, dealer stock financed by Logix, and Adam's ability to repeat a failed launch.
+
+Hype case, by analogy with the Osborne 1: about 11,000 computers in 1978 and about 55,000 in 1979, reaching 6,000–8,000 a month late in 1979. Because the story records the course that succeeded, this high case can be taken as the story's single estimate.
