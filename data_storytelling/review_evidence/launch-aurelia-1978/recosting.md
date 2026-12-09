@@ -80,3 +80,34 @@ Baseline sales: 19,696 computers in 1978 (unchanged) and 58,146 in 1979 (58,549 
 ## Validation
 
 `node tools/validate-calculation.js` passed with the local stand-in for the schema library; all calculation files checked against their schemas with Python jsonschema, 0 errors. `node --test tests/calculation/*.test.js`: 23 pass, 1 fails (six November 1984 offerings without a comparison basket, as before). Three tests pinned to the former wafer cost and 15% markup were updated to the new inputs. Proposal `change.aurelia_hardware_lead_sander`: schema 0 errors; accepted by the server approval code. Browser tests not run.
+
+## Addendum: AION memory cost against market prices, and fab loading (9 December 2026)
+
+Author guidance: Logix's own peripherals exist to make the first computers usable and may earn little; other makers are expected to take them over, printers first. Spare fab capacity is accepted as preparation for 1979–80. 50–70% of FlexiBUS-compatible peripherals are assumed to use AION controllers and ROMs. The fixed factory cost estimate stands.
+
+### 16 Kbit DRAM, USD per chip
+
+| Year | AION cost | Price to Logix | Industry average | US single-chip advertisement |
+| --- | ---: | ---: | ---: | ---: |
+| 1978 | 3.01–3.12 | 3.76–3.90 | 5.89 | 36 (April) |
+| 1979 | 2.27–2.41 | 2.84–3.02 | 3.74 | no observation |
+| 1980 | 2.40–2.50 | 2.99–3.12 | 2.37 | 9.95 (January, 250 ns) |
+| 1981 | 1.84–1.91 | 2.30–2.39 | 2.38 | 5.25 (April, 150 ns) |
+| 1982 | 1.97 | 2.46 | not found | 1.95–2.95 |
+
+Sources. Industry average: DRAM bits per packaged dollar of 2,780 (1978), 4,380 (1979), 6,900 (1980) and 6,880 (1981), from https://www.singularity.com/charts/page58.html, converted to 16,384 bits; it averages all DRAM generations, so it is an indication, not a 16 Kbit price. Advertisements: Jameco and JDR prices transcribed at https://stardot.org.uk/forums/viewtopic.php?t=12982, and the April 1978 BYTE figure already used by the cost model.
+
+Reading: AION's 16 Kbit chip costs about half the industry average in 1978 and about 60% in 1979; by 1980 the industry average has fallen to AION's cost, and by 1982 single chips are advertised below it. The modelled AION cost stops improving after 1981, which needs review when the later launches are costed. The model's first 64 Kbit DRAM costs USD 16.84 in December 1979 against an industry average of about USD 15 per 64 Kbit of memory; its advantage appears from 1981 (cost about USD 9–10 against a USD 49.95 advertisement in April 1981).
+
+### Logix's own demand against the installed line
+
+Counted from the baseline sales estimate and the compositions (US, all Logix offerings):
+
+| Year | 16 Kbit DRAMs | 64 Kbit DRAMs | Share of the 6.9 million a year the line is accepted for |
+| --- | ---: | ---: | --- |
+| 1978 (seven months) | 630,272 | 0 | about 16% of the monthly rate |
+| 1979 | 1,761,984 | 44,584 | about 26% |
+| 1980 | 1,622,824 | 322,864 | about 40%, counting a 64 Kbit chip as 3.5 smaller ones (my factor) |
+| 1981 | 4,675,488 | 3,900,920 | far above 100% |
+
+So the line is about two years ahead of Logix's own need and is fully needed in 1981. In 1978–80 its cost per wafer depends on outside memory sales. Custom controller chips do not fill it: at 60% of third-party FlexiBUS peripherals they amount to tens of thousands of small chips a year, a few hundred wafers.
