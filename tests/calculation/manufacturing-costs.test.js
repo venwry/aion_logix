@@ -23,7 +23,7 @@ test('Aurelia consumes 32 DRAMs, two sprite SRAMs and one support term without p
  assert.equal(r.breakdown.service_delivery,23);
 });
 test('wafer cost uses separate completion, electrical, grade and package yields; worse yield raises cost',()=>{
- const q=model.partQuote('base_part.aion_4116','1978-06-15');assert(Math.abs(q.fabrication_cost-(310/(260*.9*.6)+.65)/.95)<1e-10);
+ const q=model.partQuote('base_part.aion_4116','1978-06-15');assert(Math.abs(q.fabrication_cost-(210/(260*.9*.6)+.65)/.95)<1e-10);
  const a=structuredClone(assumptions);a.fabrication_routes.find(r=>r.id==='dram16').learning[0].electrical_yield=.3;
  assert(createCostEstimator(index,a).partQuote('base_part.aion_4116','1978-06-15').unit_cost>q.unit_cost);
 });

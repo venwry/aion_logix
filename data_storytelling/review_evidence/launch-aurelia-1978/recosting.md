@@ -111,3 +111,44 @@ Counted from the baseline sales estimate and the compositions (US, all Logix off
 | 1981 | 4,675,488 | 3,900,920 | far above 100% |
 
 So the line is about two years ahead of Logix's own need and is fully needed in 1981. In 1978–80 its cost per wafer depends on outside memory sales. Custom controller chips do not fill it: at 60% of third-party FlexiBUS peripherals they amount to tens of thousands of small chips a year, a few hundred wafers.
+
+## Addendum 2: outside sales fill the line; process roadmap against the leaders (9 December 2026)
+
+Author decision: capacity beyond Logix's need in 1978–79 is sold as memory and FlexiBUS controllers to improve AION Labs' finances; market share is not a constraint. AION Labs must keep lowering cost and prepare more advanced lithography in line with the leading companies.
+
+### Calculation change
+
+The 1978 wafer cost returns to the fully loaded values (USD 210 memory, USD 230 logic). The logic defect density of 3.6 per cm² and the 25% margin stay. June 1978 prices to Logix: DRAM 2.82; SRAM 4.69; display controller 13.66; scan-out chip 13.00; system controller 13.21; FlexiBUS host 5.13; FlexiBUS device 3.75. Aurelia Monochrome system: cost 1,017.42, retail 2,034.84, contribution 508.71. Color system: cost 1,119.57, retail 2,239.14.
+
+### AION Labs 1978–79, outline only (USD million; every input an estimate)
+
+| | 1978 | 1979 |
+| --- | ---: | ---: |
+| Chips sold to Logix at transfer price | 3.2 | 10.2 |
+| Outside DRAM sales | 17.5 (3.5 million at 5.00) | 27.2 (8.5 million at 3.20) |
+| Factory cost at 8,000 starts a month | −20.2 | −20.2 |
+| Packaging and test | −3.6 | −7.8 |
+| Development and administration outside the factory | −4.0 | −6.0 |
+| Result | about −7 | about +3 |
+
+Basis: outside prices 15% under the converted industry average; 1979 output of 10.7 million DRAMs from 6,000 starts a month at the model's 65% yield; 1978 outside volume limited by customer qualification and the ramp. Each further million chips sold in 1978 adds about USD 4.3 million, so 1978 breaks even at about 5.1 million outside chips. Outside controller sales are below USD 0.1 million in 1979. The company statement in the finance step replaces this outline.
+
+Reading: outside sales carry the factory but do not make it rich, because prices fall by about a third a year while the 3 µm, 75 mm line's cost falls slowly. Cost reduction decides whether AION Labs can repay Adam before the 64 Kbit generation.
+
+### Roadmap against the leaders
+
+| Step | Leaders | AION as recorded | Gap |
+| --- | --- | --- | --- |
+| 3 µm NMOS | Intel 1977 | pilot December 1975; DRAM released September 1977 | level |
+| Reduction steppers | GCA 10:1 stepper on sale 1978 | ordered January 1979, accepted September 1979 | about one year |
+| 2 µm | Intel HMOS-II 1979 | 2.75 µm June 1980; 2.0 µm pilot September 1981, release June 1982 | about three years |
+| 1.5 µm | Intel HMOS-III 1982; NEC 1981 | pilot March 1983, release September 1983 | about one year |
+| 100 mm wafers | introduced 1976 | never; 75 mm for every NMOS process to 1983 | not adopted |
+| 125 mm wafers | introduced 1981 | never | not adopted |
+| 150 mm wafers | introduced 1983 | CMOS engineering line December 1984 | about one to two years |
+
+Sources: https://en.wikichip.org/wiki/intel/process ; https://www.righto.com/2020/06/die-shrink-how-intel-scaled-down-8086.html ; https://en.wikipedia.org/wiki/1.5_%CE%BCm_process ; https://en.wikichip.org/wiki/wafer_size ; https://www.shmj.or.jp/english/pdf/em/exhibi2443E.pdf . Introduction years are first use by a leader, not the year most factories converted.
+
+The largest gaps are wafer size and the 2 µm step. A 100 mm wafer has 1.78 times the area of a 75 mm wafer; if processing it costs about 30% more (my estimate), the cost per chip falls by about a quarter before any shrink.
+
+Recommended target, for decision: 100 mm wafers on the stepper line in 1980; 2.0 µm released by the end of 1980 with 2.75 µm kept only as its pilot stage; 1.5 µm released by the end of 1982; 125 mm with the 1.5 µm process. These dates belong to the Berenice and Corinna launch reviews; the 1978 part is the decision to order steppers and 100 mm equipment from memory income.
