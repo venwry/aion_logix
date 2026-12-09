@@ -55,6 +55,8 @@ function renderChart(snapshots,index) {
     ['actor.dri',['DRI shares','#b94d69']],
     ['actor.logix',['Logix shares','#648036']],
     ['asset.loan_to.aion_labs',['Loan to AION Labs','#418f99']],
+    ['asset.loan_to.logix',['Loan to Logix','#8aa35b']],
+    ['asset.loan_to.aion_software',['Loan to AION Software','#a58abf']],
     ['asset.equipment',['Equipment','#72695d']],
     ['asset.other_investments',['Other investments','#577489']]
   ]);
