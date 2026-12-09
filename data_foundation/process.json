@@ -4497,7 +4497,7 @@
       "id": "process.aion_yield_engineering",
       "title": "Cambridge yield engineering and production control",
       "kind": "development",
-      "description": "Establish contamination control, yield learning and maintenance before pilot acceptance. Protect released production while scaling the shared factory, then accept sustained output and launch memory supply before June 1978.",
+      "description": "Establish contamination control, yield learning and maintenance before pilot acceptance. Protect released production while scaling the shared factory, then accept sustained output in March 1978.",
       "participant": [
         {
           "actor_id": "actor.labs",
@@ -4510,7 +4510,7 @@
           "precision": "day"
         },
         "end": {
-          "value": "event.aion_aurelia_memory_supply",
+          "value": "event.aion_3um_repeatable",
           "precision": "event"
         }
       },
@@ -4546,24 +4546,13 @@
         {
           "number": 5,
           "type": "action",
-          "description": "January–March 1978: measure ten independent production lots across weeks and approved routes. Verify actual gross die, grade yields, reliability, cycle-time distributions, good output, tester hours and one-aligner-down memory protection. A projected wafer calculation alone cannot pass the acceptance. From February, reserve accepted released-product lots for the quarter-funded launch build; do not wait until the March capacity gate to start every inventory wafer. Use the compact 4116 wafer map to reconcile released-grade output with probe time, final-test hours and shared assembly loading."
+          "description": "January–March 1978: measure ten independent production lots across weeks and approved routes. Verify actual gross die, grade yields, reliability, cycle-time distributions, good output, tester hours and one-aligner-down memory protection. A projected wafer calculation alone cannot pass the acceptance. Use the compact 4116 wafer map to reconcile released-grade output with probe time, final-test hours and shared assembly loading."
         },
         {
           "number": 6,
           "type": "milestone",
           "description": "31 March 1978: accept sustained memory output and controlled 3 µm production.",
           "event_id": "event.aion_3um_repeatable"
-        },
-        {
-          "number": 7,
-          "type": "action",
-          "description": "April–May 1978: complete funded launch inventory from previously started, released-product cohorts, qualify mainboard/video/card refresh and power sequencing with released parts, and reconcile reserved stock against external orders. Keep the RAM card’s first public offering date unresolved until separately established."
-        },
-        {
-          "number": 8,
-          "type": "milestone",
-          "description": "15 May 1978: accept Aurelia memory integration and launch supply.",
-          "event_id": "event.aion_aurelia_memory_supply"
         }
       ],
       "outcomes": [
@@ -4577,16 +4566,6 @@
             "manufacturing_capability.aion_cambridge_nmos_line",
             "manufacturing_capability.aion_dram16_3um",
             "manufacturing_capability.aion_sram4_3um"
-          ]
-        },
-        {
-          "number": 2,
-          "type": "deliverable",
-          "description": "Mainboard RAM, built-in video memory and the optional RAM-card design are qualified against the released AION memory interfaces.",
-          "subject_ids": [
-            "device.subsystem.aurelia.base_memory",
-            "device.subsystem.aurelia.video",
-            "device.aurelia_ram_16kb_card"
           ]
         }
       ]
@@ -6261,6 +6240,220 @@
         "location.hong_kong"
       ],
       "category": "Adam's personal"
+    },
+    {
+      "id": "process.aion_aurelia_chipset_development",
+      "title": "Aurelia custom chip set development and release",
+      "kind": "development",
+      "participant": [
+        {
+          "actor_id": "actor.adam",
+          "role": "chip design and masks at the secret facility"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "fabrication and qualification"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "specification and board-level proving"
+        }
+      ],
+      "description": "Design, fabricate and release the seven custom logic chips of the Aurelia platform. Adam produces the circuit designs and masks at the secret facility from Logix’s specifications; Cambridge fabricates, characterises and qualifies the silicon.",
+      "period": {
+        "start": {
+          "value": "1976-07-01",
+          "precision": "day"
+        },
+        "end": {
+          "value": "event.aion_aurelia_chipset_release",
+          "precision": "event"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The accepted pilot route provides the 3 µm line on which the chips are built.",
+          "event_id": "event.aion_pilot_line_acceptance"
+        },
+        {
+          "number": 2,
+          "type": "resource",
+          "description": "The facility supplies checked designs and masks.",
+          "event_id": "event.facility"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "action",
+          "description": "July–September 1976: Logix issues chip specifications against the Z80 bus. Adam designs the system controller and the two FlexiBUS controllers first, as the simplest of the set."
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "October–December 1976: first masks and first silicon of the system and FlexiBUS controllers, on the logic steps of the newly released mask-ROM route."
+        },
+        {
+          "number": 3,
+          "type": "action",
+          "description": "January–April 1977: masks and first silicon of the display controller and the scan-out chip; second revisions of the simpler chips."
+        },
+        {
+          "number": 4,
+          "type": "action",
+          "description": "May–September 1977: second revisions of the two video chips and first silicon of the two monitor chips; all chips run on Logix prototype boards before the design freeze."
+        },
+        {
+          "number": 5,
+          "type": "action",
+          "description": "October–December 1977: final revisions where needed and three qualification lots of each chip. A wafer lot takes about five weeks and assembly with final test about two more."
+        },
+        {
+          "number": 6,
+          "type": "milestone",
+          "description": "16 December 1977: release the chip set for production.",
+          "event_id": "event.aion_aurelia_chipset_release"
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "deliverable",
+          "description": "Seven released custom logic chips for the Aurelia computer, its monitors and its FlexiBUS peripherals.",
+          "subject_ids": [
+            "base_part.aurelia_video_chip",
+            "base_part.aurelia_scanout_chip",
+            "base_part.aurelia_system_controller",
+            "base_part.flexibus_host_controller",
+            "base_part.flexibus_device_controller",
+            "base_part.aurelia_monitor_dac",
+            "base_part.color_monitor_controller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process.aurelia_hardware_development",
+      "title": "Aurelia hardware development and production start",
+      "kind": "development",
+      "participant": [
+        {
+          "actor_id": "actor.logix",
+          "role": "designer and manufacturer"
+        },
+        {
+          "actor_id": "actor.logix_ceo",
+          "role": "chief executive"
+        }
+      ],
+      "description": "Logix designs the Aurelia computer and its launch peripherals in San Jose, brings them through prototypes and tooling, and starts production for the June 1978 launch.",
+      "period": {
+        "start": {
+          "value": "1975-02-03",
+          "precision": "day"
+        },
+        "end": {
+          "value": "1978-05-31",
+          "precision": "day"
+        }
+      },
+      "category": "Product dev & launch",
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Comstock’s appointment gives Logix the executive who recruits the hardware team.",
+          "event_id": "event.comstock_appointed"
+        },
+        {
+          "number": 2,
+          "type": "requirement",
+          "description": "The three-party software agreement fixes what the hardware must offer the operating system: banked memory, cartridges, video and FlexiBUS devices.",
+          "event_id": "event.dri_cpm"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "action",
+          "description": "February–June 1975: recruit a hardware engineering lead and a core team for logic, video, power, mechanical design and test; set up the San Jose laboratory."
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "July 1975–June 1976: define the memory map, FlexiBUS and the video system on 8080 development systems. Breadboards built from standard logic stand in for the planned custom chips and go to the software teams in London and Pacific Grove."
+        },
+        {
+          "number": 3,
+          "type": "action",
+          "description": "July–December 1976: adopt the Z80 on its release and later its 4 MHz version; choose the Shugart SA400 drive, a single-chip floppy controller and single-chip microcontrollers for the keyboard, disk drive and printer."
+        },
+        {
+          "number": 4,
+          "type": "action",
+          "description": "From July 1976: specify the custom chips and prove each revision on prototype boards.",
+          "process_id": "process.aion_aurelia_chipset_development"
+        },
+        {
+          "number": 5,
+          "type": "action",
+          "description": "January–September 1977: build prototype computers with first custom silicon; test main memory, video memory and the optional RAM card with AION memory for refresh and power sequencing; supply engineering units to AION Software, DRI and the SSG port team; design the keyboard, the two monitors, the external disk drive and the 40-column printer."
+        },
+        {
+          "number": 6,
+          "type": "milestone",
+          "description": "30 September 1977: freeze the design.",
+          "event_id": "event.aurelia_design_freeze"
+        },
+        {
+          "number": 7,
+          "type": "action",
+          "description": "October 1977–February 1978: order tooling for enclosures and boards, lease and equip the San Jose assembly plant, hire and train its staff, obtain safety approval and run pilot builds from January."
+        },
+        {
+          "number": 8,
+          "type": "milestone",
+          "description": "1 March 1978: start regular production.",
+          "event_id": "event.logix_plant_production_start"
+        },
+        {
+          "number": 9,
+          "type": "action",
+          "description": "March–May 1978: build launch stock and supply demonstration units for dealers, the Academy and the NCC stand."
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "deliverable",
+          "description": "The Aurelia base computer is designed, tooled and in production.",
+          "subject_ids": [
+            "device.base_computer.aurelia"
+          ]
+        },
+        {
+          "number": 2,
+          "type": "deliverable",
+          "description": "The launch peripherals are designed and in production.",
+          "subject_ids": [
+            "device.flexibus_keyboard",
+            "device.mono_monitor_1",
+            "device.color_monitor_1",
+            "device.flexidisk",
+            "device.flexiprint40"
+          ]
+        },
+        {
+          "number": 3,
+          "type": "result",
+          "description": "Logix operates an assembly plant in San Jose.",
+          "subject_ids": [
+            "location.logix_san_jose_plant"
+          ]
+        }
+      ]
     }
   ]
 }

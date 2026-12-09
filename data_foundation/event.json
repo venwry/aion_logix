@@ -855,8 +855,20 @@
         {
           "number": 2,
           "type": "resource",
-          "description": "Memory integration, reserved launch inventory and replenishment have been accepted before the premiere.",
-          "event_id": "event.aion_aurelia_memory_supply"
+          "description": "Cambridge has demonstrated sustained memory output.",
+          "event_id": "event.aion_3um_repeatable"
+        },
+        {
+          "number": 3,
+          "type": "resource",
+          "description": "The custom chip set is released, so the complete computer, not only its memory, is cleared for production.",
+          "event_id": "event.aion_aurelia_chipset_release"
+        },
+        {
+          "number": 4,
+          "type": "resource",
+          "description": "San Jose production has been building launch stock since March.",
+          "event_id": "event.logix_plant_production_start"
         }
       ],
       "outcomes": [
@@ -6057,57 +6069,6 @@
       ]
     },
     {
-      "id": "event.aion_aurelia_memory_supply",
-      "kind": "activity",
-      "participant": [
-        {
-          "actor_id": "actor.labs",
-          "role": "manufacturer and qualification authority"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "hardware integration and incoming-memory acceptance"
-        }
-      ],
-      "title": "Aurelia memory integration and launch supply accepted",
-      "time": {
-        "value": "1978-05-15",
-        "precision": "day"
-      },
-      "description": "AION and Logix accept the released DRAM in the 24-chip mainboard bank and eight-chip video bank, and the released SRAM in the two-chip sprite bank. The optional eight-chip RAM-card design passes host refresh even while overlaid, power sequencing and mapper tests; this does not date its first commercial offering. Reserved, accepted internal stock totals at least 344,000 DRAMs and 20,000 4 Kbit SRAMs, separately reconciled from external orders. The stock covers one month of the 10,000-computer planning case plus the 30% RAM-card provision. Sustained replenishment, assembly capacity and external allocations are reconfirmed before June launch. This is memory-subsystem readiness, not proof that every custom IC or the complete computer has passed production release.",
-      "inputs": [
-        {
-          "number": 1,
-          "type": "resource",
-          "description": "Sustained qualified output and protected memory allocations are accepted.",
-          "event_id": "event.aion_3um_repeatable"
-        }
-      ],
-      "outcomes": [
-        {
-          "number": 1,
-          "type": "maturity_transition",
-          "description": "The shared line — Aurelia memory supply accepted, with segregated launch inventory and continuing replenishment.",
-          "subject_ids": [
-            "manufacturing_capability.aion_cambridge_nmos_line"
-          ]
-        },
-        {
-          "number": 2,
-          "type": "deliverable",
-          "description": "Released AION memory is integrated into the mainboard, video and optional card designs.",
-          "subject_ids": [
-            "device.subsystem.aurelia.base_memory",
-            "device.subsystem.aurelia.video",
-            "device.aurelia_ram_16kb_card"
-          ]
-        }
-      ],
-      "location_ids": [
-        "location.aion_cambridge_fab"
-      ]
-    },
-    {
       "id": "event.logix_nyse_1984",
       "title": "Logix completes its primary NYSE offering",
       "kind": "agreement_milestone",
@@ -7897,6 +7858,138 @@
       "location_ids": [
         "location.frankfurt",
         "location.hong_kong"
+      ]
+    },
+    {
+      "id": "event.aurelia_design_freeze",
+      "title": "Aurelia hardware design frozen",
+      "kind": "milestone",
+      "participant": [
+        {
+          "actor_id": "actor.logix",
+          "role": "designer and manufacturer"
+        }
+      ],
+      "description": "Logix freezes the Aurelia mainboard, keyboard, monitors, disk drive and printer designs for tooling. The boards run with second-revision custom chips; later chip revisions may not change pin-outs or timing seen by the board.",
+      "time": {
+        "value": "1977-09-30",
+        "precision": "day"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The released 16 Kbit DRAM fixes the memory electrical contract the boards are frozen against.",
+          "event_id": "event.aion_dram16_release"
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "decision",
+          "description": "The frozen design goes to tooling, pilot builds and safety approval.",
+          "subject_ids": [
+            "device.base_computer.aurelia"
+          ]
+        }
+      ],
+      "location_ids": [
+        "location.san_jose"
+      ]
+    },
+    {
+      "id": "event.aion_aurelia_chipset_release",
+      "title": "Aurelia custom chip set released for production",
+      "kind": "activity",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "chip manufacturer"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "board-level acceptance"
+        }
+      ],
+      "description": "Three independent lots of each of the seven custom logic chips of the Aurelia platform pass the electrical drawings, board-level tests at Logix and the package reliability plan. Cambridge may build them for launch stock within its logic wafer allocation. Yield at release is not recorded; the release does not cover ERAv1 or any later logic design.",
+      "time": {
+        "value": "1977-12-16",
+        "precision": "day"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The released mask-ROM route supplies the qualified 3 µm logic steps, assembly and test operations.",
+          "event_id": "event.aion_rom_sram_release"
+        },
+        {
+          "number": 2,
+          "type": "requirement",
+          "description": "The frozen board design fixes the pin-outs and timing the chips must meet.",
+          "event_id": "event.aurelia_design_freeze"
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "maturity_transition",
+          "description": "The 3 µm logic route — production released for the Aurelia chip set only.",
+          "subject_ids": [
+            "manufacturing_capability.aion_nmos_3um_logic"
+          ]
+        },
+        {
+          "number": 2,
+          "type": "deliverable",
+          "description": "Display controller, scan-out chip, system controller, FlexiBUS host and device controllers and the two monitor chips are released.",
+          "subject_ids": [
+            "base_part.aurelia_video_chip",
+            "base_part.aurelia_scanout_chip",
+            "base_part.aurelia_system_controller",
+            "base_part.flexibus_host_controller",
+            "base_part.flexibus_device_controller",
+            "base_part.aurelia_monitor_dac",
+            "base_part.color_monitor_controller"
+          ]
+        }
+      ],
+      "location_ids": [
+        "location.aion_cambridge_fab"
+      ]
+    },
+    {
+      "id": "event.logix_plant_production_start",
+      "title": "Aurelia production starts in San Jose",
+      "kind": "milestone",
+      "participant": [
+        {
+          "actor_id": "actor.logix",
+          "role": "manufacturer"
+        }
+      ],
+      "description": "After pilot builds from January, the San Jose plant starts regular assembly, test and packing of Aurelia computers, keyboards, monitors, disk drives and printers to build launch stock.",
+      "time": {
+        "value": "1978-03-01",
+        "precision": "day"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Released custom chips are available in production quantities.",
+          "event_id": "event.aion_aurelia_chipset_release"
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "result",
+          "description": "Regular Aurelia production runs at the San Jose plant; no output figure is recorded here."
+        }
+      ],
+      "location_ids": [
+        "location.logix_san_jose_plant"
       ]
     }
   ]
