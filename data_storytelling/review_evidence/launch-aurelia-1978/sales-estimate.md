@@ -62,3 +62,40 @@ Arithmetic: three a day in 50 ComputerLand stores from 14 June is about 25,000 c
 Assessment (judgement, not measurement): a chain average of three a day in 1978 is very unlikely, under 5%. An average of one a day by the second half of 1979 is plausible in a hype case, perhaps 30–40%. Three a day is plausible for flagship stores in peak weeks. Reasons: even a killer application spreads over months; the ticket price of about USD 2,035 is above Apple's entry price of USD 1,298 and far above the TRS-80's USD 599, although far below an equivalent Apple configuration; a first-time business buyer needs hours of demonstration; in June 1978 there is no installed base to spread the word. In Logix's favour: heavy advertising, the Academy's try-before-buy courses, a complete package, dealer stock financed by Logix, and Adam's ability to repeat a failed launch.
 
 Hype case, by analogy with the Osborne 1: about 11,000 computers in 1978 and about 55,000 in 1979, reaching 6,000–8,000 a month late in 1979. Because the story records the course that succeeded, this high case can be taken as the story's single estimate.
+
+## Decision and result (9 December 2026)
+
+Author decision: use the hype case, about 11,000 computers in 1978 and 55,000 in 1979, with independent dealers added to the story.
+
+Foundation: proposal `change.aurelia_independent_dealers` adds one event, the opening of the dealer programme to independent stores on 8 June 1978, owned by the Aurelia partnership process. Terms stay in the ComputerLand agreement. Schema 0 errors; accepted by the server approval code.
+
+Calculation (`sales_assumptions.json`, `tools/generate-sales.js`):
+
+- 1978 US market baseline 125,000 → 175,000.
+- `logix_channel_limit`: Logix computers capped per half-year. Baseline 600, 10,400, 22,000 and 33,000 for the four halves of 1978–79; conservative 8,000 and 42,000 a year; upside 14,000 and 65,000.
+- `attach_rates_per_new_computer`, through December 1979: Abacus 0.45, Business Tools 0.20, AION C IDE 0.04, Developer Package 0.04 separate purchases per new computer. The earlier weight-based split sold more C compilers than spreadsheets.
+
+Baseline result: 11,000 computers in 1978 and 53,730 in 1979 (the second half of 1979 falls just under its cap). By offering:
+
+| Offering | 1978 | 1979 |
+| --- | ---: | ---: |
+| Aurelia Monochrome system | 3,399 | 14,563 |
+| Aurelia Color system | 3,239 | 14,138 |
+| Office productivity bundle | 1,528 | 6,832 |
+| C development bundle | 1,509 | 6,826 |
+| Small-business accounting bundle | 1,325 | 5,798 |
+| Abacus 1.x, sold separately | 4,719 | 24,179 |
+| Business Tools, sold separately | 2,097 | 10,746 |
+| AION C IDE, sold separately | 419 | 2,149 |
+| Developer Package | 419 | 2,149 |
+| FlexiDisk | 589 | 1,809 |
+| FlexiPrint40 | 981 | 2,955 |
+| Monochrome Monitor I | 875 | 2,510 |
+| Color Monitor I | 700 | 2,115 |
+| FlexiBUS keyboard | 1,006 | 2,625 |
+| CP/M cartridge | 1,899 | 5,441 |
+| Academy courses, all five | 1,126 | 5,545 |
+
+Modelled cumulative Logix earnings: −6.6 million at the end of 1978, −3.2 million in mid-1979, +3.4 million at the end of 1979.
+
+Still weak: the three bundles share buyers equally by weight, so the C development bundle takes about 14% of systems, which is too many for 1978. The separately sold keyboard, monitors and CP/M cartridge have no obvious buyer in 1978, when every system already includes them. Both come from the model's add-on pool and should be reviewed with the product list in the baseline step.

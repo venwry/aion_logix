@@ -72,39 +72,50 @@ export function generateSales(){
    const exposure=activeFraction('1978-06-05',start,end);
    const market=Math.round(base*(1+s.market_uplift*exposure));
    const segmentSizes=allocate(market,a.buyer_segments.map(segment=>segment.mix[i]));
-   const vendorUnits=a.vendors.map(()=>0);
-   const segments=[];
-   const sales=new Map();
+   // Early sales are limited by the number of places that can demonstrate and sell the system.
+   // Where a channel limit is set for the period, scale Logix's reach down until its units fit; other vendors take the rest.
+   const runPeriod=reach=>{
+    const vendorUnits=a.vendors.map(()=>0),segments=[],sales=new Map();
    for(const [k,segment] of a.buyer_segments.entries()){
-    let eligible=systems;
-    if(segment.id==='advanced')eligible=systems.filter(p=>p.advancedHosts===p.hosts);
-    if(segment.id==='entry')eligible=systems.filter(p=>p.hosts===1&&p.kind==='computer'&&!p.advancedHosts);
-    const totalMix=eligible.reduce((sum,p)=>sum+p.weight,0);
-    // Complete-basket competition quotes apply to complete systems only.
-    let appeal=1;
-    if(totalMix && segment.id!=='entry')appeal=eligible.reduce((sum,p)=>sum+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/totalMix;
-    const weights=a.vendors.map(v=>v.weights[i]*v.fit[segment.id]*(v.from?activeFraction(v.from,start,end):1));
-    const openShare=activeFraction(index.get(a.open_oem.event_id).time.value,start,end);
-    const partnerIndex=a.vendors.findIndex(v=>v.name===a.open_oem.vendor);
-    weights[partnerIndex]*=1+a.open_oem.reach_increment*openShare;
-    const exposure=eligible.length?Math.max(...eligible.map(p=>activeFraction(p.launch_date,start,end))):0;
-    weights[0]=a.vendors[0].weights[i]*a.vendors[0].fit[segment.id]*exposure*s.logix_demand*appeal;
-    const units=allocate(segmentSizes[k],weights);
-    units.forEach((n,j)=>vendorUnits[j]+=n);
-    segments.push({id:segment.id,market:segmentSizes[k],vendorUnits:units});
-    if(!units[0])continue;
-    const targets=allocate(units[0],eligible.map(p=>p.weight));
-    let remainder=0;
-    eligible.forEach((p,j)=>{
-     sales.set(p.product_id,(sales.get(p.product_id)||0)+Math.floor(targets[j]/p.hosts));
-     remainder+=targets[j]%p.hosts;
-    });
-    const single=eligible.find(p=>p.hosts===1);
-    sales.set(single.product_id,(sales.get(single.product_id)||0)+remainder);
-   }
+     let eligible=systems;
+     if(segment.id==='advanced')eligible=systems.filter(p=>p.advancedHosts===p.hosts);
+     if(segment.id==='entry')eligible=systems.filter(p=>p.hosts===1&&p.kind==='computer'&&!p.advancedHosts);
+     const totalMix=eligible.reduce((sum,p)=>sum+p.weight,0);
+     // Complete-basket competition quotes apply to complete systems only.
+     let appeal=1;
+     if(totalMix && segment.id!=='entry')appeal=eligible.reduce((sum,p)=>sum+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/totalMix;
+     const weights=a.vendors.map(v=>v.weights[i]*v.fit[segment.id]*(v.from?activeFraction(v.from,start,end):1));
+     const openShare=activeFraction(index.get(a.open_oem.event_id).time.value,start,end);
+     const partnerIndex=a.vendors.findIndex(v=>v.name===a.open_oem.vendor);
+     weights[partnerIndex]*=1+a.open_oem.reach_increment*openShare;
+     const exposure=eligible.length?Math.max(...eligible.map(p=>activeFraction(p.launch_date,start,end))):0;
+     weights[0]=a.vendors[0].weights[i]*a.vendors[0].fit[segment.id]*exposure*s.logix_demand*appeal*reach;
+     const units=allocate(segmentSizes[k],weights);
+     units.forEach((n,j)=>vendorUnits[j]+=n);
+     segments.push({id:segment.id,market:segmentSizes[k],vendorUnits:units});
+     if(!units[0])continue;
+     const targets=allocate(units[0],eligible.map(p=>p.weight));
+     let remainder=0;
+     eligible.forEach((p,j)=>{
+      sales.set(p.product_id,(sales.get(p.product_id)||0)+Math.floor(targets[j]/p.hosts));
+      remainder+=targets[j]%p.hosts;
+     });
+     const single=eligible.find(p=>p.hosts===1);
+     sales.set(single.product_id,(sales.get(single.product_id)||0)+remainder);
+    }
+   return {vendorUnits,segments,sales};
+   };
+   const limit=a.logix_channel_limit?.periods?.[year+'H'+(half+1)]?.[scenario];
+   let result=runPeriod(1);
+   if(limit!==undefined&&result.vendorUnits[0]>limit){let low=0,high=1;for(let n=0;n<40;n++){const mid=(low+high)/2;if(runPeriod(mid).vendorUnits[0]>limit)high=mid;else low=mid;}result=runPeriod(low);}
+   const {vendorUnits,segments,sales}=result;
    for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
-    const group=offers.filter(p=>!p.hosts&&p.kind===kind);
-    const units=allocate(Math.round(vendorUnits[0]*rate),group.map(p=>p.weight));
+    // Offerings with an explicit attach rate take that share of new computers; the rest of the pool is shared by weight.
+    const fixed=date<=(a.attach_rates_per_new_computer?.until||'')?a.attach_rates_per_new_computer.rates:{};
+    const all=offers.filter(p=>!p.hosts&&p.kind===kind),pinned=all.filter(p=>p.product_id in fixed),group=all.filter(p=>!(p.product_id in fixed));
+    let used=0;
+    for(const p of pinned){const r=fixed[p.product_id]*activeFraction(p.launch_date,start,end);used+=r;sales.set(p.product_id,Math.round(vendorUnits[0]*r));}
+    const units=allocate(Math.round(vendorUnits[0]*Math.max(0,rate-used)),group.map(p=>p.weight));
     group.forEach((p,j)=>sales.set(p.product_id,units[j]));
    }
    let revenue=0,contribution=0,credits=0,supplyCost=0;
