@@ -14,6 +14,7 @@ test('retail is capped at twice manufacturing cost except where the policy exemp
  assert.equal(pricingAmounts(100,280).retail_price,200);
  assert.equal(pricingAmounts(0,100).retail_price,0);
  assert.equal(pricingAmounts(14.67,150,{margin:.35,capped:false}).retail_price,99.8);
+ assert.equal(pricingAmounts(14.67,150,{margin:.35,capped:false,share:.4}).retail_price,60);
 });
 const version=(number,from,quantity,target='device.disk')=>({version_number:number,effective_from:{kind:'date',value:from},effective_until:{kind:'simulation_end'},composition_definition:[{target:{record_id:target,version_number:1},quantity}]});
 test('competition follows quantities, pinned descendants, and stops at priced scope',()=>{

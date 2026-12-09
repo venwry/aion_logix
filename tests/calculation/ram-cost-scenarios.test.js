@@ -6,9 +6,9 @@ import {createCostEstimator,costDates} from '../../code/manufacturing-cost-model
 import {buildRamScenarios} from '../../code/ram-cost-scenarios.js';
 import {validateRamScenarios,validateManufacturingCosts} from '../../tools/validate-manufacturing-costs.js';
 const index=readCostFoundation(),a=JSON.parse(fs.readFileSync('data_calculation/manufacturing_cost_assumptions.json')),ram=JSON.parse(fs.readFileSync('data_calculation/ram_cost_scenarios.json')),costs=JSON.parse(fs.readFileSync('data_calculation/manufacturing_costs.json')),model=createCostEstimator(index,a);
-test('15% markup covers all AION chips and ROM allowances once, including nested RAM assemblies',()=>{
- for(const p of a.parts.filter(p=>['fabricated','aion_allowance'].includes(p.method))){const q=model.partQuote(p.record_id,'1983-12-15');assert(Math.abs(q.unit_cost-q.fabrication_cost*1.15)<1e-10,p.record_id);assert(Math.abs(q.aion_markup-q.fabrication_cost*.15)<1e-10);}
- for(const row of costs.manufacturing_costs)for(const e of row.estimates)assert(Math.abs(e.breakdown.aion_chip_markup-e.breakdown.fabricated_parts*.15)<.011,row.product_id);
+test('25% markup covers all AION chips and ROM allowances once, including nested RAM assemblies',()=>{
+ for(const p of a.parts.filter(p=>['fabricated','aion_allowance'].includes(p.method))){const q=model.partQuote(p.record_id,'1983-12-15');assert(Math.abs(q.unit_cost-q.fabrication_cost*1.25)<1e-10,p.record_id);assert(Math.abs(q.aion_markup-q.fabrication_cost*.25)<1e-10);}
+ for(const row of costs.manufacturing_costs)for(const e of row.estimates)assert(Math.abs(e.breakdown.aion_chip_markup-e.breakdown.fabricated_parts*.25)<.011,row.product_id);
  const q=model.partQuote('base_part.device.artemis_cpm80_module.local_64_kib_ram_implementation','1983-12-15');assert.equal(q.components[0].unit_cost,model.partQuote('base_part.aion_4164','1983-12-15').unit_cost);
  const price=model.partQuote('base_part.dram_16kbit','1983-12-15');assert.equal(price.aion_markup,undefined);
 });

@@ -33,6 +33,6 @@ Do not add World to its constituent regions, all to its constituent segments, di
 
 A partial launch year remains that calendar year; explain the selling period in the basis. Positive estimates before a known release produce reassessment warnings. A foundation update does not automatically recalculate estimates. Revenue, market share and ROI are derived in the companion sales forecast. Manufacturing cost estimates are maintained separately in the files described above.
 
-Manufacturing model 1.1.0 includes AION chip costs with a 15% markup, equivalent-part cost checks and dated RAM alternatives in `ram_cost_scenarios.json`. The [cost guide](MANUFACTURING_COSTS.md) explains the market evidence, qualification limits and regeneration.
+Manufacturing model 1.1.0 includes AION chip costs with a 25% markup, equivalent-part cost checks and dated RAM alternatives in `ram_cost_scenarios.json`. The [cost guide](MANUFACTURING_COSTS.md) explains the market evidence, qualification limits and regeneration.
 
 Product Pricing adds `product_pricing_assumptions.json` and generated `product_pricing.json`, with calculation-only schemas. Use `npm run calculate:pricing` to refresh costs, RAM alternatives and all four pricing values together. See [the pricing guide](MANUFACTURING_COSTS.md#product-pricing-and-competition-reassessment) for provisional comparisons and the dealer margin on retail value.

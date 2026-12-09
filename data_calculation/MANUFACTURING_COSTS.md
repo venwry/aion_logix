@@ -31,7 +31,7 @@ The fourteen historical index observations are from [BLS CPI-U, all items, U.S. 
 
 ## Manufacturing and fulfilment scope
 
-Included: purchased components/materials, AION fabricated chips, incremental assembly/testing, assembly-site overhead, unrecovered assembly/rework loss, third-party licensing allowances and expected delivery of included services. AION chip costs include the user-specified **15% markup on manufacturing cost**, shown separately as `aion_chip_markup`: transfer price = manufacturing cost × 1.15. This is a markup, not a 15% selling-price margin. It is charged once on every fabricated AION chip and explicitly AION-made ROM/BIOS allowance, including chips inside composite assemblies. Purchased commercial chips and complete modules do not receive another AION markup. These are costs to Logix; a consolidated Logix/AION profit calculation would eliminate the internal markup. Wafer processing costs include raw wafers, fab labour, utilities, maintenance and normal depreciation; these costs are not charged again at final assembly.
+Included: purchased components/materials, AION fabricated chips, incremental assembly/testing, assembly-site overhead, unrecovered assembly/rework loss, third-party licensing allowances and expected delivery of included services. AION chip costs include a **25% markup on manufacturing cost** (15% until 9 December 2026), shown separately as `aion_chip_markup`: transfer price = manufacturing cost × 1.25. The author asked for a margin covering AION Labs’ operating costs outside the factory and a small profit; 25% is taken as about 15% for development and administration and 10% profit. This is a markup, not a selling-price margin. It is charged once on every fabricated AION chip and explicitly AION-made ROM/BIOS allowance, including chips inside composite assemblies. Purchased commercial chips and complete modules do not receive another AION markup. These are costs to Logix; a consolidated Logix/AION profit calculation would eliminate the internal markup. Wafer processing costs include raw wafers, fab labour, utilities, maintenance and normal depreciation; these costs are not charged again at final assembly.
 
 Excluded: retail/dealer margins, sales tax, corporate marketing and general administration, non-recurring R&D/mask/launch work, outbound freight, finance and additional idle/expansion capital. A selling price less this estimate is a **modelled unit contribution before those exclusions**, not net company profit. Manufacturing and service costs included in a computer are not separately added again when interpreting its total.
 
@@ -40,7 +40,7 @@ For an AION chip:
 ```text
 accepted die per wafer start = gross candidate die × wafer completion × electrical yield × grade fraction
 manufacturing cost per accepted packaged chip = (loaded wafer cost / accepted die per start + package/test cost) / final acceptance yield
-AION transfer cost per chip = manufacturing cost × 1.15
+AION transfer cost per chip = manufacturing cost × 1.25
 ```
 
 Use the declared wafer diameter and available die-size parameters. Where the accepted early-memory plan supplies candidate die counts, use those counts: 260 for 16 Kbit DRAM and 160 for 4 Kbit SRAM. Other routes use an area/edge-loss estimate. The 1978 DRAM model uses 90% wafer completion, 60% electrical yield and 95% final acceptance; SRAM uses 50% electrical yield. The compact first-generation 4116 baseline includes three years of Cambridge scale-up. Its loaded cost uses the 444,000 good chips/month planning case (344,000 internal plus 100,000 externally allocated). Dated states represent cumulative learning without assuming actual sales. From June 1981 the route uses 95% completion, 84% electrical yield, 98% final acceptance and June 1981 nominal allowances of $250 per wafer and $0.60 for packaging/test. Store these in June 1978 dollars and apply CPI once. The dated packaging allowance overrides the part default. Subsequent snapshots hold these real inputs until new evidence supports a change.
@@ -103,6 +103,7 @@ break-even = manufacturing cost + margin × retail
 competition = arithmetic mean of normalized comparable retail baskets
 retail halfway between break-even and competition  =>  retail = (competition + manufacturing cost) / (2 − margin)
 retail is capped at 2 × manufacturing cost, except for packaged software
+packaged software instead: retail = 40% of the comparison basket
 retail is never below manufacturing cost ÷ (1 − margin)
 fee = round(margin × retail, 2); profit = retail − manufacturing cost − fee
 ```

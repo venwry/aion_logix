@@ -96,7 +96,7 @@ export function createCostEstimator(index,assumptions){
      else{
       const cost=q.fabrication_cost??q.unit_cost;
       charge(q.category,cost*quantity,q.record_id,quantity,q.basis,{unit_cost:cost,chip:q.route_id?q:undefined,market_observation:q.market_observation});
-      if(q.aion_markup!==undefined)charge('aion_chip_markup',q.aion_markup*quantity,q.record_id,quantity,'AION Labs operational and profit markup: 15% of chip manufacturing cost, charged once.',{unit_cost:q.aion_markup});
+      if(q.aion_markup!==undefined)charge('aion_chip_markup',q.aion_markup*quantity,q.record_id,quantity,'AION Labs operational and profit markup: 25% of chip manufacturing cost, charged once.',{unit_cost:q.aion_markup});
       if(q.route_id)routes.add(q.route_id);
      }
      if(q.confidence==='low')flags.add('Some components use provisional engineering allowances.');

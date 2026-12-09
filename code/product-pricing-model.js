@@ -3,7 +3,7 @@ export const pricingFields=[['manufacturing_cost','Manufacturing'],['competition
 export function channelPolicy(assumptions,record){
  const policy=assumptions?.channel_policy,kind=record?.kind;
  if(!policy||!(kind in policy.dealer_margin_of_retail))throw Error('No channel policy for offering kind '+kind);
- return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_of_cost,floor:policy.break_even_floor};
+ return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_of_cost,floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined};
 }
 // The dealer margin is a share of retail, so break-even = cost + margin × retail.
 // Retail halfway between break-even and competition therefore solves to (competition + cost) / (2 − margin).
@@ -11,7 +11,8 @@ export function pricingAmounts(cost,competition,policy={margin:.25,capped:true,c
  if(!Number.isFinite(cost)||cost<0||competition!==null&&(!Number.isFinite(competition)||competition<0))throw Error('Invalid pricing input');
  if(!(policy.margin>=0&&policy.margin<1))throw Error('Invalid dealer margin');
  if(competition===null)return {manufacturing_cost:cost,computerland_fee:0,break_even:cost,competition_price:null,retail_price:null,profit:null};
- const target=(competition+cost)/(2-policy.margin);
+ // Where a share is set (packaged software), retail is that share of the comparison basket instead of the midpoint.
+ const target=policy.share?competition*policy.share:(competition+cost)/(2-policy.margin);
  // Self-funding floor (author decision, 9 December 2026): no offering sells below break-even, i.e. below cost / (1 − margin).
  const floor=policy.floor===false?0:Math.ceil(cost/(1-policy.margin)*100)/100;
  const retail=Math.max(roundCost(policy.capped?Math.min(target,(policy.cap??2)*cost):target),floor);
