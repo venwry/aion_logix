@@ -152,3 +152,27 @@ Sources: https://en.wikichip.org/wiki/intel/process ; https://www.righto.com/202
 The largest gaps are wafer size and the 2 µm step. A 100 mm wafer has 1.78 times the area of a 75 mm wafer; if processing it costs about 30% more (my estimate), the cost per chip falls by about a quarter before any shrink.
 
 Recommended target, for decision: 100 mm wafers on the stepper line in 1980; 2.0 µm released by the end of 1980 with 2.75 µm kept only as its pilot stage; 1.5 µm released by the end of 1982; 125 mm with the 1.5 µm process. These dates belong to the Berenice and Corinna launch reviews; the 1978 part is the decision to order steppers and 100 mm equipment from memory income.
+
+## Addendum 3: feasibility check of the recommended roadmap targets (9 December 2026)
+
+The author asked for a feasibility check before accepting the targets of addendum 2. Result: three of the four targets do not hold and are withdrawn.
+
+| Target | Verdict | Reason |
+| --- | --- | --- |
+| 100 mm wafers on the stepper line in 1980 | Not feasible as stated | A published specification of the GCA DSW 4800, the stepper on sale from 1978, gives a maximum wafer of 3 inches and a 10 mm field (https://terpconnect.umd.edu/~browns/stepspec.html). GCA's 5:1 model with 100 mm and 150 mm chucks dates from 1983 (https://www.shmj.or.jp/english/pdf/em/exhibi2446E.pdf ; Cornell GCA 6300 manual). 100 mm is feasible in 1980–81 on projection aligners instead: they handled 4-inch wafers at about 50 an hour (https://www.chiphistory.org/154-perkin-elmer-micralign-projection-mask-alignment-system) and resolved about 2–2.5 µm (https://en.wikipedia.org/wiki/Micralign). |
+| 2.0 µm released by the end of 1980 | Not credible | Only Intel had 2 µm in 1979. AION's own steppers are accepted in September 1979, and its record needs six months from pilot to release for the smaller step to 2.75 µm. A new node with new lithography in fifteen months is not plausible. End of 1981 is the earliest defensible date, six months before the recorded June 1982. |
+| 1.5 µm released by the end of 1982 | Not credible | NEC reached it in 1981 and Intel in 1982 with far larger organisations; the 5:1 steppers suited to it arrived in 1981 (Nikon) and 1983 (GCA). The recorded September 1983 is already within about a year of the leaders. |
+| 125 mm with the 1.5 µm process | Not advisable | A new wafer size and a new node together double the risk. The recorded 150 mm CMOS line of 1984–85 is the better next wafer step. |
+
+Benchmark for pace: Inmos was founded in July 1978 with GBP 50 million, sold its first product in December 1980 and opened its Newport factory in 1983 (https://en.wikipedia.org/wiki/Inmos ; https://petritzfoundation.org/?p=103). AION's recorded pace (founded November 1974, pilot line December 1975, DRAM released September 1977) is already faster than that.
+
+From memory, not sourced: first-generation steppers exposed roughly 10–20 small wafers an hour; 2 µm production also needs thinner gate oxide, dry etching and positive resist; DRAM makers ran the 64 Kbit generation at about 2.5–3 µm in 1980–82.
+
+Revised recommendation:
+
+1. Keep the recorded node dates (2.75 µm June 1980, 2.0 µm June 1982, 1.5 µm September 1983). Optionally bring 2.0 µm forward to the end of 1981 at added risk.
+2. Add one thing the record lacks: a 100 mm line on projection aligners for volume memory, ordered in 1979 and in production during 1981. It is in practice a second tool set, 12–18 months from order.
+3. Use the first steppers for the critical layers of new designs on 75 mm wafers, as recorded.
+4. Leave 125 mm out; the recorded 150 mm line follows in 1984–85.
+
+Cost effect of 100 mm, estimated only: about a quarter less per chip.
