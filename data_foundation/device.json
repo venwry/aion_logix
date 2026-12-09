@@ -3356,6 +3356,14 @@
               "element_type": "Display controller"
             },
             {
+              "id": "line_13",
+              "target": {
+                "record_id": "base_part.aurelia_scanout_chip"
+              },
+              "quantity": 1,
+              "element_type": "Sprite and scan-out chip paired with the display controller"
+            },
+            {
               "id": "line_2",
               "target": {
                 "record_id": "base_part.aion_4116"
@@ -3534,7 +3542,7 @@
           {
             "number": 2,
             "chapter_name": "Independent display and sprite memory",
-            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor, and all modes need card/monitor qualification. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included."
+            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor, and all modes need card/monitor qualification. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           },
           {
             "number": 3,
@@ -3552,6 +3560,11 @@
             "key": "display_controller_id",
             "ref_id": "base_part.aurelia_video_chip",
             "ref_role": "Aurelia graphics controller reused on this host"
+          },
+          {
+            "key": "scanout_chip_id",
+            "ref_id": "base_part.aurelia_scanout_chip",
+            "ref_role": "Sprite and scan-out chip paired with the display controller"
           },
           {
             "key": "video_ram_kib",
@@ -3635,6 +3648,14 @@
               },
               "quantity": 1,
               "element_type": "Display controller"
+            },
+            {
+              "id": "line_13",
+              "target": {
+                "record_id": "base_part.aurelia_scanout_chip"
+              },
+              "quantity": 1,
+              "element_type": "Sprite and scan-out chip paired with the display controller"
             },
             {
               "id": "line_2",
@@ -3815,7 +3836,7 @@
           {
             "number": 2,
             "chapter_name": "Independent display and sprite memory",
-            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor, and all modes need card/monitor qualification. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included."
+            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor, and all modes need card/monitor qualification. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           },
           {
             "number": 3,
@@ -3833,6 +3854,11 @@
             "key": "display_controller_id",
             "ref_id": "base_part.aurelia_video_chip",
             "ref_role": "Aurelia graphics controller reused on this host"
+          },
+          {
+            "key": "scanout_chip_id",
+            "ref_id": "base_part.aurelia_scanout_chip",
+            "ref_role": "Sprite and scan-out chip paired with the display controller"
           },
           {
             "key": "video_ram_kib",
@@ -5583,6 +5609,14 @@
               "element_type": "included component"
             },
             {
+              "id": "line_9",
+              "target": {
+                "record_id": "base_part.aurelia_scanout_chip"
+              },
+              "quantity": 1,
+              "element_type": "Sprite and scan-out chip paired with the display controller"
+            },
+            {
               "id": "line_2",
               "target": {
                 "record_id": "base_part.aion_4116"
@@ -5682,7 +5716,7 @@
           {
             "number": 1,
             "chapter_name": "Display architecture",
-            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
+            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           },
           {
             "number": 2,
@@ -5705,6 +5739,11 @@
             "key": "graphics_controller_id",
             "ref_id": "base_part.aurelia_video_chip",
             "ref_role": "Graphics controller fitted to this card"
+          },
+          {
+            "key": "scanout_chip_id",
+            "ref_id": "base_part.aurelia_scanout_chip",
+            "ref_role": "Sprite and scan-out chip paired with the display controller"
           },
           {
             "key": "video_link_id",
@@ -11197,6 +11236,14 @@
               "element_type": "Shared Aurelia / Berenice video controller"
             },
             {
+              "id": "line_5",
+              "target": {
+                "record_id": "base_part.aurelia_scanout_chip"
+              },
+              "quantity": 1,
+              "element_type": "Sprite and scan-out chip paired with the display controller"
+            },
+            {
               "id": "line_2",
               "target": {
                 "record_id": "base_part.aion_4116"
@@ -11230,7 +11277,7 @@
           {
             "number": 1,
             "chapter_name": "Display subsystem",
-            "description": "The subsystem implements {video_profile_id} using {controller_id}. Display RAM has an 8-bit bus independent of system RAM. Sprite memory uses a separate 8-bit bus, independent of both system and display RAM."
+            "description": "The subsystem implements {video_profile_id} using {controller_id}. Display RAM has an 8-bit bus independent of system RAM. Sprite memory uses a separate 8-bit bus, independent of both system and display RAM. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           }
         ],
         "parameters": [
@@ -11243,6 +11290,11 @@
             "key": "controller_id",
             "ref_id": "base_part.aurelia_video_chip",
             "ref_role": "Video controller in the subsystem"
+          },
+          {
+            "key": "scanout_chip_id",
+            "ref_id": "base_part.aurelia_scanout_chip",
+            "ref_role": "Sprite and scan-out chip paired with the display controller"
           }
         ]
       }
@@ -11940,6 +11992,14 @@
               "element_type": "Shared Aurelia / Berenice video controller"
             },
             {
+              "id": "line_5",
+              "target": {
+                "record_id": "base_part.aurelia_scanout_chip"
+              },
+              "quantity": 1,
+              "element_type": "Sprite and scan-out chip paired with the display controller"
+            },
+            {
               "id": "line_2",
               "target": {
                 "record_id": "base_part.aion_4116"
@@ -11973,7 +12033,7 @@
           {
             "number": 1,
             "chapter_name": "Display subsystem",
-            "description": "The subsystem implements {video_profile_id} using {controller_id}. Display RAM has an 8-bit bus independent of system RAM. Sprite memory uses a separate 8-bit bus, independent of both system and display RAM."
+            "description": "The subsystem implements {video_profile_id} using {controller_id}. Display RAM has an 8-bit bus independent of system RAM. Sprite memory uses a separate 8-bit bus, independent of both system and display RAM. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           }
         ],
         "parameters": [
@@ -11986,6 +12046,11 @@
             "key": "controller_id",
             "ref_id": "base_part.aurelia_video_chip",
             "ref_role": "Video controller in the subsystem"
+          },
+          {
+            "key": "scanout_chip_id",
+            "ref_id": "base_part.aurelia_scanout_chip",
+            "ref_role": "Sprite and scan-out chip paired with the display controller"
           }
         ]
       }

@@ -426,9 +426,9 @@
     },
     {
       "id": "base_part.aurelia_video_chip",
-      "name": "AION 16 KiB video controller",
+      "name": "AION 16 KiB display controller",
       "kind": "integrated_circuit",
-      "description": "AION 16 KiB video controller",
+      "description": "AION 16 KiB display controller",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.labs",
       "supplier_actor_ids": [
@@ -572,29 +572,34 @@
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Rendering and external memory",
-            "description": "This dedicated graphics ASIC produces {pixel_bits}-bit pixel indices. It performs fetch/address generation, eight-pixel glyph expansion, colour selection and fixed-priority sprite composition; it is not a general-purpose CPU. A separately clock-enabled raster sequencer consumes completed pixels and generates sync.\n\nExternal display RAM is {display_ram_kib} KiB from {display_chip_count} {display_chip_id} chips. Two {sprite_chip_id} devices form a separate 1 KiB, 8-bit sprite bank. Auto-increment uploads arbitrate against sprite reads; descriptor-bank selection latches at vertical blank. Display reads and full-array refresh impose bounded host/DMA backpressure."
+            "chapter_name": "Rendering and display memory",
+            "description": "This dedicated display controller produces {pixel_bits}-bit background pixel indices and hands them to {scanout_chip_id}, which adds sprites and drives the raster. It performs fetch/address generation, eight-pixel glyph expansion and colour selection; it is not a general-purpose CPU.\n\nExternal display RAM is {display_ram_kib} KiB from {display_chip_count} {display_chip_id} chips. Display reads and full-array refresh impose bounded host/DMA backpressure. Sprite memory is not connected to this chip."
           },
           {
             "number": 2,
-            "chapter_name": "On-chip buffering and scanout",
-            "description": "The on-chip storage budget is {internal_storage_bytes} bytes, included in die estimates: two 160-byte character/attribute row caches, 40-byte sprite shifters, 40-byte sprite staging and a four-bank, 160-byte pixel FIFO. Each 40-byte FIFO bank holds 4-bit pixels and moves through {fifo_states}; publish complete banks only, backpressure a full queue and prefill before active display. Underrun emits border colour, maintains sync and records diagnostic status.\n\nThe text engine caches eighty character codes and attributes and prefetches the next row over eight glyph scanlines. It expands each glyph byte into eight pixels, fetches sprite rows and applies priority before publishing. Repeated bitmap lines are fetched again: the FIFO is neither an extra framebuffer nor a guaranteed retained scanline."
+            "chapter_name": "On-chip buffering and pixel hand-over",
+            "description": "The on-chip storage budget is {internal_storage_bytes} bytes, included in die estimates: two 160-byte character/attribute row caches. The text engine caches eighty character codes and attributes and prefetches the next row over eight glyph scanlines. It expands each glyph byte into eight pixels and passes them on in 40-byte banks; the scan-out chip accepts a bank only when one of its FIFO banks is free, and holds the controller back otherwise.\n\nRepeated bitmap lines are fetched again: neither chip holds an extra framebuffer or a guaranteed retained scanline."
           },
           {
             "number": 3,
             "chapter_name": "Timing targets and validation",
-            "description": "The master and high-resolution pixel clock target {master_clock_mhz} MHz; low-resolution scanout targets {low_resolution_clock_mhz} MHz. The maximum FIFO output target is {fifo_output_mbytes_s} Mbytes/s. Only short scanout/counter paths operate at dot rate; renderer work uses block expansion and clock enables.\n\nAt the 375 ns DRAM-cycle target, eighty glyph reads plus twenty amortized next-row bytes give one hundred display reads and 37.5 µs per scanline on average. Forty sprite bytes take 10 µs on their independent bus at a 250 ns SRAM cycle. The full FIFO holds 320 pixels and drains in 22.349 µs at high resolution; two ready pages allow 11.175 µs. Row transitions, descriptors, refresh, repeated bitmap lines and uploads still require deadline analysis and process-corner qualification; these averages are not a timing proof."
+            "description": "The chip takes the {master_clock_mhz} MHz master clock shared with the scan-out chip. Renderer work uses block expansion and clock enables; no path in this chip runs at dot rate.\n\nAt the 375 ns DRAM-cycle target, eighty glyph reads plus twenty amortized next-row bytes give one hundred display reads and 37.5 µs per scanline on average. Row transitions, refresh, repeated bitmap lines, uploads and the bank hand-over still require deadline analysis and process-corner qualification; these averages are not a timing proof."
           },
           {
             "number": 4,
             "chapter_name": "Fabrication and integration boundary",
-            "description": "The manufacturing plan uses 3–3.5 µm NMOS, process-matched laser-written masks from the secret facility and AION Labs wafer fabrication. Estimated transistor count is {transistor_range}, with {central_transistor_count} as the central value. At 3 µm, die area is estimated at {die_area_3um_range_mm2} mm², central {die_area_3um_central_mm2}; at 3.5 µm it is {die_area_3_5um_range_mm2} mm², central {die_area_3_5um_central_mm2}.\n\nDisplay DRAM, sprite SRAM, cable drivers/transceivers and monitor palette/DAC circuitry remain external. The larger sprite-interface package and PCB allowance belongs to assembly cost, not additional on-chip storage."
+            "description": "The manufacturing plan uses 3–3.5 µm NMOS, process-matched laser-written masks from the secret facility and AION Labs wafer fabrication. Estimated transistor count is {transistor_range}, with {central_transistor_count} as the central value. At 3 µm, die area is estimated at {die_area_3um_range_mm2} mm², central {die_area_3um_central_mm2}; at 3.5 µm it is {die_area_3_5um_range_mm2} mm², central {die_area_3_5um_central_mm2}. These are planning estimates made when the single video controller was divided in two.\n\nDisplay DRAM, the scan-out chip with its sprite SRAM, cable drivers/transceivers and monitor palette/DAC circuitry remain external."
           }
         ],
         "parameters": [
           {
             "key": "pixel_bits",
             "value": 4
+          },
+          {
+            "key": "scanout_chip_id",
+            "ref_id": "base_part.aurelia_scanout_chip",
+            "ref_role": "Companion chip that adds sprites and generates the raster"
           },
           {
             "key": "display_ram_kib",
@@ -610,53 +615,36 @@
             "ref_role": "DRAM used by the controller’s display-memory interface"
           },
           {
-            "key": "sprite_chip_id",
-            "ref_id": "base_part.aion_2114",
-            "ref_role": "SRAM chips on the independent sprite bus"
-          },
-          {
             "key": "internal_storage_bytes",
-            "value": 560
-          },
-          {
-            "key": "fifo_states",
-            "value": "free, filling, ready, reading"
+            "value": 320
           },
           {
             "key": "master_clock_mhz",
             "value": 14.31818
           },
           {
-            "key": "low_resolution_clock_mhz",
-            "value": 7.15909
-          },
-          {
-            "key": "fifo_output_mbytes_s",
-            "value": 7.15909
-          },
-          {
             "key": "transistor_range",
-            "value": "44000–56000"
+            "value": "23000–30000"
           },
           {
             "key": "central_transistor_count",
-            "value": 49000
+            "value": 26000
           },
           {
             "key": "die_area_3um_range_mm2",
-            "value": "44–64"
+            "value": "25–35"
           },
           {
             "key": "die_area_3um_central_mm2",
-            "value": 52
+            "value": 29
           },
           {
             "key": "die_area_3_5um_range_mm2",
-            "value": "60–87"
+            "value": "34–48"
           },
           {
             "key": "die_area_3_5um_central_mm2",
-            "value": 71
+            "value": 40
           }
         ]
       }
@@ -14857,6 +14845,107 @@
           "description": "Verify packaged parts at their released grade and validate operation in OEM systems."
         }
       ]
+    },
+    {
+      "id": "base_part.aurelia_scanout_chip",
+      "name": "AION sprite and scan-out chip",
+      "kind": "integrated_circuit",
+      "description": "AION sprite and scan-out chip",
+      "supply_form": "individual_part",
+      "manufacturer_actor_id": "actor.labs",
+      "supplier_actor_ids": [
+        "actor.labs"
+      ],
+      "manufacturer_part_number": null,
+      "manufacturer_name": "AION Labs",
+      "technology_ids": [],
+      "technical_definition": {},
+      "specification": [],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Role beside the display controller",
+            "description": "This chip completes the picture begun by {display_controller_id}. It receives finished background pixels from the display controller in 40-byte banks, adds sprites and sends {pixel_bits}-bit pixel indices to the video link. It is not a general-purpose CPU and has no access to display RAM.\n\nTwo {sprite_chip_id} devices form its own 1 KiB, 8-bit sprite bank on a bus shared with no other memory. Auto-increment uploads from the host arbitrate against sprite reads; descriptor-bank selection latches at vertical blank."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Sprite composition, pixel buffer and raster",
+            "description": "On-chip storage is {internal_storage_bytes} bytes, included in the die estimate: 40-byte sprite shifters, 40-byte sprite staging and a four-bank, 160-byte pixel FIFO. The chip fetches sprite rows, applies fixed priority over the incoming background pixels and writes each completed bank to the FIFO. A bank moves through {fifo_states}; only complete banks are published, a full queue holds back the display controller, and the queue is prefilled before active display.\n\nA separately clock-enabled raster sequencer reads completed pixels and generates sync. On underrun it emits the border colour, maintains sync and records diagnostic status. The FIFO is neither an extra framebuffer nor a guaranteed retained scanline."
+          },
+          {
+            "number": 3,
+            "chapter_name": "Timing targets and validation",
+            "description": "The master and high-resolution pixel clock target {master_clock_mhz} MHz; low-resolution scan-out targets {low_resolution_clock_mhz} MHz. The maximum FIFO output target is {fifo_output_mbytes_s} Mbytes/s. Only the short scan-out and counter paths run at dot rate.\n\nForty sprite bytes take 10 µs per scanline at a 250 ns SRAM cycle. The full FIFO holds 320 pixels and drains in 22.349 µs at high resolution; two ready banks allow 11.175 µs. The bank hand-over from the display controller, sprite descriptors and uploads still require deadline analysis and process-corner qualification; these figures are not a timing proof."
+          },
+          {
+            "number": 4,
+            "chapter_name": "Fabrication",
+            "description": "The manufacturing plan uses 3–3.5 µm NMOS, process-matched laser-written masks from the secret facility and AION Labs wafer fabrication. Estimated transistor count is {transistor_range}, with {central_transistor_count} as the central value. At 3 µm, die area is estimated at {die_area_3um_range_mm2} mm², central {die_area_3um_central_mm2}; at 3.5 µm it is {die_area_3_5um_range_mm2} mm², central {die_area_3_5um_central_mm2}. These are planning estimates made when the single video controller was divided in two; pin-out and package are fixed at design freeze."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "display_controller_id",
+            "ref_id": "base_part.aurelia_video_chip",
+            "ref_role": "Display controller that supplies background pixels to this chip"
+          },
+          {
+            "key": "pixel_bits",
+            "value": 4
+          },
+          {
+            "key": "sprite_chip_id",
+            "ref_id": "base_part.aion_2114",
+            "ref_role": "SRAM chips on the sprite bus"
+          },
+          {
+            "key": "internal_storage_bytes",
+            "value": 240
+          },
+          {
+            "key": "fifo_states",
+            "value": "free, filling, ready, reading"
+          },
+          {
+            "key": "master_clock_mhz",
+            "value": 14.31818
+          },
+          {
+            "key": "low_resolution_clock_mhz",
+            "value": 7.15909
+          },
+          {
+            "key": "fifo_output_mbytes_s",
+            "value": 7.15909
+          },
+          {
+            "key": "transistor_range",
+            "value": "22000–29000"
+          },
+          {
+            "key": "central_transistor_count",
+            "value": 25000
+          },
+          {
+            "key": "die_area_3um_range_mm2",
+            "value": "24–34"
+          },
+          {
+            "key": "die_area_3um_central_mm2",
+            "value": 28
+          },
+          {
+            "key": "die_area_3_5um_range_mm2",
+            "value": "33–46"
+          },
+          {
+            "key": "die_area_3_5um_central_mm2",
+            "value": 38
+          }
+        ]
+      }
     }
   ]
 }
