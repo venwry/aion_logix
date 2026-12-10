@@ -27,7 +27,7 @@ test('transaction filters, story links and dated stake values',async({page})=>{
  await expect(page.locator('.cap-total')).toHaveText(['$100.00','$2.00']);
  const widths=await page.locator('.cap-track span').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width));
  expect(widths[1]/widths[0]).toBeCloseTo(.02,2);
- await expect(page.locator('.cap-key').filter({hasText:'AION Labs shares'})).toHaveCount(1);
+ await expect(page.locator('.cap-key').filter({hasText:'AION Labs (shares and loans)'})).toHaveCount(1);
 });
 
 test('journal fills a wide viewport and preserves manually resized columns on filter',async({page})=>{

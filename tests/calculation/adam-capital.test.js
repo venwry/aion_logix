@@ -43,3 +43,16 @@ test('liquid balance uses posting dates, nets transfers and ignores pending entr
   const balances=transactionBalances([annual,spend,tx('pending','1984','year',99,'unauthorized'),first],new Map());
   assert.deepEqual([...balances],[['first',100],['spend',75],['annual',275]]);
 });
+
+test('loans to a held company are shown inside that company\'s value',()=>{
+  const cost={id:'cost',status:'authorized',time:{precision:'day',value:'1974-11-25'},
+    debit:[{account:'asset.equity.aion_labs',usd_cents:500}],ownership_effects:[{company_id:'actor.labs',sequence:1,economic_ppm:1000000}]};
+  const loan={id:'loan',status:'authorized',time:{precision:'year',value:'1975'},debit:[{account:'asset.loan_to.aion_labs',usd_cents:7000}],credit:[{account:'asset.trading_portfolio',usd_cents:7000}]};
+  const valuations=['1974-12-31','1975-06-30','1975-12-31'].map(as_of=>({company_id:'actor.labs',occasion:as_of.endsWith('06-30')?'mid_year':'year_end',as_of,equity_value_usd_cents:2000}));
+  const snapshots=capitalSnapshots([cost,loan],valuations,new Map());
+  const last=snapshots.at(-1);
+  assert.equal(last.amounts.get('actor.labs'),9000);
+  assert.equal(last.amounts.has('asset.loan_to.aion_labs'),false);
+  assert.equal(last.stakes.get('actor.labs').loan,7000);
+  assert.equal(snapshots[0].amounts.get('actor.labs'),2000);
+});

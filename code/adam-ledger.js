@@ -1,7 +1,7 @@
 import {$,el,human,loadData,titleOf} from './shared.js';
 import {pointBounds,resolvePoint} from './temporal.js';
 import {resizeColumns} from './table-columns.js';
-import {capitalSnapshots,transactionBalances,halfYearTransactions} from './adam-capital.js?v=3';
+import {capitalSnapshots,transactionBalances,halfYearTransactions} from './adam-capital.js?v=4';
 
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function select(tab) {
@@ -50,10 +50,10 @@ function renderChart(snapshots,index) {
   }
   const styles = new Map([
     ['asset.liquid_capital',['Liquid capital (cash and investments)','#356ba1']],
-    ['actor.labs',['AION Labs shares','#b56821']],
-    ['actor.aion',['AION Software shares','#79568e']],
+    ['actor.labs',['AION Labs (shares and loans)','#b56821']],
+    ['actor.aion',['AION Software (shares and loans)','#79568e']],
     ['actor.dri',['DRI shares','#b94d69']],
-    ['actor.logix',['Logix shares','#648036']],
+    ['actor.logix',['Logix (shares and loans)','#648036']],
     ['asset.loan_to.aion_labs',['Loan to AION Labs','#418f99']],
     ['asset.loan_to.logix',['Loan to Logix','#8aa35b']],
     ['asset.loan_to.aion_software',['Loan to AION Software','#a58abf']],
@@ -78,8 +78,8 @@ function renderChart(snapshots,index) {
     function stakeDetail(key) {
       const stake=s.stakes.get(key);
       if (!stake?.quote) return '';
-      const {holding,quote}=stake;
-      return ' · '+(holding.economic_ppm/10000)+'% of '+money(quote.equity_value_usd_cents)+(holding.estimated?' (ownership proxy)':'');
+      const {holding,quote,loan}=stake;
+      return ' · '+(holding.economic_ppm/10000)+'% of '+money(quote.equity_value_usd_cents)+(holding.estimated?' (ownership proxy)':'')+(loan?' + loans '+money(loan):'');
     }
     const row = el('div','cap-row'),bar = el('div','cap-track');
     row.append(el('span','',s.date),bar,el('strong','cap-total',money(totals[i])));

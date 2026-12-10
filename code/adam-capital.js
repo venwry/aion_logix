@@ -55,6 +55,8 @@ export function halfYearTransactions(transactions,index) {
   return periods;
 }
 
+const loanCompanies={'asset.loan_to.aion_labs':'actor.labs','asset.loan_to.aion_software':'actor.aion','asset.loan_to.logix':'actor.logix'};
+
 export function capitalSnapshots(transactions, valuations, index, coverage = []) {
   const dated = transactions.filter(t => t.status === 'authorized')
     .map(t => ({t, bounds: pointBounds(t.time, index)})).filter(row => row.bounds);
@@ -114,6 +116,15 @@ export function capitalSnapshots(transactions, valuations, index, coverage = [])
         else if (!quote) missing.add('Valuation missing: ' + (index.get(company)?.name || company));
         else amounts.set(company,Number((BigInt(quote.equity_value_usd_cents)*BigInt(holding.economic_ppm)+500000n)/1000000n));
         stakes.set(company,{holding,quote});
+      }
+      // Money Adam lends to a company he holds is part of what that company is worth to him:
+      // show it inside the company's value instead of as a separate loan (author decision, 10 December 2026).
+      for (const [account,company] of Object.entries(loanCompanies)) {
+        const loan=amounts.get(account), stake=stakes.get(company);
+        if (!loan || !stake?.quote || !stake.holding.economic_ppm) continue;
+        amounts.set(company,amounts.get(company)+loan);
+        amounts.delete(account);
+        stake.loan=loan;
       }
       snapshots.push({date,amounts,stakes,missing:[...missing]});
     }
