@@ -9,3 +9,7 @@ For each edition, royalty-free implementation and free copying of contributor ma
 The applied foundation was searched for earlier royalty-free wording and November gates. Five technology chapters and the ERAline-32 timing sentence are removed. A vague reference to fees in the 1979 FlexiBUS account now specifies optional support. Tandy's 1979 cooperation agreement preserves separate software and engineering terms. The older OEM and second-source terms concern whole platforms or licensed silicon. No product, ledger, tax, loan or calculation input changes.
 
 npm install succeeded with real dependencies. Foundation, model, catalogue and documentation passed. The Python checker passed after every proposal. Server approval passed sequentially and together, with the programme correctly refused in isolation. Model and catalogue passed on an exact applied temporary checkout. An independent comparison verified every before and after, the full applied dataset, both Labs seats, the removal of the November gate wording and preservation of the discussions. Calculation validation on the live baseline still reports stale cost, RAM and pricing sources. All four generators and calculation validation passed in the temporary checkout. No stand-in or live authorization was used.
+
+## Consortium names
+
+The author requested company-neutral organisation names. LAN Consortium and Video Link Consortium are used consistently in the actor names, charter titles and founding events. LogixLAN and AION Video Link remain the interface names. Only these six display fields changed.
