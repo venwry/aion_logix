@@ -176,3 +176,35 @@ Revised recommendation:
 4. Leave 125 mm out; the recorded 150 mm line follows in 1984–85.
 
 Cost effect of 100 mm, estimated only: about a quarter less per chip.
+
+## Addendum 4: step 9, re-costing at the settled volume (10 December 2026)
+
+Volume now settled: 22,000 computers built in 1978 and about 63,600 in 1979 (`capacity-and-investment.md`).
+
+**Result: the June 1978 unit costs stand.** Aurelia Monochrome 1,017.42 and Color 1,119.57. Reasons:
+
+- Bought-in part prices were set in step 6 as quantity prices for a production programme, and tooling is counted as investment, not unit cost.
+- AION chips are priced at the fully loaded line cost plus 25%. In 1978 the line is in fact about half loaded (about 1,040 starts a month for Logix and about 2,900 for outside memory, of 8,000). The unabsorbed factory cost is AION Labs' 1978 loss, already in the lending schedule; it is not charged to Logix.
+- Plant overhead in the unit cost is 20% of labour (about USD 15 a system). The plant's real fixed cost is carried by the sales model's fixed operating budget (USD 3 million in 1978, 6 million in 1979), so it is not missing.
+
+**Two weaknesses found, for decision:**
+
+1. *List prices rise every half-year.* The price rule is "twice cost", and cost follows consumer-price inflation (17.6% from June 1978 to December 1979). Monochrome goes 2,035 → 2,062 → 2,112 → 2,189 → 2,223 by December 1980 while its comparison basket falls 3,550 → 3,110 → 2,730. An ageing computer whose list price rises twice a year is not plausible; Apple and Tandy list prices in these years were flat or falling (from memory, not sourced).
+2. *No effect of volume after launch.* Labour hours per system are fixed for the product's life and bought-in parts only follow their own slow real decline. Building 86,000 systems in eighteen months should bring experience in assembly and test, and quantity breaks on parts.
+
+Recommended rules (estimates):
+
+- Price hold: a product's list price never rises above its launch price; the model's price applies only when it is lower.
+- Experience: assembly and test hours fall 10% for each doubling of cumulative Logix output beyond the first 11,000 systems, to a floor of 70% of the launch hours; bought-in parts for Logix products cost 5% less from 1979.
+
+Effect on Aurelia Monochrome at December 1979 (approximate, hand calculation):
+
+| | Cost | List price | Logix margin per system |
+| --- | ---: | ---: | ---: |
+| Model today | 1,094 | 2,189 | 547 |
+| Price hold only | 1,094 | 2,035 | 432 |
+| Price hold and experience | about 1,030 | 2,035 | about 496 |
+
+On the 1979 baseline, price hold alone lowers Logix's margin by roughly USD 4.6 million; with experience the net is roughly USD 1.5 million. Not applied; awaiting decision.
+
+Also corrected in the cost assumptions (wording only): the policy text still said the AION transfer price was cost times 1.15, and the DRAM route still named a retired reference demand.
