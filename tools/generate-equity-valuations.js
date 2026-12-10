@@ -41,8 +41,8 @@ for(let year=1974;year<=1984;year++)for(const half of [true,false]){
   if(year===1974&&half)continue;
   const time=year-(half?0.5:0);
   const end=sales.findIndex(p=>p.year===year&&p.half===(half?1:2));
-  let value=valueBetween([[1974,0.708],[1977,14]],time);
-  let method='scenario_estimate',basis='Prelaunch equity estimate increases from paid-in capital of $0.708m at the end of 1974 to $14m at the end of 1977 as the system approaches release.';
+  let value=valueBetween([[1974,0.5],[1977,14]],time);
+  let method='scenario_estimate',basis='Prelaunch equity estimate increases from paid-in capital of $0.5m at the end of 1974 to $14m at the end of 1977 as the system approaches release.';
   if(end>=0){
     const turnover=sales[end].revenue+(sales[end-1]?.revenue||0);
     value=year===1984&&!half?4411.76:Math.max(14,ratio*turnover/1e6);
