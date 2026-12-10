@@ -5073,24 +5073,24 @@
       "id": "process.open_oem_platform",
       "title": "Open platform publication and IEEE standardization",
       "kind": "development",
-      "description": "The separation announcement opens the host platform. IEEE interoperability work addresses FlexiBUS and expansion cards, graphics output and networking, including the platform-specific networking profiles.",
+      "description": "Six independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope.",
       "participant": [
         {
+          "actor_id": "actor.logix",
+          "role": "host publication"
+        },
+        {
           "actor_id": "actor.labs",
-          "role": "semiconductor development and production"
+          "role": "interface contributor"
         },
         {
           "actor_id": "actor.aion",
-          "role": "system software and tools"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "participating OEM"
+          "role": "software contributor"
         }
       ],
       "period": {
         "start": {
-          "value": "1984-11",
+          "value": "1982-01",
           "precision": "month"
         },
         "end": {
@@ -5102,20 +5102,62 @@
         {
           "number": 1,
           "type": "action",
-          "description": "Publish specifications, conformance tests and the royalty-free grant on 19 November; submit the interface families for standardization."
+          "description": "FlexiBUS peripheral interoperability.",
+          "process_id": "process.interface_flexibus"
         },
         {
           "number": 2,
           "type": "action",
-          "description": "Independent implementations undergo interoperability review and ballot. By the end of the programme IEEE adopts the interface standards."
+          "description": "LogixLAN access method and IEEE Project 802 liaison.",
+          "process_id": "process.interface_lan"
+        },
+        {
+          "number": 3,
+          "type": "action",
+          "description": "AION Video Link controller and monitor interoperability.",
+          "process_id": "process.interface_video"
+        },
+        {
+          "number": 4,
+          "type": "action",
+          "description": "PCbus32 expansion and Plug and Execute firmware.",
+          "process_id": "process.interface_cards"
+        },
+        {
+          "number": 5,
+          "type": "action",
+          "description": "VPCbus32 primary display controller qualification.",
+          "process_id": "process.interface_vpc"
+        },
+        {
+          "number": 6,
+          "type": "action",
+          "description": "MemSocket32 paired-module qualification.",
+          "process_id": "process.interface_memory"
+        },
+        {
+          "number": 7,
+          "type": "deliverable",
+          "description": "Distribute the collected materials and dispatch the separate submissions.",
+          "event_id": "event.interface_manuals_released"
+        },
+        {
+          "number": 8,
+          "type": "action",
+          "description": "Each board seeks a sponsor and project authorization. For an authorized project the working group circulates drafts, resolves sponsor ballot objections and recirculates material revisions before submitting the text to the IEEE Standards Board."
+        },
+        {
+          "number": 9,
+          "type": "decision",
+          "description": "Track Board action and publication by edition. Each consortium maintains its own profiles where a sponsor declines the scope and submits amendments to adopted requirements through the responsible sponsor."
         }
       ],
       "inputs": [
         {
           "number": 1,
-          "type": "requirement",
-          "description": "The separation announcement establishes commercial independence and equal access for competing OEMs.",
-          "event_id": "event.logix_separation_1984"
+          "type": "resource",
+          "description": "Independent manufacturers already have reference designs and experience with pilot systems.",
+          "event_id": "event.clone_engineering_pilots"
         }
       ],
       "outcomes": [],
@@ -6655,6 +6697,468 @@
       ],
       "subject_ids": [],
       "category": "Adam's personal"
+    },
+    {
+      "id": "process.interface_flexibus",
+      "title": "FlexiBUS peripheral interoperability",
+      "kind": "development",
+      "description": "Prepare the published peripheral transport for independent implementation.",
+      "participant": [
+        {
+          "actor_id": "actor.consortium_flexibus",
+          "role": "prepares and maintains the consortium specification"
+        },
+        {
+          "actor_id": "actor.epson",
+          "role": "printer implementation"
+        },
+        {
+          "actor_id": "actor.hp",
+          "role": "instrument gateway and HP-IB compatibility"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "transport electronics"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "host interface"
+        },
+        {
+          "actor_id": "actor.dri",
+          "role": "device identification and drivers"
+        },
+        {
+          "actor_id": "actor.northstar",
+          "role": "outside host"
+        }
+      ],
+      "subject_ids": [
+        "technology.flexibus"
+      ],
+      "period": {
+        "start": {
+          "value": "1982-01",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1984-11",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Independent equipment must identify at startup. Each claimed rate and device class requires its own test."
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "agreement_basis",
+          "description": "Constitute the board.",
+          "event_id": "event.consortium_flexibus_founded"
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "Circulate the September 1982 transport draft to host, instrument and peripheral makers. Maintain pointer-specific reports as an optional class."
+        },
+        {
+          "number": 3,
+          "type": "qualification",
+          "description": "Review the recorded implementation trial.",
+          "event_id": "event.flexibus_oem_trial"
+        },
+        {
+          "number": 4,
+          "type": "deliverable",
+          "description": "Prepare the transport submission with connector, power and quiescent attachment requirements and keep device-class qualifications separately identified."
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.consortium_flexibus_charter"
+    },
+    {
+      "id": "process.interface_lan",
+      "title": "LogixLAN access method and IEEE Project 802 liaison",
+      "kind": "development",
+      "description": "Examine the polled shared link as a candidate for IEEE local network work.",
+      "participant": [
+        {
+          "actor_id": "actor.consortium_lan",
+          "role": "prepares and maintains the consortium specification"
+        },
+        {
+          "actor_id": "actor.smc",
+          "role": "multi-OEM adapter engineering"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "hub and host integration"
+        },
+        {
+          "actor_id": "actor.vector",
+          "role": "independent hub"
+        },
+        {
+          "actor_id": "actor.corvus",
+          "role": "network storage workload"
+        }
+      ],
+      "subject_ids": [
+        "technology.logix_lan100_link",
+        "technology.logix_tcpip_lan"
+      ],
+      "period": {
+        "start": {
+          "value": "1982-03",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1984-11",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Record grant timing, shared-rate selection and recovery with mixed equipment. An IEEE project requires a willing sponsor and a distinct scope."
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "agreement_basis",
+          "description": "Constitute the board.",
+          "event_id": "event.consortium_lan_founded"
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "Seek informal Project 802 liaison and review grant timing with the independent hub and adapter engineers."
+        },
+        {
+          "number": 3,
+          "type": "qualification",
+          "description": "Review the recorded implementation trial.",
+          "event_id": "event.logixlan_mixed_equipment_trial"
+        },
+        {
+          "number": 4,
+          "type": "deliverable",
+          "description": "Document common-rate negotiation and fault recovery in 1984. Request a Project 802 scope review for the physical and data-link layers. Publish IP carriage separately."
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.consortium_lan_charter"
+    },
+    {
+      "id": "process.interface_video",
+      "title": "AION Video Link controller and monitor interoperability",
+      "kind": "development",
+      "description": "Establish which display modes an outside controller and receiver can select safely.",
+      "participant": [
+        {
+          "actor_id": "actor.consortium_video",
+          "role": "prepares and maintains the consortium specification"
+        },
+        {
+          "actor_id": "actor.sony",
+          "role": "reference receiver and scan limits"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "video subsystem architecture"
+        },
+        {
+          "actor_id": "actor.nec",
+          "role": "second display implementer"
+        },
+        {
+          "actor_id": "actor.matrox",
+          "role": "controller output"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "host integration"
+        }
+      ],
+      "subject_ids": [
+        "technology.logix_digital_video"
+      ],
+      "period": {
+        "start": {
+          "value": "1982-07",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1984-11",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Compare transmitted clock and sync against the declared raster and verify safe behaviour with incompatible capabilities."
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "agreement_basis",
+          "description": "Constitute the board.",
+          "event_id": "event.consortium_video_founded"
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "Review clock, control and raster timings with monitor and board makers after the professional display demonstration."
+        },
+        {
+          "number": 3,
+          "type": "qualification",
+          "description": "Review the recorded implementation trial.",
+          "event_id": "event.video_link_baseline_trial"
+        },
+        {
+          "number": 4,
+          "type": "deliverable",
+          "description": "Freeze the baseline timing tables in March 1984. Reserve the professional 800 × 600 mode for a later profile pending a complete timing contract."
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.consortium_video_charter"
+    },
+    {
+      "id": "process.interface_cards",
+      "title": "PCbus32 expansion and Plug and Execute firmware",
+      "kind": "development",
+      "description": "Define how third-party general expansion cards identify themselves and start on independently built ERAline-32 hosts.",
+      "participant": [
+        {
+          "actor_id": "actor.consortium_cards",
+          "role": "prepares and maintains the consortium specification"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "host integration"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "slot timing"
+        },
+        {
+          "actor_id": "actor.aion",
+          "role": "firmware contract"
+        },
+        {
+          "actor_id": "actor.northstar",
+          "role": "independent host"
+        },
+        {
+          "actor_id": "actor.vector",
+          "role": "board and host trials"
+        }
+      ],
+      "subject_ids": [
+        "technology.pcbus32",
+        "technology.plug_and_execute"
+      ],
+      "period": {
+        "start": {
+          "value": "1982-09",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1984-11",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "A card must declare resources and supported firmware revisions. Record bus mastering and interrupt qualification separately."
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "agreement_basis",
+          "description": "Constitute the board.",
+          "event_id": "event.consortium_cards_founded"
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "Invite Morrow Designs to review byte enables and bus timing. Compare Corinna and Danica slot and ROM behaviour after the May 1983 launch."
+        },
+        {
+          "number": 3,
+          "type": "qualification",
+          "description": "Review the recorded implementation trial.",
+          "event_id": "event.pcbus32_oem_card_trial"
+        },
+        {
+          "number": 4,
+          "type": "deliverable",
+          "description": "Document the general connector, resource declarations, ROM entry convention and rejection rules."
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.consortium_cards_charter"
+    },
+    {
+      "id": "process.interface_vpc",
+      "title": "VPCbus32 primary display controller qualification",
+      "kind": "development",
+      "description": "Qualify an independently built primary controller in the dedicated host slot.",
+      "participant": [
+        {
+          "actor_id": "actor.consortium_vpc",
+          "role": "prepares and maintains the consortium specification"
+        },
+        {
+          "actor_id": "actor.matrox",
+          "role": "independent primary controller"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "video subsystem architecture"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "dedicated host slot"
+        },
+        {
+          "actor_id": "actor.northstar",
+          "role": "independent host implementation"
+        }
+      ],
+      "subject_ids": [
+        "technology.vpcbus32"
+      ],
+      "period": {
+        "start": {
+          "value": "1982-10",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1984-11",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Verify host addressing, byte enables and READY handling with an independent controller in the keyed primary slot."
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "agreement_basis",
+          "description": "Constitute the board.",
+          "event_id": "event.consortium_vpc_founded"
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "Review the dedicated slot drawings and prototype a primary controller."
+        },
+        {
+          "number": 3,
+          "type": "qualification",
+          "description": "Conduct the card and receiver trial.",
+          "event_id": "event.vpcbus32_primary_trial"
+        },
+        {
+          "number": 4,
+          "type": "deliverable",
+          "description": "Submit the dedicated primary slot interface and supported timing limits."
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.consortium_vpc_charter"
+    },
+    {
+      "id": "process.interface_memory",
+      "title": "MemSocket32 paired-module qualification",
+      "kind": "development",
+      "description": "Define the removable module interface across Corinna and Danica memory controllers.",
+      "participant": [
+        {
+          "actor_id": "actor.consortium_memory",
+          "role": "prepares and maintains the consortium specification"
+        },
+        {
+          "actor_id": "actor.logix",
+          "role": "host memory qualification"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "memory controller limits"
+        },
+        {
+          "actor_id": "actor.northstar",
+          "role": "independent module manufacturer"
+        },
+        {
+          "actor_id": "actor.nec",
+          "role": "DRAM timing advice"
+        }
+      ],
+      "subject_ids": [
+        "technology.memsocket32"
+      ],
+      "period": {
+        "start": {
+          "value": "1983-01",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1984-11",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Verify the independently selected 32-bit modules at declared loading and refresh margins before claiming support for a population."
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "agreement_basis",
+          "description": "Constitute the board.",
+          "event_id": "event.consortium_memory_founded"
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "Review refresh and loading with NEC, invite connector supplier AMP and seek JEDEC liaison. Compare the host generations in September 1983."
+        },
+        {
+          "number": 3,
+          "type": "qualification",
+          "description": "Review the recorded implementation trial.",
+          "event_id": "event.memsocket32_pair_trial"
+        },
+        {
+          "number": 4,
+          "type": "deliverable",
+          "description": "Issue module timing, voltage and loading requirements with a table identifying each pair population submitted for qualification."
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.consortium_memory_charter"
     }
   ]
 }
