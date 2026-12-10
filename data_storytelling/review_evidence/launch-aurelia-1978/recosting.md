@@ -208,3 +208,32 @@ Effect on Aurelia Monochrome at December 1979 (approximate, hand calculation):
 On the 1979 baseline, price hold alone lowers Logix's margin by roughly USD 4.6 million; with experience the net is roughly USD 1.5 million. Not applied; awaiting decision.
 
 Also corrected in the cost assumptions (wording only): the policy text still said the AION transfer price was cost times 1.15, and the DRAM route still named a retired reference demand.
+
+## Addendum 5: test without the twice-cost cap on computers and bundles (10 December 2026)
+
+Requested by the author. Run on a scratch copy with `cap_exempt_kinds` extended to computers and bundles; nothing was saved to the calculation files. Without the cap the price is the model's midpoint rule, (comparison basket + cost) / 1.75.
+
+| Aurelia Monochrome | Cost | Basket | With cap: price, margin | Without cap: price, margin |
+| --- | ---: | ---: | ---: | ---: |
+| June 1978 | 1,017 | 3,550 | 2,035, 509 | 2,610, 940 |
+| December 1978 | 1,031 | 3,550 | 2,062, 516 | 2,618, 932 |
+| June 1979 | 1,056 | 3,110 | 2,112, 528 | 2,381, 729 |
+| December 1979 | 1,094 | 3,110 | 2,189, 547 | 2,403, 707 |
+| June 1980 | 1,136 | 2,730 | 2,209, 521 | 2,209, 521 |
+
+From June 1980 the midpoint is below twice cost and the cap no longer binds for the plain computers (for the office bundle from June 1981). Lifting it therefore changes 1978–79 only, and the list price then falls over time instead of rising.
+
+Baseline, with cap → without cap:
+
+| Half-year | Computers | Revenue (USD m) | Logix margin (USD m) | Cumulative earnings (USD m) |
+| --- | ---: | ---: | ---: | ---: |
+| 1978 H2 | 10,400 → 10,400 | 27.2 → 34.1 | 6.7 → 11.9 | −11.3 → −6.8 |
+| 1979 H1 | 22,000 → 22,000 | 58.7 → 66.7 | 14.8 → 20.9 | −7.8 → +1.6 |
+| 1979 H2 | 31,685 → 29,848 | 87.4 → 93.0 | 22.1 → 29.0 | −1.0 → +14.5 |
+| 1980 H1 | 41,810 → 39,888 | 144.6 → 148.5 | 35.9 → 42.6 | +9.2 → +31.0 |
+
+Weak points of this result:
+
+- Units do not move until mid-1979 because the channel limit of step 7 sets them, and that limit was argued from a price "way below Apple". At 2,610 the Monochrome is 26% under its basket instead of 43%.
+- Where the model is free (from 1979 H2) a price 10% higher costs about 5–6% of units. That response is weak; a response of 10–15% would be more usual for a discretionary purchase (my judgment, not sourced).
+- Break-even in units: the higher price earns more for Logix unless sales fall by more than about 45% in 1978 or 25% in 1979.
