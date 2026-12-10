@@ -33,7 +33,9 @@ function saleUnit(p){
  if(p.kind==='software')return 'software_license';
  return 'peripheral';
 }
-function mixWeight(p){
+function mixWeight(p,overrides={}){
+ // An explicit weight in the assumptions replaces the generic rule for that offering.
+ if(p.product_id in overrides)return overrides[p.product_id];
  // Basic configurations have a wider audience; bundles and specialist systems are niche.
  if(p.hosts>1)return 0.18;
  if(p.kind==='bundle')return 0.55;
@@ -62,7 +64,7 @@ export function generateSales(){
     const value=Math.min(1.6,Math.max(0.65,quote.competition_price/Math.max(1,quote.retail_price)));
     const offer={...p,...quote};
     // Relative prices, affordability, launch exposure and ageing drive within-brand mix.
-    offer.weight=mixWeight(offer)*availability*value/(1+0.35*ageYears)/Math.sqrt(Math.max(1,quote.retail_price));
+    offer.weight=mixWeight(offer,a.system_mix_weights?.weights)*availability*value/(1+0.35*ageYears)/Math.sqrt(Math.max(1,quote.retail_price));
     if(p.product_id.includes('athena')&&age<90)offer.weight*=0.35;
     return offer;
    });

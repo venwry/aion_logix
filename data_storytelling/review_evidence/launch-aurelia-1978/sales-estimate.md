@@ -99,3 +99,18 @@ Baseline result: 11,000 computers in 1978 and 53,730 in 1979 (the second half of
 Modelled cumulative Logix earnings: −6.6 million at the end of 1978, −3.2 million in mid-1979, +3.4 million at the end of 1979.
 
 Still weak: the three bundles share buyers equally by weight, so the C development bundle takes about 14% of systems, which is too many for 1978. The separately sold keyboard, monitors and CP/M cartridge have no obvious buyer in 1978, when every system already includes them. Both come from the model's add-on pool and should be reviewed with the product list in the baseline step.
+
+## Addendum: offering corrections (10 December 2026)
+
+Author decisions: make the C development bundle's share realistic, and remove the separately sold keyboard, monitors and CP/M cartridge from the offering.
+
+**C development bundle.** The generic bundle weight gave it about 14% of systems. `system_mix_weights` in the sales assumptions now sets its weight to 0.14 (was 0.55), which gives 433 of 11,000 systems in 1978 (3.9%) and 1,969 in 1979. With the separately sold C IDE at 4% of new computers, about 8% of buyers program in C. Both figures are estimates; no measured share of programmers among 1978 buyers was found. The Berenice development bundle uses the same weight so the two families do not diverge before that launch is reviewed.
+
+**Keyboard, monitors, CP/M cartridge.** Proposal `change.aurelia_launch_offering_trim`:
+
+- The CP/M cartridge offering is removed. Every Aurelia and Berenice system includes the cartridge and nothing later needs it on its own. The 1981 networking cartridge stays.
+- The keyboard and the two Monitor I offerings are not removed but start at NCC 1979 (4 June 1979). Chosen on the author's behalf, for two reasons found in the records: from that day the S-100 FlexiBUS interface and the S-100 and Apple II video cards give owners of other computers a reason to buy a Logix keyboard or digital monitor, and nineteen external-product records (thirteen terminals, two monitors, one keyboard and three vendor variants) compare against these offerings from 1979. Removing them completely needs a second proposal that rewrites those nineteen records and leaves card buyers without a Logix keyboard or monitor until the third-party variants of 1980.
+
+Effect on the baseline once the proposal is authorized and the calculation regenerated (figures from a staged copy): 11,000 computers in 1978 and 53,685 in 1979, unchanged. The hardware add-on pool of 0.55 per new computer is then shared by the two remaining 1978 peripherals: FlexiDisk 2,269 (21% of buyers) and FlexiPrint40 3,781 (34%; the accounting bundle adds a printer for another 14%). Modelled Logix earnings: USD -6.5 million at the end of 1978 and USD +3.6 million at the end of 1979. Until authorization the published calculation still contains the four separately sold items.
+
+After authorization one calculation input must follow: the `operations` entry for `product.software_cpm_aurelia` in the cost assumptions is removed, otherwise the calculation validator reports an unknown cost input.
