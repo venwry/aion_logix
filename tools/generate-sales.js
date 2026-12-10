@@ -49,18 +49,20 @@ export function generateSales(){
    ...prices.get(p.product_id).estimates[i],hosts:hostCount(index,p.product_id,e.composition_version),advancedHosts:hostCount(index,p.product_id,e.composition_version,true)
  }))}));
  const forecast={},annual=[];
+ const saleEnds=new Map((a.sales_end?.offerings||[]).map(x=>{const e=index.get(x.event_id);if(!e)throw Error('Missing end-of-sale event '+x.event_id);return [x.product_id,Date.parse(e.time.value)];}));
  for(const [scenario,s] of Object.entries(a.scenarios)){
   let capital=a.prelaunch_capital_usd*s.fixed_spending,earnings=-a.prelaunch_expense_usd*s.fixed_spending;
   const periods=[],yearSales=new Map();
   for(const [i,year] of a.years.entries())for(const half of [0,1]){
    const start=Date.UTC(year,half*6,1),end=Date.UTC(year,(half+1)*6,1);
    const date=year+(half?'-12-15':'-06-15');
-   const offers=products.filter(p=>Date.parse(p.launch_date)<end).map(p=>{
+   // An offering with a recorded end of sale stops on that day; in the half-year of the end it sells for the days before it.
+   const offers=products.filter(p=>Date.parse(p.launch_date)<end&&!(saleEnds.has(p.product_id)&&saleEnds.get(p.product_id)<=start)).map(p=>{
     const quote=p.estimates.find(e=>e.date===date)??p.estimates.find(e=>e.date>date);
     if(!quote)throw Error('Missing pricing for '+p.product_id);
     const age=(end-Math.max(start,Date.parse(p.launch_date)))/day;
     const ageYears=Math.max(0,(end-Date.parse(p.launch_date))/day/365-1);
-    const availability=activeFraction(p.launch_date,start,end);
+    const stop=saleEnds.get(p.product_id),availability=activeFraction(p.launch_date,start,end)*(stop&&stop<end?(stop-start)/(end-start):1);
     const value=Math.min(1.6,Math.max(0.65,quote.competition_price/Math.max(1,quote.retail_price)));
     const offer={...p,...quote};
     // Relative prices, affordability, launch exposure and ageing drive within-brand mix.

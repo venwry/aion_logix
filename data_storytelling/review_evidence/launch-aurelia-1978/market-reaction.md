@@ -76,3 +76,12 @@ Two obstacles:
 - Calendar-year (not fiscal-year) Apple sales; one 1979 magazine figure of 25,000 for 1978 conflicts with Apple's 7,600 for fiscal 1978.
 - 1978 prices of complete S-100 CP/M systems; the statement that they cost well above Aurelia rests on the comparison baskets already in the pricing model.
 - Every probability and release date for vendor offerings is a judgment, as in the original assessment.
+
+## 8. Decisions of 10 December 2026 and what was done
+
+The author accepted all four recommendations.
+
+1. Proposal `change.aurelia_wider_market_reaction`: two market responses with their events and one small process (CP/M system makers, October 1978; memory buyers and makers, March 1979). Texas Instruments stands for the established memory makers because Mostek and Intel are not actors in the foundation; the text says "such as". The second event also records that AION Labs admits customer auditors to test and reliability areas only.
+2. Sales model: Apple's vendor weight lowered from 20 to 16 for 1979 and from 22 to 18 for 1980. Apple then sells about 30,600 computers in 1979 and 54,100 in 1980 in the baseline. Logix: 11,000 in 1978 and 54,056 in 1979.
+3. Proposal `change.aurelia_vendor_offerings_reassessed`: Leedex monitor and Netronics keyboard move from March 1980 to November 1979 (the two offerings and their three source records); new offering `external_product.micropolis_disk_aurelia` for August 1980 with a link from the Micropolis 1015-II record. Its text follows the Percom disk offering.
+4. Proposal `change.flexiprint40_end_of_sale`: a decision added to the Corinna launch event. The sales assumptions (`sales_end`) point at that event; FlexiPrint40 sells 6,463 units in 1979, 1,300 in 1980 and none afterwards.
