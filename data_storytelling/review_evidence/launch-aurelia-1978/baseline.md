@@ -44,3 +44,26 @@ At launch: Aurelia Monochrome costs USD 1,017.42 to build, lists at 2,289.19 and
 ## Not verified in this launch review
 
 Collected from the step files: Shugart's yearly output; equipment and plant costs; staff numbers and salaries; Sony's supply of display assemblies; world 16 Kbit DRAM volumes; CAP's 1975 accounts; the January 1975 exchange rate; every vendor probability and release month.
+
+## Follow-up decisions of 10 December 2026 (evening)
+
+**Tax (proposal `change.tax_on_gains_1975_1978`).** Gains are left as recorded. Adam's account with every pending proposal applied (USD million):
+
+| | 1975 | 1976 | 1977 | 1978 |
+| --- | ---: | ---: | ---: | ---: |
+| Recorded gains | 20.9 | 60.5 | 159.1 | 276.8 |
+| Tax paid in the year (on the previous year's gains) | 3.3 | 6.3 | 18.2 | 47.7 |
+| Lent to and invested in the companies | 12.2 | 13.7 | 29.3 | 35.0 |
+| Needs in all | 15.7 | 20.2 | 47.7 | 82.7 |
+| Lowest point of the account | 5.9 | 11.7 | 40.1 | 122.1 |
+| Account at year end | 17.9 | 58.3 | 169.8 | 364.0 |
+
+Gains exceed needs by about 5, 40, 111 and 194. Tax of USD 83.0 million on 1978 gains is paid in June 1979.
+
+**Academy capacity (proposal `change.academy_classroom_capacity`).** Student-days implied by the sales estimate: about 4,400 (June–December 1978), 21,800 (1979) and 25,800 (1980), from course lengths of 2, 5, 6, 5 and 3 days. One classroom of eight places gives about 1,100 student-days in the 1978 season and 1,840 in a full year of 230 teaching days. Five centres with two classrooms each (80 places) run at about 40% in 1978; laid out for four each (160 places) they run at about 60% in 1979 and 70% in 1980.
+
+**Monitor II (proposal `change.monitor_ii_offerings_removed`).** After authorization the two `operations` entries for these products are removed from the cost assumptions and the calculation regenerated.
+
+**Printers in bundles.** Author decision: where a later offering contains a FlexiPrint40, it is replaced by a better printer from another maker, for example Epson. To be applied in each launch review; the Aurelia and Berenice accounting bundles switch on 19 May 1980, when FlexiPrint40 ends.
+
+**DRI instalments.** Adam's founding commitment to DRI is USD 250,000 for 30%: USD 150,000 on 9 December 1974 and USD 50,000 on 7 December of 1975 and of 1976. Nothing is missing; the earlier note only questioned why the instalments fall on the 7th and not the 9th. Dropped.
