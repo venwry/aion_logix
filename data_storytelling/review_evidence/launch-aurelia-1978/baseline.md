@@ -67,3 +67,22 @@ Gains exceed needs by about 5, 40, 111 and 194. Tax of USD 83.0 million on 1978 
 **Printers in bundles.** Author decision: where a later offering contains a FlexiPrint40, it is replaced by a better printer from another maker, for example Epson. To be applied in each launch review; the Aurelia and Berenice accounting bundles switch on 19 May 1980, when FlexiPrint40 ends.
 
 **DRI instalments.** Adam's founding commitment to DRI is USD 250,000 for 30%: USD 150,000 on 9 December 1974 and USD 50,000 on 7 December of 1975 and of 1976. Nothing is missing; the earlier note only questioned why the instalments fall on the 7th and not the 9th. Dropped.
+
+## Shareholdings and launch partners (10 December 2026, late)
+
+**Proposal `change.logix_shareholdings_sander_paterson`.** Holdings in Logix after each step:
+
+| | After 12 October 1978 | After the 1982 Tesler grant | After the 1984 issue | After the 1984 sale |
+| --- | ---: | ---: | ---: | ---: |
+| Adam | 67 | 62 | 52.70 | 0 |
+| Comstock | 10 | 10 | 8.50 | 20.4 |
+| Kildall | 10 | 10 | 8.50 | 20.4 |
+| Sander | 8 | 8 | 6.80 | 10.2 |
+| CFO | 5 | 5 | 4.25 | 4.25 |
+| Tesler | | 5 | 4.25 | 4.25 |
+| Public investors | | | 15 | 15 |
+| Institutions | | | | 25.50 |
+
+One per cent of Logix after the issue is worth USD 44.1176 million (USD 3.750 billion before the issue, 15% new shares). Adam's 52.70% brings USD 2.325 billion: Comstock and Kildall 11.9% each for USD 525 million, Sander 3.40% for USD 150 million, institutions 25.50% for USD 1.125 billion. The three managers hold 51% as before; their purchase falls from USD 1.3125 billion to USD 1.2 billion. Paterson's graduation in June 1978 is from memory.
+
+**Proposal `change.ncc1979_keyboard_monitor_partners`.** Leedex monitor and Netronics keyboard move from November to June 1979. It changes two records that the Monitor II proposal also changes, so it must be authorized after that one, in a separate save.
