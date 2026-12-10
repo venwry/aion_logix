@@ -1,0 +1,466 @@
+{
+  "authorization_decision": [
+    {
+      "id": "authorization_decision.92364d3e-b312-4449-b58a-e5c9e5c45130",
+      "action": "approve_change",
+      "actor": "author",
+      "decided_at": "2026-12-10T18:25:14.235Z",
+      "change_id": "change.adam_after_harvard_1976",
+      "proposal_sha256": "d37f9e409eb05549a8fcce41a6d5041fdd679c962bd866dbcd8f3226396d2534",
+      "proposal": {
+        "id": "change.adam_after_harvard_1976",
+        "category": "Adam's personal",
+        "title": "Adam’s three homes and the move of his office to London, 1976",
+        "reason": "Author decisions of 10 December 2026. Nothing recorded where Adam lives after graduating on 17 June 1976. He gives up the Harvard flat, buys a small house in San Jose, rents a flat in London near AION Software and buys a small house near Cambridge, so that he can jump between his own rooms unseen; his investment-data office moves from near Harvard to London. House prices are estimates and are booked as personal spending because the ledger has no property account: USD 60,000 for San Jose (from memory, not sourced) and USD 23,000 for Cambridge (about GBP 13,000; the average UK house price was GBP 11,999 in the third quarter of 1976, Nationwide). The London rent is within the recorded living expenses. Not settled here: British exchange controls, in force until October 1979, and Adam’s country of tax residence; the world rule of 30% tax is unchanged.",
+        "elements": [
+          {
+            "record_type": "event",
+            "record_id": "event.adam_three_homes",
+            "before": null,
+            "after": {
+              "id": "event.adam_three_homes",
+              "title": "Adam sets up homes near his three companies",
+              "kind": "relocation",
+              "description": "After graduating, Adam gives up his rented flat near Harvard Square. He buys a small, plain house in San Jose, rents a flat in London near the AION Software offices and buys a small house near Cambridge, England. A private place close to each company lets him appear at any of the three within the hour by jumping between his own rooms, unseen.",
+              "participant": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "participant"
+                }
+              ],
+              "subject_ids": [
+                "assumption.jump_ability"
+              ],
+              "inputs": [],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "result",
+                  "description": "Adam has a private address near Logix, AION Software and AION Labs and no longer lives in Massachusetts."
+                },
+                {
+                  "number": 2,
+                  "type": "financial_transaction",
+                  "description": "Purchase of the house in San Jose.",
+                  "transaction_id": "financial_transaction.house_san_jose_1976"
+                },
+                {
+                  "number": 3,
+                  "type": "financial_transaction",
+                  "description": "Purchase of the house near Cambridge.",
+                  "transaction_id": "financial_transaction.house_cambridge_1976"
+                }
+              ],
+              "time": {
+                "value": "1976-07",
+                "precision": "month"
+              },
+              "location_ids": [
+                "location.cambridge_ma",
+                "location.san_jose",
+                "location.london",
+                "location.cambridge"
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.house_san_jose_1976",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.house_san_jose_1976",
+              "title": "Purchase of a small house in San Jose",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "event.adam_three_homes",
+                "precision": "event"
+              },
+              "source_ids": [
+                "event.adam_three_homes"
+              ],
+              "description": "Adam buys {property} outright.",
+              "parameters": [
+                {
+                  "key": "property",
+                  "value": "a small, plain house in San Jose"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 6000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 6000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.house_cambridge_1976",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.house_cambridge_1976",
+              "title": "Purchase of a small house near Cambridge",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "event.adam_three_homes",
+                "precision": "event"
+              },
+              "source_ids": [
+                "event.adam_three_homes"
+              ],
+              "description": "Adam buys {property} outright.",
+              "parameters": [
+                {
+                  "key": "property",
+                  "value": "a small house in a village near Cambridge, England"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "expense.personal",
+                  "usd_cents": 2300000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 2300000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "event",
+            "record_id": "event.analysis_office_london",
+            "before": null,
+            "after": {
+              "id": "event.analysis_office_london",
+              "title": "Investment-data office moves to London",
+              "kind": "relocation",
+              "description": "With Adam’s studies finished, the company that runs his investment-data office closes its rooms near Harvard and reopens in rented rooms in London. The manager moves with it and two clerks are hired there; the PDP-11/40, its terminals and the records are shipped. One locked room is again reserved for Adam alone.",
+              "participant": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "owner"
+                }
+              ],
+              "subject_ids": [
+                "event.office"
+              ],
+              "inputs": [],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "result",
+                  "description": "The office continues its data work from London and Adam’s scouting routine keeps its locked room.",
+                  "subject_ids": [
+                    "assumption.jump_ability"
+                  ]
+                }
+              ],
+              "time": {
+                "value": "1976-08",
+                "precision": "month"
+              },
+              "location_ids": [
+                "location.cambridge_ma",
+                "location.london"
+              ]
+            }
+          },
+          {
+            "record_type": "process",
+            "record_id": "process.adam_after_harvard",
+            "before": null,
+            "after": {
+              "id": "process.adam_after_harvard",
+              "title": "Adam’s homes and office after Harvard",
+              "kind": "coordination",
+              "description": "In the summer of 1976 Adam leaves Massachusetts, sets up a home near each of his three companies and moves his investment-data office to London.",
+              "participant": [
+                {
+                  "actor_id": "actor.adam",
+                  "role": "participant"
+                }
+              ],
+              "period": {
+                "start": {
+                  "value": "event.adam_three_homes",
+                  "precision": "event"
+                },
+                "end": {
+                  "value": "event.analysis_office_london",
+                  "precision": "event"
+                }
+              },
+              "inputs": [
+                {
+                  "number": 1,
+                  "type": "requirement",
+                  "description": "Graduation ends Adam’s reason to live near Harvard.",
+                  "event_id": "event.harvard_graduation"
+                }
+              ],
+              "steps": [
+                {
+                  "number": 1,
+                  "type": "milestone",
+                  "description": "Set up homes in San Jose, London and near Cambridge.",
+                  "event_id": "event.adam_three_homes"
+                },
+                {
+                  "number": 2,
+                  "type": "milestone",
+                  "description": "Move the investment-data office to London.",
+                  "event_id": "event.analysis_office_london"
+                }
+              ],
+              "outcomes": [
+                {
+                  "number": 1,
+                  "type": "result",
+                  "description": "Adam lives near his three companies and his office works from London.",
+                  "subject_ids": [
+                    "actor.adam"
+                  ]
+                }
+              ],
+              "subject_ids": [],
+              "category": "Adam's personal"
+            }
+          }
+        ]
+      },
+      "target": [
+        {
+          "record_id": "event.adam_three_homes",
+          "before": null,
+          "after": {
+            "id": "event.adam_three_homes",
+            "title": "Adam sets up homes near his three companies",
+            "kind": "relocation",
+            "description": "After graduating, Adam gives up his rented flat near Harvard Square. He buys a small, plain house in San Jose, rents a flat in London near the AION Software offices and buys a small house near Cambridge, England. A private place close to each company lets him appear at any of the three within the hour by jumping between his own rooms, unseen.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [
+              "assumption.jump_ability"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam has a private address near Logix, AION Software and AION Labs and no longer lives in Massachusetts."
+              },
+              {
+                "number": 2,
+                "type": "financial_transaction",
+                "description": "Purchase of the house in San Jose.",
+                "transaction_id": "financial_transaction.house_san_jose_1976"
+              },
+              {
+                "number": 3,
+                "type": "financial_transaction",
+                "description": "Purchase of the house near Cambridge.",
+                "transaction_id": "financial_transaction.house_cambridge_1976"
+              }
+            ],
+            "time": {
+              "value": "1976-07",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.cambridge_ma",
+              "location.san_jose",
+              "location.london",
+              "location.cambridge"
+            ]
+          },
+          "content_sha256": "d13ed5889d877715d2f9a367c2d3419bc61ac243789127573211202162158366"
+        },
+        {
+          "record_id": "financial_transaction.house_san_jose_1976",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.house_san_jose_1976",
+            "title": "Purchase of a small house in San Jose",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.adam_three_homes",
+              "precision": "event"
+            },
+            "source_ids": [
+              "event.adam_three_homes"
+            ],
+            "description": "Adam buys {property} outright.",
+            "parameters": [
+              {
+                "key": "property",
+                "value": "a small, plain house in San Jose"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 6000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 6000000
+              }
+            ]
+          },
+          "content_sha256": "92d44639016ec62f798e61b174b2af6c1fd2a3e1fe107e6cc0759084715ca3f5"
+        },
+        {
+          "record_id": "financial_transaction.house_cambridge_1976",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.house_cambridge_1976",
+            "title": "Purchase of a small house near Cambridge",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.adam_three_homes",
+              "precision": "event"
+            },
+            "source_ids": [
+              "event.adam_three_homes"
+            ],
+            "description": "Adam buys {property} outright.",
+            "parameters": [
+              {
+                "key": "property",
+                "value": "a small house in a village near Cambridge, England"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 2300000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 2300000
+              }
+            ]
+          },
+          "content_sha256": "204b523ddd4a43ed39f4f2c8e808b574cefee0f243de5c1e758551e25fae732f"
+        },
+        {
+          "record_id": "event.analysis_office_london",
+          "before": null,
+          "after": {
+            "id": "event.analysis_office_london",
+            "title": "Investment-data office moves to London",
+            "kind": "relocation",
+            "description": "With Adam’s studies finished, the company that runs his investment-data office closes its rooms near Harvard and reopens in rented rooms in London. The manager moves with it and two clerks are hired there; the PDP-11/40, its terminals and the records are shipped. One locked room is again reserved for Adam alone.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "owner"
+              }
+            ],
+            "subject_ids": [
+              "event.office"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "The office continues its data work from London and Adam’s scouting routine keeps its locked room.",
+                "subject_ids": [
+                  "assumption.jump_ability"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1976-08",
+              "precision": "month"
+            },
+            "location_ids": [
+              "location.cambridge_ma",
+              "location.london"
+            ]
+          },
+          "content_sha256": "8a9155ef643b239eaa49d092ef9340f9d0d012ba324e32473ff4f61fb5c8d35a"
+        },
+        {
+          "record_id": "process.adam_after_harvard",
+          "before": null,
+          "after": {
+            "id": "process.adam_after_harvard",
+            "title": "Adam’s homes and office after Harvard",
+            "kind": "coordination",
+            "description": "In the summer of 1976 Adam leaves Massachusetts, sets up a home near each of his three companies and moves his investment-data office to London.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "participant"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.adam_three_homes",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.analysis_office_london",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "Graduation ends Adam’s reason to live near Harvard.",
+                "event_id": "event.harvard_graduation"
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "Set up homes in San Jose, London and near Cambridge.",
+                "event_id": "event.adam_three_homes"
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "description": "Move the investment-data office to London.",
+                "event_id": "event.analysis_office_london"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Adam lives near his three companies and his office works from London.",
+                "subject_ids": [
+                  "actor.adam"
+                ]
+              }
+            ],
+            "subject_ids": [],
+            "category": "Adam's personal"
+          },
+          "content_sha256": "e521debe7f77917936b181749a5edb627457b68f1e852f764e01766ff6ae4ebd"
+        }
+      ]
+    }
+  ]
+}
