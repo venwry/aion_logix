@@ -1,0 +1,412 @@
+{
+  "authorization_decision": [
+    {
+      "id": "authorization_decision.2bde5794-3e7d-4905-ab61-bd23feea5ca7",
+      "action": "approve_change",
+      "actor": "author",
+      "decided_at": "2026-12-10T17:47:42.673Z",
+      "change_id": "change.aion_software_funding",
+      "proposal_sha256": "57ee14485740f4cc7d2a8dea97da2c273357c8cd8af11ed1961cfe3b3af36506",
+      "proposal": {
+        "id": "change.aion_software_funding",
+        "category": "Adam's personal",
+        "title": "CAP purchase amounts and Adam’s loans to AION Software, 1977–1979",
+        "reason": "Author decision of 10 December 2026. The CAP investment had no amounts. They are set at USD 1.5 million for new shares and USD 1.9 million to the selling shareholders. Basis: the National Enterprise Board paid GBP 549,000 for 29.9% of CAP in 1977 (Hansard, 15 November 1978), which values the company at about GBP 1.84 million then; about GBP 1.2 million is taken for January 1975, a 25% premium is added on the purchased shares, and the pound is taken at about USD 2.35. The subscription pays for product development in 1975–76; from 1977 Adam lends the shortfall between development cost and the margin on packaged software, which goes to AION Software by the author’s decision. All amounts are estimates. Evidence: data_storytelling/review_evidence/launch-aurelia-1978/finance.md, section 8.",
+        "elements": [
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.cap_acquisition_closing_1975",
+            "before": {
+              "id": "financial_transaction.cap_acquisition_closing_1975",
+              "title": "CAP controlling investment closes",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "event.cap_acquisition_closed",
+                "precision": "event"
+              },
+              "source_ids": [
+                "event.cap_acquisition_closed",
+                "agreement.cap_acquisition",
+                "process.computer_business_incorporation"
+              ],
+              "description": "Adam subscribes for new CAP shares and buys shares from existing holders. The two cash amounts remain unspecified. Former CAP shareholders retain {remaining}.",
+              "parameters": [
+                {
+                  "key": "remaining",
+                  "value": "30%"
+                }
+              ],
+              "ownership_effects": [
+                {
+                  "company_id": "actor.aion",
+                  "economic_ppm": 700000,
+                  "reason": "subscription",
+                  "sequence": 1,
+                  "voting_ppm": 700000
+                }
+              ]
+            },
+            "after": {
+              "id": "financial_transaction.cap_acquisition_closing_1975",
+              "title": "CAP controlling investment closes",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "event.cap_acquisition_closed",
+                "precision": "event"
+              },
+              "source_ids": [
+                "event.cap_acquisition_closed",
+                "agreement.cap_acquisition",
+                "process.computer_business_incorporation"
+              ],
+              "description": "Adam subscribes {subscription} for new CAP shares, which pays for the company’s product development for Logix in 1975 and 1976, and pays {purchase} to the selling shareholders. Former CAP shareholders retain {remaining}.",
+              "parameters": [
+                {
+                  "key": "subscription",
+                  "value": "USD 1,500,000"
+                },
+                {
+                  "key": "purchase",
+                  "value": "USD 1,900,000"
+                },
+                {
+                  "key": "remaining",
+                  "value": "30%"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "asset.equity.aion_software",
+                  "usd_cents": 340000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 340000000
+                }
+              ],
+              "ownership_effects": [
+                {
+                  "company_id": "actor.aion",
+                  "economic_ppm": 700000,
+                  "reason": "subscription",
+                  "sequence": 1,
+                  "voting_ppm": 700000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.aion_software_loan_1977",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.aion_software_loan_1977",
+              "title": "Loan to AION Software, 1977",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1977",
+                "precision": "year"
+              },
+              "source_ids": [
+                "agreement.cap_acquisition",
+                "process.aurelia_foundation"
+              ],
+              "description": "Adam lends portfolio capital to AION Software, free of interest, for {purpose}.",
+              "parameters": [
+                {
+                  "key": "purpose",
+                  "value": "development of GlyphUI, Abacus, Business Tools and the C tools for Aurelia"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "asset.loan_to.aion_software",
+                  "usd_cents": 120000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 120000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.aion_software_loan_1978",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.aion_software_loan_1978",
+              "title": "Loan to AION Software, 1978",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1978",
+                "precision": "year"
+              },
+              "source_ids": [
+                "agreement.cap_acquisition",
+                "process.aurelia_foundation"
+              ],
+              "description": "Adam lends portfolio capital to AION Software, free of interest, for {purpose}.",
+              "parameters": [
+                {
+                  "key": "purpose",
+                  "value": "completion and support of the Aurelia software, beyond what packaged-software margin brings in"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "asset.loan_to.aion_software",
+                  "usd_cents": 180000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 180000000
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "financial_transaction",
+            "record_id": "financial_transaction.aion_software_loan_1979",
+            "before": null,
+            "after": {
+              "id": "financial_transaction.aion_software_loan_1979",
+              "title": "Loan to AION Software, 1979",
+              "owner_id": "actor.adam",
+              "time": {
+                "value": "1979",
+                "precision": "year"
+              },
+              "source_ids": [
+                "agreement.cap_acquisition",
+                "process.ncc1979_development"
+              ],
+              "description": "Adam lends portfolio capital to AION Software, free of interest, for {purpose}.",
+              "parameters": [
+                {
+                  "key": "purpose",
+                  "value": "software for the 1979 launches, beyond what packaged-software margin brings in"
+                }
+              ],
+              "debit": [
+                {
+                  "account": "asset.loan_to.aion_software",
+                  "usd_cents": 100000000
+                }
+              ],
+              "credit": [
+                {
+                  "account": "asset.trading_portfolio",
+                  "usd_cents": 100000000
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "target": [
+        {
+          "record_id": "financial_transaction.cap_acquisition_closing_1975",
+          "before": {
+            "id": "financial_transaction.cap_acquisition_closing_1975",
+            "title": "CAP controlling investment closes",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.cap_acquisition_closed",
+              "precision": "event"
+            },
+            "source_ids": [
+              "event.cap_acquisition_closed",
+              "agreement.cap_acquisition",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam subscribes for new CAP shares and buys shares from existing holders. The two cash amounts remain unspecified. Former CAP shareholders retain {remaining}.",
+            "parameters": [
+              {
+                "key": "remaining",
+                "value": "30%"
+              }
+            ],
+            "ownership_effects": [
+              {
+                "company_id": "actor.aion",
+                "economic_ppm": 700000,
+                "reason": "subscription",
+                "sequence": 1,
+                "voting_ppm": 700000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.cap_acquisition_closing_1975",
+            "title": "CAP controlling investment closes",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.cap_acquisition_closed",
+              "precision": "event"
+            },
+            "source_ids": [
+              "event.cap_acquisition_closed",
+              "agreement.cap_acquisition",
+              "process.computer_business_incorporation"
+            ],
+            "description": "Adam subscribes {subscription} for new CAP shares, which pays for the company’s product development for Logix in 1975 and 1976, and pays {purchase} to the selling shareholders. Former CAP shareholders retain {remaining}.",
+            "parameters": [
+              {
+                "key": "subscription",
+                "value": "USD 1,500,000"
+              },
+              {
+                "key": "purchase",
+                "value": "USD 1,900,000"
+              },
+              {
+                "key": "remaining",
+                "value": "30%"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.equity.aion_software",
+                "usd_cents": 340000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 340000000
+              }
+            ],
+            "ownership_effects": [
+              {
+                "company_id": "actor.aion",
+                "economic_ppm": 700000,
+                "reason": "subscription",
+                "sequence": 1,
+                "voting_ppm": 700000
+              }
+            ]
+          },
+          "content_sha256": "a9ac534e0cb5829e6833e2598054ccdc3bd99c0c0e23105c6259dd3b17f8002f"
+        },
+        {
+          "record_id": "financial_transaction.aion_software_loan_1977",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.aion_software_loan_1977",
+            "title": "Loan to AION Software, 1977",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1977",
+              "precision": "year"
+            },
+            "source_ids": [
+              "agreement.cap_acquisition",
+              "process.aurelia_foundation"
+            ],
+            "description": "Adam lends portfolio capital to AION Software, free of interest, for {purpose}.",
+            "parameters": [
+              {
+                "key": "purpose",
+                "value": "development of GlyphUI, Abacus, Business Tools and the C tools for Aurelia"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.aion_software",
+                "usd_cents": 120000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 120000000
+              }
+            ]
+          },
+          "content_sha256": "eec5f39de37f393c8d5dad959ed1e561d390df2d0e6a3651ce093efeb2ef6a61"
+        },
+        {
+          "record_id": "financial_transaction.aion_software_loan_1978",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.aion_software_loan_1978",
+            "title": "Loan to AION Software, 1978",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1978",
+              "precision": "year"
+            },
+            "source_ids": [
+              "agreement.cap_acquisition",
+              "process.aurelia_foundation"
+            ],
+            "description": "Adam lends portfolio capital to AION Software, free of interest, for {purpose}.",
+            "parameters": [
+              {
+                "key": "purpose",
+                "value": "completion and support of the Aurelia software, beyond what packaged-software margin brings in"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.aion_software",
+                "usd_cents": 180000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 180000000
+              }
+            ]
+          },
+          "content_sha256": "a4e24f876614251dc412d7a3581c3f292f205b684a9e3b1c8e5b76afae9a31ea"
+        },
+        {
+          "record_id": "financial_transaction.aion_software_loan_1979",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.aion_software_loan_1979",
+            "title": "Loan to AION Software, 1979",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979",
+              "precision": "year"
+            },
+            "source_ids": [
+              "agreement.cap_acquisition",
+              "process.ncc1979_development"
+            ],
+            "description": "Adam lends portfolio capital to AION Software, free of interest, for {purpose}.",
+            "parameters": [
+              {
+                "key": "purpose",
+                "value": "software for the 1979 launches, beyond what packaged-software margin brings in"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.aion_software",
+                "usd_cents": 100000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 100000000
+              }
+            ]
+          },
+          "content_sha256": "af8a8480354d76ac72797c28ae3a6b1a2ef5e8982f34d6ca926cd543e1bf489b"
+        }
+      ]
+    }
+  ]
+}
