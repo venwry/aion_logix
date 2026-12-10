@@ -86,7 +86,14 @@ export function createCostEstimator(index,assumptions){
   const product=index.get(productId);if(!product||!assembly&&!product.id.startsWith('product.'))throw Error('Not an internal product '+productId);
   if(!assembly){const launch=eventCostDate(index,product.launch_event_id);if(date<launch)return null;}
   const breakdown=Object.fromEntries(costCategories.map(k=>[k,0])),lines=[],flags=new Set(),versions=[],routes=new Set();
-  function charge(category,cost,record_id,quantity,basis,extra={}){breakdown[category]+=cost;lines.push({record_id,category,quantity,cost,basis,...extra});}
+  // Experience after launch: conversion labour and bought-in parts of an offering get cheaper with its age.
+  // Dated market observations and AION chips already carry their own price path and are left alone.
+  const age=assembly||!assumptions.experience?0:years(date,eventCostDate(index,product.launch_event_id)),step=(table)=>table.filter(x=>x.age_years<=age+1e-9).at(-1)?.factor??1;
+  const labourFactor=assumptions.experience?step(assumptions.experience.labour_factor_by_age):1,partFactor=assumptions.experience?step(assumptions.experience.purchased_part_factor_by_age):1;
+  function charge(category,cost,record_id,quantity,basis,extra={}){
+   const f=['assembly_test','factory_overhead'].includes(category)?labourFactor:category==='purchased_parts'&&!extra.market_observation?partFactor:1;
+   if(f!==1){cost*=f;if(extra.unit_cost!==undefined)extra={...extra,unit_cost:extra.unit_cost*f};}
+   breakdown[category]+=cost;lines.push({record_id,category,quantity,cost,basis,...extra});}
   function visit(id,pinned,multiplier,path){
    if(path.includes(id))throw Error('Composition cycle '+id);
    const r=index.get(id);if(!r)throw Error('Missing BOM object '+id);

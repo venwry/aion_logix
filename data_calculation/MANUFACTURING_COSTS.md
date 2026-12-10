@@ -51,6 +51,8 @@ The existing 4164 planning anchors of $235/$255 per wafer have no recorded curre
 
 ## Uncertainty and service units
 
+Experience after launch (10 December 2026): conversion labour and the overhead charged on it fall with the offering's age (90% of launch hours after half a year, 80% after one year, 73% after eighteen months, 70% from two years), and bought-in parts cost 5% less from the second year. The table is in `experience` in the cost assumptions; it is sized on the Aurelia build plan and is an estimate. Dated market price series and AION chips are excluded.
+
 Purchased parts use explicit engineering allowances, not supplier quotations. A generic functional-set record is costed as its named set, while individual keyboard switches, keycaps and diodes follow their individual BOM quantities. The unresolved CP/M module RAM implementation uses an explicit eight-chip AION 64K×1 allowance plus local interconnect, confined to calculation inputs. Existing generic packout lines remain included; possible overlap requires separate foundation review.
 
 Software estimates cover media/documentation, duplication, fulfilment and applicable third-party rights. Estimated royalties are not signed contractual terms. Support costs are expected delivery per covered year; unlimited reasonable support does not imply every customer consumes unlimited labour. Cartridge exchanges include the replacement BOM and handling, with no assumed salvage credit.
@@ -102,7 +104,7 @@ margin = dealer share of retail for the offering kind
 break-even = manufacturing cost + margin × retail
 competition = arithmetic mean of normalized comparable retail baskets
 retail halfway between break-even and competition  =>  retail = (competition + manufacturing cost) / (2 − margin)
-retail is capped at 2 × manufacturing cost, except for packaged software
+retail is capped at 2.25 × manufacturing cost for computers and bundles and at 2 × for other hardware; packaged software is outside the cap; a list price never rises above the previous dated price (services excepted; the break-even floor can override)
 packaged software instead: retail = 40% of the comparison basket
 retail is never below manufacturing cost ÷ (1 − margin)
 fee = round(margin × retail, 2); profit = retail − manufacturing cost − fee

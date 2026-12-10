@@ -29,3 +29,15 @@ test('all current products and dates have reproducible explicitly provisional pr
  assert.deepEqual(validateProductPricing(),[]);const d=JSON.parse(fs.readFileSync('data_calculation/product_pricing.json'));const c=JSON.parse(fs.readFileSync('data_calculation/manufacturing_costs.json'));assert.equal(d.product_pricing.length,c.manufacturing_costs.length);
  for(const p of d.product_pricing)for(const e of p.estimates){assert.equal(e.comparison.status,'planning');assert.ok(Number.isFinite(e.competition_price));assert.equal(e.profit,Math.round((e.retail_price-e.break_even)*100)/100);}
 });
+
+test('list prices are held and computers use the 2.25 cap',()=>{
+ // A ceiling (the previous list price) stops a rise; the break-even floor can still override it.
+ assert.equal(pricingAmounts(1100,3550,{margin:.25,capped:true,cap:2.25,ceiling:2289.19}).retail_price,2289.19);
+ assert.equal(pricingAmounts(1000,3550,{margin:.25,capped:true,cap:2.25}).retail_price,2250);
+ assert.equal(pricingAmounts(1900,3550,{margin:.25,capped:true,cap:2.25,ceiling:2000}).retail_price,2533.34);
+ const d=JSON.parse(fs.readFileSync('data_calculation/product_pricing.json')),c=JSON.parse(fs.readFileSync('data_calculation/manufacturing_costs.json'));
+ const kinds=new Map(c.manufacturing_costs.map(r=>[r.product_id,r.kind]));
+ const mono=d.product_pricing.find(p=>p.product_id==='product.aurelia_mono').estimates;
+ assert.ok(Math.abs(mono[0].retail_price-mono[0].manufacturing_cost*2.25)<0.011);
+ for(const p of d.product_pricing){if(kinds.get(p.product_id)==='service')continue;let previous=null;for(const e of p.estimates){if(e.retail_price===null)continue;const floor=Math.ceil(e.manufacturing_cost/(1-e.computerland_fee/e.retail_price)*100)/100;if(previous!==null)assert.ok(e.retail_price<=previous+0.005||e.retail_price<=floor+0.02,p.product_id+' '+e.date);previous=e.retail_price;}}
+});

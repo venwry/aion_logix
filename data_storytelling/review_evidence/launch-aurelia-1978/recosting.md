@@ -237,3 +237,28 @@ Weak points of this result:
 - Units do not move until mid-1979 because the channel limit of step 7 sets them, and that limit was argued from a price "way below Apple". At 2,610 the Monochrome is 26% under its basket instead of 43%.
 - Where the model is free (from 1979 H2) a price 10% higher costs about 5–6% of units. That response is weak; a response of 10–15% would be more usual for a discretionary purchase (my judgment, not sourced).
 - Break-even in units: the higher price earns more for Logix unless sales fall by more than about 45% in 1978 or 25% in 1979.
+
+## Addendum 6: decision and result (10 December 2026)
+
+Author decision: cap at 2.25 times manufacturing cost for computers and bundles, and no price increases. The experience rule of addendum 4 is applied as announced; the author did not object.
+
+Applied to the calculation layer:
+
+- `retail_cap_multiple_by_kind`: 2.25 for computers and bundles; other hardware stays at 2 (chosen on the author's behalf, because the question concerned computers and bundles and peripherals are a bootstrap line).
+- `price_hold_kinds`: a list price never rises above the previous dated price for computers, bundles, other hardware and packaged software. Services are excepted because their cost is labour. The break-even floor can still override.
+- `experience` in the cost assumptions: labour at 90%, 80%, 73% and 70% of launch hours after 0.5, 1, 1.5 and 2 years; bought-in parts 5% cheaper from the second year. Applied to every offering by its own age.
+
+| Aurelia Monochrome | Cost | List price | Logix margin |
+| --- | ---: | ---: | ---: |
+| June 1978 | 1,017.42 | 2,289.19 | 699.47 |
+| December 1978 | 1,021.78 | 2,289.19 | 695.11 |
+| June 1979 | 999.37 | 2,248.58 | 687.06 |
+| December 1979 | 1,028.14 | 2,248.58 | 658.29 |
+| June 1980 | 1,062.67 | 2,167.24 | 562.76 |
+| June 1981 | 1,074.28 | 1,999.59 | 425.41 |
+
+Color starts at 2,519.03, the office bundle at 2,388.38. At launch the Monochrome is 36% under its comparison basket (43% at twice cost).
+
+Baseline: 11,000 computers in 1978 and 53,359 in 1979. Modelled Logix earnings: USD −9.5 million at the end of 1978, +7.9 million at the end of 1979; break-even in the second half of 1979. The dealer limits of step 7 are unchanged; they were argued at the lower price, so they are now somewhat more optimistic.
+
+Effect on the lending schedule (to be settled in the finance step): Logix earns about USD 2 million more in the second half of 1978 and about USD 8 million more in 1979 than in `capacity-and-investment.md`, so it needs correspondingly less.

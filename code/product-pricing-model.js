@@ -3,7 +3,7 @@ export const pricingFields=[['manufacturing_cost','Manufacturing'],['competition
 export function channelPolicy(assumptions,record){
  const policy=assumptions?.channel_policy,kind=record?.kind;
  if(!policy||!(kind in policy.dealer_margin_of_retail))throw Error('No channel policy for offering kind '+kind);
- return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_of_cost,floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined};
+ return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined};
 }
 // The dealer margin is a share of retail, so break-even = cost + margin × retail.
 // Retail halfway between break-even and competition therefore solves to (competition + cost) / (2 − margin).
@@ -15,7 +15,9 @@ export function pricingAmounts(cost,competition,policy={margin:.25,capped:true,c
  const target=policy.share?competition*policy.share:(competition+cost)/(2-policy.margin);
  // Self-funding floor (author decision, 9 December 2026): no offering sells below break-even, i.e. below cost / (1 − margin).
  const floor=policy.floor===false?0:Math.ceil(cost/(1-policy.margin)*100)/100;
- const retail=Math.max(roundCost(policy.capped?Math.min(target,(policy.cap??2)*cost):target),floor);
+ // Price hold: where a ceiling is given (the previous list price), the price does not rise above it; only the break-even floor can override.
+ const capped=policy.capped?Math.min(target,(policy.cap??2)*cost):target;
+ const retail=Math.max(roundCost(policy.ceiling!=null?Math.min(capped,policy.ceiling):capped),floor);
  const fee=roundCost(retail*policy.margin),breakEven=roundCost(cost+fee);
  return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:roundCost(retail-breakEven)};
 }
@@ -39,4 +41,7 @@ export function competitionBasket(index,assumptions,productId,date){
  visit(productId,undefined,1,[]);
  return {competition_price:missing.length?null:roundCost(lines.reduce((s,l)=>s+l.total,0)),status:missing.length?'unpriced':lines.some(l=>l.status==='planning')?'planning':'normalized',lines,missing};
 }
-export function buildProductPricing(index,costs,assumptions){return costs.manufacturing_costs.map(row=>({product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const comparison=competitionBasket(index,assumptions,row.product_id,e.date);return {date:e.date,composition_version:e.composition_version,...pricingAmounts(e.total,comparison.competition_price,channelPolicy(assumptions,index.get(row.product_id))),comparison};})}));}
+export function buildProductPricing(index,costs,assumptions){return costs.manufacturing_costs.map(row=>{
+ const policy=channelPolicy(assumptions,index.get(row.product_id));let previous=null;
+ return {product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const comparison=competitionBasket(index,assumptions,row.product_id,e.date);const amounts=pricingAmounts(e.total,comparison.competition_price,{...policy,ceiling:policy.hold?previous:null});if(amounts.retail_price!==null)previous=amounts.retail_price;return {date:e.date,composition_version:e.composition_version,...amounts,comparison};})};
+});}

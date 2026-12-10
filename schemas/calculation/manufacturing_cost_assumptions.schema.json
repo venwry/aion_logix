@@ -692,6 +692,66 @@
         "basis"
       ],
       "additionalProperties": false
+    },
+    "experience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "labour_factor_by_age",
+        "purchased_part_factor_by_age"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "labour_factor_by_age": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "age_years",
+              "factor"
+            ],
+            "properties": {
+              "age_years": {
+                "type": "number",
+                "minimum": 0
+              },
+              "factor": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "purchased_part_factor_by_age": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "age_years",
+              "factor"
+            ],
+            "properties": {
+              "age_years": {
+                "type": "number",
+                "minimum": 0
+              },
+              "factor": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
     }
   },
   "required": [
