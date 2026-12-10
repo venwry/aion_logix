@@ -3,13 +3,14 @@
     {
       "id": "campaign.ncc1978",
       "title": "Aurelia 1978 launch campaign and Logix Computer Academy",
-      "objective": "Introduce Aurelia and its business software through press and television advertising, NCC presentations, a ComputerLand sales premiere and the public launch of Logix Computer Academy.",
+      "objective": "Make Aurelia the business computer people talk about before they can buy it and keep them buying through its first year: press and television teasers, a filmed premiere during NCC week, a simultaneous start of sales with reservations, the Logix Computer Academy, and television and press waves in autumn 1978 and spring 1979.",
       "lead_actor_ids": [
         "actor.logix"
       ],
       "message": [
         "Logix Aurelia—a computer like no other. Your personal assistant in business.",
         "Learn before you decide.",
+        "A complete business computer, ready to work, at one published price for the whole system.",
         "Business Tools organise office work; Abacus supports planning; independently owned SSG General Ledger maintains accounting records. AION supplies tools and porting support while SSG owns and sells the application."
       ],
       "period": {
@@ -18,7 +19,7 @@
           "precision": "day"
         },
         "end": {
-          "value": "1978-07-17",
+          "value": "1979-05-31",
           "precision": "day"
         }
       },
@@ -55,6 +56,16 @@
               "number": 3,
               "description": "During late May and early June, organise joint Logix/SSG press previews, prepare dealers and demonstration staff, issue launch invitations and rehearse the Aurelia presentation. Staff telephone enquiries, mailed brochures, demonstration appointments and Academy bookings.",
               "parameters": []
+            },
+            {
+              "number": 4,
+              "description": "From late April, lend review systems under embargo until {premiere_date} to the computer magazines and to business newspapers and magazines, each with a Logix engineer on call. Aim for at least one business-press cover or feature in launch week.",
+              "parameters": [
+                {
+                  "key": "premiere_date",
+                  "value": "1978-06-05"
+                }
+              ]
             }
           ],
           "reference_id": "event.aurelia_campaign_teaser"
@@ -63,11 +74,11 @@
           "id": "advertising",
           "number": 2,
           "type": "advertising",
-          "description": "Run the cinematic Aurelia television commercial and direct viewers to demonstrations.",
+          "description": "Run the Aurelia television films, a series with one character, and direct viewers to demonstrations and reservations.",
           "marketing_presentation": [
             {
               "number": 1,
-              "description": "The proposed advertisement is a {duration_seconds}-second film trailer, with {lead} proposed as its lead. In the final {reveal_seconds} seconds, show Aurelia, Abacus, a printed result, the logo and the June 5 premiere date. Include a recognisable, independently branded SSG General Ledger report; explain accounting in the accompanying press campaign and follow-up films. Casting remains subject to contract.",
+              "description": "The first film is a {duration_seconds}-second film trailer with {lead} as its lead, under {contract}. In the final {reveal_seconds} seconds, show Aurelia, Abacus, a printed result, the logo and the June 5 premiere date. Include a recognisable, independently branded SSG General Ledger report; explain accounting in the accompanying press campaign and follow-up films. It runs in a short burst from mid-May to the end of June.",
               "parameters": [
                 {
                   "key": "duration_seconds",
@@ -75,7 +86,11 @@
                 },
                 {
                   "key": "lead",
-                  "value": "Michael Douglas"
+                  "ref_id": "actor.charles_grodin"
+                },
+                {
+                  "key": "contract",
+                  "ref_id": "agreement.aurelia_film_series"
                 },
                 {
                   "key": "reveal_seconds",
@@ -85,7 +100,7 @@
             },
             {
               "number": 2,
-              "description": "Narrator introduces This spring. Douglas discusses a remarkably helpful new assistant during a therapy session. The reveal identifies Aurelia as a computer, and the therapist becomes curious about a demonstration. Warm humour, concrete business benefits and consistent interaction; avoid unhealthy dependency or claims of speech recognition/artificial intelligence. Telephone enquiries, mailed brochures, demo appointments and Academy bookings; trained staff handle responses.",
+              "description": "Narrator introduces This spring. The businessman discusses a remarkably helpful new assistant during a therapy session. The reveal identifies Aurelia as a computer, and the therapist becomes curious about a demonstration. Warm humour, concrete business benefits and consistent interaction; avoid unhealthy dependency or claims of speech recognition/artificial intelligence. Every film ends with the telephone number for brochures, demonstration appointments, reservations and Academy bookings; trained staff handle responses.",
               "parameters": []
             }
           ],
@@ -95,15 +110,15 @@
           "id": "aurelia-premiere",
           "number": 3,
           "type": "presentation",
-          "description": "Introduce Aurelia as a business assistant at NCC on 5 June 1978.",
+          "description": "Introduce Aurelia as a business assistant at Logix’s own evening event during NCC week, on 5 June 1978.",
           "marketing_presentation": [
             {
               "number": 1,
-              "description": "Present on the {stage}, using {projector_count} video projectors. Record the full presentation and make it available to television broadcasters under {rebroadcast_terms}.",
+              "description": "Present at {stage}, using {projector_count} video projectors; the exhibition booth at NCC is open on all four days. Record the full presentation and make it available to television broadcasters under {rebroadcast_terms}.",
               "parameters": [
                 {
                   "key": "stage",
-                  "value": "main NCC stage"
+                  "value": "a Logix evening event in a hotel theatre in Anaheim"
                 },
                 {
                   "key": "projector_count",
@@ -127,8 +142,12 @@
             },
             {
               "number": 3,
-              "description": "{presenter} describes {development_period} of work to bring {computer} to market. Early cars used tillers, levers, rotary cranks and cross-shaped handles before the steering wheel became the familiar standard. Personal computers reached an important milestone in {assembled_computer_year}: buyers no longer had to assemble them. Yet their controls still resemble those early experiments—awkward, inconsistent and hard to learn. He introduces Aurelia as a computer with a steering wheel: a consistent, intuitive way to work.",
+              "description": "{host} opens the evening and introduces {presenter}, who describes {development_period} of work to bring {computer} to market. Early cars used tillers, levers, rotary cranks and cross-shaped handles before the steering wheel became the familiar standard. Personal computers reached an important milestone in {assembled_computer_year}: buyers no longer had to assemble them. Yet their controls still resemble those early experiments—awkward, inconsistent and hard to learn. He introduces Aurelia as a computer with a steering wheel: a consistent, intuitive way to work.",
               "parameters": [
+                {
+                  "key": "host",
+                  "ref_id": "actor.logix_ceo"
+                },
                 {
                   "key": "presenter",
                   "ref_id": "actor.adam"
@@ -149,7 +168,7 @@
             },
             {
               "number": 4,
-              "description": "{presenter} reveals {computer_count} Aurelia computers. A camera circles them, showing every angle on the projection screens. Then show {commercial_count} new commercials: a housewife prints recipes, a schoolboy uses the on-screen calculator, and a businessman checks his diary of meetings and tasks.",
+              "description": "{presenter} reveals {computer_count} Aurelia computers. A camera circles them, showing every angle on the projection screens.",
               "parameters": [
                 {
                   "key": "presenter",
@@ -158,10 +177,6 @@
                 {
                   "key": "computer_count",
                   "value": 2
-                },
-                {
-                  "key": "commercial_count",
-                  "value": 3
                 }
               ]
             },
@@ -317,7 +332,7 @@
             },
             {
               "number": 12,
-              "description": "The {retailer} representative announces product availability in its shops from {retail_date}. {speaker} introduces {academy}, opening on {academy_date}, and the try-before-you-buy programme.",
+              "description": "The {retailer} representative announces that every participating shop starts selling on the same morning, {retail_date}, and that shops and a Logix telephone line take reservations with a deposit from tonight. {speaker} introduces {academy}, opening on {academy_date}, and the try-before-you-buy programme.",
               "parameters": [
                 {
                   "key": "retailer",
@@ -432,11 +447,11 @@
           "id": "sales-premiere",
           "number": 6,
           "type": "presentation",
-          "description": "Hold the official Aurelia sales premiere at a ComputerLand shop on 14 June 1978.",
+          "description": "Start Aurelia sales in every participating ComputerLand shop on the morning of 14 June 1978.",
           "marketing_presentation": [
             {
               "number": 1,
-              "description": "{dealer} hosts the official Aurelia sales premiere with {logix}. Introduce the retail offering, demonstrate the business-assistant workflow and help visitors choose a suitable system and associated software. Keep separately licensed SSG General Ledger and training distinct from the computer purchase.",
+              "description": "Every participating {dealer} shop opens Aurelia sales on the same morning with {logix} staff present, a working demonstration system and the standard five-minute demonstration ending in the Abacus change-one-number moment. Reservations are served first, in the order they were taken. Help visitors choose a suitable system and associated software; keep separately licensed SSG General Ledger and training distinct from the computer purchase.",
               "parameters": [
                 {
                   "key": "dealer",
@@ -447,6 +462,11 @@
                   "ref_id": "actor.logix"
                 }
               ]
+            },
+            {
+              "number": 2,
+              "description": "The first systems built go to shops and Academy classrooms as demonstration systems before any are sold. Each shop receives the demonstration script and a self-running demonstration disk. The length of the reservation list is given to the press each week.",
+              "parameters": []
             }
           ],
           "reference_id": "event.aurelia_sales_premiere"
@@ -504,7 +524,7 @@
           "marketing_presentation": [
             {
               "number": 1,
-              "description": "Before NCC, contact television stations and arrange presenter, partner, music and production rights for redistribution. Include Michael Douglas commercial footage only if it is separately cleared for that use.",
+              "description": "Before NCC, contact television stations and arrange presenter, partner, music and production rights for redistribution. Include footage from the television films only if it is separately cleared for that use.",
               "parameters": []
             },
             {
@@ -538,6 +558,50 @@
             {
               "number": 2,
               "description": "Expand demonstrations and qualified support using verified General Ledger customer results. Any SSG Model II or Apple II port requires a separate scope, build and qualification; the existing Tandy agreement covers Abacus only.",
+              "parameters": []
+            }
+          ]
+        },
+        {
+          "id": "autumn-wave",
+          "number": 10,
+          "type": "advertising",
+          "description": "Put the main television and press weight into September to November 1978, when shops are stocked and businesses buy before the year end.",
+          "marketing_presentation": [
+            {
+              "number": 1,
+              "description": "Show the second and third films of the series on television from September to November 1978 in the markets with shops and Academy centres. Each shows the same businessman with one concrete result: a plan recalculated in Abacus, a ledger closed.",
+              "parameters": []
+            },
+            {
+              "number": 2,
+              "description": "Run business-press advertisements built on named customers who agreed to be quoted, each with the complete-system price and the nearest shop and Academy centre.",
+              "parameters": []
+            }
+          ]
+        },
+        {
+          "id": "accountant-seminars",
+          "number": 11,
+          "type": "workshop",
+          "description": "Hold Academy seminars for accounting firms and business schools from autumn 1978.",
+          "marketing_presentation": [
+            {
+              "number": 1,
+              "description": "Each Academy centre invites local accounting firms and business-school teachers to half-day seminars on Abacus and SSG General Ledger. They are the advisers small businesses ask before buying; the seminar gives them a prepared client demonstration to take away.",
+              "parameters": []
+            }
+          ]
+        },
+        {
+          "id": "spring-wave",
+          "number": 12,
+          "type": "advertising",
+          "description": "Run a second television and press wave in spring 1979 with the fourth film.",
+          "marketing_presentation": [
+            {
+              "number": 1,
+              "description": "Show the fourth film from March to May 1979 and continue the customer advertisements. Say nothing about later Logix computers before they can be bought.",
               "parameters": []
             }
           ]
