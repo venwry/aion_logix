@@ -137,11 +137,14 @@ export function generateSales(){
     }
     yearSales.get(key).estimated_units+=units;
    }
-   const expense=a.fixed_operating_expense_usd[i]*s.fixed_spending/2+revenue*a.variable_operating_fraction_of_retail;
+   // A launch campaign beyond ordinary selling expense is added in the half-year it is spent.
+   const expense=a.fixed_operating_expense_usd[i]*s.fixed_spending/2+revenue*a.variable_operating_fraction_of_retail+(a.campaign_spending_usd?.periods?.[year+'H'+(half+1)]||0);
    earnings+=contribution-expense-credits;
    capital+=a.additional_capital_usd[i]*s.fixed_spending/2;
    const inventoryCapital=supplyCost*a.inventory_months/6;
-   const investedCapital=capital+inventoryCapital;
+   // Dealers pay after the agreed credit period; suppliers are paid sooner. The difference is capital tied up in the channel.
+   const credit=a.dealer_credit,channelCapital=credit?Math.max(0,revenue*credit.wholesale_fraction_of_retail*credit.dealer_days-supplyCost*credit.supplier_days)/182:0;
+   const investedCapital=capital+inventoryCapital+channelCapital;
    const partnerSales=a.european_channel.map(channel=>year<1982?0:Math.round(6*channel.outlets[year-1982]*channel.systems_per_outlet_month[year-1982]*s.logix_demand));
    periods.push({segments,partnerSales,year,half:half+1,historical:base,market,added:market-base,computers:vendorUnits[0],vendorUnits,
     revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expense),credits:Math.round(credits),

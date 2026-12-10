@@ -100,3 +100,22 @@ That is about a fifth of 1978 retail sales and 6% of 1979 sales in the baseline.
 ## 9. Not verified
 
 1978 television and press advertising rates; what Michael Douglas would have charged or whether he would have accepted; how NCC allotted its stages; the number of ComputerLand shops in June 1978; details of Apple's 1977 advertising and of the 1984 test-drive promotion.
+
+## 10. Decisions of 10 December 2026 and what was done
+
+Author decisions: Adam may be a high-profile public figure, like the founders of the period, as long as nothing connects him with his ability; he presents the premiere, with Comstock alongside. The actor need not be Michael Douglas: someone less costly, recognisable and from the film world. The home films wait. Own evening event, simultaneous start of sales with reservations, the autumn and spring waves, accountants' seminars, the press programme and the budget are accepted.
+
+**Proposal `change.aurelia_campaign_for_hype`** (nine records):
+
+- New actor record and a signed contract for a four-film series with one character; the casting proposal and the Michael Douglas record are removed. The actor chosen is Charles Grodin (reviewer's choice: a film actor known for dry comedy, in cinemas in 1978, less costly than a leading star; from memory, not sourced). Any other name can replace it.
+- Campaign: objective, a third message about the complete system at one published price, period to 31 May 1979; review systems to the press under embargo; the film series; Logix's own evening event opened by Comstock and presented by Adam; the three home films removed from the premiere; reservations from 5 June; every participating shop opens on 14 June with demonstration systems first; new steps for the autumn 1978 wave, accountants' seminars and the spring 1979 wave.
+- The three campaign events (film, premiere, start of sales) reworded to match.
+- The identity rule gains one statement: Adam seeks public standing as a founder and financier, and nothing he does in public touches his ability or foreknowledge.
+
+**Proposal `change.logix_loans_campaign_and_dealer_credit`.** Logix loan 1978: USD 23.17 → 34.87 million (campaign +4.0, dealer credit +7.7). Logix loan 1979: USD 11.27 → 31.07 million (dealer credit +19.8).
+
+Dealer credit, worked out: dealers owe three months of wholesale sales (74% of retail): about USD 11.0 million at the end of 1978 and 33.9 million at the end of 1979. Logix owes its suppliers about one month of purchases: about USD 3.3 million and 6.4 million. Net: 7.7 and 27.5.
+
+**Sales model.** `campaign_spending_usd` adds USD 0.5 million (first half) and 3.5 million (second half of 1978); the 1979 campaign of about USD 9.0 million is treated as part of the existing variable overhead (14% of retail, about USD 21 million in 1979), which is a judgment. `dealer_credit` adds the channel capital to capital employed. Modelled Logix earnings: USD −13.5 million at the end of 1978, +4.2 million at the end of 1979. Sales volumes are unchanged: the dealer limits of step 7 were already set for a hype.
+
+Adam's account with both proposals applied: USD 352.0 million at the end of 1978 and 465.2 million at the end of 1979; lowest points unchanged (USD 5.9 million in 1975).
