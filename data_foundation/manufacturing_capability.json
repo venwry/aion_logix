@@ -795,6 +795,12 @@
               "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
             },
             {
+              "id": "logic_test",
+              "name": "Programmable logic test system",
+              "quantity": 2,
+              "description": "Stored-pattern functional and parametric test of the custom logic chips, one system fitted for wafer probe and one for packaged parts, each able to take over the other’s work. Test patterns come from the same design data as the masks."
+            },
+            {
               "id": "reliability",
               "name": "Controlled reliability and screening laboratory",
               "quantity": 1,
@@ -817,12 +823,12 @@
               {
                 "number": 2,
                 "chapter_name": "Production scheduling",
-                "description": "Plan {total_starts_per_month} wafer starts per month over {operating_days} days with round-the-clock shifts. Reserve {dram_starts_per_month} starts for 16 Kbit DRAM. The remaining 2,000 starts cover 4 Kbit SRAM, ROM/1 Kbit SRAM, logic and engineering in four 500-start allocations. At {lithography_visits} projection visits per wafer, each available aligner must sustain {passes_per_hour} accepted wafer passes per hour at {availability_percent}% scheduled availability. These are factory acceptance thresholds, not vendor performance claims."
+                "description": "Plan {total_starts_per_month} wafer starts per month over {operating_days} days with round-the-clock shifts. Reserve {dram_starts_per_month} starts for 16 Kbit DRAM. The remaining 2,000 starts cover 4 Kbit SRAM, ROM/1 Kbit SRAM, logic and engineering in four 500-start allocations. From January 1979 logic takes {logic_starts_from_1979} starts and the DRAM reservation falls to {dram_starts_from_1979}. At {lithography_visits} projection visits per wafer, each available aligner must sustain {passes_per_hour} accepted wafer passes per hour at {availability_percent}% scheduled availability. These are factory acceptance thresholds, not vendor performance claims."
               },
               {
                 "number": 3,
                 "chapter_name": "Test-station loading",
-                "description": "Qualify a mean DRAM probe cycle of at most {probe_seconds_per_die} seconds per candidate die and a mean final-test cycle of at most {final_seconds_per_part} seconds per assembled part, including handling and production retests. The two stations at each stage supply {station_hours_per_month} combined available hours per month under the stated schedule. Reserve the balance for SRAM, ROM, logic and setup; prove the complete mix and add stations before release if its measured loading exceeds availability. Qualification corner testing uses separately scheduled samples and does not silently consume production slots."
+                "description": "Qualify a mean DRAM probe cycle of at most {probe_seconds_per_die} seconds per candidate die and a mean final-test cycle of at most {final_seconds_per_part} seconds per assembled part, including handling and production retests. The two stations at each stage supply {station_hours_per_month} combined available hours per month under the stated schedule. Reserve the balance for SRAM, ROM and setup; custom logic is probed and final-tested on the two logic test systems, which also give yield analysis the failing-pattern data per chip; prove the complete mix and add stations before release if its measured loading exceeds availability. Qualification corner testing uses separately scheduled samples and does not silently consume production slots."
               }
             ],
             "parameters": [
@@ -865,6 +871,14 @@
               {
                 "key": "station_hours_per_month",
                 "value": 936
+              },
+              {
+                "key": "logic_starts_from_1979",
+                "value": 800
+              },
+              {
+                "key": "dram_starts_from_1979",
+                "value": 5700
               }
             ]
           },
@@ -877,7 +891,7 @@
             {
               "number": 2,
               "type": "acceptance_criterion",
-              "description": "Freeze production recipes and qualify every alternate route. With one projection tool unavailable, prioritize the 7,000 memory starts; pause the 500 engineering and up to 500 logic starts rather than claim full 8,000-start redundancy."
+              "description": "Freeze production recipes and qualify every alternate route. With one projection tool unavailable, prioritize the 7,000 memory starts; pause the 500 engineering starts and up to 500 logic starts rather than claim full 8,000-start redundancy."
             },
             {
               "number": 3,
