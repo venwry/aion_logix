@@ -136,3 +136,25 @@ About USD 85 million to the end of 1978 and USD 91 million to mid-1979. The reco
 - Whether Sony supplied Trinitron display assemblies to other manufacturers in 1978.
 - Salaries and staff numbers at Logix, AION Labs and AION Software; all are my estimates.
 - CAP's size and the price of a controlling stake in 1975.
+
+## 8. Author decisions of 10 December 2026 and their effect
+
+1. **Lending schedule accepted.** The loans are proposed as transactions in the finance step, after re-costing.
+2. **Shugart.** No agreement and no assumption is recorded; drive supply is taken as given.
+3. **Cambridge line.** Proposal `change.cambridge_logic_test_and_allocation` adds two programmable logic test systems and raises the logic allocation to 800 starts a month from January 1979 (DRAM 5,700). No cost figure changes.
+4. **Logix pre-launch figures applied to the sales model.** `prelaunch_expense_usd` 6.5 → 11.3 million (13.0 million to June 1978 with the model's first-half overhead) and `prelaunch_capital_usd` 18 → 4.5 million (6.5 million before launch with the first-half addition). Modelled Logix earnings become USD −11.3 million at the end of 1978, −1.2 million at the end of 1979 and +8.9 million at mid-1980; break-even moves to the first half of 1980. The money reaches Adam's ledger through the loan transactions of point 1.
+5. **Launch stock of about 3,500.** The plant builds 3,500 systems from March to June 1978 (600 sold, 2,900 in stock) and reaches the quarter-ahead stock by the end of the year.
+
+Revised build plan and Logix cash need:
+
+| | 1978 H1 | 1978 H2 |
+| --- | ---: | ---: |
+| Built | 3,500 | 18,500 (about 3,080 a month) |
+| Stock at end | 2,900 | 11,000 |
+| Stock financed (USD million, change) | 3.8 | 10.8 |
+| Logix cash needed (USD million) | 12.9 | 12.0 |
+| New lending, all companies (USD million) | 23.7 | 12.0 |
+
+Totals are unchanged: about USD 85 million to the end of 1978 and USD 91 million to mid-1979. Direct staff in the second half of 1978 rises to about 115 including peripherals.
+
+6. **Keyboard and Monitor I leave the product list.** Proposal `change.keyboard_monitor_offerings_removed`; see the sales evidence.

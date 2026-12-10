@@ -19,7 +19,7 @@ test('forecast conserves buyers, isolates dated launches and reconciles returns'
    if(p.year<1982)assert.equal(p.vendorUnits[5]+p.vendorUnits[6],0);
   }
  }
- assert.equal(annual_sales.filter(p=>p.scenario==='baseline'&&p.year===1983).length,106);
+ assert.equal(annual_sales.filter(p=>p.scenario==='baseline'&&p.year===1983).length,105);
  assert(!annual_sales.some(p=>p.product_id==='product.athena'&&p.year<1983));
  assert(forecast.upside.at(-1).computers>forecast.baseline.at(-1).computers);
 });

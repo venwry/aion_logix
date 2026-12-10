@@ -114,3 +114,13 @@ Author decisions: make the C development bundle's share realistic, and remove th
 Effect on the baseline once the proposal is authorized and the calculation regenerated (figures from a staged copy): 11,000 computers in 1978 and 53,685 in 1979, unchanged. The hardware add-on pool of 0.55 per new computer is then shared by the two remaining 1978 peripherals: FlexiDisk 2,269 (21% of buyers) and FlexiPrint40 3,781 (34%; the accounting bundle adds a printer for another 14%). Modelled Logix earnings: USD -6.5 million at the end of 1978 and USD +3.6 million at the end of 1979. Until authorization the published calculation still contains the four separately sold items.
 
 After authorization one calculation input must follow: the `operations` entry for `product.software_cpm_aurelia` in the cost assumptions is removed, otherwise the calculation validator reports an unknown cost input.
+
+## Addendum: keyboard and Monitor I removed from the product list (10 December 2026, later the same day)
+
+The first offering proposal was authorized (CP/M cartridge removed; keyboard and monitors moved to NCC 1979). The author then decided that the keyboard and the two Monitor I offerings leave the product list entirely: they remain devices inside Aurelia systems, and separately sold keyboards and monitors are left to other makers. Proposal `change.keyboard_monitor_offerings_removed` removes the three products and the comparison rows that pointed at them in eighteen external-product records. The Netronics ASCII keyboard had no other row and is compared with the S-100 FlexiBUS interface instead (wording mine).
+
+Consequences:
+
+- From June 1979 the S-100 and Apple II cards are sold without a Logix keyboard or Monitor I to go with them. The first compatible keyboard and monitors from other makers are recorded for March to May 1980 (Netronics, Leedex, Sanyo). The 1979 card sales in the model do not take this gap into account; it belongs to the NCC 1979 launch review.
+- Monitor II (mono and colour, December 1979) is still on the product list. The same reasoning may apply; left for the Berenice review.
+- After authorization the three `operations` entries for these products are removed from the cost assumptions and the calculation regenerated. On a staged copy the baseline stays at 11,000 computers in 1978 and 53,685 in 1979; 1983 has 102 baseline offerings (the sales test pins this count).
