@@ -135,25 +135,25 @@
         "event.logix_share_transfer_1978",
         "agreement.logix_share_transfer_1978"
       ],
-      "description": "Adam transfers issued shares to Gary Kildall ({kildall}), the CFO ({cfo}) and Tim Paterson ({paterson}).",
+      "description": "Adam transfers issued shares to Gary Kildall ({kildall}), Wendell Sander ({sander}) and the CFO ({cfo}).",
       "parameters": [
         {
           "key": "kildall",
           "value": "10%"
         },
         {
-          "key": "cfo",
-          "value": "5%"
+          "key": "sander",
+          "value": "8%"
         },
         {
-          "key": "paterson",
+          "key": "cfo",
           "value": "5%"
         }
       ],
       "ownership_effects": [
         {
           "company_id": "actor.logix",
-          "economic_ppm": 700000,
+          "economic_ppm": 670000,
           "reason": "transfer",
           "sequence": 1
         }
@@ -182,10 +182,10 @@
       "ownership_effects": [
         {
           "company_id": "actor.logix",
-          "economic_ppm": 552500,
+          "economic_ppm": 527000,
           "reason": "dilution",
           "sequence": 3,
-          "voting_ppm": 552500
+          "voting_ppm": 527000
         }
       ]
     },
@@ -202,11 +202,11 @@
         "event.logix_separation_1984",
         "process.logix_separation_1984"
       ],
-      "description": "Adam sells his {block} block for gross cash before fees and taxes. Comstock pays {comstock}, Kildall {kildall}, Paterson {paterson} and institutions {institutions}. The carrying basis remains unresolved.",
+      "description": "Adam sells his {block} block for gross cash before fees and taxes. Comstock pays {comstock}, Kildall {kildall}, Sander {sander} and institutions {institutions}. The carrying basis remains unresolved.",
       "parameters": [
         {
           "key": "block",
-          "value": "55.25%"
+          "value": "52.70%"
         },
         {
           "key": "comstock",
@@ -217,8 +217,8 @@
           "value": "USD 525 million"
         },
         {
-          "key": "paterson",
-          "value": "USD 262.5 million"
+          "key": "sander",
+          "value": "USD 150 million"
         },
         {
           "key": "institutions",
@@ -228,13 +228,13 @@
       "debit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 243750000000
+          "usd_cents": 232500000000
         }
       ],
       "credit": [
         {
           "account": "clearing.disposal_proceeds",
-          "usd_cents": 243750000000
+          "usd_cents": 232500000000
         }
       ],
       "ownership_effects": [
@@ -3591,8 +3591,8 @@
       "ownership_effects": [
         {
           "company_id": "actor.logix",
-          "economic_ppm": 650000,
-          "voting_ppm": 650000,
+          "economic_ppm": 620000,
+          "voting_ppm": 620000,
           "reason": "transfer",
           "sequence": 2
         }
@@ -4300,6 +4300,290 @@
         {
           "account": "asset.trading_portfolio",
           "usd_cents": 100000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1975",
+      "title": "Tax owed on 1975 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1975-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 20,937,326.00"
+        },
+        {
+          "key": "net",
+          "value": "USD 14,656,128.20"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 628119780
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 628119780
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1975",
+      "title": "Payment of tax on 1975 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1976-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "financial_transaction.tax_provision_1975"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1975"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 628119780
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 628119780
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1976",
+      "title": "Tax owed on 1976 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1976-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 60,508,871.00"
+        },
+        {
+          "key": "net",
+          "value": "USD 42,356,209.70"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 1815266130
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 1815266130
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1976",
+      "title": "Payment of tax on 1976 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1977-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "financial_transaction.tax_provision_1976"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1976"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 1815266130
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 1815266130
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1977",
+      "title": "Tax owed on 1977 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1977-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 159,141,531.00"
+        },
+        {
+          "key": "net",
+          "value": "USD 111,399,071.70"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 4774245930
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 4774245930
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1977",
+      "title": "Payment of tax on 1977 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1978-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "financial_transaction.tax_provision_1977"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1977"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 4774245930
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 4774245930
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1978",
+      "title": "Tax owed on 1978 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1978-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 276,832,246.00"
+        },
+        {
+          "key": "net",
+          "value": "USD 193,782,572.20"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 8304967380
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 8304967380
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1978",
+      "title": "Payment of tax on 1978 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "financial_transaction.tax_provision_1978"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1978"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 8304967380
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 8304967380
         }
       ]
     }
