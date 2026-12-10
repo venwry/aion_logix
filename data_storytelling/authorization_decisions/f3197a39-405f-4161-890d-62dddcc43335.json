@@ -1,0 +1,1224 @@
+{
+  "authorization_decision": [
+    {
+      "id": "authorization_decision.c0c98c5c-a941-48b2-85ff-f020a007a27f",
+      "action": "approve_change",
+      "actor": "author",
+      "decided_at": "2026-12-10T15:37:10.225Z",
+      "change_id": "change.aurelia_launch_offering_trim",
+      "proposal_sha256": "90369e144be73e5bbac9076b10aa67b409b9c2196382eef506fd2a146bc54f60",
+      "proposal": {
+        "id": "change.aurelia_launch_offering_trim",
+        "category": "Product dev & launch",
+        "title": "Keyboard, monitors and CP/M cartridge are not sold separately at the Aurelia launch",
+        "reason": "Author decision of 10 December 2026. Every Aurelia system includes a keyboard, a monitor and the CP/M cartridge, so in 1978 the separately priced items have no buyer. The CP/M cartridge offering is removed: no later product needs it on its own, and the networking cartridge of 1981 stays. The keyboard and the two Monitor I offerings are kept but start at NCC 1979 instead, chosen on the author’s behalf: from that day the S-100 and Apple II cards give owners of other computers a reason to buy a Logix keyboard or digital monitor, and nineteen competitor records compare against these offerings from 1979. The devices themselves are unchanged. To remove the three offerings completely instead, a further proposal must also rewrite those nineteen records. Evidence: data_storytelling/review_evidence/launch-aurelia-1978/sales-estimate.md.",
+        "elements": [
+          {
+            "record_type": "product",
+            "record_id": "product.software_cpm_aurelia",
+            "before": {
+              "id": "product.software_cpm_aurelia",
+              "name": "GlyphOS CP/M ROM cartridge for Aurelia",
+              "kind": "hardware",
+              "description": "Logix-produced ROM cartridge carrying licensed DRI CP/M 1.4-derived software with Platform Extensions for Aurelia and Berenice. DRI retains ownership of the CP/M software and its enhancements; the physical cartridge is a Logix platform deliverable.",
+              "provider_actor_ids": [
+                "actor.logix"
+              ],
+              "specification": [],
+              "version": "1.4-derived / Platform Extensions 1.0",
+              "technical_identity": {
+                "record_id": "device.rom_cartridge.cpm_aurelia"
+              },
+              "offering_category": "software_cartridge",
+              "composition_history": [
+                {
+                  "version_number": 1,
+                  "description": "CP/M system cartridge offering using the existing Logix cartridge device",
+                  "effective_from": {
+                    "kind": "event",
+                    "event_id": "event.aurelia_launch"
+                  },
+                  "effective_until": {
+                    "kind": "simulation_end"
+                  },
+                  "composition_definition": [
+                    {
+                      "id": "line_1",
+                      "target": {
+                        "record_id": "device.rom_cartridge.cpm_aurelia",
+                        "version_number": 1
+                      },
+                      "quantity": 1,
+                      "element_type": "attached_product — Licensed CP/M system cartridge"
+                    }
+                  ],
+                  "assembly_requirements": []
+                }
+              ],
+              "requirements": [
+                {
+                  "number": 1,
+                  "kind": "software",
+                  "description": "Supply the CP/M image under DRI licence. DRI software ownership and licensing are distinct from Logix physical cartridge manufacture.",
+                  "subject_ids": [
+                    "external_product.cpm_aurelia",
+                    "agreement.dri_cpm"
+                  ]
+                }
+              ],
+              "launch_campaign_id": "campaign.ncc1978",
+              "launch_event_id": "event.aurelia_launch"
+            },
+            "after": null
+          },
+          {
+            "record_type": "external_product",
+            "record_id": "external_product.cpm_aurelia",
+            "before": {
+              "id": "external_product.cpm_aurelia",
+              "name": "DRI GlyphOS CP/M with Platform Extensions — Aurelia software",
+              "description": "",
+              "specification": [
+                {
+                  "number": 1,
+                  "chapter_name": "Software owner and licensor",
+                  "description": "DRI retains ownership and non-exclusive licensing rights. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "actor.dri"
+                    }
+                  ]
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Aurelia software implementation",
+                  "description": "Defines the software image, interfaces and supported Aurelia platforms, separate from physical manufacture. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "software_edition.cpm_aurelia"
+                    }
+                  ]
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Development and licensing agreement",
+                  "description": "Defines collaboration, DRI software ownership and the scope of non-exclusive licensing. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "agreement.dri_cpm"
+                    }
+                  ]
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "GlyphUI development and delivery partner",
+                  "description": "Develops the GlyphUI and delivers source, tests and documentation to DRI while retaining cross-platform reuse rights. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "actor.aion"
+                    }
+                  ]
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Platform services and distribution",
+                  "description": "The {cpm_lineage} software supports Aurelia and Berenice with CP/M application/file services, text-mode GlyphUI, smart-device integration, XIP cartridge support and named user areas. DRI licenses the enhanced version non-exclusively. Its physical Logix ROM cartridge is a separate offering. AION retains cross-platform reuse rights; Logix supplies boot firmware and hardware drivers.",
+                  "parameters": [
+                    {
+                      "key": "cpm_lineage",
+                      "value": "CP/M 1.4-derived"
+                    }
+                  ]
+                }
+              ],
+              "kind": "software",
+              "provider_actor_ids": [
+                "actor.dri"
+              ],
+              "impacted_standards": [
+                {
+                  "standard_id": "technology.flexibus",
+                  "date": "1979-12-31",
+                  "assumption_description": "Use the Aurelia platform’s recorded disk, printer and keyboard drivers.",
+                  "comparison_description": "The software exposes class services for the existing transport; it does not make every third-party serial peripheral compatible.",
+                  "outcomes_description": "Consistent host services can make qualified peripheral reuse attractive without proving attachment volumes.",
+                  "parameters": [],
+                  "relationship": "supports"
+                },
+                {
+                  "standard_id": "technology.logix_tui_standard",
+                  "date": "1979-12-31",
+                  "assumption_description": "Use the 1978 keyboard/control baseline and the accepted AION-developed CP/M implementation.",
+                  "comparison_description": "A shared GlyphUI unifies application interaction while DRI retains the software rights specified by the agreement.",
+                  "outcomes_description": "The common environment can strengthen usability and application adoption; the 1982 pointer extension is outside this assessment.",
+                  "parameters": [],
+                  "relationship": "implements"
+                }
+              ],
+              "impacted_products": [
+                {
+                  "product_id": "product.software_cpm_aurelia",
+                  "relationship": "supports",
+                  "date": "1979-12-31",
+                  "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                  "comparison_description": "The licensed software is carried by the separately defined Logix cartridge offering; ownership of the software and manufacture of the cartridge remain distinct.",
+                  "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                  "parameters": []
+                },
+                {
+                  "product_id": "product.abacus_1",
+                  "relationship": "supports",
+                  "date": "1979-12-31",
+                  "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                  "comparison_description": "The CP/M and GlyphUI services support the named Aurelia application environment; shared CP/M identity alone does not qualify arbitrary peripherals.",
+                  "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                  "parameters": []
+                }
+              ]
+            },
+            "after": {
+              "id": "external_product.cpm_aurelia",
+              "name": "DRI GlyphOS CP/M with Platform Extensions — Aurelia software",
+              "description": "",
+              "specification": [
+                {
+                  "number": 1,
+                  "chapter_name": "Software owner and licensor",
+                  "description": "DRI retains ownership and non-exclusive licensing rights. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "actor.dri"
+                    }
+                  ]
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Aurelia software implementation",
+                  "description": "Defines the software image, interfaces and supported Aurelia platforms, separate from physical manufacture. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "software_edition.cpm_aurelia"
+                    }
+                  ]
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Development and licensing agreement",
+                  "description": "Defines collaboration, DRI software ownership and the scope of non-exclusive licensing. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "agreement.dri_cpm"
+                    }
+                  ]
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "GlyphUI development and delivery partner",
+                  "description": "Develops the GlyphUI and delivers source, tests and documentation to DRI while retaining cross-platform reuse rights. Related record: {reference}.",
+                  "parameters": [
+                    {
+                      "key": "reference",
+                      "value": "actor.aion"
+                    }
+                  ]
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Platform services and distribution",
+                  "description": "The {cpm_lineage} software supports Aurelia and Berenice with CP/M application/file services, text-mode GlyphUI, smart-device integration, XIP cartridge support and named user areas. DRI licenses the enhanced version non-exclusively. Its physical Logix ROM cartridge is supplied in every Aurelia and Berenice system and is not sold on its own. AION retains cross-platform reuse rights; Logix supplies boot firmware and hardware drivers.",
+                  "parameters": [
+                    {
+                      "key": "cpm_lineage",
+                      "value": "CP/M 1.4-derived"
+                    }
+                  ]
+                }
+              ],
+              "kind": "software",
+              "provider_actor_ids": [
+                "actor.dri"
+              ],
+              "impacted_standards": [
+                {
+                  "standard_id": "technology.flexibus",
+                  "date": "1979-12-31",
+                  "assumption_description": "Use the Aurelia platform’s recorded disk, printer and keyboard drivers.",
+                  "comparison_description": "The software exposes class services for the existing transport; it does not make every third-party serial peripheral compatible.",
+                  "outcomes_description": "Consistent host services can make qualified peripheral reuse attractive without proving attachment volumes.",
+                  "parameters": [],
+                  "relationship": "supports"
+                },
+                {
+                  "standard_id": "technology.logix_tui_standard",
+                  "date": "1979-12-31",
+                  "assumption_description": "Use the 1978 keyboard/control baseline and the accepted AION-developed CP/M implementation.",
+                  "comparison_description": "A shared GlyphUI unifies application interaction while DRI retains the software rights specified by the agreement.",
+                  "outcomes_description": "The common environment can strengthen usability and application adoption; the 1982 pointer extension is outside this assessment.",
+                  "parameters": [],
+                  "relationship": "implements"
+                }
+              ],
+              "impacted_products": [
+                {
+                  "product_id": "product.abacus_1",
+                  "relationship": "supports",
+                  "date": "1979-12-31",
+                  "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                  "comparison_description": "The CP/M and GlyphUI services support the named Aurelia application environment; shared CP/M identity alone does not qualify arbitrary peripherals.",
+                  "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                  "parameters": []
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "product",
+            "record_id": "product.device_flexibus_keyboard",
+            "before": {
+              "id": "product.device_flexibus_keyboard",
+              "name": "Logix FlexiBUS keyboard",
+              "kind": "hardware",
+              "description": "Logix FlexiBUS keyboard supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+              "provider_actor_ids": [
+                "actor.logix"
+              ],
+              "specification": [
+                {
+                  "number": 1,
+                  "type": "package",
+                  "description": "The package supplies one complete peripheral.",
+                  "value": "1 Logix FlexiBUS keyboard"
+                },
+                {
+                  "number": 2,
+                  "type": "exclusion",
+                  "description": "Host computers and complementary equipment are supplied separately.",
+                  "value": "Host computer and complementary equipment"
+                }
+              ],
+              "technical_identity": {
+                "record_id": "device.flexibus_keyboard"
+              },
+              "launch_campaign_id": "campaign.ncc1978",
+              "launch_event_id": "event.aurelia_launch",
+              "offering_category": "peripheral",
+              "composition_history": [
+                {
+                  "version_number": 1,
+                  "description": "Separate offering using the existing canonical implementation",
+                  "effective_from": {
+                    "kind": "event",
+                    "event_id": "event.aurelia_launch"
+                  },
+                  "effective_until": {
+                    "kind": "simulation_end"
+                  },
+                  "composition_definition": [
+                    {
+                      "id": "line_1",
+                      "target": {
+                        "record_id": "device.flexibus_keyboard",
+                        "version_number": 1
+                      },
+                      "quantity": 1,
+                      "element_type": "attached_product — Supplied device"
+                    }
+                  ],
+                  "assembly_requirements": []
+                }
+              ]
+            },
+            "after": {
+              "id": "product.device_flexibus_keyboard",
+              "name": "Logix FlexiBUS keyboard",
+              "kind": "hardware",
+              "description": "Logix FlexiBUS keyboard supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+              "provider_actor_ids": [
+                "actor.logix"
+              ],
+              "specification": [
+                {
+                  "number": 1,
+                  "type": "package",
+                  "description": "The package supplies one complete peripheral.",
+                  "value": "1 Logix FlexiBUS keyboard"
+                },
+                {
+                  "number": 2,
+                  "type": "exclusion",
+                  "description": "Host computers and complementary equipment are supplied separately.",
+                  "value": "Host computer and complementary equipment"
+                }
+              ],
+              "technical_identity": {
+                "record_id": "device.flexibus_keyboard"
+              },
+              "launch_campaign_id": "campaign.ncc1979",
+              "launch_event_id": "event.ncc79_campaign",
+              "offering_category": "peripheral",
+              "composition_history": [
+                {
+                  "version_number": 1,
+                  "description": "Separate offering using the existing canonical implementation",
+                  "effective_from": {
+                    "kind": "event",
+                    "event_id": "event.ncc79_campaign"
+                  },
+                  "effective_until": {
+                    "kind": "simulation_end"
+                  },
+                  "composition_definition": [
+                    {
+                      "id": "line_1",
+                      "target": {
+                        "record_id": "device.flexibus_keyboard",
+                        "version_number": 1
+                      },
+                      "quantity": 1,
+                      "element_type": "attached_product — Supplied device"
+                    }
+                  ],
+                  "assembly_requirements": []
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "product",
+            "record_id": "product.device_mono_monitor_1",
+            "before": {
+              "id": "product.device_mono_monitor_1",
+              "name": "Logix Monochrome Monitor I 9-inch",
+              "kind": "hardware",
+              "description": "Logix Monochrome Monitor I 9-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+              "provider_actor_ids": [
+                "actor.logix"
+              ],
+              "specification": [
+                {
+                  "number": 1,
+                  "type": "package",
+                  "description": "The package supplies one complete peripheral.",
+                  "value": "1 Logix Monochrome Monitor I 9-inch"
+                },
+                {
+                  "number": 2,
+                  "type": "exclusion",
+                  "description": "Host computers and complementary equipment are supplied separately.",
+                  "value": "Host computer and complementary equipment"
+                }
+              ],
+              "technical_identity": {
+                "record_id": "device.mono_monitor_1"
+              },
+              "launch_campaign_id": "campaign.ncc1978",
+              "launch_event_id": "event.aurelia_launch",
+              "offering_category": "peripheral",
+              "composition_history": [
+                {
+                  "version_number": 1,
+                  "description": "Separate offering using the existing canonical implementation",
+                  "effective_from": {
+                    "kind": "event",
+                    "event_id": "event.aurelia_launch"
+                  },
+                  "effective_until": {
+                    "kind": "simulation_end"
+                  },
+                  "composition_definition": [
+                    {
+                      "id": "line_1",
+                      "target": {
+                        "record_id": "device.mono_monitor_1",
+                        "version_number": 1
+                      },
+                      "quantity": 1,
+                      "element_type": "attached_product — Supplied device"
+                    }
+                  ],
+                  "assembly_requirements": []
+                }
+              ]
+            },
+            "after": {
+              "id": "product.device_mono_monitor_1",
+              "name": "Logix Monochrome Monitor I 9-inch",
+              "kind": "hardware",
+              "description": "Logix Monochrome Monitor I 9-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+              "provider_actor_ids": [
+                "actor.logix"
+              ],
+              "specification": [
+                {
+                  "number": 1,
+                  "type": "package",
+                  "description": "The package supplies one complete peripheral.",
+                  "value": "1 Logix Monochrome Monitor I 9-inch"
+                },
+                {
+                  "number": 2,
+                  "type": "exclusion",
+                  "description": "Host computers and complementary equipment are supplied separately.",
+                  "value": "Host computer and complementary equipment"
+                }
+              ],
+              "technical_identity": {
+                "record_id": "device.mono_monitor_1"
+              },
+              "launch_campaign_id": "campaign.ncc1979",
+              "launch_event_id": "event.ncc79_campaign",
+              "offering_category": "peripheral",
+              "composition_history": [
+                {
+                  "version_number": 1,
+                  "description": "Separate offering using the existing canonical implementation",
+                  "effective_from": {
+                    "kind": "event",
+                    "event_id": "event.ncc79_campaign"
+                  },
+                  "effective_until": {
+                    "kind": "simulation_end"
+                  },
+                  "composition_definition": [
+                    {
+                      "id": "line_1",
+                      "target": {
+                        "record_id": "device.mono_monitor_1",
+                        "version_number": 1
+                      },
+                      "quantity": 1,
+                      "element_type": "attached_product — Supplied device"
+                    }
+                  ],
+                  "assembly_requirements": []
+                }
+              ]
+            }
+          },
+          {
+            "record_type": "product",
+            "record_id": "product.device_color_monitor_1",
+            "before": {
+              "id": "product.device_color_monitor_1",
+              "name": "Logix Color Monitor I 12-inch",
+              "kind": "hardware",
+              "description": "Logix Color Monitor I 12-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+              "provider_actor_ids": [
+                "actor.logix"
+              ],
+              "specification": [
+                {
+                  "number": 1,
+                  "type": "package",
+                  "description": "The package supplies one complete peripheral.",
+                  "value": "1 Logix Color Monitor I 12-inch"
+                },
+                {
+                  "number": 2,
+                  "type": "exclusion",
+                  "description": "Host computers and complementary equipment are supplied separately.",
+                  "value": "Host computer and complementary equipment"
+                }
+              ],
+              "technical_identity": {
+                "record_id": "device.color_monitor_1"
+              },
+              "launch_campaign_id": "campaign.ncc1978",
+              "launch_event_id": "event.aurelia_launch",
+              "offering_category": "peripheral",
+              "composition_history": [
+                {
+                  "version_number": 1,
+                  "description": "Separate offering using the existing canonical implementation",
+                  "effective_from": {
+                    "kind": "event",
+                    "event_id": "event.aurelia_launch"
+                  },
+                  "effective_until": {
+                    "kind": "simulation_end"
+                  },
+                  "composition_definition": [
+                    {
+                      "id": "line_1",
+                      "target": {
+                        "record_id": "device.color_monitor_1",
+                        "version_number": 1
+                      },
+                      "quantity": 1,
+                      "element_type": "attached_product — Supplied device"
+                    }
+                  ],
+                  "assembly_requirements": []
+                }
+              ]
+            },
+            "after": {
+              "id": "product.device_color_monitor_1",
+              "name": "Logix Color Monitor I 12-inch",
+              "kind": "hardware",
+              "description": "Logix Color Monitor I 12-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+              "provider_actor_ids": [
+                "actor.logix"
+              ],
+              "specification": [
+                {
+                  "number": 1,
+                  "type": "package",
+                  "description": "The package supplies one complete peripheral.",
+                  "value": "1 Logix Color Monitor I 12-inch"
+                },
+                {
+                  "number": 2,
+                  "type": "exclusion",
+                  "description": "Host computers and complementary equipment are supplied separately.",
+                  "value": "Host computer and complementary equipment"
+                }
+              ],
+              "technical_identity": {
+                "record_id": "device.color_monitor_1"
+              },
+              "launch_campaign_id": "campaign.ncc1979",
+              "launch_event_id": "event.ncc79_campaign",
+              "offering_category": "peripheral",
+              "composition_history": [
+                {
+                  "version_number": 1,
+                  "description": "Separate offering using the existing canonical implementation",
+                  "effective_from": {
+                    "kind": "event",
+                    "event_id": "event.ncc79_campaign"
+                  },
+                  "effective_until": {
+                    "kind": "simulation_end"
+                  },
+                  "composition_definition": [
+                    {
+                      "id": "line_1",
+                      "target": {
+                        "record_id": "device.color_monitor_1",
+                        "version_number": 1
+                      },
+                      "quantity": 1,
+                      "element_type": "attached_product — Supplied device"
+                    }
+                  ],
+                  "assembly_requirements": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "target": [
+        {
+          "record_id": "product.software_cpm_aurelia",
+          "before": {
+            "id": "product.software_cpm_aurelia",
+            "name": "GlyphOS CP/M ROM cartridge for Aurelia",
+            "kind": "hardware",
+            "description": "Logix-produced ROM cartridge carrying licensed DRI CP/M 1.4-derived software with Platform Extensions for Aurelia and Berenice. DRI retains ownership of the CP/M software and its enhancements; the physical cartridge is a Logix platform deliverable.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "version": "1.4-derived / Platform Extensions 1.0",
+            "technical_identity": {
+              "record_id": "device.rom_cartridge.cpm_aurelia"
+            },
+            "offering_category": "software_cartridge",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "CP/M system cartridge offering using the existing Logix cartridge device",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.aurelia_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.rom_cartridge.cpm_aurelia",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Licensed CP/M system cartridge"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "software",
+                "description": "Supply the CP/M image under DRI licence. DRI software ownership and licensing are distinct from Logix physical cartridge manufacture.",
+                "subject_ids": [
+                  "external_product.cpm_aurelia",
+                  "agreement.dri_cpm"
+                ]
+              }
+            ],
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_launch"
+          },
+          "after": null,
+          "content_sha256": null
+        },
+        {
+          "record_id": "external_product.cpm_aurelia",
+          "before": {
+            "id": "external_product.cpm_aurelia",
+            "name": "DRI GlyphOS CP/M with Platform Extensions — Aurelia software",
+            "description": "",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Software owner and licensor",
+                "description": "DRI retains ownership and non-exclusive licensing rights. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "actor.dri"
+                  }
+                ]
+              },
+              {
+                "number": 2,
+                "chapter_name": "Aurelia software implementation",
+                "description": "Defines the software image, interfaces and supported Aurelia platforms, separate from physical manufacture. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "software_edition.cpm_aurelia"
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "chapter_name": "Development and licensing agreement",
+                "description": "Defines collaboration, DRI software ownership and the scope of non-exclusive licensing. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "agreement.dri_cpm"
+                  }
+                ]
+              },
+              {
+                "number": 4,
+                "chapter_name": "GlyphUI development and delivery partner",
+                "description": "Develops the GlyphUI and delivers source, tests and documentation to DRI while retaining cross-platform reuse rights. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "actor.aion"
+                  }
+                ]
+              },
+              {
+                "number": 5,
+                "chapter_name": "Platform services and distribution",
+                "description": "The {cpm_lineage} software supports Aurelia and Berenice with CP/M application/file services, text-mode GlyphUI, smart-device integration, XIP cartridge support and named user areas. DRI licenses the enhanced version non-exclusively. Its physical Logix ROM cartridge is a separate offering. AION retains cross-platform reuse rights; Logix supplies boot firmware and hardware drivers.",
+                "parameters": [
+                  {
+                    "key": "cpm_lineage",
+                    "value": "CP/M 1.4-derived"
+                  }
+                ]
+              }
+            ],
+            "kind": "software",
+            "provider_actor_ids": [
+              "actor.dri"
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.flexibus",
+                "date": "1979-12-31",
+                "assumption_description": "Use the Aurelia platform’s recorded disk, printer and keyboard drivers.",
+                "comparison_description": "The software exposes class services for the existing transport; it does not make every third-party serial peripheral compatible.",
+                "outcomes_description": "Consistent host services can make qualified peripheral reuse attractive without proving attachment volumes.",
+                "parameters": [],
+                "relationship": "supports"
+              },
+              {
+                "standard_id": "technology.logix_tui_standard",
+                "date": "1979-12-31",
+                "assumption_description": "Use the 1978 keyboard/control baseline and the accepted AION-developed CP/M implementation.",
+                "comparison_description": "A shared GlyphUI unifies application interaction while DRI retains the software rights specified by the agreement.",
+                "outcomes_description": "The common environment can strengthen usability and application adoption; the 1982 pointer extension is outside this assessment.",
+                "parameters": [],
+                "relationship": "implements"
+              }
+            ],
+            "impacted_products": [
+              {
+                "product_id": "product.software_cpm_aurelia",
+                "relationship": "supports",
+                "date": "1979-12-31",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "The licensed software is carried by the separately defined Logix cartridge offering; ownership of the software and manufacture of the cartridge remain distinct.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              },
+              {
+                "product_id": "product.abacus_1",
+                "relationship": "supports",
+                "date": "1979-12-31",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "The CP/M and GlyphUI services support the named Aurelia application environment; shared CP/M identity alone does not qualify arbitrary peripherals.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              }
+            ]
+          },
+          "after": {
+            "id": "external_product.cpm_aurelia",
+            "name": "DRI GlyphOS CP/M with Platform Extensions — Aurelia software",
+            "description": "",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Software owner and licensor",
+                "description": "DRI retains ownership and non-exclusive licensing rights. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "actor.dri"
+                  }
+                ]
+              },
+              {
+                "number": 2,
+                "chapter_name": "Aurelia software implementation",
+                "description": "Defines the software image, interfaces and supported Aurelia platforms, separate from physical manufacture. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "software_edition.cpm_aurelia"
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "chapter_name": "Development and licensing agreement",
+                "description": "Defines collaboration, DRI software ownership and the scope of non-exclusive licensing. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "agreement.dri_cpm"
+                  }
+                ]
+              },
+              {
+                "number": 4,
+                "chapter_name": "GlyphUI development and delivery partner",
+                "description": "Develops the GlyphUI and delivers source, tests and documentation to DRI while retaining cross-platform reuse rights. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "actor.aion"
+                  }
+                ]
+              },
+              {
+                "number": 5,
+                "chapter_name": "Platform services and distribution",
+                "description": "The {cpm_lineage} software supports Aurelia and Berenice with CP/M application/file services, text-mode GlyphUI, smart-device integration, XIP cartridge support and named user areas. DRI licenses the enhanced version non-exclusively. Its physical Logix ROM cartridge is supplied in every Aurelia and Berenice system and is not sold on its own. AION retains cross-platform reuse rights; Logix supplies boot firmware and hardware drivers.",
+                "parameters": [
+                  {
+                    "key": "cpm_lineage",
+                    "value": "CP/M 1.4-derived"
+                  }
+                ]
+              }
+            ],
+            "kind": "software",
+            "provider_actor_ids": [
+              "actor.dri"
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.flexibus",
+                "date": "1979-12-31",
+                "assumption_description": "Use the Aurelia platform’s recorded disk, printer and keyboard drivers.",
+                "comparison_description": "The software exposes class services for the existing transport; it does not make every third-party serial peripheral compatible.",
+                "outcomes_description": "Consistent host services can make qualified peripheral reuse attractive without proving attachment volumes.",
+                "parameters": [],
+                "relationship": "supports"
+              },
+              {
+                "standard_id": "technology.logix_tui_standard",
+                "date": "1979-12-31",
+                "assumption_description": "Use the 1978 keyboard/control baseline and the accepted AION-developed CP/M implementation.",
+                "comparison_description": "A shared GlyphUI unifies application interaction while DRI retains the software rights specified by the agreement.",
+                "outcomes_description": "The common environment can strengthen usability and application adoption; the 1982 pointer extension is outside this assessment.",
+                "parameters": [],
+                "relationship": "implements"
+              }
+            ],
+            "impacted_products": [
+              {
+                "product_id": "product.abacus_1",
+                "relationship": "supports",
+                "date": "1979-12-31",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "The CP/M and GlyphUI services support the named Aurelia application environment; shared CP/M identity alone does not qualify arbitrary peripherals.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              }
+            ]
+          },
+          "content_sha256": "7ab76285b6522dbdb3ed2c07ef37071fdc1640243827dd9f8eef9fc6db780088"
+        },
+        {
+          "record_id": "product.device_flexibus_keyboard",
+          "before": {
+            "id": "product.device_flexibus_keyboard",
+            "name": "Logix FlexiBUS keyboard",
+            "kind": "hardware",
+            "description": "Logix FlexiBUS keyboard supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix FlexiBUS keyboard"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.flexibus_keyboard"
+            },
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_launch",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.aurelia_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.flexibus_keyboard",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "after": {
+            "id": "product.device_flexibus_keyboard",
+            "name": "Logix FlexiBUS keyboard",
+            "kind": "hardware",
+            "description": "Logix FlexiBUS keyboard supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix FlexiBUS keyboard"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.flexibus_keyboard"
+            },
+            "launch_campaign_id": "campaign.ncc1979",
+            "launch_event_id": "event.ncc79_campaign",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc79_campaign"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.flexibus_keyboard",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "content_sha256": "d68a07e69f269066fc7852f600e597a5caa947cba646c54b0a4aa570cbf7beb9"
+        },
+        {
+          "record_id": "product.device_mono_monitor_1",
+          "before": {
+            "id": "product.device_mono_monitor_1",
+            "name": "Logix Monochrome Monitor I 9-inch",
+            "kind": "hardware",
+            "description": "Logix Monochrome Monitor I 9-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix Monochrome Monitor I 9-inch"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.mono_monitor_1"
+            },
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_launch",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.aurelia_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.mono_monitor_1",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "after": {
+            "id": "product.device_mono_monitor_1",
+            "name": "Logix Monochrome Monitor I 9-inch",
+            "kind": "hardware",
+            "description": "Logix Monochrome Monitor I 9-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix Monochrome Monitor I 9-inch"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.mono_monitor_1"
+            },
+            "launch_campaign_id": "campaign.ncc1979",
+            "launch_event_id": "event.ncc79_campaign",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc79_campaign"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.mono_monitor_1",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "content_sha256": "13fc44d3c4b56964122c26d8d6838cce5cf66a15fa7d08b7c6abd1d751415134"
+        },
+        {
+          "record_id": "product.device_color_monitor_1",
+          "before": {
+            "id": "product.device_color_monitor_1",
+            "name": "Logix Color Monitor I 12-inch",
+            "kind": "hardware",
+            "description": "Logix Color Monitor I 12-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix Color Monitor I 12-inch"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.color_monitor_1"
+            },
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_launch",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.aurelia_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.color_monitor_1",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "after": {
+            "id": "product.device_color_monitor_1",
+            "name": "Logix Color Monitor I 12-inch",
+            "kind": "hardware",
+            "description": "Logix Color Monitor I 12-inch supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix Color Monitor I 12-inch"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.color_monitor_1"
+            },
+            "launch_campaign_id": "campaign.ncc1979",
+            "launch_event_id": "event.ncc79_campaign",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc79_campaign"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.color_monitor_1",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "content_sha256": "e3ffc2f380e26fb39c955a60c9968d503e2604ab932b642cab00c46887ab1365"
+        }
+      ]
+    }
+  ]
+}
