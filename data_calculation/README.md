@@ -36,3 +36,7 @@ A partial launch year remains that calendar year; explain the selling period in 
 Manufacturing model 1.1.0 includes AION chip costs with a 25% markup, equivalent-part cost checks and dated RAM alternatives in `ram_cost_scenarios.json`. The [cost guide](MANUFACTURING_COSTS.md) explains the market evidence, qualification limits and regeneration.
 
 Product Pricing adds `product_pricing_assumptions.json` and generated `product_pricing.json`, with calculation-only schemas. Use `npm run calculate:pricing` to refresh costs, RAM alternatives and all four pricing values together. See [the pricing guide](MANUFACTURING_COSTS.md#product-pricing-and-competition-reassessment) for provisional comparisons and the dealer margin on retail value.
+
+## Launch baselines (temporary)
+
+`launch_baseline_<launch>.json` freezes the result of a finished launch review: each offering's cost, list price and margin at launch, its estimated units by scenario, the Logix programme by half-year and the company estimates of that review. It is written by `node tools/generate-launch-baseline.js <launch>` from the generated calculation files and from `launch_baseline_assumptions.json`, and records the SHA-256 of its sources. Baselines are review aids, not foundation data, are not checked by the calculation validator, and are deleted when the whole story review is finished. Regenerating a baseline after later launch reviews overwrites the frozen figures; do that only on purpose.
