@@ -5151,6 +5151,2540 @@
           "description": "Gains for 1975–1978 are still recorded without tax."
         }
       ]
+    },
+    {
+      "id": "change.ncc82_corinna_colour_offering",
+      "category": "foundation",
+      "title": "NCC 1982 — Corinna colour workstation, mouse updates and OEM supply",
+      "reason": "Replace the fixed office bundle and standalone listings with a complete colour computer, dealer-configured bundles and an explicit OEM route.",
+      "elements": [
+        {
+          "record_type": "product",
+          "record_id": "product.corinna_colour_workstation_256",
+          "before": null,
+          "after": {
+            "id": "product.corinna_colour_workstation_256",
+            "name": "Logix Corinna 256 KiB Colour Workstation",
+            "kind": "computer",
+            "description": "Complete colour workstation for mouse-driven Kinetix applications.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "offering_category": "computer",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "June 1982 colour workstation with one internal floppy and one hard disk.",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc82_graphics_mouse"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.base_computer.artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "main_product"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "device.ram_128kb_x32",
+                      "version_number": 1
+                    },
+                    "quantity": 2,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "ram"
+                    }
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "device.artemis_video_card_64kb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "video_card"
+                    }
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "device.flexibus_keyboard",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "flexibus"
+                    }
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "device.color_pro_14",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_4",
+                      "socket_id": "video_out"
+                    }
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "device.rom_cartridge.aionix",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "system_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "product.service_regular_support"
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "device.storage.miniscribe_4010",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  },
+                  {
+                    "id": "line_11",
+                    "target": {
+                      "record_id": "device.logix_mouse",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "flexibus"
+                    }
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Boot from the fixed disk, verify floppy access and test the mouse with the Color Pro 14 and Mosaic UI."
+                  }
+                ]
+              }
+            ],
+            "launch_campaign_id": "campaign.ncc1982",
+            "launch_event_id": "event.ncc82_graphics_mouse"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ncc82_graphics_mouse",
+          "before": {
+            "id": "event.ncc82_graphics_mouse",
+            "title": "NCC 1982 — Pointy ideas with a solid point.",
+            "kind": "launch",
+            "description": "Open the NCC presentation in Houston on 7 June and run demonstrations through 10 June. Introduce the colour upgrade and mouse through business reports, hands-on tutorials and Entertainment Suite demonstrations. Show supported CP/M and Kinetix pointing updates, explain the update path for older applications, and invite visitors to dealer demonstrations and developer sessions. On Kinetix, showcase Mosaic UI on the AION 64 KiB controller and Color Pro 14. Use the Logix Mouse to operate four-colour glyph controls. The CP/M demonstration uses the GlyphUI pointer extension.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "publisher"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "publisher"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "partner"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The press preview supplies the rehearsed public presentation and briefing materials.",
+                "event_id": "event.ncc82_press_preview"
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "Use qualified demonstration configurations and tested software builds; explain application-specific update requirements and record any remaining delivery conditions."
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Public demonstrations and visitor enquiries establish the basis for the scheduled developer sessions and dealer follow-up."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "From this NCC introduction, Corinna and Corinna PRO configurations, including Office Professional and each computer in multi-machine packages, specify one floppy drive and one MiniScribe 4010 hard disk per computer. Earlier compositions remain unchanged; controller, formatted-capacity and complete-system qualification remain required."
+              },
+              {
+                "number": 3,
+                "type": "result",
+                "subject_ids": [
+                  "technology.mosaic_ui"
+                ],
+                "description": "Mosaic UI makes its public debut as the Kinetix successor to GlyphUI on the 64 KiB display."
+              }
+            ],
+            "time": {
+              "value": "1982-06-07",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.astrodomain"
+            ],
+            "subject_ids": []
+          },
+          "after": {
+            "id": "event.ncc82_graphics_mouse",
+            "title": "NCC 1982 — Pointy ideas with a solid point.",
+            "kind": "launch",
+            "description": "Open the NCC presentation in Houston on 7 June and run demonstrations through 10 June. Introduce the colour upgrade and mouse through business reports, hands-on tutorials and Entertainment Suite demonstrations. Show supported CP/M and Kinetix pointing updates, explain the update path for older applications, and invite visitors to dealer demonstrations and developer sessions. On Kinetix, showcase Mosaic UI on the AION 64 KiB controller and Color Pro 14. Use the Logix Mouse to operate four-colour glyph controls. The CP/M demonstration uses the GlyphUI pointer extension.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "publisher"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "publisher"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "partner"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The press preview supplies the rehearsed public presentation and briefing materials.",
+                "event_id": "event.ncc82_press_preview"
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "Use qualified demonstration configurations and tested software builds; explain application-specific update requirements and record any remaining delivery conditions."
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Public demonstrations and visitor enquiries establish the basis for the scheduled developer sessions and dealer follow-up."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "From this NCC introduction, Corinna and Corinna PRO configurations, including each computer in multi-machine packages, specify one floppy drive and one MiniScribe 4010 hard disk per computer. Earlier compositions remain unchanged; controller, formatted-capacity and complete-system qualification remain required."
+              },
+              {
+                "number": 3,
+                "type": "result",
+                "subject_ids": [
+                  "technology.mosaic_ui"
+                ],
+                "description": "Mosaic UI makes its public debut as the Kinetix successor to GlyphUI on the 64 KiB display."
+              },
+              {
+                "number": 4,
+                "type": "result",
+                "description": "Logix introduces the complete Corinna colour workstation. Dealers quote application bundles to individual customer requirements.",
+                "subject_ids": [
+                  "product.corinna_colour_workstation_256"
+                ]
+              },
+              {
+                "number": 5,
+                "type": "result",
+                "description": "Logix distributes the GlyphOS CP/M and Kinetix pointing updates to existing licensees on the media supplied with mouse and upgrade kits. Standard GlyphUI controls support the pointer. Statically linked applications require relinking and custom controls require adaptation.",
+                "subject_ids": [
+                  "software_edition.cpm_aurelia",
+                  "software_edition.aionix",
+                  "technology.logix_tui_standard"
+                ]
+              },
+              {
+                "number": 6,
+                "type": "result",
+                "description": "AION Labs offers the Color Pro 14 monitor controller and 64 KiB video controller card to other ERAline-32 computer manufacturers under individually negotiated OEM supply contracts.",
+                "subject_ids": [
+                  "actor.labs",
+                  "technology.eraline_32",
+                  "base_part.color_pro_monitor_controller",
+                  "device.artemis_video_card_64kb"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1982-06-07",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.astrodomain"
+            ],
+            "subject_ids": []
+          }
+        },
+        {
+          "record_type": "campaign",
+          "record_id": "campaign.ncc1982",
+          "before": {
+            "id": "campaign.ncc1982",
+            "title": "NCC 1982 — Pointy ideas with a solid point.",
+            "objective": "Introduce mouse-driven business workflows, colour upgrades and recreational mouse tutorials; generate dealer demonstrations and qualified customer enquiries. Showcase Mosaic UI on the new Kinetix colour configuration.",
+            "lead_actor_ids": [
+              "actor.logix"
+            ],
+            "message": [
+              "Pointy ideas with a solid point.",
+              "Introducing the Logix Mouse. Point, select, and get to work.",
+              "Make your first point: keyboard and mouse work together.",
+              "See more in your information with colour business reports.",
+              "Learn familiar mouse actions through recreational tutorials.",
+              "Choose a platform that grows through upgrades, independent software and compatible manufacturers."
+            ],
+            "audience": [
+              "Existing Logix computer owners considering compatible upgrades",
+              "Business users evaluating mouse-assisted work and colour reports",
+              "Dealers, Academy instructors, independent developers and compatible-system manufacturers"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-04",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1982-09",
+                "precision": "month"
+              }
+            },
+            "category": "Product dev & launch",
+            "marketing_steps": [
+              {
+                "id": "readiness",
+                "number": 1,
+                "type": "preparation",
+                "description": "Qualify configurations and distinguish demonstrations from release commitments.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Demonstrate only tested configurations and state their application update and delivery requirements.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "CP/M and Kinetix GlyphUI mouse updates are for existing licensed users. Update media ships with mouse and upgrade kits; standalone replacement media and installation are separate services.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Replaceable GlyphUI services can update existing binaries; static libraries require relinking and custom drawing requires adaptation. Do not promise universal mouse retrofit or blanket CP/M binary compatibility.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Colour timing and palette demonstrations must use qualified display configurations. Do not infer completed manufacturing qualification from a demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Mouse updates for {subject} apply to existing licensed users and tested application paths.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "external_product.cpm_aurelia"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 6,
+                    "description": "Prepare dealer and Academy demonstrations using tested colour and mouse configurations, compatible software builds and documented application update paths. Confirm availability and qualification before each public demonstration.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.ncc82_dealer_preparation"
+              },
+              {
+                "id": "press-preview",
+                "type": "preparation",
+                "description": "Brief press and partners and rehearse the public presentation.",
+                "marketing_presentation": [],
+                "reference_id": "event.ncc82_press_preview",
+                "number": 2
+              },
+              {
+                "id": "main-demonstration",
+                "number": 3,
+                "type": "demonstration",
+                "description": "Show mouse-driven business work and compatible colour upgrades.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Open a familiar Abacus worksheet and edit with keyboard.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Use the mouse to select a field, activate a button and scroll with both rollers.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Show a colour report with labels/patterns preserving monochrome meaning.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Demonstrate a supported older application and explain its exact update path.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Show the colour upgrade for an existing compatible Corinna.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 6,
+                    "description": "Invite visitors to try a mouse-learning tutorial and book a dealer or Academy demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 7,
+                    "description": "Open at the Astrodomain in Houston on 7 June and continue conference demonstrations through 10 June.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 8,
+                    "description": "Public introduction of the colour and mouse offerings, with dealer demonstrations and customer follow-up. This is a marketing result; product design and manufacture are established outside campaign execution. Featured in this activity: {item1}, {item2}, {item3}, {item4}, {item5}, {item6}, {item7}, {item8}.",
+                    "parameters": [
+                      {
+                        "key": "item1",
+                        "ref_id": "product.device_color_pro_14"
+                      },
+                      {
+                        "key": "item2",
+                        "ref_id": "product.device_artemis_video_card_64kb"
+                      },
+                      {
+                        "key": "item3",
+                        "ref_id": "product.device_logix_mouse"
+                      },
+                      {
+                        "key": "item4",
+                        "ref_id": "product.software_entertainment_suite"
+                      },
+                      {
+                        "key": "item5",
+                        "ref_id": "product.edition_entertainment_suite_era"
+                      },
+                      {
+                        "key": "item6",
+                        "ref_id": "product.ncc82_colour_upgrade"
+                      },
+                      {
+                        "key": "item7",
+                        "ref_id": "product.ncc82_mouse_learning"
+                      },
+                      {
+                        "key": "item8",
+                        "ref_id": "product.ncc82_mouse_learning_aionix"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 9,
+                    "description": "Publication and demonstration of the CP/M and Kinetix pointing updates. Standard GlyphUI controls gain mouse activation; static libraries require relinking and custom interfaces require adaptation. This release activity does not create the operating systems. Featured in this activity: {item1}, {item2}, {item3}.",
+                    "parameters": [
+                      {
+                        "key": "item1",
+                        "ref_id": "software_edition.cpm_aurelia"
+                      },
+                      {
+                        "key": "item2",
+                        "ref_id": "software_edition.aionix"
+                      },
+                      {
+                        "key": "item3",
+                        "ref_id": "technology.logix_tui_standard"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 10,
+                    "description": "Use the 64 KiB Corinna Colour Upgrade to demonstrate {interface} with keyboard and mouse. Place the same glyph in adjacent cells with distinct colour sets. Demonstrate the CP/M mouse update separately using GlyphUI.",
+                    "parameters": [
+                      {
+                        "key": "interface",
+                        "ref_id": "technology.mosaic_ui"
+                      }
+                    ]
+                  }
+                ],
+                "reference_id": "event.ncc82_graphics_mouse"
+              },
+              {
+                "id": "hands-on",
+                "number": 4,
+                "type": "workshop",
+                "description": "Offer focused visitor trials and configuration consultations.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Try it yourself: Two-minute mouse tutorial, then Solitaire/FreeCell and the same actions in a business application. Book an Academy/dealer demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Your business at work: Abacus and supported business applications with realistic data. Configuration consultation or upgrade order.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "One platform, several suppliers: Named partner systems and explicitly tested application configurations. Developer, manufacturer and dealer meetings.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Release and public demonstration of the CP/M and Kinetix Entertainment Suite implementations with mouse-learning tutorials, keyboard alternatives and monochrome-compatible presentation. Featured in this activity: {item1}, {item2}.",
+                    "parameters": [
+                      {
+                        "key": "item1",
+                        "ref_id": "software_edition.entertainment_suite"
+                      },
+                      {
+                        "key": "item2",
+                        "ref_id": "software_edition.entertainment_suite.era"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "developer-clinics",
+                "number": 5,
+                "type": "workshop",
+                "description": "Demonstrate Team Edition and offer qualified porting support.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Demonstrate the Team Edition workflow from task and branch through discussion, target build, testing and labelled release. Offer scheduled porting clinics and documented compatibility testing; refer commercial enquiries to the separate product terms.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.ncc82_developer_sessions"
+              },
+              {
+                "id": "regional-demonstrations",
+                "type": "follow_up",
+                "description": "Run regional demonstrations, respond to customer enquiries and follow up on upgrades.",
+                "marketing_presentation": [],
+                "reference_id": "event.ncc82_followup",
+                "number": 6
+              },
+              {
+                "id": "case-studies",
+                "type": "follow_up",
+                "description": "Publish customer case studies and review the campaign results in August and September.",
+                "marketing_presentation": [],
+                "reference_id": "process.ncc82_case_studies",
+                "number": 7
+              }
+            ]
+          },
+          "after": {
+            "id": "campaign.ncc1982",
+            "title": "NCC 1982 — Pointy ideas with a solid point.",
+            "objective": "Introduce mouse-driven business workflows, colour upgrades and recreational mouse tutorials; generate dealer demonstrations and qualified customer enquiries. Showcase Mosaic UI on the new Kinetix colour configuration.",
+            "lead_actor_ids": [
+              "actor.logix"
+            ],
+            "message": [
+              "Pointy ideas with a solid point.",
+              "Introducing the Logix Mouse. Point, select, and get to work.",
+              "Make your first point: keyboard and mouse work together.",
+              "See more in your information with colour business reports.",
+              "Learn familiar mouse actions through recreational tutorials.",
+              "Choose a platform that grows through upgrades, independent software and compatible manufacturers."
+            ],
+            "audience": [
+              "Existing Logix computer owners considering compatible upgrades",
+              "Business users evaluating mouse-assisted work and colour reports",
+              "Dealers, Academy instructors, independent developers and compatible-system manufacturers"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-04",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1982-09",
+                "precision": "month"
+              }
+            },
+            "category": "Product dev & launch",
+            "marketing_steps": [
+              {
+                "id": "readiness",
+                "number": 1,
+                "type": "preparation",
+                "description": "Qualify configurations and distinguish demonstrations from release commitments.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Demonstrate only tested configurations and state their application update and delivery requirements.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "CP/M and Kinetix GlyphUI mouse updates are for existing licensed users. Update media ships with mouse and upgrade kits; standalone replacement media and installation are separate services.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Replaceable GlyphUI services can update existing binaries; static libraries require relinking and custom drawing requires adaptation. Do not promise universal mouse retrofit or blanket CP/M binary compatibility.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Colour timing and palette demonstrations must use qualified display configurations. Do not infer completed manufacturing qualification from a demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Mouse updates for {subject} apply to existing licensed users and tested application paths.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "external_product.cpm_aurelia"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 6,
+                    "description": "Prepare dealer and Academy demonstrations using tested colour and mouse configurations, compatible software builds and documented application update paths. Confirm availability and qualification before each public demonstration.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.ncc82_dealer_preparation"
+              },
+              {
+                "id": "press-preview",
+                "type": "preparation",
+                "description": "Brief press and partners and rehearse the public presentation.",
+                "marketing_presentation": [],
+                "reference_id": "event.ncc82_press_preview",
+                "number": 2
+              },
+              {
+                "id": "main-demonstration",
+                "number": 3,
+                "type": "demonstration",
+                "description": "Show mouse-driven business work and compatible colour upgrades.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Open a familiar Abacus worksheet and edit with keyboard.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Use the mouse to select a field, activate a button and scroll with both rollers.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Show a colour report with labels/patterns preserving monochrome meaning.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Demonstrate a supported older application and explain its exact update path.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Show the colour upgrade for an existing compatible Corinna.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 6,
+                    "description": "Invite visitors to try a mouse-learning tutorial and book a dealer or Academy demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 7,
+                    "description": "Open at the Astrodomain in Houston on 7 June and continue conference demonstrations through 10 June.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 8,
+                    "description": "Public introduction of the colour and mouse offerings, with dealer demonstrations and customer follow-up. This is a marketing result; product design and manufacture are established outside campaign execution. Featured in this activity: {item1}, {item2}, {item3}, {item4}, {item5}, {item6}, {item7}, {item8}, {item9}.",
+                    "parameters": [
+                      {
+                        "key": "item1",
+                        "ref_id": "device.color_pro_14"
+                      },
+                      {
+                        "key": "item2",
+                        "ref_id": "device.artemis_video_card_64kb"
+                      },
+                      {
+                        "key": "item3",
+                        "ref_id": "product.device_logix_mouse"
+                      },
+                      {
+                        "key": "item4",
+                        "ref_id": "product.software_entertainment_suite"
+                      },
+                      {
+                        "key": "item5",
+                        "ref_id": "product.edition_entertainment_suite_era"
+                      },
+                      {
+                        "key": "item6",
+                        "ref_id": "product.ncc82_colour_upgrade"
+                      },
+                      {
+                        "key": "item7",
+                        "ref_id": "product.ncc82_mouse_learning"
+                      },
+                      {
+                        "key": "item8",
+                        "ref_id": "product.ncc82_mouse_learning_aionix"
+                      },
+                      {
+                        "key": "item9",
+                        "ref_id": "product.corinna_colour_workstation_256"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 9,
+                    "description": "Publication and demonstration of the CP/M and Kinetix pointing updates. Standard GlyphUI controls gain mouse activation; static libraries require relinking and custom interfaces require adaptation. This release activity does not create the operating systems. Featured in this activity: {item1}, {item2}, {item3}.",
+                    "parameters": [
+                      {
+                        "key": "item1",
+                        "ref_id": "software_edition.cpm_aurelia"
+                      },
+                      {
+                        "key": "item2",
+                        "ref_id": "software_edition.aionix"
+                      },
+                      {
+                        "key": "item3",
+                        "ref_id": "technology.logix_tui_standard"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 10,
+                    "description": "Use the 64 KiB Corinna Colour Upgrade to demonstrate {interface} with keyboard and mouse. Place the same glyph in adjacent cells with distinct colour sets. Demonstrate the CP/M mouse update separately using GlyphUI.",
+                    "parameters": [
+                      {
+                        "key": "interface",
+                        "ref_id": "technology.mosaic_ui"
+                      }
+                    ]
+                  }
+                ],
+                "reference_id": "event.ncc82_graphics_mouse"
+              },
+              {
+                "id": "hands-on",
+                "number": 4,
+                "type": "workshop",
+                "description": "Offer focused visitor trials and configuration consultations.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Try it yourself: Two-minute mouse tutorial, then Solitaire/FreeCell and the same actions in a business application. Book an Academy/dealer demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Your business at work: Abacus and supported business applications with realistic data. Configuration consultation or upgrade order.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "One platform, several suppliers: Named partner systems and explicitly tested application configurations. Developer, manufacturer and dealer meetings.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Release and public demonstration of the CP/M and Kinetix Entertainment Suite implementations with mouse-learning tutorials, keyboard alternatives and monochrome-compatible presentation. Featured in this activity: {item1}, {item2}.",
+                    "parameters": [
+                      {
+                        "key": "item1",
+                        "ref_id": "software_edition.entertainment_suite"
+                      },
+                      {
+                        "key": "item2",
+                        "ref_id": "software_edition.entertainment_suite.era"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "developer-clinics",
+                "number": 5,
+                "type": "workshop",
+                "description": "Demonstrate Team Edition and offer qualified porting support.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Demonstrate the Team Edition workflow from task and branch through discussion, target build, testing and labelled release. Offer scheduled porting clinics and documented compatibility testing; refer commercial enquiries to the separate product terms.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.ncc82_developer_sessions"
+              },
+              {
+                "id": "regional-demonstrations",
+                "type": "follow_up",
+                "description": "Run regional demonstrations, respond to customer enquiries and follow up on upgrades.",
+                "marketing_presentation": [],
+                "reference_id": "event.ncc82_followup",
+                "number": 6
+              },
+              {
+                "id": "case-studies",
+                "type": "follow_up",
+                "description": "Publish customer case studies and review the campaign results in August and September.",
+                "marketing_presentation": [],
+                "reference_id": "process.ncc82_case_studies",
+                "number": 7
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "campaign",
+          "record_id": "campaign.comdex1982",
+          "before": {
+            "id": "campaign.comdex1982",
+            "title": "A clear view of your next design.",
+            "objective": "Generate qualified CAD evaluations and dealer demonstrations for the Corinna/AutoCAD offering, showing a complete workflow from drawing entry to plotted output.",
+            "lead_actor_ids": [
+              "actor.logix",
+              "actor.autodesk"
+            ],
+            "message": [
+              "A clear view of your next design.",
+              "Autodesk AutoCAD on Logix Corinna PRO. From drawing to plotted output.",
+              "See the drawing clearly",
+              "Native 800x600 drawing area on the 17-inch screen, four shades selected from 16 levels, static CAD palette and demonstrated line quality.",
+              "Keep commands and drawing in view",
+              "Colour command/status display alongside the dedicated drawing screen, with explicit keyboard/mouse focus.",
+              "Take the drawing beyond the screen",
+              "Save, reopen, exchange and plot the same test drawing; verify coordinates and output scale.",
+              "Buy an application with a supported platform",
+              "Autodesk application support and Logix hardware/integration support, qualified configurations, dealer training and a clear upgrade route.",
+              "Bring a drawing. See it on Corinna. Take home the plot."
+            ],
+            "audience": [
+              "primary_audiences / 0: Small engineering and architectural practices evaluating desktop CAD",
+              "primary_audiences / 1: Drafting departments and technical consultants",
+              "primary_audiences / 2: Specialist computer dealers and CAD resellers",
+              "secondary_audiences / 0: Independent software houses considering Corinna",
+              "secondary_audiences / 1: Existing Corinna owners evaluating a professional upgrade"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-10",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1983-02",
+                "precision": "month"
+              }
+            },
+            "category": "Product dev & launch",
+            "marketing_steps": [
+              {
+                "id": "readiness",
+                "number": 1,
+                "type": "preparation",
+                "description": "Qualify configurations and distinguish demonstrations from release commitments.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Do not promise 16 simultaneous shades at 800x600x2bpp.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Advertise 60 Hz only after the selected HD17H derivative is qualified.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "No claim that a binary TTL/ECL amplifier becomes grayscale solely through a digital controller.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Present the release-quality Corinna build at COMDEX; commercial shipment remains conditional on acceptance and agreed Autodesk terms.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.comdex82_dealer_readiness"
+              },
+              {
+                "id": "main-demonstration",
+                "number": 2,
+                "type": "demonstration",
+                "description": "Show the CAD workflow from drawing to plotted output.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Allow {programme_minutes} minutes for the presentation programme; questions and follow-up are separate.",
+                    "parameters": [
+                      {
+                        "key": "programme_minutes",
+                        "value": 12
+                      }
+                    ]
+                  },
+                  {
+                    "number": 2,
+                    "description": "Open a representative mechanical or floor-plan drawing from disk; show the command screen and drawing screen together.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Create and edit supported lines/arcs using typed coordinates and mouse input. Use only commands present in the qualified AutoCAD 1.0 build.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Pan/zoom and compare ordinary versus antialiased line rendering at the same scale. State measured redraw behaviour; do not promise arbitrary real-time performance.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Save and reopen the drawing, demonstrate tested exchange, and show the resulting plot.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 6,
+                    "description": "Explain complete-system and existing-owner upgrade routes, support ownership, and book an evaluation.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 7,
+                    "description": "Run a small live plot; disclose any larger pre-plotted sample as such. Do not imply a long plot completes within a short demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 8,
+                    "description": "Use a fixed published test drawing and configuration. Distinguish line-rendering smoothness from numerical geometry accuracy; no unsupported competitor speed comparison.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.autodesk_comdex"
+              },
+              {
+                "id": "hands-on",
+                "number": 3,
+                "type": "workshop",
+                "description": "Offer focused visitor trials and configuration consultations.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Live drawing theatre: Repeat the 12-minute workflow at scheduled times with Autodesk and Logix presenters.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Hands-on design desks: Supervised trials using supplied or screened customer drawings; gather task-specific feedback.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Dealer and customer consultation: Qualified configuration, training, storage/plotter needs and documented configuration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Developer partnership desk: Explain the Autodesk collaboration and Team Edition development workflow; keep this secondary to CAD.",
+                    "parameters": []
+                  }
+                ]
+              },
+              {
+                "id": "press",
+                "number": 4,
+                "type": "advertising",
+                "description": "Provide a reproducible CAD press kit and clear support responsibilities.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Joint Logix/Autodesk announcement and named support responsibilities",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Accurate 128 KiB/four-shade/17-inch specification and compatibility table",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Sample drawing, photograph of the actual display and plotted output",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Measured configuration-specific results with reproducible test procedure",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Availability, acceptance status and separate hardware/software scope",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.comdex82_press_invitations"
+              },
+              {
+                "id": "dealer-follow-up",
+                "number": 5,
+                "type": "follow_up",
+                "description": "Convert drawing evaluations into qualified configurations and training.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Offer a booked drawing evaluation and documented configuration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Publish the existing-owner upgrade route alongside the complete reference system.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Make introductory training scope explicit and confirm delivery arrangements before promising inclusion.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Maintain Autodesk branding and non-exclusive licensing; include AutoCAD only under an agreed licence and package scope.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Alongside the new professional CAD system and upgrade, demonstrate the existing CP/M-to-Corinna migration offering, Business Accounts, Developer Workstation, Connect My Office, Connected Office, Development Team and Office Professional packages. These are follow-up configuration demonstrations and dealer consultations; their initial introductions belong to the earlier Corinna, networking, Team Edition and mouse campaigns.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 6,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.office_professional"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 7,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.business_accounts"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 8,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.developer_workstation"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 9,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.connect_office"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 10,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.cpm_migration"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 11,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.computer_system_retail_connected_office"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 12,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.computer_system_retail_development_team"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 13,
+                    "description": "The CAD workflow demonstrates {subject} under separate Autodesk licensing and support.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "external_product.autocad_1_artemis"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 14,
+                    "description": "The developer desk explains the workflow supported by {subject}.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.aion_development_team"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 15,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.device_logix_mouse"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 16,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.device_artemis_video_card_64kb"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 17,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.device_color_pro_14"
+                      }
+                    ]
+                  }
+                ],
+                "reference_id": "event.comdex82_customer_followup"
+              },
+              {
+                "number": 6,
+                "id": "reference-cases",
+                "type": "review",
+                "description": "Review customer-approved reference cases and measured support findings.",
+                "reference_id": "event.comdex82_reference_cases",
+                "marketing_presentation": []
+              }
+            ]
+          },
+          "after": {
+            "id": "campaign.comdex1982",
+            "title": "A clear view of your next design.",
+            "objective": "Generate qualified CAD evaluations and dealer demonstrations for the Corinna/AutoCAD offering, showing a complete workflow from drawing entry to plotted output.",
+            "lead_actor_ids": [
+              "actor.logix",
+              "actor.autodesk"
+            ],
+            "message": [
+              "A clear view of your next design.",
+              "Autodesk AutoCAD on Logix Corinna PRO. From drawing to plotted output.",
+              "See the drawing clearly",
+              "Native 800x600 drawing area on the 17-inch screen, four shades selected from 16 levels, static CAD palette and demonstrated line quality.",
+              "Keep commands and drawing in view",
+              "Colour command/status display alongside the dedicated drawing screen, with explicit keyboard/mouse focus.",
+              "Take the drawing beyond the screen",
+              "Save, reopen, exchange and plot the same test drawing; verify coordinates and output scale.",
+              "Buy an application with a supported platform",
+              "Autodesk application support and Logix hardware/integration support, qualified configurations, dealer training and a clear upgrade route.",
+              "Bring a drawing. See it on Corinna. Take home the plot."
+            ],
+            "audience": [
+              "primary_audiences / 0: Small engineering and architectural practices evaluating desktop CAD",
+              "primary_audiences / 1: Drafting departments and technical consultants",
+              "primary_audiences / 2: Specialist computer dealers and CAD resellers",
+              "secondary_audiences / 0: Independent software houses considering Corinna",
+              "secondary_audiences / 1: Existing Corinna owners evaluating a professional upgrade"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-10",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1983-02",
+                "precision": "month"
+              }
+            },
+            "category": "Product dev & launch",
+            "marketing_steps": [
+              {
+                "id": "readiness",
+                "number": 1,
+                "type": "preparation",
+                "description": "Qualify configurations and distinguish demonstrations from release commitments.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Do not promise 16 simultaneous shades at 800x600x2bpp.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Advertise 60 Hz only after the selected HD17H derivative is qualified.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "No claim that a binary TTL/ECL amplifier becomes grayscale solely through a digital controller.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Present the release-quality Corinna build at COMDEX; commercial shipment remains conditional on acceptance and agreed Autodesk terms.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.comdex82_dealer_readiness"
+              },
+              {
+                "id": "main-demonstration",
+                "number": 2,
+                "type": "demonstration",
+                "description": "Show the CAD workflow from drawing to plotted output.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Allow {programme_minutes} minutes for the presentation programme; questions and follow-up are separate.",
+                    "parameters": [
+                      {
+                        "key": "programme_minutes",
+                        "value": 12
+                      }
+                    ]
+                  },
+                  {
+                    "number": 2,
+                    "description": "Open a representative mechanical or floor-plan drawing from disk; show the command screen and drawing screen together.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Create and edit supported lines/arcs using typed coordinates and mouse input. Use only commands present in the qualified AutoCAD 1.0 build.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Pan/zoom and compare ordinary versus antialiased line rendering at the same scale. State measured redraw behaviour; do not promise arbitrary real-time performance.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Save and reopen the drawing, demonstrate tested exchange, and show the resulting plot.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 6,
+                    "description": "Explain complete-system and existing-owner upgrade routes, support ownership, and book an evaluation.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 7,
+                    "description": "Run a small live plot; disclose any larger pre-plotted sample as such. Do not imply a long plot completes within a short demonstration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 8,
+                    "description": "Use a fixed published test drawing and configuration. Distinguish line-rendering smoothness from numerical geometry accuracy; no unsupported competitor speed comparison.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.autodesk_comdex"
+              },
+              {
+                "id": "hands-on",
+                "number": 3,
+                "type": "workshop",
+                "description": "Offer focused visitor trials and configuration consultations.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Live drawing theatre: Repeat the 12-minute workflow at scheduled times with Autodesk and Logix presenters.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Hands-on design desks: Supervised trials using supplied or screened customer drawings; gather task-specific feedback.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Dealer and customer consultation: Qualified configuration, training, storage/plotter needs and documented configuration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Developer partnership desk: Explain the Autodesk collaboration and Team Edition development workflow; keep this secondary to CAD.",
+                    "parameters": []
+                  }
+                ]
+              },
+              {
+                "id": "press",
+                "number": 4,
+                "type": "advertising",
+                "description": "Provide a reproducible CAD press kit and clear support responsibilities.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Joint Logix/Autodesk announcement and named support responsibilities",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Accurate 128 KiB/four-shade/17-inch specification and compatibility table",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Sample drawing, photograph of the actual display and plotted output",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Measured configuration-specific results with reproducible test procedure",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Availability, acceptance status and separate hardware/software scope",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.comdex82_press_invitations"
+              },
+              {
+                "id": "dealer-follow-up",
+                "number": 5,
+                "type": "follow_up",
+                "description": "Convert drawing evaluations into qualified configurations and training.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Offer a booked drawing evaluation and documented configuration.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Publish the existing-owner upgrade route alongside the complete reference system.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 3,
+                    "description": "Make introductory training scope explicit and confirm delivery arrangements before promising inclusion.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 4,
+                    "description": "Maintain Autodesk branding and non-exclusive licensing; include AutoCAD only under an agreed licence and package scope.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 5,
+                    "description": "Alongside the new professional CAD system and upgrade, demonstrate the existing CP/M-to-Corinna migration offering, Business Accounts, Developer Workstation, Connect My Office, Connected Office and Development Team packages, and the Corinna colour workstation. These are follow-up configuration demonstrations and dealer consultations; their initial introductions belong to the earlier Corinna, networking, Team Edition and mouse campaigns.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 6,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.corinna_colour_workstation_256"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 7,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.business_accounts"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 8,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.developer_workstation"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 9,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.connect_office"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 10,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.retail.cpm_migration"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 11,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.computer_system_retail_connected_office"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 12,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.computer_system_retail_development_team"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 13,
+                    "description": "The CAD workflow demonstrates {subject} under separate Autodesk licensing and support.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "external_product.autocad_1_artemis"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 14,
+                    "description": "The developer desk explains the workflow supported by {subject}.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.aion_development_team"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 15,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "product.device_logix_mouse"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 16,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "device.artemis_video_card_64kb"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 17,
+                    "description": "Include {subject} in follow-up configuration demonstrations and dealer consultations; participation here does not establish its initial launch.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "device.color_pro_14"
+                      }
+                    ]
+                  }
+                ],
+                "reference_id": "event.comdex82_customer_followup"
+              },
+              {
+                "number": 6,
+                "id": "reference-cases",
+                "type": "review",
+                "description": "Review customer-approved reference cases and measured support findings.",
+                "reference_id": "event.comdex82_reference_cases",
+                "marketing_presentation": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.retail.office_professional",
+          "before": {
+            "id": "product.retail.office_professional",
+            "name": "Logix Office Professional",
+            "kind": "bundle",
+            "description": "Logix Office Professional",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "offering_category": "computer_software_bundle",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "NCC 1982 storage configuration: one floppy and one MiniScribe 4010 HDD per Corinna computer",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc82_graphics_mouse"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.base_computer.artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "main_product"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "device.ram_128kb_x32",
+                      "version_number": 1
+                    },
+                    "quantity": 2,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "ram"
+                    }
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "device.artemis_video_card",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "video_card"
+                    }
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "device.network_card_artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "expansion"
+                    }
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "device.flexibus_keyboard",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "flexibus"
+                    }
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "device.mono_pro",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_4",
+                      "socket_id": "video_out"
+                    }
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "device.rom_cartridge.aionix_server",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "system_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "product.service_regular_support"
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "device.rom_cartridge.business_tools_artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "application_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_11",
+                    "target": {
+                      "record_id": "software_edition.abacus_3",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  },
+                  {
+                    "id": "line_12",
+                    "target": {
+                      "record_id": "device.logix_mouse",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  },
+                  {
+                    "id": "line_13",
+                    "target": {
+                      "record_id": "device.storage.miniscribe_4010",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "launch_campaign_id": "campaign.ncc1982",
+            "launch_event_id": "event.ncc82_graphics_mouse"
+          },
+          "after": null
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.device_color_pro_14",
+          "before": {
+            "id": "product.device_color_pro_14",
+            "name": "Logix Color Pro 14",
+            "kind": "hardware",
+            "description": "Logix Color Pro 14 supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix Color Pro 14"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.color_pro_14"
+            },
+            "launch_campaign_id": "campaign.ncc1982",
+            "launch_event_id": "event.ncc82_graphics_mouse",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc82_graphics_mouse"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.color_pro_14",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.device_artemis_video_card_64kb",
+          "before": {
+            "id": "product.device_artemis_video_card_64kb",
+            "name": "AION 64 KiB video controller card",
+            "kind": "hardware",
+            "description": "AION 64 KiB video controller card supplied separately by Logix for computers with the appropriate Kinetix-compatible 32-bit slot, including third-party systems. It supplies the native Mosaic UI display mode introduced with Kinetix at NCC 1982.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 AION 64 KiB video controller card"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.artemis_video_card_64kb"
+            },
+            "launch_campaign_id": "campaign.ncc1982",
+            "launch_event_id": "event.ncc82_graphics_mouse",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Separate offering using the existing canonical implementation",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc82_graphics_mouse"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.artemis_video_card_64kb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "after": null
+        }
+      ]
+    },
+    {
+      "id": "change.comdex82_professional_oem_supply",
+      "category": "foundation",
+      "title": "COMDEX 1982 — professional graphics through CAD packages and OEM contracts",
+      "reason": "Preserve the professional hardware in complete systems and upgrade packages and remove its two standalone retail listings.",
+      "elements": [
+        {
+          "record_type": "event",
+          "record_id": "event.autodesk_comdex",
+          "before": {
+            "id": "event.autodesk_comdex",
+            "title": "COMDEX 1982 — Logix professional graphics and Autodesk AutoCAD",
+            "kind": "launch",
+            "description": "George Comstock introduces Larry Tesler as the new Logix Director of Innovation and Product Development. He thanks Adam for leading product development and for handing the role to Tesler. Tesler shows how the colour command display and monochrome drawing canvas work together. Autodesk leads the AutoCAD demonstration on Corinna, taking one drawing from entry through saving and reopening to plotted output. Logix and Autodesk offer supervised trials, book dealer evaluations and explain the November professional graphics upgrade, support responsibilities and delivery terms. Commercial shipment remains conditional on acceptance. The 128 KiB professional display also supports the Kinetix Mosaic UI cell mode.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "founder and outgoing product leader honoured by Comstock"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.autodesk",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "director of innovation and product development"
+              },
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "announces the succession and thanks Adam"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The release-quality Corinna/Kinetix build supplies the demonstrated drawing workflow; commercial shipment still depends on acceptance.",
+                "subject_ids": [
+                  "software_edition.autocad_1_artemis"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The drawing demonstration requires the professional dual-display hardware, mouse and operating-system environment, rather than the development tools used to build the application.",
+                "subject_ids": [
+                  "device.artemis_professional_video_128kb",
+                  "device.mono_pro_17",
+                  "device.artemis_video_card_64kb",
+                  "device.color_pro_14",
+                  "device.logix_mouse",
+                  "software_edition.aionix"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "requirement",
+                "description": "Tesler has taken up the Logix product post.",
+                "event_id": "event.tesler_appointment"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Joint drawing-workflow demonstrations, supervised trials and booked dealer evaluations support the professional offering launch.",
+                "subject_ids": [
+                  "product.device_mono_pro_17",
+                  "product.device_artemis_professional_video_128kb",
+                  "product.comdex82_professional_hardware"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1982-11-29",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.las_vegas"
+            ],
+            "subject_ids": [
+              "external_product.autocad_1_artemis"
+            ]
+          },
+          "after": {
+            "id": "event.autodesk_comdex",
+            "title": "COMDEX 1982 — Logix professional graphics and Autodesk AutoCAD",
+            "kind": "launch",
+            "description": "George Comstock introduces Larry Tesler as the new Logix Director of Innovation and Product Development. He thanks Adam for leading product development and for handing the role to Tesler. Tesler shows how the colour command display and monochrome drawing canvas work together. Autodesk leads the AutoCAD demonstration on Corinna, taking one drawing from entry through saving and reopening to plotted output. Logix and Autodesk offer supervised trials, book dealer evaluations and explain the November professional graphics upgrade, support responsibilities and delivery terms. Commercial shipment remains conditional on acceptance. The 128 KiB professional display also supports the Kinetix Mosaic UI cell mode.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "founder and outgoing product leader honoured by Comstock"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.autodesk",
+                "role": "programme_partner"
+              },
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "director of innovation and product development"
+              },
+              {
+                "actor_id": "actor.logix_ceo",
+                "role": "announces the succession and thanks Adam"
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The release-quality Corinna/Kinetix build supplies the demonstrated drawing workflow; commercial shipment still depends on acceptance.",
+                "subject_ids": [
+                  "software_edition.autocad_1_artemis"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The drawing demonstration requires the professional dual-display hardware, mouse and operating-system environment, rather than the development tools used to build the application.",
+                "subject_ids": [
+                  "device.artemis_professional_video_128kb",
+                  "device.mono_pro_17",
+                  "device.artemis_video_card_64kb",
+                  "device.color_pro_14",
+                  "device.logix_mouse",
+                  "software_edition.aionix"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "requirement",
+                "description": "Tesler has taken up the Logix product post.",
+                "event_id": "event.tesler_appointment"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Joint drawing-workflow demonstrations, supervised trials and booked dealer evaluations support the professional offering launch.",
+                "subject_ids": [
+                  "product.comdex82_professional_hardware"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "AION Labs offers the Mono Pro 17 monitor controller and the 128 KiB professional video card to ERAline-32 manufacturers under individual OEM supply contracts.",
+                "subject_ids": [
+                  "actor.labs",
+                  "technology.eraline_32",
+                  "base_part.mono_pro_17_controller",
+                  "device.artemis_professional_video_128kb"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1982-11-29",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.las_vegas"
+            ],
+            "subject_ids": [
+              "external_product.autocad_1_artemis"
+            ]
+          }
+        },
+        {
+          "record_type": "external_product",
+          "record_id": "external_product.autocad_1_artemis",
+          "before": {
+            "id": "external_product.autocad_1_artemis",
+            "name": "Autodesk AutoCAD 1.0 for Corinna/Kinetix",
+            "description": "",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Software owner and publisher",
+                "description": "Autodesk owns and publishes this CAD application. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "actor.autodesk"
+                  }
+                ]
+              },
+              {
+                "number": 2,
+                "chapter_name": "Corinna/Kinetix implementation",
+                "description": "The technical edition defines the application and its supported professional configuration. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "software_edition.autocad_1_artemis"
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "chapter_name": "Development and distribution agreement",
+                "description": "Sets development support, acceptance, distribution and software-rights responsibilities. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "agreement.autodesk_development"
+                  }
+                ]
+              },
+              {
+                "number": 4,
+                "chapter_name": "CAD application scope",
+                "description": "The Corinna/Kinetix edition provides 2D CAD with typed coordinates, validated geometry, a dual-display command/status and {drawing_workspace} drawing workspace, mouse input, professional line/blit acceleration, drawing exchange and supported pen-plotter output. Autodesk retains its independent cross-platform business.",
+                "parameters": [
+                  {
+                    "key": "drawing_workspace",
+                    "value": "800 × 600"
+                  }
+                ]
+              }
+            ],
+            "kind": "software",
+            "provider_actor_ids": [
+              "actor.autodesk"
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.flexibus",
+                "date": "1982-11",
+                "assumption_description": "Assess the 1982 optional pointing-device class and the explicitly integrated CAD configuration. The historical 1982 Autodesk work separated 8086 C and Z80 PL/I builds; the ERA/Kinetix implementation is a scenario-specific development.",
+                "comparison_description": "Mouse integration uses the existing transport; pen-plotter output still requires a designed and qualified device profile.",
+                "outcomes_description": "A professional workflow can support demand for compatible input and output, but does not qualify all third-party plotters.",
+                "parameters": [],
+                "relationship": "supports"
+              },
+              {
+                "standard_id": "technology.aion_c_portability_framework",
+                "date": "1982-11",
+                "assumption_description": "Use the recorded ERA/Kinetix application, graphics services and target-specific runtime requirements. The historical 1982 Autodesk work separated 8086 C and Z80 PL/I builds; the ERA/Kinetix implementation is a scenario-specific development.",
+                "comparison_description": "Portable API/display services do not make the professional hardware or source code automatically available on Z80 hosts.",
+                "outcomes_description": "A substantial independent application can strengthen the platform contract’s appeal while preserving Autodesk’s independent ownership and qualification limits.",
+                "parameters": [],
+                "relationship": "requires"
+              }
+            ],
+            "impacted_products": [
+              {
+                "product_id": "product.comdex82_artemis_autocad",
+                "relationship": "supports",
+                "date": "1982-11",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "The Autodesk application is the CAD function of the named professional package, with its specified display, mouse and runtime requirements.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              },
+              {
+                "product_id": "product.device_artemis_professional_video_128kb",
+                "relationship": "requires",
+                "date": "1982-11",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "The defined CAD workflow supplies a use case for this professional card; base Corinna configurations are not automatically qualified.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              },
+              {
+                "product_id": "product.device_logix_mouse",
+                "relationship": "requires",
+                "date": "1982-11",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "Explicit CAD integration provides a use for the 1982 pointing device, subject to application and driver qualification.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              }
+            ]
+          },
+          "after": {
+            "id": "external_product.autocad_1_artemis",
+            "name": "Autodesk AutoCAD 1.0 for Corinna/Kinetix",
+            "description": "",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Software owner and publisher",
+                "description": "Autodesk owns and publishes this CAD application. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "actor.autodesk"
+                  }
+                ]
+              },
+              {
+                "number": 2,
+                "chapter_name": "Corinna/Kinetix implementation",
+                "description": "The technical edition defines the application and its supported professional configuration. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "software_edition.autocad_1_artemis"
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "chapter_name": "Development and distribution agreement",
+                "description": "Sets development support, acceptance, distribution and software-rights responsibilities. Related record: {reference}.",
+                "parameters": [
+                  {
+                    "key": "reference",
+                    "value": "agreement.autodesk_development"
+                  }
+                ]
+              },
+              {
+                "number": 4,
+                "chapter_name": "CAD application scope",
+                "description": "The Corinna/Kinetix edition provides 2D CAD with typed coordinates, validated geometry, a dual-display command/status and {drawing_workspace} drawing workspace, mouse input, professional line/blit acceleration, drawing exchange and supported pen-plotter output. Autodesk retains its independent cross-platform business.",
+                "parameters": [
+                  {
+                    "key": "drawing_workspace",
+                    "value": "800 × 600"
+                  }
+                ]
+              }
+            ],
+            "kind": "software",
+            "provider_actor_ids": [
+              "actor.autodesk"
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.flexibus",
+                "date": "1982-11",
+                "assumption_description": "Assess the 1982 optional pointing-device class and the explicitly integrated CAD configuration. The historical 1982 Autodesk work separated 8086 C and Z80 PL/I builds; the ERA/Kinetix implementation is a scenario-specific development.",
+                "comparison_description": "Mouse integration uses the existing transport; pen-plotter output still requires a designed and qualified device profile.",
+                "outcomes_description": "A professional workflow can support demand for compatible input and output, but does not qualify all third-party plotters.",
+                "parameters": [],
+                "relationship": "supports"
+              },
+              {
+                "standard_id": "technology.aion_c_portability_framework",
+                "date": "1982-11",
+                "assumption_description": "Use the recorded ERA/Kinetix application, graphics services and target-specific runtime requirements. The historical 1982 Autodesk work separated 8086 C and Z80 PL/I builds; the ERA/Kinetix implementation is a scenario-specific development.",
+                "comparison_description": "Portable API/display services do not make the professional hardware or source code automatically available on Z80 hosts.",
+                "outcomes_description": "A substantial independent application can strengthen the platform contract’s appeal while preserving Autodesk’s independent ownership and qualification limits.",
+                "parameters": [],
+                "relationship": "requires"
+              }
+            ],
+            "impacted_products": [
+              {
+                "product_id": "product.comdex82_artemis_autocad",
+                "relationship": "supports",
+                "date": "1982-11",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "The Autodesk application is the CAD function of the named professional package, with its specified display, mouse and runtime requirements.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              },
+              {
+                "product_id": "product.device_logix_mouse",
+                "relationship": "requires",
+                "date": "1982-11",
+                "assumption_description": "Assess the explicitly recorded alternative-history edition and the referenced offering at this date. Historical manufacturer documentation establishes the original platform or application lineage, not this fictional port or cooperation.",
+                "comparison_description": "Explicit CAD integration provides a use for the 1982 pointing device, subject to application and driver qualification.",
+                "outcomes_description": "The described integration or substitution can affect the appeal of this offering only within its recorded host, resource and delivery scope. Qualification, migration effort and customer demand remain conditions; no sales volume or market-share change is established.",
+                "parameters": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.device_mono_pro_17",
+          "before": {
+            "id": "product.device_mono_pro_17",
+            "name": "Logix Mono Pro 17",
+            "kind": "hardware",
+            "description": "Logix Mono Pro 17 supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 Logix Mono Pro 17"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.mono_pro_17"
+            },
+            "launch_campaign_id": "campaign.comdex1982",
+            "launch_event_id": "event.autodesk_comdex",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Retail package containing the November device revision",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.autodesk_comdex"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.mono_pro_17",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.device_artemis_professional_video_128kb",
+          "before": {
+            "id": "product.device_artemis_professional_video_128kb",
+            "name": "AION 128 KiB professional video card",
+            "kind": "hardware",
+            "description": "AION 128 KiB professional video card supplied separately by Logix for computers with the appropriate Kinetix-compatible 32-bit slot, including third-party systems. Kinetix can present Mosaic UI on the professional card’s independent output.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "package",
+                "description": "The package supplies one complete peripheral.",
+                "value": "1 AION 128 KiB professional video card"
+              },
+              {
+                "number": 2,
+                "type": "exclusion",
+                "description": "Host computers and complementary equipment are supplied separately.",
+                "value": "Host computer and complementary equipment"
+              }
+            ],
+            "technical_identity": {
+              "record_id": "device.artemis_professional_video_128kb"
+            },
+            "launch_campaign_id": "campaign.comdex1982",
+            "launch_event_id": "event.autodesk_comdex",
+            "offering_category": "peripheral",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Retail package containing the November device revision",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.autodesk_comdex"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.artemis_professional_video_128kb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product — Supplied device"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ]
+          },
+          "after": null
+        }
+      ]
+    },
+    {
+      "id": "change.erina_comdex_preview",
+      "category": "foundation",
+      "title": "Fall COMDEX 1984 — Tesler previews Logix Erina",
+      "reason": "Record the two-desk executive computer presentation on the Logix day before planned January 1985 shipments.",
+      "elements": [
+        {
+          "record_type": "event",
+          "record_id": "event.logix_comdex_products_1984",
+          "before": {
+            "id": "event.logix_comdex_products_1984",
+            "title": "Logix demonstrates networked workstations on day two of Fall COMDEX",
+            "kind": "launch",
+            "description": "Tesler presents each Logix product with Gary Kildall and Tim Paterson. Adam is absent. They demonstrate the switch family, wireless input and both diskless Light workstations. A central Danica routes IP between five subnets through five network cards. Each card connects to one 16-port switch, leaving fifteen workstation ports on each subnet and 75 in total.",
+            "participant": [
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "lead presenter for all products"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "co-presenter, software and network services"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "co-presenter, hardware and integration"
+              }
+            ],
+            "time": {
+              "value": "1984-11-15",
+              "precision": "day"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "Logix 8-port network switch",
+                "subject_ids": [
+                  "product.network_switch_8"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "deliverable",
+                "description": "Logix 16-port network switch",
+                "subject_ids": [
+                  "product.network_switch_16"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "deliverable",
+                "description": "Logix FlexiBUS wireless mouse and keyboard kit",
+                "subject_ids": [
+                  "product.flexibus_wireless_input"
+                ]
+              },
+              {
+                "number": 4,
+                "type": "deliverable",
+                "description": "Logix Berenice Light",
+                "subject_ids": [
+                  "product.berenice_light"
+                ]
+              },
+              {
+                "number": 5,
+                "type": "deliverable",
+                "description": "Logix Corinna Light",
+                "subject_ids": [
+                  "product.corinna_light"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "id": "event.logix_comdex_products_1984",
+            "title": "Logix demonstrates networked workstations on day two of Fall COMDEX",
+            "kind": "launch",
+            "description": "Tesler presents each Logix product with Gary Kildall and Tim Paterson. Adam is absent. They demonstrate the switch family, wireless input and both diskless Light workstations. A central Danica routes IP between five subnets through five network cards. Each card connects to one 16-port switch, leaving fifteen workstation ports on each subnet and 75 in total. Tesler previews Logix Erina at two desks. He saves a local document, presses the shutdown button, waits for safe release and transfers the computer to the second dock. He restarts it and reopens the document without an office network connection.",
+            "participant": [
+              {
+                "actor_id": "actor.larry_tesler",
+                "role": "lead presenter for all products"
+              },
+              {
+                "actor_id": "actor.kildall",
+                "role": "co-presenter, software and network services"
+              },
+              {
+                "actor_id": "actor.paterson",
+                "role": "co-presenter, hardware and integration"
+              }
+            ],
+            "time": {
+              "value": "1984-11-15",
+              "precision": "day"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "Logix 8-port network switch",
+                "subject_ids": [
+                  "product.network_switch_8"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "deliverable",
+                "description": "Logix 16-port network switch",
+                "subject_ids": [
+                  "product.network_switch_16"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "deliverable",
+                "description": "Logix FlexiBUS wireless mouse and keyboard kit",
+                "subject_ids": [
+                  "product.flexibus_wireless_input"
+                ]
+              },
+              {
+                "number": 4,
+                "type": "deliverable",
+                "description": "Logix Berenice Light",
+                "subject_ids": [
+                  "product.berenice_light"
+                ]
+              },
+              {
+                "number": 5,
+                "type": "deliverable",
+                "description": "Logix Corinna Light",
+                "subject_ids": [
+                  "product.corinna_light"
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
