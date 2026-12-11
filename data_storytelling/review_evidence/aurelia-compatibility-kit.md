@@ -23,3 +23,9 @@ DRI's full CP/M Alliance platform test additionally requires a licensed CP/M bui
 ## Foundation sources
 
 [Software edition, chapters 1–3](https://github.com/venwry/aion_logix/blob/c716c1d/data_foundation/software_edition.json#L4549) · [Product](https://github.com/venwry/aion_logix/blob/c716c1d/data_foundation/product.json#L9592) · [Developer access](https://github.com/venwry/aion_logix/blob/c716c1d/data_foundation/assumption.json#L442) · [DRI and Tandy agreements](https://github.com/venwry/aion_logix/blob/c716c1d/data_foundation/agreement.json) · [CP/M Alliance requirements](https://github.com/venwry/aion_logix/blob/c716c1d/data_foundation/technology.json) · [Dated events](https://github.com/venwry/aion_logix/blob/c716c1d/data_foundation/event.json) · [Porting workshops](https://github.com/venwry/aion_logix/blob/c716c1d/data_foundation/process.json)
+
+## Alliance launch and operating-system terminology
+
+The [Aurelia premiere](https://github.com/venwry/aion_logix/blob/f2283d7/data_foundation/event.json#L825) explicitly introduces CP/M Alliance on 5 June 1978. This is the earliest recorded public introduction. A separate earlier announcement is unspecified. The [18 January 1982 launch](https://github.com/venwry/aion_logix/blob/f2283d7/data_foundation/event.json#L3720) introduces partner ranges internationally.
+
+The [Alliance specification](https://github.com/venwry/aion_logix/blob/f2283d7/data_foundation/technology.json#L3211) requires a licensed DRI CP/M edition incorporating the GlyphUI application binary interface. GlyphOS CP/M supplies those services on Aurelia. The DRI agreement allows other host implementations. The specification leaves the operating-system brand, exact cartridge image and other Aurelia-specific extensions open.
