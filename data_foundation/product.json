@@ -5452,187 +5452,6 @@
       "launch_event_id": "event.artemis_launch"
     },
     {
-      "id": "product.retail.office_professional",
-      "name": "Logix Office Professional",
-      "kind": "bundle",
-      "description": "Logix Office Professional",
-      "provider_actor_ids": [
-        "actor.logix"
-      ],
-      "specification": [],
-      "offering_category": "computer_software_bundle",
-      "composition_history": [
-        {
-          "version_number": 1,
-          "description": "NCC 1982 storage configuration: one floppy and one MiniScribe 4010 HDD per Corinna computer",
-          "effective_from": {
-            "kind": "event",
-            "event_id": "event.ncc82_graphics_mouse"
-          },
-          "effective_until": {
-            "kind": "simulation_end"
-          },
-          "composition_definition": [
-            {
-              "id": "line_1",
-              "target": {
-                "record_id": "device.base_computer.artemis",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "main_product"
-            },
-            {
-              "id": "line_2",
-              "target": {
-                "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "internal_drive"
-              }
-            },
-            {
-              "id": "line_3",
-              "target": {
-                "record_id": "device.ram_128kb_x32",
-                "version_number": 1
-              },
-              "quantity": 2,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "ram"
-              }
-            },
-            {
-              "id": "line_4",
-              "target": {
-                "record_id": "device.artemis_video_card",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "video_card"
-              }
-            },
-            {
-              "id": "line_5",
-              "target": {
-                "record_id": "device.network_card_artemis",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "expansion"
-              }
-            },
-            {
-              "id": "line_6",
-              "target": {
-                "record_id": "device.flexibus_keyboard",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "flexibus"
-              }
-            },
-            {
-              "id": "line_7",
-              "target": {
-                "record_id": "device.mono_pro",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_4",
-                "socket_id": "video_out"
-              }
-            },
-            {
-              "id": "line_8",
-              "target": {
-                "record_id": "device.rom_cartridge.aionix_server",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "system_cartridge"
-              }
-            },
-            {
-              "id": "line_9",
-              "target": {
-                "record_id": "product.service_regular_support"
-              },
-              "quantity": 1,
-              "element_type": "attached_product"
-            },
-            {
-              "id": "line_10",
-              "target": {
-                "record_id": "device.rom_cartridge.business_tools_artemis",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "application_cartridge"
-              }
-            },
-            {
-              "id": "line_11",
-              "target": {
-                "record_id": "software_edition.abacus_3",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "attached_product"
-            },
-            {
-              "id": "line_12",
-              "target": {
-                "record_id": "device.logix_mouse",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "attached_product"
-            },
-            {
-              "id": "line_13",
-              "target": {
-                "record_id": "device.storage.miniscribe_4010",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "connected_device",
-              "connection": {
-                "host_line_id": "line_1",
-                "socket_id": "internal_drive"
-              }
-            }
-          ],
-          "assembly_requirements": []
-        }
-      ],
-      "launch_campaign_id": "campaign.ncc1982",
-      "launch_event_id": "event.ncc82_graphics_mouse"
-    },
-    {
       "id": "product.retail.business_accounts",
       "name": "Logix Business Accounts",
       "kind": "bundle",
@@ -11066,114 +10885,6 @@
       ]
     },
     {
-      "id": "product.device_artemis_video_card_64kb",
-      "name": "AION 64 KiB video controller card",
-      "kind": "hardware",
-      "description": "AION 64 KiB video controller card supplied separately by Logix for computers with the appropriate Kinetix-compatible 32-bit slot, including third-party systems. It supplies the native Mosaic UI display mode introduced with Kinetix at NCC 1982.",
-      "provider_actor_ids": [
-        "actor.logix"
-      ],
-      "specification": [
-        {
-          "number": 1,
-          "type": "package",
-          "description": "The package supplies one complete peripheral.",
-          "value": "1 AION 64 KiB video controller card"
-        },
-        {
-          "number": 2,
-          "type": "exclusion",
-          "description": "Host computers and complementary equipment are supplied separately.",
-          "value": "Host computer and complementary equipment"
-        }
-      ],
-      "technical_identity": {
-        "record_id": "device.artemis_video_card_64kb"
-      },
-      "launch_campaign_id": "campaign.ncc1982",
-      "launch_event_id": "event.ncc82_graphics_mouse",
-      "offering_category": "peripheral",
-      "composition_history": [
-        {
-          "version_number": 1,
-          "description": "Separate offering using the existing canonical implementation",
-          "effective_from": {
-            "kind": "event",
-            "event_id": "event.ncc82_graphics_mouse"
-          },
-          "effective_until": {
-            "kind": "simulation_end"
-          },
-          "composition_definition": [
-            {
-              "id": "line_1",
-              "target": {
-                "record_id": "device.artemis_video_card_64kb",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "attached_product — Supplied device"
-            }
-          ],
-          "assembly_requirements": []
-        }
-      ]
-    },
-    {
-      "id": "product.device_color_pro_14",
-      "name": "Logix Color Pro 14",
-      "kind": "hardware",
-      "description": "Logix Color Pro 14 supplied separately for compatible Logix configurations. The host computer and complementary equipment are not included.",
-      "provider_actor_ids": [
-        "actor.logix"
-      ],
-      "specification": [
-        {
-          "number": 1,
-          "type": "package",
-          "description": "The package supplies one complete peripheral.",
-          "value": "1 Logix Color Pro 14"
-        },
-        {
-          "number": 2,
-          "type": "exclusion",
-          "description": "Host computers and complementary equipment are supplied separately.",
-          "value": "Host computer and complementary equipment"
-        }
-      ],
-      "technical_identity": {
-        "record_id": "device.color_pro_14"
-      },
-      "launch_campaign_id": "campaign.ncc1982",
-      "launch_event_id": "event.ncc82_graphics_mouse",
-      "offering_category": "peripheral",
-      "composition_history": [
-        {
-          "version_number": 1,
-          "description": "Separate offering using the existing canonical implementation",
-          "effective_from": {
-            "kind": "event",
-            "event_id": "event.ncc82_graphics_mouse"
-          },
-          "effective_until": {
-            "kind": "simulation_end"
-          },
-          "composition_definition": [
-            {
-              "id": "line_1",
-              "target": {
-                "record_id": "device.color_pro_14",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "attached_product — Supplied device"
-            }
-          ],
-          "assembly_requirements": []
-        }
-      ]
-    },
-    {
       "id": "product.device_flexidisk",
       "name": "Logix FlexiDisk",
       "kind": "hardware",
@@ -12387,6 +12098,162 @@
           ]
         }
       ]
+    },
+    {
+      "id": "product.corinna_colour_workstation_256",
+      "name": "Logix Corinna 256 KiB Colour Workstation",
+      "kind": "computer",
+      "description": "Complete colour workstation for mouse-driven Kinetix applications.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "specification": [],
+      "offering_category": "computer",
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "June 1982 colour workstation with one internal floppy and one hard disk.",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.ncc82_graphics_mouse"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "device.base_computer.artemis",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "main_product"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "device.ram_128kb_x32",
+                "version_number": 1
+              },
+              "quantity": 2,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "ram"
+              }
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.artemis_video_card_64kb",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "video_card"
+              }
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "device.flexibus_keyboard",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "flexibus"
+              }
+            },
+            {
+              "id": "line_7",
+              "target": {
+                "record_id": "device.color_pro_14",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_4",
+                "socket_id": "video_out"
+              }
+            },
+            {
+              "id": "line_8",
+              "target": {
+                "record_id": "device.rom_cartridge.aionix",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "system_cartridge"
+              }
+            },
+            {
+              "id": "line_9",
+              "target": {
+                "record_id": "product.service_regular_support"
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            },
+            {
+              "id": "line_10",
+              "target": {
+                "record_id": "device.storage.miniscribe_4010",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_11",
+              "target": {
+                "record_id": "device.logix_mouse",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "flexibus"
+              }
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Boot from the fixed disk, verify floppy access and test the mouse with the Color Pro 14 and Mosaic UI."
+            }
+          ]
+        }
+      ],
+      "launch_campaign_id": "campaign.ncc1982",
+      "launch_event_id": "event.ncc82_graphics_mouse"
     }
   ]
 }
