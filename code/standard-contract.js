@@ -70,7 +70,12 @@ export function renderRevisions(revisions, renderValue) {
   const container = document.createElement('section');
   for (const revision of revisions) {
     const {publication_specification, mode_specification, conformance_specification, ...identity} = revision;
-    container.append(renderValue(identity));
+    const heading = document.createElement('h3');
+    heading.textContent = [identity.publication_name, identity.version, identity.standard_designation].filter(Boolean).join(' · ');
+    const validity = document.createElement('p');
+    validity.textContent = identity.id + ' · From ' + identity.valid_from.value +
+      (identity.valid_to ? ' through ' + identity.valid_to.value : '');
+    container.append(heading, validity);
     const modes = mode_specification.map(({name, id, ...mode}, i) =>
       ({...mode, number:i + 1, chapter_name:name + ' (' + id + ')'}));
     for (const [label, rows] of [['Publication', publication_specification], ['Modes', modes], ['Conformance', conformance_specification]]) {

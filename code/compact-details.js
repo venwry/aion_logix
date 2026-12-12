@@ -90,7 +90,7 @@ export function compactDetails(record,data,select,options={}){
   }
   if(value&&typeof value==='object')return el('span','',JSON.stringify(value));
   const contract=contractFor(value,data.index);
-  if(contract){const link=reference(contract);link.textContent=value;return link;}
+  if(contract){const row=reference(contract);row.querySelector('.reference-id').textContent=value;return row;}
   if(typeof value==='string'&&data.index.has(value))return reference(value);
   if(typeof value==='string'&&/^https?:\/\/\S+$/.test(value)){const link=el('a','',value);link.href=value;link.target='_blank';link.rel='noopener noreferrer';return link;}
   return el('span','',value===null?'null':String(value));
