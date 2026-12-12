@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 test('JSON and Details distinguish edits, insertions and deletions',async({page})=>{
  const before={id:'actor.example',name:'Original',kind:'group',description:'Removed',aliases:['one','three']};
  const after={id:before.id,name:'Updated',kind:'group',aliases:['one','two','three']};
- const change={id:'change.fixture',title:'Compare records',reason:'Fixture',category:'foundation',elements:[{record_id:before.id,record_type:'actor',before,after}]};
+ const change={id:'change.fixture',title:'Compare records',reason:'Fixture',category:'foundation',created_at:'2026-01-02T00:00:00Z',elements:[{record_id:before.id,record_type:'actor',before,after}]};
  await page.route('**/data_storytelling/change.json',route=>route.fulfill({json:{change:[change]}}));
  await page.goto('/code/changes-confirm.html#change.fixture');
  const cells=page.locator('.change-table td');

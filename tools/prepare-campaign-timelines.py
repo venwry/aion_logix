@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prepare individually reviewable campaign conversions; never authorize foundation records."""
+from proposal_metadata import apply_metadata
 import copy, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT / p).read_text())
@@ -201,6 +202,7 @@ for p in queue['change']:
     if p['id'] not in newids:assert not any(e['record_id'] in affected for e in p['elements']), 'Overlapping proposal '+p['id']
     else:assert [e['before'] for e in p['elements']]==[e['before'] for e in next(n for n in proposals if n['id']==p['id'])['elements']], 'Stale proposal baseline'
 queue['change']=[p for p in queue['change'] if p['id'] not in newids]+proposals
+apply_metadata(queue['change'])
 write('data_storytelling/change.json',queue)
 write('data_storytelling/review_evidence/campaign-timelines/proposals.json',{'change':proposals})
 write('data_storytelling/review_evidence/campaign-timelines/audit.json',{'baseline_commit':'06fcd5c','campaigns':audits})

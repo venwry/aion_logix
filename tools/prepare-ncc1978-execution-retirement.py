@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Preserve remaining NCC 1978 content and propose execution-process retirement."""
+from proposal_metadata import apply_metadata
 import copy,json,pathlib,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def read(p):return json.loads((ROOT/p).read_text())
@@ -58,6 +59,7 @@ queue=read('data_storytelling/change.json');affected={e['record_id'] for e in ch
 for p in queue['change']:
  if p['id']!=proposal['id']:assert not any(e['record_id'] in affected for e in p['elements']),'Overlapping proposal '+p['id']
 queue['change']=[p for p in queue['change'] if p['id']!=proposal['id']]+[proposal]
+apply_metadata(queue['change'])
 write('data_storytelling/change.json',queue)
 write('data_storytelling/review_evidence/ncc1978-execution-retirement/proposals.json',{'change':[proposal]})
 write('data_storytelling/review_evidence/ncc1978-execution-retirement/audit.json',audit)

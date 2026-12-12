@@ -1,3 +1,4 @@
+import {feedbackContent} from '../code/proposal-review.js';
 import crypto from 'node:crypto';
 import {stageFiles} from './staging.js';
 import {hash,records} from './model.js';
@@ -10,10 +11,15 @@ export function saveEditorial(original,request,actor,staged=false){
  if(!Array.isArray(entries)||!entries.length||entries.length>1000)fail('Select between 1 and 1000 feedback entries.',400);
  const files=staged?original:stageFiles(original),rows=editorialRows(files,name),index=new Map(records(files).map(r=>[r.id,r])),seen=new Set();let changed=false;
  files['data_storytelling/'+name+'.json']={[name]:rows};
- for(const e of entries){
+ for(let e of entries){
   if(!e||typeof e.id!=='string'||!new RegExp('^'+name+'\\.[a-zA-Z0-9_-]{8,}$').test(e.id)||typeof e.text!=='string'||!e.text.trim()||e.text.length>20000||!(e.supersedes_id===null||typeof e.supersedes_id==='string'))fail('Feedback requires an ID, non-empty text (up to 20,000 characters), and a saved baseline.',400);
   const isAnnotation=name==='annotation',target=isAnnotation?e.record_id:e.change_id;
   if(typeof target!=='string'||seen.has(target))fail('Invalid or duplicate feedback target.',400);seen.add(target);
+  if(!isAnnotation){
+   const proposal=files['data_storytelling/change.json'].change.find(p=>p.id===target);
+   if(proposal?.category==='discussion'&&hash(proposal)===e.proposal_sha256)
+    e={...e,proposal_sha256:hash(feedbackContent(proposal))};
+  }
   const payload=isAnnotation?{record_id:target,content_sha256:e.content_sha256,state:e.state,text:e.text,supersedes_id:e.supersedes_id}:{change_id:target,proposal_sha256:e.proposal_sha256,state:'needs_refinement',text:e.text,supersedes_id:e.supersedes_id};
   if(!/^[a-f0-9]{64}$/.test(isAnnotation?e.content_sha256:e.proposal_sha256))fail('Invalid feedback content hash.',400);
   if(isAnnotation&&!['open','dismissed'].includes(e.state))fail('Invalid annotation state.',400);
@@ -26,7 +32,7 @@ export function saveEditorial(original,request,actor,staged=false){
    if(e.state==='dismissed'&&!previous)fail('Only a saved annotation can be dismissed.',400);
   }else{
    const proposal=files['data_storytelling/change.json'].change.find(p=>p.id===target);
-   if(!proposal||hash(proposal)!==e.proposal_sha256)fail('The proposal has changed. Reload and review it before saving feedback.');
+   if(!proposal||hash(feedbackContent(proposal))!==e.proposal_sha256)fail('The proposal has changed. Reload and review it before saving feedback.');
   }
   rows.push({id:e.id,...payload,actor,created_at:new Date().toISOString(),...(isAnnotation?{change_ids:[]}: {})});changed=true;
  }

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prepare requested product launch and agreement-signing reference corrections."""
+from proposal_metadata import apply_metadata
 import copy,json,pathlib,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def read(p):return json.loads((ROOT/p).read_text())
@@ -57,6 +58,7 @@ queue=read('data_storytelling/change.json');ids={p['id'] for p in ps};affected={
 for p in queue['change']:
  if p['id'] not in ids:assert not any(e['record_id'] in affected for e in p['elements']),'Overlapping proposal '+p['id']
 queue['change']=[p for p in queue['change'] if p['id'] not in ids]+ps
+apply_metadata(queue['change'])
 write('data_storytelling/change.json',queue)
 write('data_storytelling/review_evidence/launch-agreement-corrections/proposals.json',{'change':ps})
 write('data_storytelling/review_evidence/launch-agreement-corrections/audit.json',{'baseline_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'agreements':audit})

@@ -15,12 +15,21 @@ export const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Obj
 export const hash=x=>crypto.createHash('sha256').update(JSON.stringify(stable(x))).digest('hex');
 export const records=files=>names.flatMap(n=>files[datasetPath(n)][n]);
 export const get= (files,name)=>files[`data_storytelling/${name}.json`][name];
+const validDate=editorialValidator.compile({type:'string',format:'date-time',pattern:'Z$'});
+function metadataError(p){
+ if(!['discussion','foundation'].includes(p.category))return 'Unsupported proposal category.';
+ if(!validDate(p.created_at))return 'Expected a UTC creation date.';
+ if(p.category==='foundation'&&Object.hasOwn(p,'priority'))return 'Only discussions have priority.';
+}
 export function validate(files){
  const result=validateDocuments(Object.fromEntries(names.map(n=>[n,files[datasetPath(n)]])));
  for(const [name,check] of Object.entries(checks))if(!check(files[`data_storytelling/${name}.json`]||{[name]:[]}))result.errors.push(name+': '+editorialValidator.errorsText(check.errors));
  result.errors.push(...validateEditorialHistory(files));
  const index=new Map(records(files).map(r=>[r.id,r]));const seen=new Set();
- for(const p of get(files,'change')||[])if(p.category==='discussion'){
+ for(const p of get(files,'change')||[]){
+  const error=metadataError(p);
+  if(error){result.errors.push(p.id+': '+error);continue;}
+  if(p.category!=='discussion')continue;
   if(!checkDiscussion(p)){result.errors.push(p.id+': '+editorialValidator.errorsText(checkDiscussion.errors));continue;}
   for(const id of p.affected_record_ids)if(!index.has(id))result.errors.push(p.id+': unknown discussion record '+id);
   for(const f of p.findings)if(f.record_id&&!p.affected_record_ids.includes(f.record_id))result.errors.push(p.id+': finding record must be listed in affected_record_ids');
@@ -51,7 +60,7 @@ function approveChanges(original, entries, actor, staged=false) {
   if(hash(proposal)!==entry.proposal_sha256)fail('A selected proposal has changed. Reload and review it again.');
   if(proposal.category==='discussion')fail('Discussion entries cannot be authorized. Provide remarks so a concrete change can be proposed.');
   if(latestReview(files,proposal.id,hash(proposal))?.state==='needs_refinement')fail('This proposal needs refinement. Prepare a revised proposal before authorization.');
-  if(proposal.category==='schema')fail('Schema proposals require a separately reviewed schema deployment.');
+  const error=metadataError(proposal);if(error)fail(error);
   if(!Array.isArray(proposal.elements)||!proposal.elements.length)bad('A selected proposal has no changes.');
   for(const e of proposal.elements){
    if(!e||!names.includes(e.record_type)||typeof e.record_id!=='string'||e.record_id.split('.')[0]!==e.record_type||!Object.hasOwn(e,'before')||!Object.hasOwn(e,'after'))bad('Invalid proposal element.');
@@ -92,8 +101,8 @@ function approveChanges(original, entries, actor, staged=false) {
 // Stage the entire review in memory; the HTTP layer persists only the final result.
 function saveReview(original,request,actor){
  const fail=(message,status=409)=>{throw Object.assign(Error(message),{status});};
- const {approvals=[],removals=[],feedback=[]}=request,seen=new Set();
- if(![approvals,removals,feedback].every(Array.isArray)||![approvals,removals,feedback].some(a=>a.length)||approvals.length+removals.length+feedback.length>1000)fail('Select between 1 and 1000 review decisions.',400);
+ const {approvals=[],removals=[],feedback=[],priorities=[]}=request,seen=new Set();
+ if(![approvals,removals,feedback,priorities].every(Array.isArray)||![approvals,removals,feedback,priorities].some(a=>a.length)||approvals.length+removals.length+feedback.length+priorities.length>1000)fail('Select between 1 and 1000 review decisions.',400);
  for(const entry of [...approvals,...removals,...feedback]){
   if(!entry||typeof entry.change_id!=='string'||!/^[a-f0-9]{64}$/.test(entry.proposal_sha256)||seen.has(entry.change_id))fail('Invalid or duplicate review decision.',400);
   seen.add(entry.change_id);
@@ -114,6 +123,16 @@ function saveReview(original,request,actor){
   decisions.push({id:'authorization_decision.'+crypto.randomUUID(),action:'remove_change',actor,decided_at:new Date().toISOString(),change_id:proposal.id,proposal_sha256:hash(proposal),proposal,target:[]});changed=true;
  }
  if(feedback.length){const result=saveEditorial(files,{action:'save_review_feedback',entries:feedback},actor,true);files=result.files;changed||=result.changed;}
+ // A priority edit may accompany feedback, but never removal or approval.
+ const conflicts=new Set([...approvals,...removals].map(e=>e.change_id));
+ for(const entry of priorities){
+  if(!entry||!Number.isInteger(entry.priority)||entry.priority<1||entry.priority>10||conflicts.has(entry.change_id))fail('Invalid or conflicting priority edit.',400);
+  conflicts.add(entry.change_id);
+  const proposal=pending.find(p=>p.id===entry.change_id);
+  if(proposal?.category!=='discussion')fail('Only pending discussions have priority.');
+  if(hash(proposal)!==entry.proposal_sha256)fail('The discussion changed. Reload before saving priority.');
+  if(proposal.priority!==entry.priority){proposal.priority=entry.priority;changed=true;}
+ }
  if(approvals.length){const result=approveChanges(files,approvals,actor,true);files=result.files;changed||=result.changed;}
  const result=validate(files);if(result.errors.length)fail('The review could not be saved: '+result.errors.slice(0,5).join('; '));
  return {files,changed};

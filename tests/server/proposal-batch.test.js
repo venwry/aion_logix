@@ -5,7 +5,7 @@ import {hash,transact,validate} from '../../server/model.js';
 import {createServer} from '../../server/index.js';
 function fixture(){
  const files={};for(const dir of ['data_foundation','data_storytelling'])for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.json')))files[dir+'/'+f]=JSON.parse(fs.readFileSync(dir+'/'+f));
- const proposal=(id,record)=>({id:'change.'+id,category:'story',title:id,reason:'Batch test',elements:[{record_type:record.id.split('.')[0],record_id:record.id,before:null,after:record}]});
+ const proposal=(id,record)=>({id:'change.'+id,category:'foundation',created_at:'2026-01-02T00:00:00Z',title:id,reason:'Batch test',elements:[{record_type:record.id.split('.')[0],record_id:record.id,before:null,after:record}]});
  const a=proposal('batch_actor',{id:'actor.batch_test',kind:'person',name:'Batch test'});
  const b=proposal('batch_assumption',{id:'assumption.batch_test',kind:'world_premise',topic:'Test premise',statements:['Test premise'],scope_ids:['actor.batch_test']});
  const c=proposal('unselected',{id:'actor.unselected',kind:'person',name:'Unselected'});
@@ -33,7 +33,7 @@ test('empty, duplicate, overlapping and schema selections are rejected',()=>{
  assert.throws(()=>transact(files,{...request,changes:[request.changes[0],request.changes[0]]}),/duplicate/);
  const overlap={...structuredClone(a),id:'change.overlap'};files['data_storytelling/change.json'].change.push(overlap);
  assert.throws(()=>transact(files,{action:'approve_changes',changes:[a,overlap].map(p=>({change_id:p.id,proposal_sha256:hash(p)}))}),/overlap/);
- a.category='schema';assert.throws(()=>transact(files,{action:'approve_changes',changes:[{change_id:a.id,proposal_sha256:hash(a)}]}),/schema deployment/);
+ a.category='schema';assert.throws(()=>transact(files,{action:'approve_changes',changes:[{change_id:a.id,proposal_sha256:hash(a)}]}),/Unsupported proposal category/);
 });
 test('missing dependencies fail final validation and completed members can be retried with pending members',()=>{
  const {files,a,b,request}=fixture(),before=structuredClone(files);

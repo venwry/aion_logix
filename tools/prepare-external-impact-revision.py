@@ -1,4 +1,5 @@
 """Rebuild this reviewed migration from its pinned baseline; never authorizes data."""
+from proposal_metadata import apply_metadata
 import copy, json, pathlib, re
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 E=ROOT/'data_storytelling/review_evidence/external-impact-revision'
@@ -189,8 +190,9 @@ new=[]
 for id,r in live.items():
  if id in pending_ids:continue
  after=convert(r)
- p={'id':'change.external_impacts.'+id.split('.',1)[1],'category':'story','title':'Restructure external product impacts — '+r['name'],'reason':'Consolidate descriptive content and move assessed product/standard effects into typed impact sections. Preserve historical interfaces, fictional-world boundaries and qualification limits. Evidence: data_storytelling/review_evidence/external-impact-revision/assessment.json.','elements':[{'record_type':'external_product','record_id':id,'before':r,'after':after}]}
+ p={'id':'change.external_impacts.'+id.split('.',1)[1],'category':'foundation','title':'Restructure external product impacts — '+r['name'],'reason':'Consolidate descriptive content and move assessed product/standard effects into typed impact sections. Preserve historical interfaces, fictional-world boundaries and qualification limits. Evidence: data_storytelling/review_evidence/external-impact-revision/assessment.json.','elements':[{'record_type':'external_product','record_id':id,'before':r,'after':after}]}
  queue.append(p);new.append(p['id'])
+apply_metadata(queue)
 write(ROOT/'data_storytelling/change.json',{'change':queue})
 searches={e['record_id']:e for e in json.loads((E/'search-log.json').read_text())['entries']}
 for entry in audit:

@@ -1,4 +1,5 @@
 """Prepare review proposals only; never write foundation or authorization files."""
+from proposal_metadata import apply_metadata
 import copy
 import json
 import pathlib
@@ -297,7 +298,7 @@ for number,(suffix,title,ids) in enumerate(groups,1):
     if suffix=='joint_launch':pass
     if suffix in ['training_packages','later_presentations']:deps.append('change.ssg_joint_launch')
     if suffix=='network_handover':deps += ['change.ssg_network_clients','change.ssg_network_server']
-    p=dict(id='change.ssg_'+suffix,category='data',title=f'{number}. SSG General Ledger — {title}',reason='Replace the former BPI scenario with the author-requested independent SSG General Ledger partnership. Use the confirmed story dates: agreement 1977-07-28, team/development 1977-08-12, vanilla CP/M/CBASIC release 1978-01-15 and joint AION C/General Ledger Aurelia launch on the morning of 1978-06-06. SSG retains application ownership and sales; AION funds bounded porting and later networking work, not an equity investment. Preserve stable legacy record IDs for reference and review continuity; displayed identities and product scope are SSG General Ledger. Exact original GL/runtime revisions and speed ratios remain unverified. See review_evidence/ssg-general-ledger for source distinctions, scope and validation.',elements=elements)
+    p=dict(id='change.ssg_'+suffix,category='foundation',title=f'{number}. SSG General Ledger — {title}',reason='Replace the former BPI scenario with the author-requested independent SSG General Ledger partnership. Use the confirmed story dates: agreement 1977-07-28, team/development 1977-08-12, vanilla CP/M/CBASIC release 1978-01-15 and joint AION C/General Ledger Aurelia launch on the morning of 1978-06-06. SSG retains application ownership and sales; AION funds bounded porting and later networking work, not an equity investment. Preserve stable legacy record IDs for reference and review continuity; displayed identities and product scope are SSG General Ledger. Exact original GL/runtime revisions and speed ratios remain unverified. See review_evidence/ssg-general-ledger for source distinctions, scope and validation.',elements=elements)
     if deps:p['depends_on_change_ids']=deps
     proposals.append(p)
 unassigned=[id for id in after if before.get(id)!=after.get(id) and id not in used]
@@ -331,6 +332,7 @@ for p in queue['change']:
                 finding['path']='/outcomes'
                 finding['description']='Review the proposed external SSG General Ledger release relationship in the joint June 6 presentation. change.ssg_joint_launch replaces the separate partner event and its loose subject list with an explained release outcome. This editorial retargeting does not approve that proposal.'
 queue['change'] += proposals
+apply_metadata(queue['change'])
 if '--apply' not in sys.argv:
     print('Review-only generator: pass --apply to write proposals and evidence, never foundation.');sys.exit()
 EVIDENCE.mkdir(parents=True,exist_ok=True)

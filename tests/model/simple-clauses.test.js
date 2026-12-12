@@ -25,7 +25,7 @@ test('new clause duplicates remain invalid and whole agreement hash covers quant
 test('a simplified agreement can be approved alongside current agreements',()=>{
  const files=Object.fromEntries(['data_foundation','data_storytelling'].flatMap(dir=>fs.readdirSync(dir).filter(p=>p.endsWith('.json')).map(p=>[dir+'/'+p,JSON.parse(fs.readFileSync(dir+'/'+p))])));
  const before=files['data_foundation/agreement.json'].agreement[0],after={...structuredClone(before),clauses:[simple()]};
- const proposal={id:'change.simple_clause_test',category:'story',title:'Simplify clauses',reason:'Test transition',elements:[{record_type:'agreement',record_id:before.id,before,after}]};
+ const proposal={id:'change.simple_clause_test',category:'foundation',created_at:'2026-01-02T00:00:00Z',title:'Simplify clauses',reason:'Test transition',elements:[{record_type:'agreement',record_id:before.id,before,after}]};
  files['data_storytelling/change.json'].change=[proposal];
  const result=transact(files,{action:'approve_change',change_id:proposal.id,proposal_sha256:hash(proposal)});
  assert(result.changed);assert.deepEqual(result.files['data_foundation/agreement.json'].agreement[0],after);

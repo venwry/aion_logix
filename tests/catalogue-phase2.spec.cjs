@@ -20,7 +20,7 @@ test('timeline details can follow external subjects and return with Go Back',asy
  await page.getByRole('button',{name:'Go Back',exact:true}).click();await expect(page.locator('#details .record-id')).toHaveText('event.aurelia_launch');
 });
 test('Changes confirm compares external product additions in JSON and detail modes without authorizing live data',async({page})=>{
- const proposal={id:'change.external_test',category:'story',title:'Introduce licensed software identity',reason:'Test external record review.',elements:[{record_type:'external_product',record_id:external.id,before:null,after:external}]};
+ const proposal={id:'change.external_test',category:'foundation',created_at:'2026-01-02T00:00:00Z',title:'Introduce licensed software identity',reason:'Test external record review.',elements:[{record_type:'external_product',record_id:external.id,before:null,after:external}]};
  await page.route('**/data_storytelling/change.json',r=>r.fulfill({json:{change:[proposal]}}));
  await ready(page,'changes-confirm.html');await expect(page.locator('.change-table')).toContainText('external_product.test_cpm');
  await page.getByLabel('Comparison',{exact:true}).selectOption('details');await expect(page.locator('.comparison-column').nth(1)).toContainText('software owner and licensor');

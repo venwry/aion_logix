@@ -2,8 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aion-logix.invalid/schemas/storytelling/discussion.schema.json",
   "type": "object",
-  "required": ["id", "category", "title", "reason", "elements", "affected_record_ids", "findings"],
+  "required": ["id", "category", "title", "reason", "elements", "affected_record_ids", "findings", "priority", "created_at"],
   "properties": {
+    "priority": {"type": "integer", "minimum": 1, "maximum": 10},
+    "created_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
     "id": {"type": "string", "pattern": "^change\\.[a-z0-9_.-]+$"},
     "category": {"const": "discussion"},
     "title": {"type": "string", "minLength": 1},

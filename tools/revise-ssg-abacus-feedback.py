@@ -1,4 +1,5 @@
 """Revise pending proposal 5 and propose removal of the approved pilot event."""
+from proposal_metadata import apply_metadata
 import copy
 import json
 from pathlib import Path
@@ -61,7 +62,7 @@ revised_process = copy.deepcopy(process)
 revised_process['steps'] = [s for s in revised_process['steps'] if s.get('event_id') != 'event.bpi_pilot']
 assert len(revised_process['steps']) == len(process['steps']) - 1
 removal = dict(
-    id='change.ssg_remove_pilot', category='data',
+    id='change.ssg_remove_pilot', category='foundation',
     title='12. SSG General Ledger — Remove the business/accountant pilot event',
     reason='The author requests removal of event.bpi_pilot. Remove the already approved event and its owning development-process step atomically. Preserve the separate compiler, financial-regression, recovery and release checks already specified in the port; do not introduce another pilot event or invent a replacement date. The July agreement, August development start, January CBASIC release and June joint launch dates remain unchanged.',
     elements=[
@@ -70,6 +71,7 @@ removal = dict(
     ])
 assert not any(p['id'] == removal['id'] for p in queue['change'])
 queue['change'].append(removal)
+apply_metadata(queue['change'])
 EVIDENCE.mkdir(parents=True)
 def write(path, value): path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 write(EVIDENCE / 'before-proposal.json', old)

@@ -44,7 +44,7 @@ async function run(){
   return Response.json(body);
  }});
  const previous=await store.read();
- const proposals=previous.files['data_storytelling/change.json'].change.filter(p=>p.category!=='discussion'&&p.category!=='schema'&&p.elements?.length);
+ const proposals=previous.files['data_storytelling/change.json'].change.filter(p=>p.category==='foundation'&&p.elements?.length);
  if(!proposals.length)throw Error('The pinned memory fixture must contain concrete proposals.');
  const request={action:'save_review',approvals:proposals.map(p=>({change_id:p.id,proposal_sha256:hash(p)})),removals:[],feedback:[]};
  const result=transact(previous.files,request);await store.save(previous,result.files);

@@ -6,7 +6,7 @@ function fixture(){return Object.fromEntries(['data_foundation','data_storytelli
 const record=()=>({id:'external_product.test_cpm',name:'Licensed CP/M',description:'DRI software identity.',kind:'software',provider_actor_ids:['actor.dri'],specification:[{number:1,chapter_name:'Licensor',description:'Licensed by {licensor}.',parameters:[{key:'licensor',value:'actor.dri'}]}]});
 test('external additions and dependent references authorize atomically through Changes confirm at the plural file path',()=>{
  const f=fixture(),external=record(),before=f['data_foundation/event.json'].event[0],after=structuredClone(before);after.subject_ids.push(external.id);
- const proposal={id:'change.external_test',category:'story',title:'Separate software identity',reason:'Test grouped migration.',elements:[{record_type:'external_product',record_id:external.id,before:null,after:external},{record_type:'event',record_id:before.id,before,after}]};
+ const proposal={id:'change.external_test',category:'foundation',created_at:'2026-01-02T00:00:00Z',title:'Separate software identity',reason:'Test grouped migration.',elements:[{record_type:'external_product',record_id:external.id,before:null,after:external},{record_type:'event',record_id:before.id,before,after}]};
  f['data_storytelling/change.json'].change=[proposal];
  const request={action:'approve_change',change_id:proposal.id,proposal_sha256:hash(proposal)},result=transact(f,request);
  assert.deepEqual(result.files['data_foundation/external_products.json'].external_product,[...f['data_foundation/external_products.json'].external_product,external]);assert(!result.files['data_foundation/external_product.json']);

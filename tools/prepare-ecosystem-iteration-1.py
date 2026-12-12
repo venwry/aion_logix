@@ -1,4 +1,5 @@
 """Prepare reviewable conversions without changing foundation or authorization."""
+from proposal_metadata import apply_metadata
 import copy,json,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -32,6 +33,7 @@ queue=read('data_storytelling/change.json');ids={p['id'] for p in proposals};tou
 for p in queue['change']:
  if p['id'] not in ids:assert not any(e['record_id'] in touched for e in p.get('elements',[])),'Overlapping pending proposal '+p['id']
 queue['change']=[p for p in queue['change'] if p['id'] not in ids]+proposals
+apply_metadata(queue['change'])
 write('data_storytelling/change.json',queue);write(evidence+'proposals.json',{'change':proposals})
 write(evidence+'audit.json',{'baseline_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'proposal_count':len(proposals),'data_operations':sum(len(p['elements']) for p in proposals),'incoming_relationship_references':[],'schema_file_retirement':'Parked until separate user instruction','impact_assessments':'No new commercial-impact assumptions inferred; optional section awaits authored assessments.'})
 print(len(proposals),'proposals prepared')

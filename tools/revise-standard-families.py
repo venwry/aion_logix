@@ -1,4 +1,5 @@
 """Revise pending standard candidates; never modify live foundation records."""
+from proposal_metadata import apply_metadata
 import copy,json,re,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];E=ROOT/'data_storytelling/review_evidence/standard-families'
@@ -90,6 +91,7 @@ for p in queue['change']:
   before=copy.deepcopy(p);revised=remap(p);p.clear();p.update(revised)
   if before!=p:write('data_storytelling/review_evidence/standard-families/'+p['id']+'-before.json',before)
 queue['change']=[p for p in queue['change'] if p['id'] not in oldids]+updates
+apply_metadata(queue['change'])
 write('data_storytelling/change.json',queue)
 write('data_storytelling/review_evidence/standard-families/proposals.json',{'change':updates})
 write('data_storytelling/review_evidence/standard-families/coverage.json',{'baseline_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'redirects':redirect,'chapters':coverage,'parameter_revisions':parameter_revisions,'consolidation_record_operations':len(changed),'retired_proposal_ids':sorted(oldids-newids)})

@@ -5,7 +5,7 @@ import {hash,records,transact,validate,get} from '../../server/model.js';
 import {createServer} from '../../server/index.js';
 function fixture(){
  const files={};for(const dir of ['data_foundation','data_storytelling'])for(const f of fs.readdirSync(dir).filter(n=>n.endsWith('.json')))files[dir+'/'+f]=JSON.parse(fs.readFileSync(dir+'/'+f));
- const proposals=records(files).slice(0,3).map((r,i)=>({id:'change.review_test_'+i,category:'story',title:'Review '+i,reason:'Test review decisions',elements:[{record_type:r.id.split('.')[0],record_id:r.id,before:r,after:{...r,name:r.name+' revised'}}]}));
+ const proposals=records(files).slice(0,3).map((r,i)=>({id:'change.review_test_'+i,category:'foundation',created_at:'2026-01-02T00:00:00Z',title:'Review '+i,reason:'Test review decisions',elements:[{record_type:r.id.split('.')[0],record_id:r.id,before:r,after:{...r,name:r.name+' revised'}}]}));
  files['data_storytelling/change.json'].change=proposals;return {files,proposals};
 }
 const ref=p=>({change_id:p.id,proposal_sha256:hash(p)});
@@ -37,8 +37,9 @@ test('stale or conflicting decisions reject the complete batch without mutating 
 test('removal handles stale, schema and rejected proposals, preserving feedback and open annotations',()=>{
  const {files,proposals:[a,b,c]}=fixture(),r=a.elements[0].before;
  let state=transact(files,{action:'save_annotations',entries:[{id:'annotation.withdrawal_test',record_id:r.id,content_sha256:hash(r),supersedes_id:null,state:'open',text:'Unresolved concern'}]}).files;
- const pending=get(state,'change');pending[0].annotation_ids=['annotation.withdrawal_test'];pending[0].elements[0].before={...r,name:'Stale baseline'};pending[1].category='schema';
+ const pending=get(state,'change');pending[0].annotation_ids=['annotation.withdrawal_test'];pending[0].elements[0].before={...r,name:'Stale baseline'};
  state=transact(state,{action:'save_review_feedback',entries:[feedback(pending[2])]}).files;
+ get(state,'change')[1].category='schema'; // Simulate an obsolete record arriving after feedback.
  const result=transact(state,{action:'save_review',removals:get(state,'change').map(ref)}).files;
  for(const name of ['authorization','annotation','change_review'])assert.deepEqual(get(result,name),get(state,name));assert.deepEqual(records(result),records(state));assert.equal(get(result,'change').length,0);assert.deepEqual(validate(result).errors,[]);
 });

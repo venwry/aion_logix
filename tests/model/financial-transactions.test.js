@@ -24,7 +24,7 @@ test('Changes confirm can authorize a transaction and its agreement outcome toge
  }
  const before=files['data_foundation/agreement.json'].agreement[0];
  const tx={id:'financial_transaction.test_dilution',title:'Dilution',owner_id:'actor.adam',time:{precision:'year',value:'1984'},description:'Issued equity changed.',parameters:[],ownership_effects:[{company_id:'actor.logix',economic_ppm:595000,sequence:1,reason:'dilution'}]};
- const proposal={id:'change.test_ledger',category:'story',title:'Test linkage',reason:'Exercise journal authorization',elements:[
+ const proposal={id:'change.test_ledger',category:'foundation',created_at:'2026-01-02T00:00:00Z',title:'Test linkage',reason:'Exercise journal authorization',elements:[
   {record_type:'financial_transaction',record_id:tx.id,before:null,after:tx},
   {record_type:'agreement',record_id:before.id,before,after:{...before,outcomes:[{number:1,type:'financial_transaction',description:'Dilution',transaction_id:tx.id}]}}
  ]};

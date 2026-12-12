@@ -2,6 +2,7 @@
 Run from repository root: python tools/import-product-definitions.py /path/to/vs_edu1
 No legacy chronology or authorization is imported. Existing records are proposals.
 """
+from proposal_metadata import apply_metadata
 import json, pathlib, sys, subprocess, re, hashlib, copy, collections
 ROOT=pathlib.Path.cwd(); SRC=pathlib.Path(sys.argv[1]); PIN='dac733770d8e622d5619bd84bc9d21db6c7ec7ab'
 assert subprocess.check_output(['git','-C',str(SRC),'rev-parse','HEAD'],text=True).strip()==PIN
@@ -164,7 +165,7 @@ for record in current.values():
  if parts:
   after=changes.setdefault(record['id'],copy.deepcopy(record));after['base_part_ids']=sorted(set(parts))
 for id,after in changes.items():
- proposals.append({'id':'change.product_definition_import_'+id.replace('.','_'),'category':'story','title':'Product definition — '+after.get('name',id),'reason':'Add product composition and technical-definition links only. Existing narrative content is preserved. Composition versions have explicit child selections and unknown temporal boundaries; legacy chronology, approvals and financial projections are not imported. Related technical records remain pending their own authorization.','depends_on_ids':[],'elements':[{'record_type':id.split('.')[0],'record_id':id,'before':current[id],'after':after}]})
+ proposals.append({'id':'change.product_definition_import_'+id.replace('.','_'),'category':'foundation','title':'Product definition — '+after.get('name',id),'reason':'Add product composition and technical-definition links only. Existing narrative content is preserved. Composition versions have explicit child selections and unknown temporal boundaries; legacy chronology, approvals and financial projections are not imported. Related technical records remain pending their own authorization.','depends_on_ids':[],'elements':[{'record_type':id.split('.')[0],'record_id':id,'before':current[id],'after':after}]})
 for n,rs in new.items():write(ROOT/'data_foundation'/f'{n}.json',{n:rs})
 auth=read(ROOT/'data_storytelling/authorization.json');import_ids={r['id'] for rs in new.values() for r in rs};auth['authorization']=[a for a in auth['authorization'] if a['record_id'] not in import_ids]
 # Match the application's canonical JSON hashing, including JavaScript numeric serialization.
@@ -172,7 +173,9 @@ node_hash="import crypto from 'node:crypto';let s='';for await(const c of proces
 hashes=json.loads(subprocess.check_output(['node','--input-type=module','-e',node_hash],input=json.dumps([r for rs in new.values() for r in rs]),text=True))
 for r in [r for rs in new.values() for r in rs]:auth['authorization'].append({'id':'authorization.'+r['id'].replace('.','_'),'record_id':r['id'],'state':'unauthorized','content_sha256':hashes[r['id']]})
 write(ROOT/'data_storytelling/authorization.json',auth)
-queue=read(ROOT/'data_storytelling/change.json');queue['change']=[p for p in queue['change'] if not p['id'].startswith('change.product_definition_import_')];assert not any(e['record_id'] in changes for p in queue['change'] for e in p['elements']);queue['change']+=proposals;write(ROOT/'data_storytelling/change.json',queue)
+queue=read(ROOT/'data_storytelling/change.json');queue['change']=[p for p in queue['change'] if not p['id'].startswith('change.product_definition_import_')];assert not any(e['record_id'] in changes for p in queue['change'] for e in p['elements']);queue['change']+=proposals
+apply_metadata(queue['change'])
+write(ROOT/'data_storytelling/change.json',queue)
 # Evidence is deliberately outside foundation; the audit contains no old approval decisions.
 coverage=[{'source_id':r['id'],'source_collection':n,'target_id':ids.get(r['id']),'fields':list(r),'composition_versions':len(r.get('composition_history',[]))} for n,rs in sets.items() for r in rs]
 report={'record_coverage':coverage,'source_commit':PIN,'counts':{n:len(v) for n,v in new.items()},'product_proposals':len(proposals),'source_records':sum(map(len,sets.values())),'id_mapping':ids,'excluded_fields':excluded,'unmapped_designations':unmapped,'policy':'Definitions only. Legacy timing is used solely to pin original child versions, then discarded. No old authorization or historical event is imported.'}

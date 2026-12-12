@@ -33,7 +33,7 @@ for(const view of ['browser','timeline','changes-confirm'])test(view+' uses flow
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  if(view==='changes-confirm'){
   await page.addInitScript(()=>sessionStorage.setItem('aion-backend',JSON.stringify({url:'https://aion-review-zu1t.onrender.com',token:'test-key'})));
-  await page.route('**/api/state',r=>r.fulfill({json:{revision:'inline-fixture',collections,authorization:[],changes:{change:[{id:'change.inline',category:'foundation',title:'Inline descriptions',reason:'Display fixture',elements:fixtures}]}}}));
+  await page.route('**/api/state',r=>r.fulfill({json:{revision:'inline-fixture',collections,authorization:[],changes:{change:[{id:'change.inline',category:'foundation',created_at:'2026-01-02T00:00:00Z',title:'Inline descriptions',reason:'Display fixture',elements:fixtures}]}}}));
   await page.route('**/api/authorize',r=>r.abort());await page.goto('/code/changes-confirm.html');await expect(page.locator('body')).toHaveAttribute('data-ready','true');await page.getByLabel('Comparison',{exact:true}).selectOption('details');
  }else{
   for(const [type,records] of Object.entries(collections))await page.route('**/data_foundation/'+(manifest.foundation_files?.[type]||type+'.json'),r=>r.fulfill({json:{[type]:records.map(record=>fixtures.find(e=>e.record_id===record.id)?.before||record)}}));
