@@ -1384,7 +1384,8 @@
         "actor.aion"
       ],
       "technology_ids": [
-        "technology.mosaic_ui"
+        "technology.mosaic_ui",
+        "technology.intelligent_shutdown"
       ],
       "composition_history": [
         {
@@ -1637,6 +1638,9 @@
               },
               {
                 "computer_id": "device.base_computer.athena_server"
+              },
+              {
+                "computer_id": "device.base_computer.erina"
               }
             ],
             "minimum_resources": {
@@ -1716,6 +1720,16 @@
             "number": 9,
             "chapter_name": "Mosaic UI display selection",
             "description": "Kinetix exposes Mosaic UI per display on the AION 64 KiB, 128 KiB professional and 256 KiB graphics cards from their respective introductions. CP/M and Kinetix displays driven by the 16 or 32 KiB cards retain GlyphUI. The June 1982 update introduces the Mosaic service to the ERA line. Later system editions retain the interface. A CP/M guest continues to use its own interface even on an eligible Kinetix host."
+          },
+          {
+            "chapter_name": "Controlled shutdown",
+            "description": "From the November 1984 demonstration build, supported hardware can request Intelligent Shutdown through firmware. Applications may veto termination while unsaved work remains. Production support begins in January 1985.",
+            "number": 10
+          },
+          {
+            "chapter_name": "Network synchronisation and recovery",
+            "description": "The same update compares local and network revisions, flags conflicts, copies changed closed files and verifies completed backups. Retain the previous verified generation until the new copy passes. Report failures and the last successful copy. Recovery media can initialise replacement storage and restore selected files, directories, programs and configuration from a server using the appropriate network driver.",
+            "number": 11
           }
         ],
         "parameters": [
@@ -5878,6 +5892,86 @@
             "ref_role": "Professional music card"
           }
         ]
+      }
+    },
+    {
+      "id": "software_edition.erina_sync_recovery",
+      "name": "Logix Erina Sync and Recovery",
+      "version": "1.0",
+      "edition": "Kinetix",
+      "family_name": "Logix Erina Sync and Recovery",
+      "description": "Graphical assistant for Erina owners using Kinetix 2 network and recovery services.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [
+        "technology.logix_tcpip_lan",
+        "technology.mosaic_ui"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.erina_sync_recovery.media"
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {
+            "features": [
+              "Recognise the office environment, offer synchronisation, show conflicts and last successful backup and warn about unprotected local changes.",
+              "Guide users through network, drive and dock troubleshooting. Offer a home floppy copy for work completed away from the server.",
+              "Prepare a bootable recovery floppy with office NIC driver and guide restoration to a replacement drive."
+            ],
+            "validation": "Restore programs, settings and documents on a blank drive at the office. Open the recovered files offline.",
+            "execution_target": "era_aionix",
+            "role": "application",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.erina"
+              }
+            ],
+            "minimum_resources": {
+              "installed_ram_kb": null,
+              "application_ram_bytes": null,
+              "rom_bytes": null
+            },
+            "dependency_ids": [
+              "technology.logix_tcpip_lan",
+              "technology.mosaic_ui"
+            ],
+            "distribution": {
+              "medium": "diskette",
+              "fulfillment": "edition_delivery"
+            }
+          }
+        }
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Functions",
+            "description": "Recognise the office environment, offer synchronisation, show conflicts and last successful backup and warn about unprotected local changes. Guide users through network, drive and dock troubleshooting. Offer a home floppy copy for work completed away from the server. Prepare a bootable recovery floppy with office NIC driver and guide restoration to a replacement drive.",
+            "number": 1
+          },
+          {
+            "chapter_name": "Acceptance",
+            "description": "Restore programs, settings and documents on a blank drive at the office. Open the recovered files offline.",
+            "number": 2
+          }
+        ],
+        "parameters": []
       }
     }
   ]

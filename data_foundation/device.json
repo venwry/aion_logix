@@ -2358,7 +2358,8 @@
           "technical_definition": {
             "compatible_with": [
               "device.base_computer.artemis",
-              "device.base_computer.artemis_pro"
+              "device.base_computer.artemis_pro",
+              "device.base_computer.erina"
             ],
             "packaging": "Removable 32-bit Plug and Execute NIC; one fitted as standard in networking-era Corinna and PRO, and separately offered for earlier Corinna upgrades. Electrical implementation remains open.",
             "slot_count": 1,
@@ -7629,7 +7630,8 @@
               "device.base_computer.aurelia",
               "device.base_computer.aurelia_plus",
               "device.base_computer.artemis",
-              "device.base_computer.artemis_pro"
+              "device.base_computer.artemis_pro",
+              "device.base_computer.erina"
             ]
           },
           "composition_definition": [
@@ -13529,7 +13531,8 @@
               "implementation": "Replaceable system cartridge; qualify the ROM chip organisation, carrier, connector, enclosure and access timing for this host."
             },
             "compatible_with": [
-              "device.base_computer.athena"
+              "device.base_computer.athena",
+              "device.base_computer.erina"
             ]
           },
           "composition_definition": [
@@ -14818,6 +14821,1075 @@
         ],
         "parameters": []
       }
+    },
+    {
+      "id": "device.base_computer.erina",
+      "name": "Logix Erina portable computer",
+      "kind": "base_computer",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "description": "Portable ERA² computer operating in either powered dock.",
+      "technology_ids": [
+        "technology.intelligent_shutdown",
+        "technology.flexibus",
+        "technology.logix_digital_video",
+        "technology.plug_and_execute",
+        "technology.pcbus32",
+        "technology.vpcbus32",
+        "technology.memsocket32",
+        "technology.eraline_32"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.era2_12mhz"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.erina.mainboard"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.erina.bios"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "base_part.erina.shell"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "device.subsystem.erina.video",
+                "version_number": 1
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "device.erina.hdd",
+                "version_number": 1
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_7",
+              "target": {
+                "record_id": "device.ram_256kb_x32_2um",
+                "version_number": 1
+              },
+              "quantity": 2
+            },
+            {
+              "id": "line_8",
+              "target": {
+                "record_id": "device.athena.system_rom",
+                "version_number": 1
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {
+            "processor": {
+              "part_id": "base_part.era2_12mhz"
+            },
+            "form_factor": "Dock-powered transportable"
+          },
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Verify boot, RAM refresh, graphics and sustained operation with both dock types, including startup without network hardware."
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Physical design",
+            "description": "Target 32 × 24 × 10 cm and approximately 4 kg before the case. Air enters through the perforated underside. Align the load-bearing guides before mating the connector.",
+            "number": 1
+          },
+          {
+            "chapter_name": "Computer",
+            "description": "12 MHz ERA² with 512 KiB in one matched bank and a 256 KiB executable Kinetix 2 ROM. Start locally with the office network absent. The travelling disk carries the working files. Restart and reopen saved work after moving.",
+            "number": 2
+          },
+          {
+            "chapter_name": "Interface discovery",
+            "description": "Detect the dock and latch through presence signals. Use FlexiBUS discovery for peripherals, Video Link for monitor capabilities, Plug and Execute for the optional NIC and the storage controller for floppy detection.",
+            "number": 3
+          }
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "id": "device.erina.fdd",
+      "name": "Erina dock floppy drive",
+      "kind": "storage_device",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "description": "Bootable removable storage.",
+      "technology_ids": [],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.erina.floppy"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.erina.floppy_interface"
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {
+            "connection": "internal_storage"
+          },
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Interchange boot and data disks across both docks."
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Recovery",
+            "description": "Use the same recording format and controller interface at both desks. The drive has a dedicated connection independent of peripheral ports.",
+            "number": 1
+          }
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "id": "device.erina.hdd",
+      "name": "Erina fixed disk",
+      "kind": "storage_device",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "description": "Internal travelling hard disk for installed applications and local documents.",
+      "technology_ids": [
+        "technology.intelligent_shutdown"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.erina.winchester"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.erina.hdd_mount"
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {
+            "connection": "internal_storage"
+          },
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Verify spin-up current, safe parking, restart after transport and recovery after unexpected power loss."
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Drive selection",
+            "description": "Qualify the drive geometry and parking command against the controller before production. Verify usable capacity after formatting.",
+            "number": 1
+          }
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "id": "device.erina_dock_networked",
+      "name": "Erina networked docking station",
+      "kind": "internal_subsystem",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "description": "Powered desk assembly with a fitted LogixLAN adapter.",
+      "technology_ids": [
+        "technology.flexibus",
+        "technology.logix_digital_video",
+        "technology.intelligent_shutdown",
+        "technology.logix_lan100_link",
+        "technology.pcbus32"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.erina.dock_frame"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.erina.power"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.erina.fans"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.erina.fdd",
+                "version_number": 1
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "device.network_card_artemis",
+                "version_number": 1
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {},
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Test switch cancellation, power interruption, blocked airflow and lock timing with the fitted drive."
+            }
+          ],
+          "expansion_socket_groups": [
+            {
+              "id": "external",
+              "name": "Desk peripherals",
+              "sockets": [
+                {
+                  "id": "flexibus",
+                  "name": "FlexiBUS ports",
+                  "connection": "flexibus",
+                  "capacity": 5,
+                  "compatible_device_ids": [
+                    "device.logix_mouse",
+                    "device.flexibus_keyboard",
+                    "device.flexidisk_ii",
+                    "device.flexidisk",
+                    "device.flexiprint40"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "display",
+              "name": "Display connection",
+              "sockets": [
+                {
+                  "id": "video_out",
+                  "name": "Video Link",
+                  "connection": "video",
+                  "capacity": 1,
+                  "compatible_device_ids": [
+                    "device.color_pro_14"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Operation",
+            "description": "Latch before power application. Fans beneath the computer blow upwards through the lower grille. Ports one and two take the keyboard and mouse, leaving three free.",
+            "number": 1
+          },
+          {
+            "chapter_name": "Transport",
+            "description": "Request Intelligent Shutdown on a button press. Hold the lock through file closure, confirmed parking and the qualified spin-down interval. Indicate safe removal only then. On cancellation or failure retain the lock. After mains failure require a verified safe state before release.",
+            "number": 2
+          }
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "id": "device.erina_dock_offline",
+      "name": "Erina offline docking station",
+      "kind": "internal_subsystem",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "description": "Powered desk assembly with local operation.",
+      "technology_ids": [
+        "technology.flexibus",
+        "technology.logix_digital_video",
+        "technology.intelligent_shutdown"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.erina.dock_frame"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.erina.power"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.erina.fans"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.erina.fdd",
+                "version_number": 1
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {},
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Test switch cancellation, power interruption, blocked airflow and lock timing with the fitted drive."
+            }
+          ],
+          "expansion_socket_groups": [
+            {
+              "id": "external",
+              "name": "Desk peripherals",
+              "sockets": [
+                {
+                  "id": "flexibus",
+                  "name": "FlexiBUS ports",
+                  "connection": "flexibus",
+                  "capacity": 5,
+                  "compatible_device_ids": [
+                    "device.logix_mouse",
+                    "device.flexibus_keyboard",
+                    "device.flexidisk_ii",
+                    "device.flexidisk",
+                    "device.flexiprint40"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "display",
+              "name": "Display connection",
+              "sockets": [
+                {
+                  "id": "video_out",
+                  "name": "Video Link",
+                  "connection": "video",
+                  "capacity": 1,
+                  "compatible_device_ids": [
+                    "device.color_pro_14"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Operation",
+            "description": "Latch before power application. Fans beneath the computer blow upwards through the lower grille. Ports one and two take the keyboard and mouse, leaving three free.",
+            "number": 1
+          },
+          {
+            "chapter_name": "Transport",
+            "description": "Request Intelligent Shutdown on a button press. Hold the lock through file closure, confirmed parking and the qualified spin-down interval. Indicate safe removal only then. On cancellation or failure retain the lock. After mains failure require a verified safe state before release.",
+            "number": 2
+          }
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "id": "device.subsystem.erina.video",
+      "name": "Erina integrated video",
+      "kind": "internal_subsystem",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "description": "Motherboard implementation of the AION 64 KiB controller.",
+      "technology_ids": [
+        "technology.vpcbus32",
+        "technology.pcvideo",
+        "technology.logix_digital_video",
+        "technology.mosaic_ui"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.logix_comdex_products_1984"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.artemis_graphics_chip_64kb"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.aion_4164"
+              },
+              "quantity": 8
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.aion_2114"
+              },
+              "quantity": 2
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "base_part.device.artemis_video_card_64kb.host_buffers_byte_enables"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "base_part.device.artemis_video_card_64kb.clock_fifo_transceivers"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "base_part.device.artemis_video_card_64kb.passives_power_filtering"
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {},
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Test text, bitmap, sprite and Mosaic operations in each dock."
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "On-board display",
+            "description": "The fixed primary controller uses the VPCbus32 host contract with 64 KiB dedicated display memory and 1 KiB sprite SRAM. Drive 80-column text and 640 × 400 four-colour graphics through the dock Video Link connector.",
+            "number": 1
+          }
+        ],
+        "parameters": []
+      },
+      "graphic_modes_specification": [
+        {
+          "id": "text_40",
+          "type": "text",
+          "width": 320,
+          "height": 200,
+          "framebuffer_size": 2048,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "columns",
+              "value": 40
+            },
+            {
+              "key": "rows",
+              "value": 25
+            },
+            {
+              "key": "glyph_width",
+              "value": 8
+            },
+            {
+              "key": "glyph_height",
+              "value": 8
+            },
+            {
+              "key": "character_count",
+              "value": 256
+            },
+            {
+              "key": "character_map_bytes_per_buffer",
+              "value": 1024
+            },
+            {
+              "key": "attribute_map_bytes_per_buffer",
+              "value": 1024
+            },
+            {
+              "key": "attribute_format",
+              "value": "4-bit foreground index + 4-bit background index"
+            },
+            {
+              "key": "font_bytes",
+              "value": 2048
+            }
+          ],
+          "description": "The {columns} × {rows} character grid occupies {width} × {height} logical pixels, using {glyph_width} × {glyph_height}-pixel glyphs. One page reserves {framebuffer_size} bytes, including {character_map_bytes_per_buffer} bytes for character codes and {attribute_map_bytes_per_buffer} bytes for attributes. The {character_count}-character font occupies {font_bytes} shared bytes; it is separate from each page. Attributes encode {attribute_format}. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_320_200, raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 text page(s) and 5 sprites uses 5632 bytes, leaving 59904 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 text page(s) and 5 sprites uses 7680 bytes, leaving 57856 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "text_80",
+          "type": "text",
+          "width": 640,
+          "height": 200,
+          "framebuffer_size": 4096,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "columns",
+              "value": 80
+            },
+            {
+              "key": "rows",
+              "value": 25
+            },
+            {
+              "key": "glyph_width",
+              "value": 8
+            },
+            {
+              "key": "glyph_height",
+              "value": 8
+            },
+            {
+              "key": "character_count",
+              "value": 256
+            },
+            {
+              "key": "character_map_bytes_per_buffer",
+              "value": 2048
+            },
+            {
+              "key": "attribute_map_bytes_per_buffer",
+              "value": 2048
+            },
+            {
+              "key": "attribute_format",
+              "value": "4-bit foreground index + 4-bit background index"
+            },
+            {
+              "key": "font_bytes",
+              "value": 2048
+            }
+          ],
+          "description": "The {columns} × {rows} character grid occupies {width} × {height} logical pixels, using {glyph_width} × {glyph_height}-pixel glyphs. One page reserves {framebuffer_size} bytes, including {character_map_bytes_per_buffer} bytes for character codes and {attribute_map_bytes_per_buffer} bytes for attributes. The {character_count}-character font occupies {font_bytes} shared bytes; it is separate from each page. Attributes encode {attribute_format}. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 text page(s) and 5 sprites uses 7680 bytes, leaving 57856 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 text page(s) and 5 sprites uses 11776 bytes, leaving 53760 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "text_80_25_400",
+          "type": "text",
+          "width": 640,
+          "height": 400,
+          "framebuffer_size": 4096,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "columns",
+              "value": 80
+            },
+            {
+              "key": "rows",
+              "value": 25
+            },
+            {
+              "key": "glyph_width",
+              "value": 8
+            },
+            {
+              "key": "glyph_height",
+              "value": 16
+            },
+            {
+              "key": "character_count",
+              "value": 256
+            },
+            {
+              "key": "character_map_bytes_per_buffer",
+              "value": 2048
+            },
+            {
+              "key": "attribute_map_bytes_per_buffer",
+              "value": 2048
+            },
+            {
+              "key": "attribute_format",
+              "value": "4-bit foreground index + 4-bit background index"
+            },
+            {
+              "key": "font_bytes",
+              "value": 4096
+            }
+          ],
+          "description": "The {columns} × {rows} character grid occupies {width} × {height} logical pixels, using {glyph_width} × {glyph_height}-pixel glyphs. One page reserves {framebuffer_size} bytes, including {character_map_bytes_per_buffer} bytes for character codes and {attribute_map_bytes_per_buffer} bytes for attributes. The {character_count}-character font occupies {font_bytes} shared bytes; it is separate from each page. Attributes encode {attribute_format}. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 text page(s) and 5 sprites uses 9728 bytes, leaving 55808 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 text page(s) and 5 sprites uses 13824 bytes, leaving 51712 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "text_80_40_400",
+          "type": "text",
+          "width": 640,
+          "height": 400,
+          "framebuffer_size": 8192,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "columns",
+              "value": 80
+            },
+            {
+              "key": "rows",
+              "value": 40
+            },
+            {
+              "key": "glyph_width",
+              "value": 8
+            },
+            {
+              "key": "glyph_height",
+              "value": 10
+            },
+            {
+              "key": "character_count",
+              "value": 256
+            },
+            {
+              "key": "character_map_bytes_per_buffer",
+              "value": 4096
+            },
+            {
+              "key": "attribute_map_bytes_per_buffer",
+              "value": 4096
+            },
+            {
+              "key": "attribute_format",
+              "value": "4-bit foreground index + 4-bit background index"
+            },
+            {
+              "key": "font_bytes",
+              "value": 4096
+            }
+          ],
+          "description": "The {columns} × {rows} character grid occupies {width} × {height} logical pixels, using {glyph_width} × {glyph_height}-pixel glyphs. One page reserves {framebuffer_size} bytes, including {character_map_bytes_per_buffer} bytes for character codes and {attribute_map_bytes_per_buffer} bytes for attributes. The {character_count}-character font occupies {font_bytes} shared bytes; it is separate from each page. Attributes encode {attribute_format}. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 text page(s) and 5 sprites uses 13824 bytes, leaving 51712 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 text page(s) and 5 sprites uses 22016 bytes, leaving 43520 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_a",
+          "type": "bitmap",
+          "width": 640,
+          "height": 200,
+          "framebuffer_size": 16000,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 1
+            },
+            {
+              "key": "stride_bytes",
+              "value": 80
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 17536 bytes, leaving 48000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 framebuffer(s) and 5 sprites uses 33536 bytes, leaving 32000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_b2",
+          "type": "bitmap",
+          "width": 320,
+          "height": 200,
+          "framebuffer_size": 16000,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 2
+            },
+            {
+              "key": "stride_bytes",
+              "value": 80
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_320_200, raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 17536 bytes, leaving 48000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 framebuffer(s) and 5 sprites uses 33536 bytes, leaving 32000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_b1",
+          "type": "bitmap",
+          "width": 320,
+          "height": 200,
+          "framebuffer_size": 8000,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 1
+            },
+            {
+              "key": "stride_bytes",
+              "value": 40
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_320_200, raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 9536 bytes, leaving 56000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 framebuffer(s) and 5 sprites uses 17536 bytes, leaving 48000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_c4",
+          "type": "bitmap",
+          "width": 320,
+          "height": 100,
+          "framebuffer_size": 16000,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 4
+            },
+            {
+              "key": "stride_bytes",
+              "value": 160
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_320_200, raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 17536 bytes, leaving 48000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 framebuffer(s) and 5 sprites uses 33536 bytes, leaving 32000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_c2",
+          "type": "bitmap",
+          "width": 320,
+          "height": 100,
+          "framebuffer_size": 8000,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 2
+            },
+            {
+              "key": "stride_bytes",
+              "value": 80
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_320_200, raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 9536 bytes, leaving 56000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 framebuffer(s) and 5 sprites uses 17536 bytes, leaving 48000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_legacy",
+          "type": "bitmap",
+          "width": 160,
+          "height": 100,
+          "framebuffer_size": 8000,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 4
+            },
+            {
+              "key": "stride_bytes",
+              "value": 80
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. Double buffering is supported within the recorded memory allocation. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_320_200, raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 9536 bytes, leaving 56000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. The recorded allocation with 2 framebuffer(s) and 5 sprites uses 17536 bytes, leaving 48000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list. This is a compatibility mode."
+        },
+        {
+          "id": "graphics_640_400_1",
+          "type": "bitmap",
+          "width": 640,
+          "height": 400,
+          "framebuffer_size": 32000,
+          "double_buffering": false,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 1
+            },
+            {
+              "key": "stride_bytes",
+              "value": 80
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 33536 bytes, leaving 32000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_640_200_2",
+          "type": "bitmap",
+          "width": 640,
+          "height": 200,
+          "framebuffer_size": 32000,
+          "double_buffering": false,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 2
+            },
+            {
+              "key": "stride_bytes",
+              "value": 160
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 33536 bytes, leaving 32000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_320_400_2",
+          "type": "bitmap",
+          "width": 320,
+          "height": 400,
+          "framebuffer_size": 32000,
+          "double_buffering": false,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 2
+            },
+            {
+              "key": "stride_bytes",
+              "value": 80
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 33536 bytes, leaving 32000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_320_200_4",
+          "type": "bitmap",
+          "width": 320,
+          "height": 200,
+          "framebuffer_size": 32000,
+          "double_buffering": false,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 4
+            },
+            {
+              "key": "stride_bytes",
+              "value": 160
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_320_200, raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 33536 bytes, leaving 32000 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_640_400_2",
+          "type": "bitmap",
+          "width": 640,
+          "height": 400,
+          "framebuffer_size": 64000,
+          "double_buffering": false,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 2
+            },
+            {
+              "key": "stride_bytes",
+              "value": 160
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 65536 bytes, leaving 0 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "graphics_640_200_4",
+          "type": "bitmap",
+          "width": 640,
+          "height": 200,
+          "framebuffer_size": 64000,
+          "double_buffering": false,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "bits_per_pixel",
+              "value": 4
+            },
+            {
+              "key": "stride_bytes",
+              "value": 320
+            }
+          ],
+          "description": "The bitmap contains {width} × {height} pixels at {bits_per_pixel} bits per pixel. Its scanline stride is {stride_bytes} bytes and one framebuffer occupies {framebuffer_size} bytes. The recorded allocation does not support double buffering. The independent sprite store keeps {sprites_available} sprites available.\n\nThe original mode requires a compatible monitor raster from: raster_640_200, raster_640_400. Raster selection still depends on the identified or configured monitor. The recorded allocation with 1 framebuffer(s) and 5 sprites uses 65536 bytes, leaving 0 bytes of display RAM; the allocation includes 1536 bytes reserved for the palette list."
+        },
+        {
+          "id": "mosaic_80_40",
+          "type": "text",
+          "width": 640,
+          "height": 400,
+          "framebuffer_size": 12800,
+          "double_buffering": true,
+          "sprites_available": 5,
+          "parameters": [
+            {
+              "key": "columns",
+              "value": 80
+            },
+            {
+              "key": "rows",
+              "value": 40
+            },
+            {
+              "key": "glyph_width",
+              "value": 8
+            },
+            {
+              "key": "glyph_height",
+              "value": 10
+            },
+            {
+              "key": "character_count",
+              "value": 1024
+            },
+            {
+              "key": "bytes_per_cell",
+              "value": 4
+            },
+            {
+              "key": "character_map_bytes_per_buffer",
+              "value": 6400
+            },
+            {
+              "key": "attribute_map_bytes_per_buffer",
+              "value": 6400
+            },
+            {
+              "key": "font_bytes",
+              "value": 20480
+            }
+          ],
+          "description": "The {columns} × {rows} grid stores {bytes_per_cell} bytes per cell. Each interleaved map contains {character_map_bytes_per_buffer} bytes of indices and {attribute_map_bytes_per_buffer} bytes of colours. Two 12,800-byte maps share a {font_bytes}-byte library of {character_count} glyphs measuring {glyph_width} × {glyph_height} pixels. Each cell selects four indices from sixteen; each glyph pixel selects one of the four. The five sprites have separate SRAM."
+        }
+      ]
     }
   ]
 }
