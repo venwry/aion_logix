@@ -56,7 +56,8 @@ export function validateManufacturingCosts(document,assumptions,index){
   const expected=costDates.filter(d=>d>=launch);if(JSON.stringify(r.estimates.map(e=>e.date))!==JSON.stringify(expected))errors.push('Missing, repeated or pre-launch costs '+r.product_id);
   for(const e of r.estimates){if(!(e.low<=e.total&&e.total<=e.high))errors.push('Invalid cost range '+r.product_id);if(roundCost(Object.values(e.breakdown).reduce((a,b)=>a+b,0))!==e.total)errors.push('Cost breakdown does not sum '+r.product_id);}
  }
- for(const r of index.values())if(r.id.startsWith('product.')&&!seen.has(r.id))errors.push('Missing product estimate '+r.id);
+ const parked=new Set();for(const x of assumptions.not_yet_modelled||[]){if(!index.has(x.product_id))errors.push('Unknown parked product '+x.product_id);if(seen.has(x.product_id))errors.push('Parked product has estimates '+x.product_id);parked.add(x.product_id);}
+ for(const r of index.values())if(r.id.startsWith('product.')&&!seen.has(r.id)&&!parked.has(r.id))errors.push('Missing product estimate '+r.id);
  if(!errors.length)try{if(costHash(document.manufacturing_costs)!==costHash(buildCostRows(index,assumptions)))errors.push('Stored estimates differ from reproducible cost model; regenerate.');}catch(error){errors.push(error.message);}
  return {errors,warnings};
 }

@@ -752,6 +752,28 @@
           }
         }
       }
+    },
+    "not_yet_modelled": {
+      "type": "array",
+      "description": "Catalogue offerings deliberately left out of cost, price and sales estimates, each with the reason.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "pattern": "^product\\."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "product_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
