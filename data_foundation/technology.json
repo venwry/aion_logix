@@ -3236,6 +3236,12 @@
           "chapter_name": "Card and host qualification",
           "description": "Apply Plug and Execute identification and configuration to the general 32-bit expansion slots. Match the connector and electrical revision and qualify address decoding, byte enables, wait states, interrupts and bus mastering where implemented. A qualified card declares its resources and supported host revisions. The 128 KiB professional graphics card drives a separate display from a general slot.",
           "parameters": []
+        },
+        {
+          "number": 2,
+          "chapter_name": "Video expansion",
+          "description": "PCbus32 governs signalling, byte enables, wait states, interrupts, DMA, firmware entry and resource declarations for general and dedicated graphics slots. Reserve distinct address ranges and identify the primary console before starting secondary controllers. Reject conflicting declarations.",
+          "parameters": []
         }
       ]
     },
@@ -3243,18 +3249,20 @@
       "id": "technology.vpcbus32",
       "name": "VPCbus32",
       "kind": "hardware_standard",
-      "description": "Video Port Controller Bus, 32-bit. Dedicated host slot for the primary display controller.",
+      "description": "PCbus32 primary graphics profile for removable controllers and electrically integrated implementations.",
       "owner_actor_ids": [
         "actor.labs"
       ],
       "related_technology_ids": [
-        "technology.logix_digital_video"
+        "technology.logix_digital_video",
+        "technology.pcbus32",
+        "technology.pcvideo"
       ],
       "specification": [
         {
           "number": 1,
           "chapter_name": "Host to controller",
-          "description": "Match the keyed slot revision, power and signalling, address resources, transfer width, byte enables, READY/backpressure and supported DMA behaviour. The monitor connects to the controller through AION Video Link. The local display-memory width and supported rasters depend on the card. The 16, 32, 64 and 256 KiB primary cards use this slot in their respective generations.",
+          "description": "Match the keyed slot revision, power and signalling, address resources, transfer width, byte enables, READY/backpressure and supported DMA behaviour. The monitor connects to the controller through AION Video Link. The local display-memory width and supported rasters depend on the card. The 16, 32, 64 and 256 KiB primary cards use this slot in their respective generations. Fixed controllers implement the host signalling and firmware contract on the board. Only removable controllers require the keyed connector.",
           "parameters": []
         }
       ]
@@ -3299,7 +3307,7 @@
         {
           "number": 1,
           "chapter_name": "Platform contract",
-          "description": "Run AION Software’s Unix-style Kinetix and its documented application ABI on a supported AION Labs Extreme RISC Architecture processor. Implement FlexiBUS, AION Video Link, PCbus32 general expansion, VPCbus32 primary video and MemSocket32 paired memory. Report the ERA generation, card and monitor capabilities. Mosaic UI is an optional Kinetix capability on the 64, 128 and 256 KiB controllers. The 16 and 32 KiB cards use GlyphUI. Non-ERA Kinetix ports remain separately licensed.",
+          "description": "Run AION Software’s Unix-style Kinetix and its documented application ABI on a supported AION Labs Extreme RISC Architecture processor. Implement FlexiBUS, AION Video Link, PCbus32 general expansion, VPCbus32 primary video (fixed or removable) and MemSocket32 paired memory. Report the ERA generation, card and monitor capabilities. Mosaic UI is an optional Kinetix capability on the 64, 128 and 256 KiB controllers. The 16 and 32 KiB cards use GlyphUI. Non-ERA Kinetix ports remain separately licensed.",
           "parameters": []
         },
         {
@@ -3307,6 +3315,42 @@
           "chapter_name": "Certification and licensing",
           "description": "AION Software and AION Labs jointly administer the ERAline-32 specification and certification mark. Software qualifies the Kinetix edition and ABI; Labs qualifies the ERA processor and host interfaces. Test the named OEM hardware, firmware, memory pairs, display configuration, expansion and OS build. Publish the exact scope and record material revisions for reassessment. Logix supplies reference implementations.",
           "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "technology.pcvideo",
+      "name": "PCVideo",
+      "kind": "hardware_standard",
+      "owner_actor_ids": [
+        "actor.consortium_video"
+      ],
+      "related_technology_ids": [
+        "technology.logix_digital_video",
+        "technology.vpcbus32",
+        "technology.pcbus32",
+        "technology.mosaic_ui",
+        "technology.logix_tui_standard"
+      ],
+      "description": "Common operating-system interface to graphics controllers and their monitor links.",
+      "specification": [
+        {
+          "chapter_name": "Controller services",
+          "description": "Enumerate controllers and output capabilities separately. Report raster, depth, stride, framebuffer access and acceleration. Select the destination display and mode explicitly. Expose supported glyph, Mosaic, drawing and blit operations per controller. Drivers can fall back to software for unavailable acceleration.",
+          "parameters": [],
+          "number": 1
+        },
+        {
+          "chapter_name": "Concurrent displays",
+          "description": "Keep the primary console active while a second card drives a drawing surface. Route input focus independently from the rendering destination. Test the Corinna command display alongside the professional CAD canvas.",
+          "parameters": [],
+          "number": 2
+        },
+        {
+          "chapter_name": "Video Link",
+          "description": "Specify monitor discovery commands, clock and signalling rates and permitted timings per profile. Select a mutually supported raster and blank the output if none is safe. The bus board administers host resource assignment.",
+          "parameters": [],
+          "number": 3
         }
       ]
     }

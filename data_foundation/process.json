@@ -4956,7 +4956,7 @@
       "id": "process.open_oem_platform",
       "title": "Open platform publication and IEEE standardization",
       "kind": "development",
-      "description": "Six independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope.",
+      "description": "Five independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope.",
       "participant": [
         {
           "actor_id": "actor.logix",
@@ -4997,20 +4997,19 @@
         {
           "number": 3,
           "type": "action",
-          "description": "AION Video Link controller and monitor interoperability.",
+          "description": "PCVideo operating-system interface and monitor link.",
           "process_id": "process.interface_video"
         },
         {
           "number": 4,
           "type": "action",
-          "description": "PCbus32 expansion and Plug and Execute firmware.",
+          "description": "PCbus32, Plug and Execute and dedicated graphics bus behaviour.",
           "process_id": "process.interface_cards"
         },
         {
-          "number": 5,
           "type": "action",
-          "description": "VPCbus32 primary display controller qualification.",
-          "process_id": "process.interface_vpc"
+          "description": "Hold joint reviews when amendments cross interface boundaries. PCVideo and PCbus32 reconcile multi-controller operation and publish compatible revision pairs.",
+          "number": 5
         },
         {
           "number": 6,
@@ -5033,6 +5032,11 @@
           "number": 9,
           "type": "decision",
           "description": "Track Board action and publication by edition. Each consortium maintains its own profiles where a sponsor declines the scope and submits amendments to adopted requirements through the responsible sponsor."
+        },
+        {
+          "type": "action",
+          "description": "From 1985 evaluate IEEE 802.3 adapters and mixed installations. Preserve TCP/IP services across both links. As interoperability and demand permit, move new installations to Ethernet, maintain legacy equipment and transfer ongoing Ethernet work to the relevant IEEE group.",
+          "number": 10
         }
       ],
       "inputs": [
@@ -6741,9 +6745,9 @@
     },
     {
       "id": "process.interface_video",
-      "title": "AION Video Link controller and monitor interoperability",
+      "title": "PCVideo controller services and Video Link qualification",
       "kind": "development",
-      "description": "Establish which display modes an outside controller and receiver can select safely.",
+      "description": "Coordinate graphics programming with controller and monitor manufacturers.",
       "participant": [
         {
           "actor_id": "actor.consortium_video",
@@ -6768,10 +6772,15 @@
         {
           "actor_id": "actor.logix",
           "role": "host integration"
+        },
+        {
+          "actor_id": "actor.aion",
+          "role": "driver and display services"
         }
       ],
       "subject_ids": [
-        "technology.logix_digital_video"
+        "technology.logix_digital_video",
+        "technology.pcvideo"
       ],
       "period": {
         "start": {
@@ -6803,13 +6812,18 @@
           "description": "Review clock, control and raster timings with monitor and board makers after the professional display demonstration."
         },
         {
-          "number": 3,
+          "type": "action",
+          "description": "Compare independent controller capabilities and verify command routing, graphics modes and multi-display behaviour with the PCbus32 board.",
+          "number": 3
+        },
+        {
+          "number": 4,
           "type": "qualification",
           "description": "Review the recorded implementation trial.",
           "event_id": "event.video_link_baseline_trial"
         },
         {
-          "number": 4,
+          "number": 5,
           "type": "deliverable",
           "description": "Freeze the baseline timing tables in March 1984. Reserve the professional 800 × 600 mode for a later profile pending a complete timing contract."
         }
@@ -6846,11 +6860,16 @@
         {
           "actor_id": "actor.vector",
           "role": "board and host trials"
+        },
+        {
+          "actor_id": "actor.matrox",
+          "role": "primary controller prototype"
         }
       ],
       "subject_ids": [
         "technology.pcbus32",
-        "technology.plug_and_execute"
+        "technology.plug_and_execute",
+        "technology.vpcbus32"
       ],
       "period": {
         "start": {
@@ -6877,98 +6896,35 @@
           "event_id": "event.consortium_cards_founded"
         },
         {
-          "number": 2,
+          "type": "action",
+          "description": "In October 1982 bring dedicated graphics slot timing and firmware conventions into the general expansion programme. Coordinate primary and secondary resource allocation.",
+          "number": 2
+        },
+        {
+          "number": 3,
           "type": "action",
           "description": "Invite Morrow Designs to review byte enables and bus timing. Compare Corinna and Danica slot and ROM behaviour after the May 1983 launch."
         },
         {
-          "number": 3,
+          "type": "qualification",
+          "description": "Check the primary display slot with Matrox and Sony.",
+          "event_id": "event.vpcbus32_primary_trial",
+          "number": 4
+        },
+        {
+          "number": 5,
           "type": "qualification",
           "description": "Review the recorded implementation trial.",
           "event_id": "event.pcbus32_oem_card_trial"
         },
         {
-          "number": 4,
+          "number": 6,
           "type": "deliverable",
-          "description": "Document the general connector, resource declarations, ROM entry convention and rejection rules."
+          "description": "Submit general and dedicated graphics slot profiles with common resource, firmware and rejection rules."
         }
       ],
       "outcomes": [],
       "agreement_id": "agreement.consortium_cards_charter"
-    },
-    {
-      "id": "process.interface_vpc",
-      "title": "VPCbus32 primary display controller qualification",
-      "kind": "development",
-      "description": "Qualify an independently built primary controller in the dedicated host slot.",
-      "participant": [
-        {
-          "actor_id": "actor.consortium_vpc",
-          "role": "prepares and maintains the consortium specification"
-        },
-        {
-          "actor_id": "actor.matrox",
-          "role": "independent primary controller"
-        },
-        {
-          "actor_id": "actor.labs",
-          "role": "video subsystem architecture"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "dedicated host slot"
-        },
-        {
-          "actor_id": "actor.northstar",
-          "role": "independent host implementation"
-        }
-      ],
-      "subject_ids": [
-        "technology.vpcbus32"
-      ],
-      "period": {
-        "start": {
-          "value": "1982-10",
-          "precision": "month"
-        },
-        "end": {
-          "value": "1984-11",
-          "precision": "month"
-        }
-      },
-      "inputs": [
-        {
-          "number": 1,
-          "type": "acceptance_criterion",
-          "description": "Verify host addressing, byte enables and READY handling with an independent controller in the keyed primary slot."
-        }
-      ],
-      "steps": [
-        {
-          "number": 1,
-          "type": "agreement_basis",
-          "description": "Constitute the board.",
-          "event_id": "event.consortium_vpc_founded"
-        },
-        {
-          "number": 2,
-          "type": "action",
-          "description": "Review the dedicated slot drawings and prototype a primary controller."
-        },
-        {
-          "number": 3,
-          "type": "qualification",
-          "description": "Conduct the card and receiver trial.",
-          "event_id": "event.vpcbus32_primary_trial"
-        },
-        {
-          "number": 4,
-          "type": "deliverable",
-          "description": "Submit the dedicated primary slot interface and supported timing limits."
-        }
-      ],
-      "outcomes": [],
-      "agreement_id": "agreement.consortium_vpc_charter"
     },
     {
       "id": "process.interface_memory",
