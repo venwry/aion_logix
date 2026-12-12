@@ -5156,7 +5156,7 @@
       "id": "change.alliance_kit_ncc1978",
       "category": "foundation",
       "title": "DRI announces CP/M Alliance and releases one manufacturer kit on 6 June 1978",
-      "reason": "Release one worldwide manufacturer kit in June 1978. DRI licenses GlyphOS CP/M and certifies named systems. The open hardware interfaces remain independently implementable.",
+      "reason": "DRI administers the worldwide CP/M-80 and GlyphOS binary contract. Distinguish the two independently implemented PC Peripherals standards and the AION C source contract at the existing developer launch.",
       "elements": [
         {
           "record_type": "assumption",
@@ -5197,7 +5197,7 @@
               "binary: Existing Z80 binaries require compatible instruction execution and the specified OS/runtime and memory behaviour; CP/M alone is insufficient.",
               "Other processors need an appropriate port or execution solution.",
               "hardware: Native video, keyboards, disks and printers may be exposed through adapters.",
-              "Manufacturers may implement individual interfaces and seek component test results under the CP/M Alliance rules.",
+              "DRI evaluates CP/M-80 and GlyphOS software behaviour independently of PC Peripherals claims and AION C source portability.",
               "Implementers may use publicly released FlexiBUS and AION Video Link profiles under the common open interface grant.",
               "applications: Named supported platforms are tested configurations, not an exclusive permission list.",
               "Application licences govern the use of commercial programs. AION Software reports the specific application builds and host configurations it tests.",
@@ -6963,7 +6963,7 @@
                   },
                   {
                     "number": 3,
-                    "description": "The kit supports independent CP/M implementations using native adapters. DRI assesses individual GlyphUI, FlexiBUS and AION Video Link profiles. The CP/M Alliance Certified mark requires the complete configuration. Proper application/OS/firmware licences remain necessary.",
+                    "description": "The kit supports independent CP/M implementations using native adapters. DRI assesses CP/M-80 and the GlyphOS ABI for the CP/M Alliance Certified mark. Demonstrate the two PC Peripherals interfaces separately. Proper application/OS/firmware licences remain necessary.",
                     "parameters": []
                   },
                   {
@@ -7794,6 +7794,10 @@
               {
                 "actor_id": "actor.kildall",
                 "role": "presents CP/M Alliance for Digital Research"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "PC Peripherals Contract presenter"
               }
             ],
             "inputs": [
@@ -7851,6 +7855,23 @@
                   "product.aurelia_compatibility_kit",
                   "product.service_aurelia_compatibility_support",
                   "product.service_aurelia_compatibility_certification"
+                ]
+              },
+              {
+                "number": 5,
+                "type": "deliverable",
+                "description": "AION Labs presents the PC Peripherals Contract. Manufacturers can implement either published standard independently, FlexiBUS for peripherals or AION Video Link for monitors.",
+                "subject_ids": [
+                  "technology.flexibus",
+                  "technology.logix_digital_video"
+                ]
+              },
+              {
+                "number": 6,
+                "type": "deliverable",
+                "description": "AION Software publishes the AION C source compatibility contract with its first GlyphOS CP/M target. The contract distinguishes shared calls from machine-specific code.",
+                "subject_ids": [
+                  "technology.aion_c_portability_framework"
                 ]
               }
             ],
@@ -8438,7 +8459,7 @@
                 },
                 "technical_definition": {
                   "contents": [
-                    "GlyphOS CP/M and GlyphUI interfaces, reference BIOS adaptation notes, memory and error behaviour, FlexiBUS and AION Video Link specifications",
+                    "GlyphOS CP/M and GlyphUI interfaces, reference BIOS adaptation notes, memory and error behaviour. Optional PC Peripherals supplements cover FlexiBUS and AION Video Link independently",
                     "Reference runtime adapter source and redistribution terms",
                     "Diagnostics and conformance tests, including resource limits and failure cases",
                     "Abacus and Business Tools acceptance workloads: calculations, file interchange, printing, save/reopen",
@@ -8448,7 +8469,7 @@
                   "compatibility_policy": {
                     "eligibility": "Worldwide access for computer manufacturers and independent integrators.",
                     "binary": "Existing Z80 binaries require compatible instruction execution and the specified OS/runtime and memory behaviour; CP/M alone is insufficient. Other processors need an appropriate port or execution solution.",
-                    "hardware": "Use the supplied host adapters and report the Video Link raster, FlexiBUS device classes and interface revisions tested. Identify optional hardware separately.",
+                    "hardware": "For optional PC Peripherals claims, report only the Video Link raster or FlexiBUS classes and revisions actually tested.",
                     "applications": "Application workloads exercise licensed software. Redistribution requires separate permission.",
                     "scope": "Eight-bit CP/M Alliance implementations.",
                     "delivery": "Printed manuals/source listings and disks; host/media conversion quoted separately.",
@@ -8510,7 +8531,7 @@
                 {
                   "number": 2,
                   "chapter_name": "Application and hardware tests",
-                  "description": "Run the supplied diagnostics and check resource limits and failure cases. Compare calculation, printing, file interchange and save/reopen results with the reference workloads. Record the display and peripheral tests separately and submit the configuration report to DRI."
+                  "description": "Run the supplied diagnostics and check resource limits and failure cases. Compare calculation, printing, file interchange and save/reopen results with the reference workloads. Submit the software configuration report to DRI. Record any hardware profile results separately."
                 },
                 {
                   "number": 3,
@@ -8556,28 +8577,25 @@
           "after": {
             "id": "technology.cpm_alliance",
             "name": "CP/M Alliance",
-            "kind": "hardware_standard",
-            "description": "DRI’s licensable eight-bit computer platform, first implemented by Logix Aurelia and subsequently by Berenice.",
+            "kind": "software_standard",
+            "description": "Digital Research’s CP/M-80 software compatibility programme for computer manufacturers. Aurelia and Berenice implement its GlyphOS CP/M profile.",
             "owner_actor_ids": [
               "actor.dri"
             ],
             "related_technology_ids": [
-              "technology.logix_tui_standard",
-              "technology.logix_digital_video",
-              "technology.flexibus",
-              "technology.pcvideo"
+              "technology.logix_tui_standard"
             ],
             "specification": [
               {
                 "number": 1,
                 "chapter_name": "Required configuration",
-                "description": "Full qualification requires licensed GlyphOS CP/M with the shared GlyphUI binary interface, AION Video Link output at the applicable eight-bit display profile and a functioning FlexiBUS port. Manufacturers may implement their own firmware, controllers, keyboards and storage. DRI and AION Software share the GlyphUI specification and ABI. AION Labs owns the underlying hardware interface specifications.",
+                "description": "Full qualification requires licensed GlyphOS CP/M with compatible CP/M-80 application behaviour and the complete GlyphUI binary interface. DRI and AION Software share the GlyphUI specification and ABI. Manufacturers may use native display, keyboard, storage and printer adapters. Neither FlexiBUS nor AION Video Link is required.",
                 "parameters": []
               },
               {
                 "number": 2,
                 "chapter_name": "Manufacturer qualification",
-                "description": "DRI administers the CP/M Alliance Certified mark worldwide under non-exclusive terms. Test OS and application behaviour, GlyphUI calls, display output, peripheral discovery and I/O. Record the host, fitted options, OS build, tested limits and results. A different RAM capacity or compatible Z80 speed grade alone leaves qualification intact when required behaviour is preserved. Verify affected functions when implementation changes alter timing or behaviour.",
+                "description": "DRI administers the CP/M Alliance Certified mark worldwide under non-exclusive terms. Test OS and application behaviour, GlyphUI calls, display results and device-independent I/O. Record the host, fitted options, OS build, tested limits and results. A different RAM capacity or compatible Z80 speed grade alone leaves qualification intact when required behaviour is preserved. Verify affected functions when implementation changes alter timing or behaviour.",
                 "parameters": []
               },
               {
@@ -8589,7 +8607,7 @@
               {
                 "number": 4,
                 "chapter_name": "Interface revisions",
-                "description": "DRI identifies the required profiles by revision. From 1982 the FlexiBUS Consortium maintains peripheral identifiers and the PCVideo Consortium maintains Video Link signalling and display profiles. DRI evaluates revisions before incorporating them into Alliance tests. Earlier systems retain their qualified scope. Optional pointing, Mosaic, PCbus32 and VPCbus32 capabilities fall outside the eight-bit baseline.",
+                "description": "DRI identifies the software revisions covered by each finding. A change to a peripheral or monitor standard alone leaves earlier software findings intact. Optional pointing and Mosaic services fall outside the eight-bit baseline.",
                 "parameters": []
               }
             ]
@@ -8878,7 +8896,7 @@
               {
                 "id": "clause.cpm_alliance_licence",
                 "kind": "rights",
-                "statement": "DRI owns the CP/M Alliance platform specification and certification mark. AION Labs permits DRI to reproduce the required AION Video Link and FlexiBUS profiles in its manufacturer kit. DRI offers non-exclusive platform and operating-system licences worldwide and accepts systems for qualification. The right to implement the published hardware interfaces is independent of the platform licence, certification and purchase of the kit.",
+                "statement": "DRI owns the CP/M Alliance platform specification and certification mark. AION Labs permits DRI to reproduce the optional AION Video Link and FlexiBUS supplements in its manufacturer kit. DRI offers non-exclusive platform and operating-system licences worldwide and accepts systems for qualification. The right to implement the published hardware interfaces is independent of the platform licence, certification and purchase of the kit.",
                 "value": null,
                 "unit": null
               }
@@ -8891,7 +8909,7 @@
       "id": "change.alliance_manufacturer_qualification",
       "category": "foundation",
       "title": "Use the Alliance tests for Tandy and subsequent manufacturer workshops",
-      "reason": "Apply the eight-bit qualification rules to Tandy’s native display and optional FlexiBUS board. Preserve the supported software port and distinguish tested components from full certification.",
+      "reason": "Separate the Model II software findings from the optional board tests. The native display is eligible. The release evidence covers selected workloads and does not establish a complete ABI pass.",
       "elements": [
         {
           "record_type": "event",
@@ -9094,7 +9112,7 @@
             "id": "event.tandy_release",
             "title": "Supported Model II CP/M and Abacus configuration released",
             "kind": "launch",
-            "description": "On 15 October 1979 Tandy releases the supported 64 KB Model II with GlyphOS CP/M and the Model II edition of Abacus. Radio Shack offers the qualified FlexiBUS board separately. DRI publishes the native-display GlyphUI, disk, printing and save/reopen results and resource limits. Its partial finding covers the tested configuration, with peripheral results applying only where the option is fitted. The Model II lacks AION Video Link output.",
+            "description": "On 15 October 1979 Tandy releases the supported 64 KB Model II with GlyphOS CP/M and the Model II edition of Abacus. Radio Shack offers the qualified FlexiBUS board separately. DRI publishes the native-display GlyphUI, disk, printing and save/reopen results and resource limits. DRI reports only the software tests completed. The separate peripheral results apply where the option is fitted. The Model II lacks AION Video Link output.",
             "participant": [
               {
                 "actor_id": "actor.tandy",
@@ -9137,7 +9155,7 @@
               {
                 "number": 2,
                 "type": "qualification",
-                "description": "The released Tandy configuration passes its documented component tests and receives a partial compatibility finding.",
+                "description": "The Model II passes the listed software checks. DRI records partial coverage pending verification of the remaining ABI calls.",
                 "subject_ids": [
                   "technology.cpm_alliance",
                   "external_product.trs80_model_ii"
@@ -9238,7 +9256,7 @@
               {
                 "number": 2,
                 "type": "action",
-                "description": "DRI publishes each tested hardware and software configuration, identifying the Video Link and FlexiBUS functions demonstrated, any untested options and the scope of its finding."
+                "description": "DRI reports the tested software configuration and limits. Manufacturers document any Video Link and FlexiBUS demonstrations separately."
               }
             ],
             "subject_ids": [],
@@ -9638,7 +9656,7 @@
               {
                 "id": "clause.tandy_alliance_scope",
                 "kind": "term",
-                "statement": "DRI accepts the Model II as its first external CP/M Alliance case. Record GlyphOS CP/M and GlyphUI results on the native display. Identify the fitted FlexiBUS option and its tested functions separately. The native display alone cannot satisfy the AION Video Link requirement for the full mark.",
+                "statement": "DRI accepts the Model II as its first external CP/M Alliance case. Record GlyphOS CP/M and GlyphUI results on the native display. Identify the fitted FlexiBUS option and its tested functions separately. Native display support is eligible for full software qualification. The mark requires the complete DRI test suite.",
                 "value": null,
                 "unit": null
               }
@@ -10259,6 +10277,1404 @@
           "record_id": "campaign.vivaldi_introduction",
           "path": "",
           "description": "Determine first shipment dates by product after the joint announcement, named musicians and teachers, music-store and school distribution, keyboard maker cooperation and demonstrations. Plan teacher-authored expansion disks with hundreds of songs and lessons. Verify publishing and arrangement rights, languages, teaching progression and support. Confirm the external MIDI keyboard requirement in dealer material."
+        }
+      ]
+    },
+    {
+      "id": "change.interface_boards_1980_1982",
+      "category": "foundation",
+      "title": "May 1980 to March 1982 — establish the five hardware consortia",
+      "reason": "Start with the 1979 adapters, a week before Corinna. Transfer monitor work to PCVideo in June. Use the 1981 host pilots for the two January boards. Retain the March LAN charter, later trials and November 1984 submissions.",
+      "elements": [
+        {
+          "record_type": "process",
+          "record_id": "process.open_oem_platform",
+          "before": {
+            "id": "process.open_oem_platform",
+            "title": "Open platform publication and IEEE standardization",
+            "kind": "development",
+            "description": "Five independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "host publication"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "interface contributor"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "software contributor"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1982-01",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1989",
+                "precision": "year"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "FlexiBUS peripheral interoperability.",
+                "process_id": "process.interface_flexibus"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "LogixLAN access method and IEEE Project 802 liaison.",
+                "process_id": "process.interface_lan"
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "PCVideo operating-system interface and monitor link.",
+                "process_id": "process.interface_video"
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "PCbus32, Plug and Execute and dedicated graphics bus behaviour.",
+                "process_id": "process.interface_cards"
+              },
+              {
+                "type": "action",
+                "description": "Hold joint reviews when amendments cross interface boundaries. PCVideo and PCbus32 reconcile multi-controller operation and publish compatible revision pairs.",
+                "number": 5
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "MemSocket32 paired-module qualification.",
+                "process_id": "process.interface_memory"
+              },
+              {
+                "number": 7,
+                "type": "deliverable",
+                "description": "Distribute the collected materials and dispatch the separate submissions.",
+                "event_id": "event.interface_manuals_released"
+              },
+              {
+                "number": 8,
+                "type": "action",
+                "description": "Each board seeks a sponsor and project authorization. For an authorized project the working group circulates drafts, resolves sponsor ballot objections and recirculates material revisions before submitting the text to the IEEE Standards Board."
+              },
+              {
+                "number": 9,
+                "type": "decision",
+                "description": "Track Board action and publication by edition. Each consortium maintains its own profiles where a sponsor declines the scope and submits amendments to adopted requirements through the responsible sponsor."
+              },
+              {
+                "type": "action",
+                "description": "From 1985 evaluate IEEE 802.3 adapters and mixed installations. Preserve TCP/IP services across both links. As interoperability and demand permit, move new installations to Ethernet, maintain legacy equipment and transfer ongoing Ethernet work to the relevant IEEE group.",
+                "number": 10
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Independent manufacturers already have reference designs and experience with pilot systems.",
+                "event_id": "event.clone_engineering_pilots"
+              }
+            ],
+            "outcomes": [],
+            "category": "Ecosystem & Partners",
+            "agreement_id": "agreement.open_oem_platform"
+          },
+          "after": {
+            "id": "process.open_oem_platform",
+            "title": "Open platform publication and IEEE standardization",
+            "kind": "development",
+            "description": "Five independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "host publication"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "interface contributor"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "software contributor"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-05-12",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1989",
+                "precision": "year"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "FlexiBUS peripheral interoperability.",
+                "process_id": "process.interface_flexibus"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "PCVideo operating-system interface and monitor link.",
+                "process_id": "process.interface_video"
+              },
+              {
+                "type": "action",
+                "description": "In July 1981 use the independent host pilots to collect board, firmware and module issues for the expansion and memory groups.",
+                "number": 3
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "PCbus32, Plug and Execute and dedicated graphics bus behaviour.",
+                "process_id": "process.interface_cards"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "MemSocket32 paired-module qualification.",
+                "process_id": "process.interface_memory"
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "LogixLAN access method and IEEE Project 802 liaison.",
+                "process_id": "process.interface_lan"
+              },
+              {
+                "type": "action",
+                "description": "Hold joint reviews when amendments cross interface boundaries. PCVideo and PCbus32 reconcile multi-controller operation and publish compatible revision pairs.",
+                "number": 7
+              },
+              {
+                "number": 8,
+                "type": "deliverable",
+                "description": "Distribute the collected materials and dispatch the separate submissions.",
+                "event_id": "event.interface_manuals_released"
+              },
+              {
+                "number": 9,
+                "type": "action",
+                "description": "Each board seeks a sponsor and project authorization. For an authorized project the working group circulates drafts, resolves sponsor ballot objections and recirculates material revisions before submitting the text to the IEEE Standards Board."
+              },
+              {
+                "number": 10,
+                "type": "decision",
+                "description": "Track Board action and publication by edition. Each consortium maintains its own profiles where a sponsor declines the scope and submits amendments to adopted requirements through the responsible sponsor."
+              },
+              {
+                "type": "action",
+                "description": "From 1985 evaluate IEEE 802.3 adapters and mixed installations. Preserve TCP/IP services across both links. As interoperability and demand permit, move new installations to Ethernet, maintain legacy equipment and transfer ongoing Ethernet work to the relevant IEEE group.",
+                "number": 11
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The Apple II and S-100 cards provide working implementations of the two PC Peripherals standards.",
+                "event_id": "event.ncc79_campaign"
+              }
+            ],
+            "outcomes": [],
+            "category": "Ecosystem & Partners",
+            "agreement_id": "agreement.open_oem_platform"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.consortium_flexibus_founded",
+          "before": {
+            "id": "event.consortium_flexibus_founded",
+            "title": "FlexiBUS Consortium adopts its charter",
+            "kind": "activity",
+            "description": "Adam convenes the founding meeting. The founding members sign their charter and elect a delegate of Epson as first chair.",
+            "time": {
+              "value": "1982-01",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_flexibus",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.epson",
+                "role": "supplies the elected chair"
+              },
+              {
+                "actor_id": "actor.adam",
+                "role": "convener"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_flexibus_charter"
+          },
+          "after": {
+            "id": "event.consortium_flexibus_founded",
+            "title": "FlexiBUS Consortium adopts its charter",
+            "kind": "activity",
+            "description": "Adam convenes the founding meeting. The founding members sign their charter and elect a delegate of Epson as first chair.",
+            "time": {
+              "value": "1980-05-12",
+              "precision": "day"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_flexibus",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.epson",
+                "role": "supplies the elected chair"
+              },
+              {
+                "actor_id": "actor.adam",
+                "role": "convener"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_flexibus_charter"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.interface_flexibus",
+          "before": {
+            "id": "process.interface_flexibus",
+            "title": "FlexiBUS peripheral interoperability",
+            "kind": "development",
+            "description": "Prepare the published peripheral transport for independent implementation.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_flexibus",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.epson",
+                "role": "printer implementation"
+              },
+              {
+                "actor_id": "actor.hp",
+                "role": "instrument gateway and HP-IB compatibility"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "transport electronics"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host interface"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "device identification and drivers"
+              },
+              {
+                "actor_id": "actor.northstar",
+                "role": "outside host"
+              }
+            ],
+            "subject_ids": [
+              "technology.flexibus"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-01",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Independent equipment must identify at startup. Each claimed rate and device class requires its own test."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_flexibus_founded"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Circulate the September 1982 transport draft to host, instrument and peripheral makers. Maintain pointer-specific reports as an optional class."
+              },
+              {
+                "number": 3,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.flexibus_oem_trial"
+              },
+              {
+                "number": 4,
+                "type": "deliverable",
+                "description": "Prepare the transport submission with connector, power and quiescent attachment requirements and keep device-class qualifications separately identified."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_flexibus_charter"
+          },
+          "after": {
+            "id": "process.interface_flexibus",
+            "title": "FlexiBUS peripheral interoperability",
+            "kind": "development",
+            "description": "Prepare the published peripheral transport for independent implementation.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_flexibus",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.epson",
+                "role": "printer implementation"
+              },
+              {
+                "actor_id": "actor.hp",
+                "role": "instrument gateway and HP-IB compatibility"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "transport electronics"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host interface"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "device identification and drivers"
+              },
+              {
+                "actor_id": "actor.northstar",
+                "role": "outside host"
+              }
+            ],
+            "subject_ids": [
+              "technology.flexibus"
+            ],
+            "period": {
+              "start": {
+                "value": "1980-05-12",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Independent equipment must identify at startup. Each claimed rate and device class requires its own test."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_flexibus_founded"
+              },
+              {
+                "type": "action",
+                "description": "Take over FlexiBUS transport and class registration from AION Labs. Compare the existing host adapters and peripheral identifiers before NCC.",
+                "number": 2
+              },
+              {
+                "type": "action",
+                "description": "Review pointer reports for the June 1982 mouse introduction.",
+                "number": 3
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Circulate the September 1982 transport draft to host, instrument and peripheral makers. Maintain pointer-specific reports as an optional class."
+              },
+              {
+                "number": 5,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.flexibus_oem_trial"
+              },
+              {
+                "number": 6,
+                "type": "deliverable",
+                "description": "Prepare the transport submission with connector, power and quiescent attachment requirements and keep device-class qualifications separately identified."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_flexibus_charter"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.consortium_video_founded",
+          "before": {
+            "id": "event.consortium_video_founded",
+            "title": "PCVideo Consortium adopts its charter",
+            "kind": "activity",
+            "description": "The founders elect the AION Labs delegate to chair PCVideo.",
+            "time": {
+              "value": "1982-07",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_video",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "supplies the elected chair"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_video_charter"
+          },
+          "after": {
+            "id": "event.consortium_video_founded",
+            "title": "PCVideo Consortium adopts its charter",
+            "kind": "activity",
+            "description": "The founders elect the AION Labs delegate to chair PCVideo.",
+            "time": {
+              "value": "1980-06",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_video",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "supplies the elected chair"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_video_charter"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.interface_video",
+          "before": {
+            "id": "process.interface_video",
+            "title": "PCVideo controller services and Video Link qualification",
+            "kind": "development",
+            "description": "Coordinate graphics programming with controller and monitor manufacturers.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_video",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.sony",
+                "role": "reference receiver and scan limits"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "video subsystem architecture"
+              },
+              {
+                "actor_id": "actor.nec",
+                "role": "second display implementer"
+              },
+              {
+                "actor_id": "actor.matrox",
+                "role": "controller output"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host integration"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "driver and display services"
+              }
+            ],
+            "subject_ids": [
+              "technology.logix_digital_video",
+              "technology.pcvideo"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-07",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Compare transmitted clock and sync against the declared raster and verify safe behaviour with incompatible capabilities."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_video_founded"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Review clock, control and raster timings with monitor and board makers after the professional display demonstration."
+              },
+              {
+                "type": "action",
+                "description": "Compare independent controller capabilities and verify command routing, graphics modes and multi-display behaviour with the PCbus32 board.",
+                "number": 3
+              },
+              {
+                "number": 4,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.video_link_baseline_trial"
+              },
+              {
+                "number": 5,
+                "type": "deliverable",
+                "description": "Freeze the baseline timing tables in March 1984. Reserve the professional 800 × 600 mode for a later profile pending a complete timing contract."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_video_charter"
+          },
+          "after": {
+            "id": "process.interface_video",
+            "title": "PCVideo controller services and Video Link qualification",
+            "kind": "development",
+            "description": "Coordinate graphics programming with controller and monitor manufacturers.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_video",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.sony",
+                "role": "reference receiver and scan limits"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "video subsystem architecture"
+              },
+              {
+                "actor_id": "actor.nec",
+                "role": "second display implementer"
+              },
+              {
+                "actor_id": "actor.matrox",
+                "role": "controller output"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host integration"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "driver and display services"
+              }
+            ],
+            "subject_ids": [
+              "technology.logix_digital_video",
+              "technology.pcvideo",
+              "technology.mosaic_ui"
+            ],
+            "period": {
+              "start": {
+                "value": "1980-06",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Compare transmitted clock and sync against the declared raster and verify safe behaviour with incompatible capabilities."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_video_founded"
+              },
+              {
+                "type": "action",
+                "description": "Take over AION Video Link maintenance from AION Labs. Document the Aurelia and Corinna monitor profiles and the existing controller services under PCVideo.",
+                "number": 2
+              },
+              {
+                "type": "action",
+                "description": "Prepare the June 1982 revision for the 64 KiB colour controller, palette changes and optional Mosaic operations. Retain the GlyphUI fallback.",
+                "number": 3
+              },
+              {
+                "type": "action",
+                "description": "Prepare a further revision for the 128 KiB professional controller and concurrent displays demonstrated in November 1982. Keep unverified monitor timings provisional.",
+                "number": 4
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "Review clock, control and raster timings with monitor and board makers after the professional display demonstration."
+              },
+              {
+                "type": "action",
+                "description": "Compare independent controller capabilities and verify command routing, graphics modes and multi-display behaviour with the PCbus32 board.",
+                "number": 6
+              },
+              {
+                "number": 7,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.video_link_baseline_trial"
+              },
+              {
+                "number": 8,
+                "type": "deliverable",
+                "description": "Freeze the baseline timing tables in March 1984. Reserve the professional 800 × 600 mode for a later profile pending a complete timing contract."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_video_charter"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.consortium_cards_founded",
+          "before": {
+            "id": "event.consortium_cards_founded",
+            "title": "PCbus32 and Plug and Execute Consortium adopts its charter",
+            "kind": "activity",
+            "description": "The founding members sign their charter and elect a delegate of Logix as first chair.",
+            "time": {
+              "value": "1982-09",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_cards",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "supplies the elected chair"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_cards_charter"
+          },
+          "after": {
+            "id": "event.consortium_cards_founded",
+            "title": "PCbus32 and Plug and Execute Consortium adopts its charter",
+            "kind": "activity",
+            "description": "The founding members sign their charter and elect a delegate of Logix as first chair.",
+            "time": {
+              "value": "1982-01",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_cards",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "supplies the elected chair"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_cards_charter"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.interface_cards",
+          "before": {
+            "id": "process.interface_cards",
+            "title": "PCbus32 expansion and Plug and Execute firmware",
+            "kind": "development",
+            "description": "Define how third-party general expansion cards identify themselves and start on independently built ERAline-32 hosts.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_cards",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host integration"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "slot timing"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "firmware contract"
+              },
+              {
+                "actor_id": "actor.northstar",
+                "role": "independent host"
+              },
+              {
+                "actor_id": "actor.vector",
+                "role": "board and host trials"
+              },
+              {
+                "actor_id": "actor.matrox",
+                "role": "primary controller prototype"
+              }
+            ],
+            "subject_ids": [
+              "technology.pcbus32",
+              "technology.plug_and_execute",
+              "technology.vpcbus32"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-09",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "A card must declare resources and supported firmware revisions. Record bus mastering and interrupt qualification separately."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_cards_founded"
+              },
+              {
+                "type": "action",
+                "description": "In October 1982 bring dedicated graphics slot timing and firmware conventions into the general expansion programme. Coordinate primary and secondary resource allocation.",
+                "number": 2
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Invite Morrow Designs to review byte enables and bus timing. Compare Corinna and Danica slot and ROM behaviour after the May 1983 launch."
+              },
+              {
+                "type": "qualification",
+                "description": "Check the primary display slot with Matrox and Sony.",
+                "event_id": "event.vpcbus32_primary_trial",
+                "number": 4
+              },
+              {
+                "number": 5,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.pcbus32_oem_card_trial"
+              },
+              {
+                "number": 6,
+                "type": "deliverable",
+                "description": "Submit general and dedicated graphics slot profiles with common resource, firmware and rejection rules."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_cards_charter"
+          },
+          "after": {
+            "id": "process.interface_cards",
+            "title": "PCbus32 expansion and Plug and Execute firmware",
+            "kind": "development",
+            "description": "Define how third-party general expansion cards identify themselves and start on independently built ERAline-32 hosts.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_cards",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host integration"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "slot timing"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "firmware contract"
+              },
+              {
+                "actor_id": "actor.northstar",
+                "role": "independent host"
+              },
+              {
+                "actor_id": "actor.vector",
+                "role": "board and host trials"
+              },
+              {
+                "actor_id": "actor.matrox",
+                "role": "primary controller prototype"
+              }
+            ],
+            "subject_ids": [
+              "technology.pcbus32",
+              "technology.plug_and_execute",
+              "technology.vpcbus32"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-01",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "A card must declare resources and supported firmware revisions. Record bus mastering and interrupt qualification separately."
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Partner pilot results for expansion boards and firmware.",
+                "event_id": "event.clone_engineering_pilots"
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_cards_founded"
+              },
+              {
+                "type": "action",
+                "description": "Compare Corinna and partner expansion boards against the PCbus32 resource declarations and Plug and Execute firmware rules.",
+                "number": 2
+              },
+              {
+                "type": "action",
+                "description": "In October 1982 bring dedicated graphics slot timing and firmware conventions into the general expansion programme. Coordinate primary and secondary resource allocation.",
+                "number": 3
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Invite Morrow Designs to review byte enables and bus timing. Compare Corinna and Danica slot and ROM behaviour after the May 1983 launch."
+              },
+              {
+                "type": "qualification",
+                "description": "Check the primary display slot with Matrox and Sony.",
+                "event_id": "event.vpcbus32_primary_trial",
+                "number": 5
+              },
+              {
+                "number": 6,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.pcbus32_oem_card_trial"
+              },
+              {
+                "number": 7,
+                "type": "deliverable",
+                "description": "Submit general and dedicated graphics slot profiles with common resource, firmware and rejection rules."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_cards_charter"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.consortium_memory_founded",
+          "before": {
+            "id": "event.consortium_memory_founded",
+            "title": "MemSocket32 Consortium adopts its charter",
+            "kind": "activity",
+            "description": "The founding members sign their charter and elect a delegate of Logix as first chair.",
+            "time": {
+              "value": "1983-01",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_memory",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "supplies the elected chair"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_memory_charter"
+          },
+          "after": {
+            "id": "event.consortium_memory_founded",
+            "title": "MemSocket32 Consortium adopts its charter",
+            "kind": "activity",
+            "description": "The founding members sign their charter and elect a delegate of Logix as first chair.",
+            "time": {
+              "value": "1982-01",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_memory",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "supplies the elected chair"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_memory_charter"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.interface_memory",
+          "before": {
+            "id": "process.interface_memory",
+            "title": "MemSocket32 paired-module qualification",
+            "kind": "development",
+            "description": "Define the removable module interface across Corinna and Danica memory controllers.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_memory",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host memory qualification"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "memory controller limits"
+              },
+              {
+                "actor_id": "actor.northstar",
+                "role": "independent module manufacturer"
+              },
+              {
+                "actor_id": "actor.nec",
+                "role": "DRAM timing advice"
+              }
+            ],
+            "subject_ids": [
+              "technology.memsocket32"
+            ],
+            "period": {
+              "start": {
+                "value": "1983-01",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Verify the independently selected 32-bit modules at declared loading and refresh margins before claiming support for a population."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_memory_founded"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Review refresh and loading with NEC, invite connector supplier AMP and seek JEDEC liaison. Compare the host generations in September 1983."
+              },
+              {
+                "number": 3,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.memsocket32_pair_trial"
+              },
+              {
+                "number": 4,
+                "type": "deliverable",
+                "description": "Issue module timing, voltage and loading requirements with a table identifying each pair population submitted for qualification."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_memory_charter"
+          },
+          "after": {
+            "id": "process.interface_memory",
+            "title": "MemSocket32 paired-module qualification",
+            "kind": "development",
+            "description": "Define the removable module interface across Corinna and Danica memory controllers.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_memory",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "host memory qualification"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "memory controller limits"
+              },
+              {
+                "actor_id": "actor.northstar",
+                "role": "independent module manufacturer"
+              },
+              {
+                "actor_id": "actor.nec",
+                "role": "DRAM timing advice"
+              }
+            ],
+            "subject_ids": [
+              "technology.memsocket32"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-01",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Verify the independently selected 32-bit modules at declared loading and refresh margins before claiming support for a population."
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Partner pilot results for third-party RAM.",
+                "event_id": "event.clone_engineering_pilots"
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_memory_founded"
+              },
+              {
+                "type": "action",
+                "description": "Collect Corinna and partner module configurations and establish paired-module tests for independent suppliers.",
+                "number": 2
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Review refresh and loading with NEC, invite connector supplier AMP and seek JEDEC liaison. Compare the host generations in September 1983."
+              },
+              {
+                "number": 4,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.memsocket32_pair_trial"
+              },
+              {
+                "number": 5,
+                "type": "deliverable",
+                "description": "Issue module timing, voltage and loading requirements with a table identifying each pair population submitted for qualification."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_memory_charter"
+          }
+        },
+        {
+          "record_type": "technology",
+          "record_id": "technology.pcvideo",
+          "before": {
+            "id": "technology.pcvideo",
+            "name": "PCVideo",
+            "kind": "hardware_standard",
+            "owner_actor_ids": [
+              "actor.consortium_video"
+            ],
+            "related_technology_ids": [
+              "technology.logix_digital_video",
+              "technology.vpcbus32",
+              "technology.pcbus32",
+              "technology.mosaic_ui",
+              "technology.logix_tui_standard"
+            ],
+            "description": "Common operating-system interface to graphics controllers and their monitor links.",
+            "specification": [
+              {
+                "chapter_name": "Controller services",
+                "description": "Enumerate controllers and output capabilities separately. Report raster, depth, stride, framebuffer access and acceleration. Select the destination display and mode explicitly. Expose supported glyph, Mosaic, drawing and blit operations per controller. Drivers can fall back to software for unavailable acceleration.",
+                "parameters": [],
+                "number": 1
+              },
+              {
+                "chapter_name": "Concurrent displays",
+                "description": "Keep the primary console active while a second card drives a drawing surface. Route input focus independently from the rendering destination. Test the Corinna command display alongside the professional CAD canvas.",
+                "parameters": [],
+                "number": 2
+              },
+              {
+                "chapter_name": "Video Link",
+                "description": "Specify monitor discovery commands, clock and signalling rates and permitted timings per profile. Select a mutually supported raster and blank the output if none is safe. The bus board administers host resource assignment.",
+                "parameters": [],
+                "number": 3
+              }
+            ]
+          },
+          "after": {
+            "id": "technology.pcvideo",
+            "name": "PCVideo",
+            "kind": "hardware_standard",
+            "owner_actor_ids": [
+              "actor.consortium_video"
+            ],
+            "related_technology_ids": [
+              "technology.logix_digital_video",
+              "technology.vpcbus32",
+              "technology.pcbus32",
+              "technology.mosaic_ui",
+              "technology.logix_tui_standard"
+            ],
+            "description": "Operating-system services for graphics controllers and the AION Video Link monitor interface. Colour palette extensions, Mosaic operations and professional multi-display services belong to later profiles.",
+            "specification": [
+              {
+                "chapter_name": "Controller services",
+                "description": "Enumerate controllers and output capabilities separately. Report raster, depth, stride, framebuffer access and acceleration. Select the destination display and mode explicitly. Expose supported glyph, Mosaic, drawing and blit operations per controller. Drivers can fall back to software for unavailable acceleration.",
+                "parameters": [],
+                "number": 1
+              },
+              {
+                "chapter_name": "Concurrent displays",
+                "description": "Keep the primary console active while a second card drives a drawing surface. Route input focus independently from the rendering destination. Test the Corinna command display alongside the professional CAD canvas.",
+                "parameters": [],
+                "number": 2
+              },
+              {
+                "chapter_name": "Video Link",
+                "description": "Specify monitor discovery commands, clock and signalling rates and permitted timings per profile. Select a mutually supported raster and blank the output if none is safe. The bus board administers host resource assignment.",
+                "parameters": [],
+                "number": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.aion_c_board_1980",
+      "category": "foundation",
+      "title": "June 1980 — form the C Source Portability Consortium",
+      "reason": "The Apple II cross-build and the Corinna launch give AION Software and SSG three targets for shared source tests. Keep invitations distinct from charter signatures and this software body outside the hardware IEEE submissions.",
+      "elements": [
+        {
+          "record_type": "actor",
+          "record_id": "actor.consortium_aion_c",
+          "before": null,
+          "after": {
+            "id": "actor.consortium_aion_c",
+            "kind": "organisation",
+            "name": "C Source Portability Consortium"
+          }
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.consortium_aion_c_charter",
+          "before": null,
+          "after": {
+            "id": "agreement.consortium_aion_c_charter",
+            "title": "C Source Portability Consortium charter",
+            "kind": "cooperation",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.aion",
+                "role": "Founding chair and compiler implementer"
+              },
+              {
+                "actor_id": "actor.bpi",
+                "role": "Founding application publisher and portability tester"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.aion_c_board",
+                "kind": "term",
+                "statement": "Each member appoints one voting representative. The founders admit new members and adopt changes by agreement. AION Software supplies the first chair.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.aion_c_scope",
+                "kind": "responsibility",
+                "statement": "Maintain the shared C subset, library behaviour, target profiles and source tests. AION Software supplies toolchain examples. SSG supplies application test cases. Publish changes when a port exposes a gap or requires an extension.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.aion_c_rights",
+                "kind": "rights",
+                "statement": "Anyone may implement each published specification and copy its tests royalty-free from first publication. AION Software retains its compiler and IDE. Publishers retain their applications. Membership conveys no rights to redistribute those products.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.consortium_aion_c_founded",
+          "before": null,
+          "after": {
+            "id": "event.consortium_aion_c_founded",
+            "title": "C Source Portability Consortium adopts its charter",
+            "kind": "activity",
+            "description": "AION Software and SSG sign the charter and establish the consortium under AION Software’s chairmanship.",
+            "time": {
+              "value": "1980-06",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "Founding chair and compiler implementer"
+              },
+              {
+                "actor_id": "actor.bpi",
+                "role": "Founding application publisher and portability tester"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_aion_c_charter"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.aion_c_consortium",
+          "before": null,
+          "after": {
+            "id": "process.aion_c_consortium",
+            "title": "Establish shared AION C source tests",
+            "kind": "development",
+            "category": "Ecosystem & Partners",
+            "description": "Bring compiler and application authors together after the Corinna launch to maintain the existing AION C compatibility contract.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "Founding chair and compiler implementer"
+              },
+              {
+                "actor_id": "actor.bpi",
+                "role": "Founding application publisher and portability tester"
+              },
+              {
+                "actor_id": "actor.consortium_aion_c",
+                "role": "Maintains the shared source contract"
+              }
+            ],
+            "subject_ids": [
+              "technology.aion_c_portability_framework"
+            ],
+            "period": {
+              "start": {
+                "value": "1980-06",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1980-06",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Corinna introduces the ERA and Kinetix development target alongside existing eight-bit targets.",
+                "event_id": "event.artemis_launch"
+              }
+            ],
+            "steps": [
+              {
+                "type": "action",
+                "description": "Invite Digital Research for CP/M libraries, Apple for native Apple II interfaces, Logix for host tools, Tandy for native display adapters and North Star for S-100 CP/M configurations.",
+                "number": 1
+              },
+              {
+                "type": "agreement_basis",
+                "description": "Constitute the board and assign responsibility for tests.",
+                "event_id": "event.consortium_aion_c_founded",
+                "number": 2
+              },
+              {
+                "type": "action",
+                "description": "Select shared source examples for CP/M-80 including supported S-100 hosts, native Apple II and ERA with Kinetix. Rebuild for each target and compare results. Isolate machine-specific calls and data layout.",
+                "number": 3
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_aion_c_charter"
+          }
         }
       ]
     }
