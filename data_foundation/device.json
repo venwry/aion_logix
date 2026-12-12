@@ -12338,7 +12338,9 @@
                   "compatible_device_ids": [
                     "device.artemis_cpm80_module",
                     "device.artemis_professional_video_128kb",
-                    "device.network_card_artemis"
+                    "device.network_card_artemis",
+                    "device.vivaldi_professional",
+                    "device.vivaldi"
                   ]
                 }
               ]
@@ -12819,7 +12821,9 @@
                   "capacity": 4,
                   "compatible_device_ids": [
                     "device.artemis_professional_video_128kb",
-                    "device.network_card_artemis"
+                    "device.network_card_artemis",
+                    "device.vivaldi_professional",
+                    "device.vivaldi"
                   ]
                 }
               ]
@@ -13261,7 +13265,9 @@
                   "capacity": 5,
                   "compatible_device_ids": [
                     "device.network_card_artemis",
-                    "device.artemis_professional_video_128kb"
+                    "device.artemis_professional_video_128kb",
+                    "device.vivaldi_professional",
+                    "device.vivaldi"
                   ]
                 }
               ]
@@ -13760,7 +13766,9 @@
                   "capacity": null,
                   "compatible_device_ids": [
                     "device.network_card_artemis",
-                    "device.artemis_professional_video_128kb"
+                    "device.artemis_professional_video_128kb",
+                    "device.vivaldi_professional",
+                    "device.vivaldi"
                   ]
                 }
               ]
@@ -14613,6 +14621,203 @@
           ]
         }
       ]
+    },
+    {
+      "id": "device.vivaldi",
+      "name": "AION Vivaldi",
+      "kind": "expansion_card",
+      "provider_actor_ids": [
+        "actor.labs"
+      ],
+      "description": "Simple synthesis for keyboard learners and home musicians.",
+      "technology_ids": [
+        "technology.pcbus32",
+        "technology.plug_and_execute"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.vivaldi_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.vivaldi.board"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.vivaldi.pcbus"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.vivaldi.midi_input"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "base_part.vivaldi.audio"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "base_part.vivaldi.wave"
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {
+            "compatible_with": [
+              "device.base_computer.artemis",
+              "device.base_computer.artemis_pro",
+              "device.base_computer.athena",
+              "device.base_computer.athena_server"
+            ],
+            "slot_count": 1
+          },
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Check event timing, simultaneous notes, note release and output quality on qualified ERA hosts."
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Sound generation",
+            "description": "Target eight simultaneous notes with piano-like, organ and string presets, mono line and headphone outputs.",
+            "number": 1
+          },
+          {
+            "chapter_name": "MIDI connections",
+            "description": "MIDI IN receives note and release messages from an external keyboard.",
+            "number": 2
+          }
+        ],
+        "parameters": []
+      }
+    },
+    {
+      "id": "device.vivaldi_professional",
+      "name": "AION Vivaldi Professional",
+      "kind": "expansion_card",
+      "provider_actor_ids": [
+        "actor.labs"
+      ],
+      "description": "Programmable FM synthesis and external instrument control.",
+      "technology_ids": [
+        "technology.pcbus32",
+        "technology.plug_and_execute"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Initial configuration",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.vivaldi_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.vivaldi_professional.board"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.vivaldi.pcbus"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.vivaldi.midi_input"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "base_part.vivaldi_professional.audio"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "base_part.vivaldi.fm"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "base_part.vivaldi.midi_outputs"
+              },
+              "quantity": 1
+            }
+          ],
+          "technical_definition": {
+            "compatible_with": [
+              "device.base_computer.artemis",
+              "device.base_computer.artemis_pro",
+              "device.base_computer.athena",
+              "device.base_computer.athena_server"
+            ],
+            "slot_count": 1
+          },
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Check event timing, simultaneous notes, note release and output quality on qualified ERA hosts."
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "chapter_name": "Sound generation",
+            "description": "Target eight voices with four operators per voice, editable patches, instrument presets and stereo line outputs.",
+            "number": 1
+          },
+          {
+            "chapter_name": "MIDI connections",
+            "description": "MIDI IN, OUT and THRU with a programmable musical event timer.",
+            "number": 2
+          }
+        ],
+        "parameters": []
+      }
     }
   ]
 }
