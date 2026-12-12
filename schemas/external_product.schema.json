@@ -73,6 +73,9 @@
           "items": {
             "$ref": "#/$defs/product_impact"
           }
+        },
+        "standard_compatibility": {
+          "$ref": "https://aion-logix.invalid/schemas/standard_contract.schema.json#/$defs/compatibility"
         }
       },
       "required": [
@@ -135,9 +138,10 @@
       "properties": {
         "standard_id": {
           "type": "string",
-          "pattern": "^technology\\.[a-z0-9][a-z0-9_.-]*$",
+          "pattern": "^(technology|standard_contract)\\.[a-z0-9][a-z0-9_.-]*$",
           "x-ref": [
-            "technology"
+            "technology",
+            "standard_contract"
           ]
         },
         "date": {

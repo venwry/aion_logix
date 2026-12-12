@@ -1,10 +1,10 @@
 # Market responses and impact sections
 
-Contract 0.22.0 retains the existing market-response identity, kind, respondents, triggers, `subject_ids` and `description`. The two new optional sections are additive; existing subjects and descriptions will be migrated through later reviewed proposals, not silently rewritten now.
+Contract 0.23.0 retains the existing market-response identity, kind, respondents, triggers, `subject_ids` and `description`. The two new optional sections are additive; existing subjects and descriptions will be migrated through later reviewed proposals, not silently rewritten now.
 
 | Section | Reference attribute | Allowed targets |
 | --- | --- | --- |
-| `impacted_standards[]` | `standard_id` | Existing technology whose kind is `software_standard` or `hardware_standard`. |
+| `impacted_standards[]` | `standard_id` | Standard contract or existing technology whose kind is `software_standard` or `hardware_standard`. |
 | `impacted_products[]` | `product_id` | Existing `product` or `external_product`. |
 
 Each entry has exactly its reference attribute plus:

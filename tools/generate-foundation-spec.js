@@ -102,6 +102,7 @@ const purpose = {
  base_part: 'Canonical physical base part and manufacturing definition.',
  device: 'Canonical device and versioned physical composition.',
  software_edition: 'Technical software implementation and versioned definition, separate from commercial rights and physical delivery.',
+ standard_contract: 'Published compatibility requirements, dated governance, revisions, addressable modes and conformance tests.',
  technology: 'Technical concept or fabrication technology; dated changes belong to events/processes.',
  manufacturing_capability: 'Manufacturer- and recipe-scoped capability; maturity transitions are event outcomes.',
  market_response: 'Qualitative market reaction with timing supplied by its event/process carrier.'
@@ -116,8 +117,9 @@ function constraints(f) {
 for (const name of names) {
   lines.push(`### ${name}`, '', purpose[name], '', `File: [${datasetFiles[name]}](../../data_foundation/${datasetFiles[name]}) · Schema: [${name}.schema.json](../../schemas/${name}.schema.json)`, '', '```text', `${name}[]`, ...tree(name), '```', '', '| Field path | Required in parent | Type | Constraints / allowed values |', '| --- | --- | --- | --- |');
   for (const f of entities[name]) lines.push(`| \`${f.path}\` | ${f.required ? 'yes' : 'no'} | \`${f.type}\` | ${constraints(f).replaceAll('|', '\\|')} |`);
+  if (name === 'standard_contract') lines.push('', '**Embedded references:** `standard_compatibility[].revision_id` and `mode_ids[]` resolve inside the owning contract. They are checked by the model validator separately from whole-record references.');
   if (name === 'product') lines.push('', '**Runtime compatibility:** the schema permits both launch links to be absent and still accepts legacy product kinds. Current authoring rules and all accepted products use explicit pairs and customer-facing kinds. The optional catalogue profile requires these rules; it is not yet a saving-service gate. When supplied, a launch event must have single-parent ownership through the campaign execution process and fit its period.');
-  if (name === 'external_product') lines.push('', '**Direct relationships:** specification entries contain exactly `no`, `description`, one `ref_id` and `ref_role`; numbering is unique within the record. This descriptive identity does not own technical compositions, structured dates or editorial status.');
+  if (name === 'external_product') lines.push('', '**Direct relationships:** external offerings use numbered specification chapters, optional release dates and scoped impact entries. An implementation claim refers to a contract revision and its modes.');
   if (name === 'process') lines.push('', '**Boundary union:** calendar value with year/month/day precision, event ID with `precision: event`, or null with `precision: unknown`. The diagram/catalogue value reference applies only to event anchors.');
   if (name === 'agreement') lines.push('', '**Clause contract:** clauses require the exact five-field shape shown here. Legacy fields and hybrids fail validation. A null value requires a null unit; a quantified value requires a nonempty unit. Equity basis, beneficiary and allocation belong in the statement.');
   lines.push('');

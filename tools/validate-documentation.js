@@ -25,7 +25,7 @@ for(const name of datasets)for(const p of [datasetPath(name),'schemas/'+name+'.s
 const viewer=read('assets/main.js');
 for(const p of ['docs/data_model/CAMPAIGN_TIMELINES.md','docs/data_model/ECOSYSTEM_STANDARDS.md','docs/data_model/MARKET_RESPONSES.md','data_calculation/README.md','data_calculation/annual_sales.json','schemas/calculation/annual_sales.schema.json','data_calculation/MANUFACTURING_COSTS.md','data_calculation/manufacturing_costs.json','data_calculation/manufacturing_cost_assumptions.json'])if(!viewer.includes("path:'"+p+"'"))errors.push('Viewer navigation missing '+p);
 for(const match of viewer.matchAll(/path:'([^']+)'/g))if(!fs.existsSync(path.join(root,match[1])))errors.push('Viewer path missing '+match[1]);
-const words={15:'fifteen',16:'sixteen'};
+const words={15:'fifteen',16:'sixteen',17:'seventeen'};
 if(!read('README.md').includes(words[datasets.length]+' foundation datasets'))errors.push('README foundation count differs from registry');
 const count=fs.readdirSync(path.join(root,'data_storytelling')).filter(f=>f.endsWith('.json')).length;
 if(!read('docs/data_model/STORYTELLING_FILE_REFERENCE.md').includes(({9:'nine',8:'eight'})[count]+' root JSON files'))errors.push('Storytelling guide root-file count differs from disk');

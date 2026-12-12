@@ -23,7 +23,7 @@ export function validateExternalProducts(records){
    for(const text of texts)for(const segment of specificationSegments(text,item.parameters||[]))if(segment.missing)fail('unresolved parameter '+segment.missing);
    for(const key of keys)if(!texts.some(t=>t.includes('{'+key+'}')))fail('unused parameter '+key);
    // IDs stored as text parameters retain navigability and referential integrity.
-   for(const p of item.parameters||[])if(/^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|base_part|device|software_edition|external_product)\.[a-z0-9][a-z0-9_.-]*$/.test(p.value)&&!records.has(p.value))fail('unknown parameter reference '+p.value);
+   for(const p of item.parameters||[])if(/^(actor|agreement|assumption|campaign|event|location|manufacturing_capability|market_response|process|product|technology|standard_contract|base_part|device|software_edition|external_product)\.[a-z0-9][a-z0-9_.-]*$/.test(p.value)&&!records.has(p.value))fail('unknown parameter reference '+p.value);
   }
   for(const c of r.specification||[]){const n=c.number??c.no;if(numbers.has(n))fail('duplicate specification number '+n);numbers.add(n);if(c.chapter_name!==undefined){if(!c.chapter_name.trim())fail('blank chapter name');parameters(c,[c.description]);}}
   for(const [field,key] of [['impacted_standards','standard_id'],['impacted_products','product_id']]){
@@ -31,7 +31,7 @@ export function validateExternalProducts(records){
    for(const impact of r[field]||[]){
     const id=impact[key];
     if(seen.has(id))fail('duplicate impacted '+key+' '+id);seen.add(id);
-    if(key==='standard_id'&&!standardKinds.has(records.get(id)?.kind))fail('impacted standard must have software_standard or hardware_standard kind: '+id);
+    if(key==='standard_id'&&!id.startsWith('standard_contract.')&&!standardKinds.has(records.get(id)?.kind))fail('impacted standard must have software_standard or hardware_standard kind: '+id);
     if(key==='product_id'&&(!/^(product|external_product)\./.test(id)||!records.has(id)))fail('impacted product must reference an existing product or external_product: '+id);
     if(id===r.id)fail('self impact is not a product relationship');
     if((impact.relationship!==undefined||key==='product_id')&&!impactRelationships.has(impact.relationship))fail('invalid impact relationship');

@@ -4,13 +4,13 @@ export function validateMarketImpacts(records){
  const errors=[];
  for(const r of records.values())if(r.id.startsWith('market_response.')){
   const fail=text=>errors.push(r.id+': '+text);
-  for(const [field,key,types] of [['impacted_standards','standard_id',['technology']],['impacted_products','product_id',['product','external_product']]]){
+  for(const [field,key,types] of [['impacted_standards','standard_id',['technology','standard_contract']],['impacted_products','product_id',['product','external_product']]]){
    const seen=new Set();
    for(const entry of r[field]||[]){
     const id=entry[key],target=records.get(id);
     if(seen.has(id))fail('duplicate '+key+' '+id);seen.add(id);
     if(!target||!types.includes(id.split('.')[0]))fail('invalid '+key+' '+id);
-    if(key==='standard_id'&&!standardKinds.has(target?.kind))fail('standard must have software_standard or hardware_standard kind: '+id);
+    if(key==='standard_id'&&!id.startsWith('standard_contract.')&&!standardKinds.has(target?.kind))fail('standard must have software_standard or hardware_standard kind: '+id);
     const keys=new Set();
     for(const p of entry.parameters){
      if(!p.key.trim()||keys.has(p.key))fail('blank or duplicate parameter '+p.key);keys.add(p.key);

@@ -1,3 +1,4 @@
+import {renderRevisions, contractFor} from './standard-contract.js';
 import {renderMarketImpacts} from './market-impacts.js';
 import {externalSpecificationChapters,renderExternalImpacts} from './external-products.js';
 import {renderTechnologySpecification} from './technology-specification.js';
@@ -43,6 +44,7 @@ export function timing(record,index,seen=new Set()) {
 }
 export function references(value,index,result=new Set()) {
   if(typeof value==='string'&&index.has(value))result.add(value);
+  else if(contractFor(value,index))result.add(contractFor(value,index));
   else if(Array.isArray(value))value.forEach(v=>references(v,index,result));
   else if(value&&typeof value==='object')for(const [key,v] of Object.entries(value))if(!['id','source_refs','confirmation'].includes(key))references(v,index,result);
   return result;
@@ -69,6 +71,8 @@ export function details(record,data,select){
   function valueNode(value,depth=0){
     if(value===null)return el('span','','Unspecified');
     if(typeof value==='string'){
+      const owner=contractFor(value,data.index);
+      if(owner){const button=el('button','ref-link',value);button.onclick=()=>select(owner);return button;}
       if(data.index.has(value)){const button=el('button','ref-link',titleOf(data.index.get(value)));button.title=value;button.onclick=()=>select(value);return button;}
       if(/^https?:\/\/\S+$/.test(value)){const link=el('a','',value);link.href=value;link.target='_blank';link.rel='noopener noreferrer';return link;}
       return el('span','',value);
@@ -84,7 +88,8 @@ export function details(record,data,select){
   const skip=new Set(['id','status','name','title','description','statement','topic','objective']);
   for(const [key,value] of Object.entries(record)){
     if(skip.has(key))continue;
-    if(key==='specification'&&['technology','external_product'].includes(typeOf(record))){host.append(renderTechnologySpecification(typeOf(record)==='external_product'?externalSpecificationChapters(value):value,v=>valueNode(v)));continue;}
+    if(key==='revision_history'&&typeOf(record)==='standard_contract'){host.append(renderRevisions(value,v=>valueNode(v)));continue;}
+  if(key==='specification'&&['technology','external_product'].includes(typeOf(record))){host.append(renderTechnologySpecification(typeOf(record)==='external_product'?externalSpecificationChapters(value):value,v=>valueNode(v)));continue;}
     if(['impacted_standards','impacted_products'].includes(key)&&typeOf(record)==='market_response'){host.append(renderMarketImpacts(value,key,data.index,v=>valueNode(v)));continue;}
     if(['impacted_standards','impacted_products'].includes(key)&&typeOf(record)==='external_product'){host.append(renderExternalImpacts(value,key,data.index,v=>valueNode(v)));continue;}
     const group=el('details','detail-group');group.append(el('summary','',human(key)+(Array.isArray(value)?' · '+value.length:'')));

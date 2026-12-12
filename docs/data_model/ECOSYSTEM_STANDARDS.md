@@ -1,17 +1,10 @@
 # External products and standards
 
-Contract 0.22.0 includes `software_standard` and `hardware_standard` technology kinds. Stable technology IDs identify available standards. Approved core standards are eligible for `impacted_standards`; other technology kinds remain ineligible.
+Contract 0.23.0 stores published requirements and revisions in `standard_contract`. During migration, existing `software_standard` and `hardware_standard` technologies remain valid standard targets. Use the authorized record for each family.
 
 ## Computer platform names and certification
 
-The platform definitions and historical certification decisions are submitted together in Changes confirm under `change.platform_standards_and_certification`. Consult the live foundation and authorization records for their approval status.
-
-| Platform | Required elements | Certification authority |
-| --- | --- | --- |
-| CP/M Alliance | DRI CP/M with the integrated GlyphUI ABI, FlexiBUS and AION Video Link | DRI licenses the platform and certifies named configurations. DRI and AION Software co-own the GlyphUI specification and ABI. AION Labs owns both hardware interfaces. |
-| ERAline-32 | ERA processor, Kinetix and its ABI, FlexiBUS, AION Video Link, PCbus32, VPCbus32 and MemSocket32 | AION Software and AION Labs jointly administer the mark. Software owns Kinetix and Labs owns ERA and the hardware interface specifications. |
-
-Use the platform name for a portable requirement and the computer name for a specific implementation or measured result. Aurelia and Berenice implement CP/M Alliance. Corinna and Danica implement ERAline-32. A full certification identifies the manufacturer, board and firmware revisions, fitted options, OS build and tested scope. The Tandy TRS-80 Model II cooperation configuration is partially compatible with CP/M Alliance. It retains its native display and lacks AION Video Link.
+Use the platform name for portable requirements and computer names for implementations or measured results. Record the board, firmware, OS build, fitted options and scope of each finding. A supported workload alone cannot establish full certification. The applicable revision and the recorded test results determine the finding. Consult Changes confirm for proposed changes to the CP/M Alliance scope.
 
 PCbus32 carries general-purpose expansion cards, including the independent 128 KiB professional display. VPCbus32 connects the host to its primary video controller. AION Video Link connects that controller to the monitor. MemSocket32 covers matched memory-module pairs. Declare optional capabilities separately, such as Mosaic UI on a Kinetix configuration with a supported 64, 128 or 256 KiB display.
 
@@ -42,7 +35,7 @@ One dictionary per distinct target within each section; repeated assessments of 
 
 | Attribute | Type | Required |
 | --- | --- | --- |
-| `standard_id` | existing `technology.*` of kind `software_standard` or `hardware_standard` | Yes |
+| `standard_id` | existing `standard_contract.*` or legacy `technology.*` of kind `software_standard` or `hardware_standard` | Yes |
 | `product_id` | existing `product.*` or `external_product.*`; replaces `standard_id` in `impacted_products` | Yes for product impacts |
 | `relationship` | one of the six values below | Yes for new/revised entries; see transition rule |
 | `date` | direct assessment date with preserved precision | Yes |
@@ -90,4 +83,4 @@ The active campaign schema now accepts only the timeline shape. Its temporary la
 
 These are the approved families, not a list of every interface or implementation technology. Plug and Execute retains kind `interface` pending a sufficiently defined contract. Z80/CP/M and ERA/AIONix are coexisting AION C profiles; source portability does not imply cross-target binary compatibility. The platform API's existing 1.0 label is retained without inventing a standard version for each OS release.
 
-Chronology is expressed in scoped specification chapters: the June 1978 commercial baseline, May 1979 independent compatibility programmes, May 1980 ERA/AIONix target, 1981 networking programme and June 1982 pointer/graphics extensions remain distinct. Development commitments and planned programmes do not establish completed qualification or shipment. No `revisions[]` schema or automatic as-of-date capability resolver exists; readers and assessments must respect the stated scope.
+For unmigrated families, read the dated scope of each chapter. For migrated families, use the referenced edition and supported modes. No automatic date or capability inference applies.

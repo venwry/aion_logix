@@ -1,3 +1,4 @@
+import {renderRevisions, contractFor} from './standard-contract.js';
 import {resizeColumns} from './table-columns.js';
 import {highlight} from './comparison-diff.js';
 import {renderManufacturingConfigurations} from './manufacturing-capabilities.js';
@@ -88,6 +89,8 @@ export function compactDetails(record,data,select,options={}){
    const span=el('span');value.forEach((v,i)=>{if(i)span.append(document.createTextNode(', '));const child=el('span'),itemDiff=diff?.children?.get(String(i));highlight(child,itemDiff?.kind);child.append(valueNode(v,label,inTable,cleanups,itemDiff));span.append(child);});return span;
   }
   if(value&&typeof value==='object')return el('span','',JSON.stringify(value));
+  const contract=contractFor(value,data.index);
+  if(contract){const link=reference(contract);link.textContent=value;return link;}
   if(typeof value==='string'&&data.index.has(value))return reference(value);
   if(typeof value==='string'&&/^https?:\/\/\S+$/.test(value)){const link=el('a','',value);link.href=value;link.target='_blank';link.rel='noopener noreferrer';return link;}
   return el('span','',value===null?'null':String(value));
@@ -148,6 +151,7 @@ export function compactDetails(record,data,select,options={}){
   if(key==='technical_specification'||key==='graphic_modes_specification'){const section=key==='technical_specification'?renderTechnicalSpecification(value,v=>valueNode(v)):renderGraphicModes(value,v=>valueNode(v));section.dataset.field=key;markSection(section,key);content.append(section);continue;}
   if(['impacted_standards','impacted_products'].includes(key)&&typeOf(record)==='market_response'){const section=renderMarketImpacts(value,key,data.index,v=>valueNode(v));section.dataset.field=key;markSection(section,key);content.append(section);continue;}
   if(['impacted_standards','impacted_products'].includes(key)&&typeOf(record)==='external_product'){const section=renderExternalImpacts(value,key,data.index,v=>valueNode(v));section.dataset.field=key;markSection(section,key);content.append(section);continue;}
+  if(key==='revision_history'&&typeOf(record)==='standard_contract'){const section=renderRevisions(value,v=>valueNode(v));section.dataset.field=key;markSection(section,key);content.append(section);continue;}
   if(key==='specification'&&['technology','external_product'].includes(typeOf(record))){const section=renderTechnologySpecification(typeOf(record)==='external_product'?externalSpecificationChapters(value):value,v=>valueNode(v));section.dataset.field=key;markSection(section,key);content.append(section);continue;}
   if(key==='composition_history'&&Array.isArray(value)){const history=compositionHistory(value);markSection(history,key);content.append(history);continue;}
   const row=el('div','compact-field');row.dataset.field=key;const diff=fieldDiff(options.comparisonDiff,key);if(diff?.children)row.classList.add('changed-field');else highlight(row,diff?.kind);if(isReferences(value))row.append(referenceList(value,key,diff));else row.append(el('strong','compact-key',key+': '),key==='id'?el('span','record-id',value):valueNode(value,key,false,detailCleanups,diff));content.append(row);
