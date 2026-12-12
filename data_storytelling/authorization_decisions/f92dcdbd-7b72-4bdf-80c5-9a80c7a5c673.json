@@ -1,0 +1,94 @@
+{
+  "authorization_decision": [
+    {
+      "id": "authorization_decision.8c37a812-13a3-41e9-8187-98940a4e934b",
+      "action": "approve_change",
+      "actor": "author",
+      "decided_at": "2026-12-12T12:08:00.698Z",
+      "change_id": "change.kinetix_controlled_shutdown",
+      "proposal_sha256": "473e6c813c45f66fea2ea529b91574899c776a4e430c83a0482c6a8ebcca9a8d",
+      "proposal": {
+        "id": "change.kinetix_controlled_shutdown",
+        "category": "foundation",
+        "title": "Intelligent Shutdown hardware and operating-system interface",
+        "reason": "Define the generic cooperative power protocol independently of any computer or dock.",
+        "elements": [
+          {
+            "record_type": "technology",
+            "record_id": "technology.intelligent_shutdown",
+            "before": null,
+            "after": {
+              "id": "technology.intelligent_shutdown",
+              "name": "Intelligent Shutdown",
+              "kind": "interface",
+              "owner_actor_ids": [
+                "actor.logix",
+                "actor.aion"
+              ],
+              "related_technology_ids": [],
+              "description": "Cooperative power control for computers with a momentary power switch.",
+              "specification": [
+                {
+                  "chapter_name": "Request and cancellation",
+                  "description": "A switch press signals firmware while power stays latched. The OS blocks new work, asks applications to save or cancel and returns to normal service on cancellation.",
+                  "parameters": [],
+                  "number": 1
+                },
+                {
+                  "chapter_name": "Safe power removal",
+                  "description": "Close network sessions and files, flush storage writes and command each mechanical drive to its safe state, including head parking where required. The OS authorises power removal only after completion.",
+                  "parameters": [],
+                  "number": 2
+                },
+                {
+                  "chapter_name": "Fault handling",
+                  "description": "On timeout or failed writes retain power and report the fault. An unresponsive OS or mains loss requires separate recovery and a storage integrity check at restart. Test drive behaviour on interrupted power.",
+                  "parameters": [],
+                  "number": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "target": [
+        {
+          "record_id": "technology.intelligent_shutdown",
+          "before": null,
+          "after": {
+            "id": "technology.intelligent_shutdown",
+            "name": "Intelligent Shutdown",
+            "kind": "interface",
+            "owner_actor_ids": [
+              "actor.logix",
+              "actor.aion"
+            ],
+            "related_technology_ids": [],
+            "description": "Cooperative power control for computers with a momentary power switch.",
+            "specification": [
+              {
+                "chapter_name": "Request and cancellation",
+                "description": "A switch press signals firmware while power stays latched. The OS blocks new work, asks applications to save or cancel and returns to normal service on cancellation.",
+                "parameters": [],
+                "number": 1
+              },
+              {
+                "chapter_name": "Safe power removal",
+                "description": "Close network sessions and files, flush storage writes and command each mechanical drive to its safe state, including head parking where required. The OS authorises power removal only after completion.",
+                "parameters": [],
+                "number": 2
+              },
+              {
+                "chapter_name": "Fault handling",
+                "description": "On timeout or failed writes retain power and report the fault. An unresponsive OS or mains loss requires separate recovery and a storage integrity check at restart. Test drive behaviour on interrupted power.",
+                "parameters": [],
+                "number": 3
+              }
+            ]
+          },
+          "content_sha256": "2a69c523057af33dfe6dcf538ccdbb8b7b7d5648d1fcbc0ec43380641be62224"
+        }
+      ]
+    }
+  ]
+}

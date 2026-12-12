@@ -3353,6 +3353,37 @@
           "number": 3
         }
       ]
+    },
+    {
+      "id": "technology.intelligent_shutdown",
+      "name": "Intelligent Shutdown",
+      "kind": "interface",
+      "owner_actor_ids": [
+        "actor.logix",
+        "actor.aion"
+      ],
+      "related_technology_ids": [],
+      "description": "Cooperative power control for computers with a momentary power switch.",
+      "specification": [
+        {
+          "chapter_name": "Request and cancellation",
+          "description": "A switch press signals firmware while power stays latched. The OS blocks new work, asks applications to save or cancel and returns to normal service on cancellation.",
+          "parameters": [],
+          "number": 1
+        },
+        {
+          "chapter_name": "Safe power removal",
+          "description": "Close network sessions and files, flush storage writes and command each mechanical drive to its safe state, including head parking where required. The OS authorises power removal only after completion.",
+          "parameters": [],
+          "number": 2
+        },
+        {
+          "chapter_name": "Fault handling",
+          "description": "On timeout or failed writes retain power and report the fault. An unresponsive OS or mains loss requires separate recovery and a storage integrity check at restart. Test drive behaviour on interrupted power.",
+          "parameters": [],
+          "number": 3
+        }
+      ]
     }
   ]
 }
