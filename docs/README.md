@@ -6,6 +6,7 @@ These guides describe the repository and application as they work now. The schem
 | --- | --- |
 | [Repository map](REPOSITORY_MAP.md) | Files, directories, runtime entry points and tools. |
 | [Application guide](APPLICATION_GUIDE.md) | Timeline, Data browser, Changes confirm, annotations and saving. |
+| [Standard contract authoring guide](../data_storytelling/STANDARD_CONTRACT.md) | Published specifications, modes, conformance, implementation claims and migration. |
 | [Editing guide](EDITING_GUIDE.md) | Preparing, validating, revising and publishing changes. |
 | [Development workflow](DEVELOPMENT_WORKFLOW.md) | Schema support, data review and later calculations. |
 | [Model guide](data_model/MODEL_GUIDE.md) | Entity responsibilities, ownership and compatibility rules. |

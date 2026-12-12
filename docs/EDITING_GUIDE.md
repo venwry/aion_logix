@@ -36,7 +36,7 @@ Use `datasetPath()` from `code/model-contract.js`; do not assume every filename 
 
 Current editorial evidence may live below `data_storytelling/review_evidence/`. These supporting files are not foundation datasets, authorization targets or a substitute for the live queue. Store per-reference rationale and temporary exceptions there. Historical storytelling reports and superseded proposal narratives belong in `docs/archived/` with an explicit historical label. Existing `archived_no_longer_valid/` snapshots and checksum inventories remain unchanged.
 
-Current documentation belongs in `docs/` and `docs/data_model/`. Update navigation and relative links when moving files. Do not leave obsolete phase-status reports in the active guides. Keep a relocation index for archived material and retain the source commit so original content is recoverable. Archived snapshots may contain original paths; interpret them at their recorded baseline.
+The [standard contract authoring guide](../data_storytelling/STANDARD_CONTRACT.md) lives with the review material at the author’s request. Other current documentation belongs in `docs/` and `docs/data_model/`. Update navigation and relative links when moving files. Do not leave obsolete phase-status reports in the active guides. Keep a relocation index for archived material and retain the source commit so original content is recoverable. Archived snapshots may contain original paths; interpret them at their recorded baseline.
 
 ## Validation and publishing
 
@@ -63,7 +63,7 @@ The maintained branch is `main`. Publish the authorized implementation and revie
 
 ## Specifications and current migrations
 
-Use the [model guide](data_model/MODEL_GUIDE.md), [standards guide](data_model/ECOSYSTEM_STANDARDS.md) and [market-response guide](data_model/MARKET_RESPONSES.md). All current campaigns use timeline records and all external products use technology-style chapters. Their legacy schema variants are retired. Standard-family consolidation is approved; retain core IDs and explain profiles/extensions chronologically. Market-response impact sections are available, but migrating existing subjects and descriptions remains a later reviewed task.
+Use the [model guide](data_model/MODEL_GUIDE.md), [standards guide](data_model/ECOSYSTEM_STANDARDS.md) and [market-response guide](data_model/MARKET_RESPONSES.md). All current campaigns use timeline records and all external products use technology-style chapters. Their legacy schema variants are retired. Preserve legacy standard IDs until their specifications and references migrate together through Changes confirm. Use contract revision history for published editions. Market-response impact sections are available, but migrating existing subjects and descriptions remains a later reviewed task.
 
 Root device/software/base-part technical specifications are current. Populated legacy technical definitions still coexist in stored records and remain schema-supported; the viewer prefers the root narrative. Do not maintain competing definitions or delete stored legacy data outside a reviewed migration. Socket groups belong to composition versions.
 

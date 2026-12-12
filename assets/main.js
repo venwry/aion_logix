@@ -17,6 +17,7 @@ const entries = [
   {id:'docs-index',title:'Current documentation index',path:'docs/README.md',type:'md'},
   {id:'storytelling-files',title:'Storytelling — file reference',path:'docs/data_model/STORYTELLING_FILE_REFERENCE.md',type:'md'},
   {id:'campaign-contract',title:'Campaign timelines — current contract',path:'docs/data_model/CAMPAIGN_TIMELINES.md',type:'md'},
+  {id:'standard-contract',title:'Storytelling — standard contracts',path:'data_storytelling/STANDARD_CONTRACT.md',type:'md'},
   {id:'ecosystem-standards',title:'External products and core standards',path:'docs/data_model/ECOSYSTEM_STANDARDS.md',type:'md'},
   {id:'market-responses',title:'Market-response impact sections',path:'docs/data_model/MARKET_RESPONSES.md',type:'md'},
   {id:'annual-sales-guide',title:'Annual sales — calculation guide',path:'data_calculation/README.md',type:'md'},

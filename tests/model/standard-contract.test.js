@@ -43,3 +43,14 @@ test('implementation claims resolve inside the stated revision',()=>{
   claim.revision_id=id+'.v3';
   assert.match(validateStandardContracts(records).join(),/unknown or duplicate revision/);
 });
+
+test('guide examples validate together with a real device in memory', async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {readDocuments}=await import('../../tools/validate-model.js');
+  const guide=readFileSync('data_storytelling/STANDARD_CONTRACT.md','utf8');
+  const [example,claim]=Array.from(guide.matchAll(/```json\n([\s\S]*?)\n```/g),m=>JSON.parse(m[1]));
+  const docs=readDocuments('data_foundation');
+  docs.standard_contract.standard_contract.push(example);
+  Object.assign(docs.device.device[0],claim);
+  assert.deepEqual(validateDocuments(docs).errors,[]);
+});
