@@ -1136,15 +1136,15 @@
       "id": "process.compatibility1980_workshops",
       "title": "Manufacturer porting workshops",
       "kind": "preparation",
-      "description": "Manufacturer porting workshops",
+      "description": "Help manufacturers adapt their systems and prepare configuration reports for DRI.",
       "participant": [
         {
           "actor_id": "actor.logix",
-          "role": "programme participant"
+          "role": "Provides reference hardware support"
         },
         {
           "actor_id": "actor.dri",
-          "role": "programme participant"
+          "role": "Reviews diagnostics and issues findings"
         }
       ],
       "period": {
@@ -1157,18 +1157,27 @@
           "precision": "month"
         }
       },
-      "inputs": [],
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Manufacturers use the supplied diagnostics and reference reports.",
+          "subject_ids": [
+            "software_edition.aurelia_compatibility_kit"
+          ]
+        }
+      ],
       "outcomes": [],
       "steps": [
         {
           "number": 1,
           "type": "action",
-          "description": "period: January–March 1980"
+          "description": "DRI and Logix help manufacturers run the kit diagnostics on their own machines and isolate differences from the reference results."
         },
         {
           "number": 2,
           "type": "action",
-          "description": "activity: Manufacturer porting workshops and publication of verified configuration-specific compatibility results."
+          "description": "DRI reports the tested software configuration and limits. Manufacturers document any Video Link and FlexiBUS demonstrations separately."
         }
       ],
       "subject_ids": [],
@@ -1702,7 +1711,7 @@
       "id": "process.open_compatibility",
       "title": "Ecosystem growth and market response — CP/M / 8-bit era",
       "kind": "coordination",
-      "description": "CP/M / 8-bit ecosystem development from July 1978 through the portable-system competition milestone on 1 April 1981. Build the ecosystem of independent manufacturers, software developers and peripheral contributors around Aurelia’s GlyphOS CP/M with GlyphUI, FlexiBUS, C development interfaces, graphics subsystem and digital monitor connectivity. Coordinate documented implementation and qualification, SMC second-source transfer, portable DRI extensions and Tandy cooperation. CP/M activity continues alongside the Corinna ecosystem phase; the envelope does not imply universal adoption or completion of all later targets.",
+      "description": "Coordinate independent eight-bit host development, peripheral suppliers, portable CP/M extensions and second sourcing alongside the later Corinna programme.",
       "period": {
         "start": {
           "value": "1978-07",
@@ -1716,11 +1725,11 @@
       "participant": [
         {
           "actor_id": "actor.dri",
-          "role": "CP/M and portable software-extension lead"
+          "role": "worldwide manufacturer recruitment, CP/M licensing and qualification"
         },
         {
           "actor_id": "actor.logix",
-          "role": "hardware standards and ecosystem coordination"
+          "role": "reference hardware and integration assistance"
         },
         {
           "actor_id": "actor.aion",
@@ -1749,7 +1758,7 @@
         {
           "number": 2,
           "type": "requirement",
-          "description": "Use documented software APIs, bus rules, graphics profiles and monitor-link specifications, with explicit licensing and host-specific qualification.",
+          "description": "Use the applicable software interfaces, peripheral rules and monitor profiles to assess each host independently.",
           "subject_ids": [
             "technology.logix_tui_standard",
             "technology.flexibus",
@@ -1763,22 +1772,22 @@
         {
           "number": 1,
           "type": "result",
-          "description": "Independent contributors have a documented implementation and qualification programme covering GlyphOS CP/M with GlyphUI, FlexiBUS, C development, graphics APIs and monitor connectivity. Final access terms and unverified participation remain subject to the existing agreements and qualification requirements."
+          "description": "Manufacturers can submit separate application, bus and display results for their own implementations."
         },
         {
           "number": 2,
           "type": "result",
-          "description": "The recorded milestones include portable DRI extension release, the supported Tandy configuration and initial qualified SMC chip sales. They do not establish release of every licensed chip or universal compatibility."
+          "description": "DRI releases the portable extensions, Tandy ships its supported configuration and SMC begins sales of the qualified chips."
         },
         {
           "number": 3,
           "type": "result",
-          "description": "Microsoft BASIC has a recorded Aurelia release as independently licensed third-party software."
+          "description": "Microsoft supplies independently licensed BASIC for Aurelia."
         },
         {
           "number": 4,
           "type": "result",
-          "description": "The closing market-response milestone records competition from bundled portable CP/M systems, making existing software libraries and total package cost important to business buyers without asserting alternative-world sales volumes or component supply."
+          "description": "Bundled portable CP/M systems create competition on existing software libraries and total package cost."
         }
       ],
       "steps": [
@@ -1791,12 +1800,12 @@
         {
           "number": 2,
           "type": "action",
-          "description": "Document GlyphOS CP/M with GlyphUI services, FlexiBUS device interfaces, the C development platform and graphics/display APIs. Provide reference integrations and conformance guidance; distinguish software API support from optional display hardware and qualified monitor connectivity."
+          "description": "DRI follows up international manufacturer enquiries, distributes implementation material and collects test results. Logix supports reference hardware questions. AION Software assists with application behaviour and AION Labs with interface implementation."
         },
         {
           "number": 3,
           "type": "action",
-          "description": "Implement and qualify Tandy’s supported Model II CP/M, Abacus and FlexiBUS option without requiring Logix video hardware.",
+          "description": "Apply the Alliance kit to Tandy’s Model II. Test Abacus and GlyphUI through the native display adapter and check peripheral discovery and I/O with the optional board installed.",
           "process_id": "process.tandy_cooperation"
         },
         {
@@ -4571,19 +4580,24 @@
           "event_id": "event.aion_dram64_pilot"
         },
         {
-          "number": 3,
-          "type": "milestone",
-          "description": "Release qualified launch silicon before Berenice.",
-          "event_id": "event.aion_dram64_release"
+          "type": "action",
+          "description": "Complete the shared memory development work by the third quarter of 1979 using 120 person-months. The separate 108 person-month integration allocation already includes qualification of the Berenice memory configuration.",
+          "number": 3
         },
         {
           "number": 4,
+          "type": "milestone",
+          "description": "Release qualified launch silicon before Berenice. AION Labs verifies the advertised configuration for the demonstrations and supported products.",
+          "event_id": "event.aion_dram64_release"
+        },
+        {
+          "number": 5,
           "type": "action",
           "description": "Execute the existing stepper procurement and process-development programme, including its established DRAM-control, repair and shrink workstreams.",
           "process_id": "process.stepper_install"
         },
         {
-          "number": 5,
+          "number": 6,
           "type": "action",
           "description": "Build qualified launch inventory and preserve existing customer supply during experiments; select later shrink recipes by measured packaged-chip cost and reliability."
         }
