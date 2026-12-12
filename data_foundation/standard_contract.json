@@ -1,3 +1,85 @@
 {
-  "standard_contract": []
+  "standard_contract": [
+    {
+      "id": "standard_contract.cpm_alliance",
+      "name": "CP/M Alliance",
+      "description": "Software compatibility for manufacturers of eight-bit computers running CP/M-80 applications and the GlyphOS CP/M interface.",
+      "managed_by": [
+        {
+          "actor_id": "actor.dri",
+          "role": "Sole administrator of the platform specification, qualification programme and certification mark"
+        }
+      ],
+      "related_technology_ids": [
+        "technology.logix_tui_standard"
+      ],
+      "revision_history": [
+        {
+          "id": "standard_contract.cpm_alliance.v1_0",
+          "version": "1.0",
+          "valid_from": {
+            "value": "1978-06-06",
+            "precision": "day"
+          },
+          "publication_specification": [
+            {
+              "number": 1,
+              "chapter_name": "Application execution",
+              "description": "Preserve the behaviour of documented eight-bit application binaries within their declared resource limits. Z80 code requires compatible instruction execution and OS and runtime services. Other targets require a port or compatible execution environment. Source portability alone establishes no binary claim.",
+              "parameters": []
+            },
+            {
+              "number": 2,
+              "chapter_name": "Host adaptation",
+              "description": "Use the BIOS and runtime adapters to present consistent keyboard, display, disk and printer behaviour. Native devices are eligible. Neither FlexiBUS nor AION Video Link is mandatory. Applications using private registers, fixed video addresses or machine-specific ROMs require separate qualification. Pointing and Mosaic services lie outside the baseline.",
+              "parameters": []
+            }
+          ],
+          "mode_specification": [
+            {
+              "id": "standard_contract.cpm_alliance.v1_0.cpm80",
+              "name": "CP/M-80 application services",
+              "description": "Preserve page-zero vectors, file control data and the command buffer. Load transient programs at {Program origin}. Supply synchronous BDOS calls through {BDOS entry}, console and file services, return conventions and the declared application memory boundary. Never reduce the advertised workspace of a running program.",
+              "parameters": [
+                {
+                  "key": "Program origin",
+                  "value": "0100H"
+                },
+                {
+                  "key": "BDOS entry",
+                  "value": "CALL 0005H"
+                }
+              ]
+            },
+            {
+              "id": "standard_contract.cpm_alliance.v1_0.glyphos",
+              "name": "GlyphOS CP/M with GlyphUI",
+              "description": "Extend the CP/M-80 profile with the shared GlyphUI binary calls. Preserve calling conventions, input and navigation events, field editing, lists, menus, focus, forms, clipboard operations and redraw behaviour. Report usable display dimensions and limits. Reject unsupported operations without corrupting application state.",
+              "parameters": []
+            }
+          ],
+          "conformance_specification": [
+            {
+              "number": 1,
+              "chapter_name": "Configuration and tests",
+              "description": "Identify the manufacturer, board and firmware revisions, fitted options, OS build, claimed profiles and available application space. Run the reference console, file, printing and save/reopen workloads. Check return values, stored data, error paths and resource limits against the reference results. For GlyphOS, exercise the complete GlyphUI calling interface, navigation, editing, rendering, clipboard and error handling through the host adapters.",
+              "parameters": []
+            },
+            {
+              "number": 2,
+              "chapter_name": "Scope of a finding",
+              "description": "Full qualification requires licensed GlyphOS CP/M and successful completion of both profiles. DRI publishes the verified scope. Record failed, missing and untested functions separately. A verified subset supports only a named partial finding. Ordinary CP/M execution or a successful application demonstration alone earns no mark. Record peripheral and monitor results separately by class, interface revision and raster tested.",
+              "parameters": []
+            },
+            {
+              "number": 3,
+              "chapter_name": "Requalification",
+              "description": "Retain the finding across compatible CPU speed grades, RAM sizes and peripheral revisions if the required behaviour and stated resource limits still hold. Retest affected functions when timing, implementation or observable behaviour changes.",
+              "parameters": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -144,7 +144,7 @@
           "role": "Hardware-interface proprietor granting certification and implementation rights"
         }
       ],
-      "description": "Logix, DRI and AION Software agree the Aurelia operating-system and developer platform. DRI develops the CP/M extensions and integrates the GlyphUI implementation delivered by AION. Logix supplies hardware, boot firmware and low-level drivers; AION Labs supplies qualified ROM chips to Logix requirements. AION develops and owns the separate AION C IDE. The January 1975 agreement establishes development obligations; integration and qualification precede the June 1978 launch. AION Software delivers its work through the London product programme under Alex d’Agapeyeff, coordinating with AION Labs in Cambridge.",
+      "description": "Development, acceptance and licensing terms for the Aurelia operating system, shared GlyphUI interface, supporting hardware and separately distributed developer tools.",
       "clauses": [
         {
           "id": "clause.dri_cpm_reuse_right_1",
@@ -170,28 +170,28 @@
         {
           "id": "clause.dri_cpm_tui",
           "kind": "responsibility",
-          "statement": "AION Software designs and implements the shared text-mode GlyphUI API, controls, editing, menus, forms, lists and pseudo-windows, with C bindings and assembly implementations where appropriate. DRI accepts the source and tests and integrates the implementation into the CP/M system cartridge. Mutable state remains in reserved RAM; applications call shared services rather than embedding another full GlyphUI library.",
+          "statement": "AION Software delivers the shared text-mode GlyphUI implementation, C bindings and any required assembly code. DRI accepts the source and tests and integrates the runtime into the CP/M system cartridge.",
           "value": null,
           "unit": null
         },
         {
           "id": "clause.dri_cpm_smart_devices",
           "kind": "responsibility",
-          "statement": "Support smart devices and expansion cards using Plug and Execute and FlexiBUS technologies, with documented CP/M integration so qualified devices and cards can expose their functions to applications.",
+          "statement": "Logix and DRI must document how compatible smart devices and expansion cards expose services through the Aurelia CP/M drivers for FlexiBUS and Plug and Execute.",
           "value": null,
           "unit": null
         },
         {
           "id": "clause.dri_cpm_xip",
           "kind": "responsibility",
-          "statement": "DRI adapts CP/M and suitable cartridge code for XIP, separating ROM code/constants from RAM state. Logix supplies mapping hardware and safe boot primitives. Define image headers, entry points, relocation assumptions, RAM initialization, nested calls, callbacks and recovery. Arbitrary existing CP/M binaries are not automatically ROM-executable.",
+          "statement": "DRI must provide the CP/M cartridge execution runtime and image conventions. Logix must supply mapping hardware and safe boot primitives. Both parties must test nested calls, callbacks, RAM initialisation and recovery.",
           "value": null,
           "unit": null
         },
         {
           "id": "clause.dri_cpm_named_users",
           "kind": "responsibility",
-          "statement": "DRI implements user-area support and named groups as explicit extensions to the CP/M 1.4-derived release. Names map to CP/M User Numbers; they do not create hierarchical directories. DRI specifies persistent name metadata, valid names, default selection, enumeration, rename behaviour and compatibility with ordinary CP/M tools before interface freeze.",
+          "statement": "DRI must specify and test CP/M user-area handling, including persistent names, defaults, enumeration, renaming and compatibility with ordinary CP/M utilities, before freezing the interface.",
           "value": null,
           "unit": null
         },
@@ -205,21 +205,21 @@
         {
           "id": "clause.dri_cpm_memory_runtime",
           "kind": "responsibility",
-          "statement": "DRI owns operating-system bank and cartridge dispatch, preserves caller mappings and stacks, and handles nested calls, interrupts and page-crossing buffers. Stable common-memory code and the system stack remain accessible. Logix owns reset mapping, hardware primitives and controller timing/refresh/DMA behaviour. Installed RAM is distinct from the writable application area advertised before launch; no service silently reduces a running application's TPA.",
+          "statement": "DRI is responsible for bank and cartridge dispatch, stack protection, interrupts and page-crossing buffers. Logix is responsible for reset mapping, controller timing, refresh and DMA. Acceptance tests must verify application memory boundaries.",
           "value": null,
           "unit": null
         },
         {
           "id": "clause.dri_cpm_display",
           "kind": "responsibility",
-          "statement": "Logix supplies hardware video drivers and monitor capability discovery. DRI integrates mode selection and supported display services into CP/M, rejecting unsupported configurations. AION implements adaptive GlyphUI layout and rendering over those services, without assuming fixed video addresses or universal 80-column support.",
+          "statement": "Logix supplies video drivers and monitor discovery. DRI integrates mode selection and rejects unsupported configurations. AION Software delivers adaptive GlyphUI layout and rendering.",
           "value": null,
           "unit": null
         },
         {
           "id": "clause.dri_cpm_buffers",
           "kind": "responsibility",
-          "statement": "DRI provides clipboard storage/lifecycle and a bounded I/O request service. AION and DRI define clipboard formats and copy/cut/paste semantics. Clipboard and I/O buffers have separate lifetimes and ownership. Define bounds, overflow, persistence, per-device ordering, completion, cancellation, timeouts, errors and flushing; slow devices must not block keyboard service. Standard CP/M calls retain synchronous semantics; this does not introduce foreground multitasking.",
+          "statement": "DRI supplies clipboard storage and bounded I/O scheduling. AION Software and DRI agree on clipboard formats and editing semantics. Acceptance covers buffer ownership, overflow, persistence, request ordering, completion, cancellation, timeouts, errors, flushing and keyboard responsiveness.",
           "value": null,
           "unit": null
         },
@@ -233,7 +233,7 @@
         {
           "id": "clause.dri_cpm_ide",
           "kind": "responsibility",
-          "statement": "AION Software develops and owns AION C IDE for Aurelia: integrated editor/build workflow, Z80 C compiler and optimizer, assembler/linker, runtime libraries, GlyphUI bindings, diagnostics, debugging and disk/XIP image tools. The IDE is a separately distributed disk-based offering; the reusable GlyphUI runtime is supplied in the CP/M system cartridge. DRI supplies stable OS interfaces and integration assistance.",
+          "statement": "AION Software develops and owns the separate disk-based AION C IDE and its compiler, tools, libraries and GlyphUI bindings. DRI supplies stable operating-system interfaces and integration assistance.",
           "value": null,
           "unit": null
         },
@@ -247,14 +247,21 @@
         {
           "id": "clause.dri_cpm_aion_programme",
           "kind": "responsibility",
-          "statement": "AION Software assigns named technical leads, staffing, budgets and component milestones to GlyphUI and C IDE delivery. Alex protects this capacity alongside existing customer contracts and other initiatives. Develop interfaces and reference implementations first, then the compiler, assembler/linker, editor and runtime, with staged optimisation and integration qualification. Existing agreement terms govern DRI ownership of accepted GlyphOS CP/M GlyphUI delivery and AION’s perpetual reuse rights.",
+          "statement": "AION Software assigns technical leads, staff, budgets and component milestones for the London GlyphUI and C IDE teams. Alex d’Agapeyeff protects this capacity alongside existing customer commitments and coordinates integration with AION Labs.",
           "value": null,
           "unit": null
         },
         {
           "id": "clause.cpm_alliance_licence",
           "kind": "rights",
-          "statement": "DRI owns the CP/M Alliance platform specification and mark. AION Labs permits DRI to publish the required Video Link and FlexiBUS profiles and license their implementation for Alliance hosts. Any manufacturer may seek a non-exclusive platform licence and submit a specific configuration to DRI for certification. Component ownership and the existing CP/M implementation and reuse rights continue.",
+          "statement": "DRI owns the platform specification and alone awards the CP/M Alliance Certified mark. It offers non-exclusive platform and operating-system licences worldwide and accepts manufacturer declarations and optional application reports for assessment. AION Labs permits DRI to reproduce the independent FlexiBUS and AION Video Link supplements. Hardware implementation rights are independent of certification and kit purchase.",
+          "value": null,
+          "unit": null
+        },
+        {
+          "id": "clause.cpm_alliance_materials",
+          "kind": "rights",
+          "statement": "Manufacturers may freely obtain and reproduce the published interface manuals and test descriptions. They may modify and redistribute the supplied reference runtime adapters without per-machine royalties. Separate licences govern CP/M, firmware, commercial applications and trademarks.",
           "value": null,
           "unit": null
         }
