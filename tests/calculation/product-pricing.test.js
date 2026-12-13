@@ -41,3 +41,9 @@ test('list prices are held and computers use the 2.25 cap',()=>{
  assert.ok(Math.abs(mono[0].retail_price-mono[0].manufacturing_cost*2.25)<0.011);
  for(const p of d.product_pricing){if(kinds.get(p.product_id)==='service')continue;let previous=null;for(const e of p.estimates){if(e.retail_price===null)continue;const floor=Math.ceil(e.manufacturing_cost/(1-e.computerland_fee/e.retail_price)*100)/100;if(previous!==null)assert.ok(e.retail_price<=previous+0.005||e.retail_price<=floor+0.02,p.product_id+' '+e.date);previous=e.retail_price;}}
 });
+test('a margin cap limits the maker margin per unit and never breaks the break-even floor',()=>{
+ const capped=pricingAmounts(1000,4000,{margin:.25,capped:true,cap:2.25,profitCap:650});
+ assert.equal(capped.profit,650);assert(Math.abs(capped.retail_price-(1000+650)/.75)<.01);
+ const free=pricingAmounts(1000,4000,{margin:.25,capped:true,cap:2.25});assert(free.profit>650);
+ const low=pricingAmounts(1000,1200,{margin:.25,capped:true,cap:2.25,profitCap:650});assert(low.retail_price>=1000/.75);
+});

@@ -3,7 +3,7 @@ export const pricingFields=[['manufacturing_cost','Manufacturing'],['competition
 export function channelPolicy(assumptions,record){
  const policy=assumptions?.channel_policy,kind=record?.kind;
  if(!policy||!(kind in policy.dealer_margin_of_retail))throw Error('No channel policy for offering kind '+kind);
- return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined};
+ return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined,profitCap:policy.margin_cap_usd_by_product?.[record.id]};
 }
 // The dealer margin is a share of retail, so break-even = cost + margin × retail.
 // Retail halfway between break-even and competition therefore solves to (competition + cost) / (2 − margin).
@@ -16,7 +16,8 @@ export function pricingAmounts(cost,competition,policy={margin:.25,capped:true,c
  // Self-funding floor (author decision, 9 December 2026): no offering sells below break-even, i.e. below cost / (1 − margin).
  const floor=policy.floor===false?0:Math.ceil(cost/(1-policy.margin)*100)/100;
  // Price hold: where a ceiling is given (the previous list price), the price does not rise above it; only the break-even floor can override.
- const capped=policy.capped?Math.min(target,(policy.cap??2)*cost):target;
+ // A margin cap (author decision per offering) limits what the maker keeps per unit: retail ≤ (cost + cap) / (1 − dealer margin).
+ const multiple=policy.capped?Math.min(target,(policy.cap??2)*cost):target,capped=policy.profitCap!=null?Math.min(multiple,(cost+policy.profitCap)/(1-policy.margin)):multiple;
  const retail=Math.max(roundCost(policy.ceiling!=null?Math.min(capped,policy.ceiling):capped),floor);
  const fee=roundCost(retail*policy.margin),breakEven=roundCost(cost+fee);
  return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:roundCost(retail-breakEven)};

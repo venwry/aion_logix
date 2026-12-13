@@ -5,7 +5,7 @@ Costs, prices, sales, company values and Adam's ledger are calculated, not store
 ## Rules in force
 
 - **Dealer margin:** 25% of retail on hardware, 35% on packaged software, none on services.
-- **List price:** the midpoint between break-even and the competition, capped at 2.25 times cost for computers and bundles and twice cost for other hardware. A list price is never raised after launch, except for services and where break-even requires it. Packaged software is priced at 40% of its comparison.
+- **List price:** the midpoint between break-even and the competition, capped at 2.25 times cost for computers and bundles and twice cost for other hardware. A list price is never raised after launch, except for services and where break-even requires it. A margin cap may be set for a single offering (`margin_cap_usd_by_product`): Logix keeps at most USD 650 on an Aurelia+. Packaged software is priced at 40% of its comparison.
 - **AION chips to Logix:** fully loaded factory cost plus 25%.
 - **AION chips to other makers:** commodity memory at the market price, and only while that price is above cost; chips unique to AION Labs on equal terms with Logix, at a margin set per line and year.
 - **Experience after launch:** labour falls to 90%, 80%, 73% and 70% of launch hours at half a year, one, one and a half and two years; bought-in parts cost 5% less from the second year.
