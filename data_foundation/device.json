@@ -11750,7 +11750,8 @@
                   "connection": "internal_storage",
                   "capacity": 2,
                   "compatible_device_ids": [
-                    "device.storage.computer.aurelia_plus.525_inch_double_density_floppy_mechanism"
+                    "device.storage.computer.aurelia_plus.525_inch_double_density_floppy_mechanism",
+                    "device.storage.computer.aurelia_plus.525_inch_single_sided_floppy_mechanism"
                   ],
                   "requirements": [
                     "Recorded fitted-drive count; additional spare bays are not established."
@@ -15908,6 +15909,66 @@
           "description": "The {columns} × {rows} grid stores {bytes_per_cell} bytes per cell. Each interleaved map contains {character_map_bytes_per_buffer} bytes of indices and {attribute_map_bytes_per_buffer} bytes of colours. Two 12,800-byte maps share a {font_bytes}-byte library of {character_count} glyphs measuring {glyph_width} × {glyph_height} pixels. Each cell selects four indices from sixteen; each glyph pixel selects one of the four. The five sprites have separate SRAM."
         }
       ]
+    },
+    {
+      "id": "device.storage.computer.aurelia_plus.525_inch_single_sided_floppy_mechanism",
+      "name": "5.25-inch single-sided double density floppy mechanism",
+      "kind": "storage_device",
+      "description": "Single-sided 5.25-inch mechanism of the kind fitted to the 1978 Aurelia, used with the Berenice controller in double-density recording.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.plus_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "connection": "internal_storage",
+            "specification": {
+              "size_inch": 5.25,
+              "density": "double density, single-sided"
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.computer.aurelia.525_inch_single_density_floppy_mechanism"
+              },
+              "quantity": 1
+            }
+          ],
+          "assembly_requirements": []
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Storage mechanism",
+            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "diameter_inches",
+            "value": 5.25
+          },
+          {
+            "key": "density",
+            "value": "single-sided double density"
+          }
+        ]
+      }
     }
   ]
 }
