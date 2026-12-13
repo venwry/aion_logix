@@ -48,3 +48,18 @@ for t in data['financial_transaction']['financial_transaction']:
     d = sum(x['usd_cents'] for x in t.get('debit', [])); c = sum(x['usd_cents'] for x in t.get('credit', []))
     assert d == c, 'unbalanced transaction ' + t['id']
 sys.exit(1 if total else 0)
+
+# Discussion entries: shape, and every named record must exist in the foundation today.
+dsch = json.load(open(R + '/schemas/storytelling/discussion.schema.json'))
+dsch.pop('$id', None)
+today = {n: json.load(open(R + '/data_foundation/' + fn, encoding='utf-8')) for n, fn in files.items()}
+known = {r['id'] for n in today for r in today[n][n]}
+derr = 0
+for c in json.load(open(R + '/data_storytelling/change.json', encoding='utf-8'))['change']:
+    if c.get('category') != 'discussion': continue
+    for e in Draft202012Validator(dsch).iter_errors(c):
+        derr += 1; print('  ', c['id'], list(e.absolute_path)[:3], e.message[:140])
+    for rid in list(c.get('affected_record_ids', [])) + [f.get('record_id') for f in c.get('findings', []) if isinstance(f, dict)]:
+        if rid not in known: derr += 1; print('  ', c['id'], 'names a record that does not exist:', rid)
+print('discussion errors', derr)
+if derr: sys.exit(1)
