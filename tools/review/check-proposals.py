@@ -47,7 +47,6 @@ for p in pending:
 for t in data['financial_transaction']['financial_transaction']:
     d = sum(x['usd_cents'] for x in t.get('debit', [])); c = sum(x['usd_cents'] for x in t.get('credit', []))
     assert d == c, 'unbalanced transaction ' + t['id']
-sys.exit(1 if total else 0)
 
 # Discussion entries: shape, and every named record must exist in the foundation today.
 dsch = json.load(open(R + '/schemas/storytelling/discussion.schema.json'))
@@ -62,4 +61,4 @@ for c in json.load(open(R + '/data_storytelling/change.json', encoding='utf-8'))
     for rid in list(c.get('affected_record_ids', [])) + [f.get('record_id') for f in c.get('findings', []) if isinstance(f, dict)]:
         if rid not in known: derr += 1; print('  ', c['id'], 'names a record that does not exist:', rid)
 print('discussion errors', derr)
-if derr: sys.exit(1)
+sys.exit(1 if total or derr else 0)
