@@ -35,6 +35,6 @@ Product-launch colouring and the derived Launched products list follow internal 
 
 ## Historical conversion evidence
 
-The original proposals and source coverage are in `data_storytelling/review_evidence/campaign-timelines/`. Later approved campaign reorganisations supersede their content and ownership. Do not treat original NCC durations, old session arrangements or deliberately absent step references as current instructions.
+Later approved campaign reorganisations supersede the original migration's content and ownership. Do not treat original NCC durations, old session arrangements or deliberately absent step references as current instructions.
 
-`tools/prepare-campaign-timelines.py` and `tools/verify-campaign-timelines.js` target that original baseline/cohort. Use current schema/graph validation and simulations of the actual new proposals for ongoing edits. Historical snapshots remain unchanged.
+Use current schema and graph validation, and simulations of the actual new proposals, for ongoing edits.

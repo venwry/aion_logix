@@ -19,6 +19,6 @@ A list is omitted when no impact is documented; if present, it is nonempty and h
 
 The viewer displays the target name and direction, highlighted parameter substitutions and an expandable Key/Value table. Substitutions are plain text and nonrecursive. Standard and product links remain navigable in the data browser, Timeline details and Changes confirm comparisons.
 
-Strengthening a standard does not imply higher Logix sales: a compatible competitor can increase adoption while reducing Aurelia's relative attractiveness. These descriptions are not numerical sales multipliers. Approximate annual sales belong in the separate [calculation dataset](../../data_calculation/README.md), with no foundation authorization requirement.
+Strengthening a standard does not imply higher Logix sales: a compatible competitor can increase adoption while reducing Aurelia's relative attractiveness. These descriptions are not numerical sales multipliers. Approximate annual sales belong in the separate [calculation dataset](../CALCULATION_GUIDE.md), with no foundation authorization requirement.
 
 No new response timing field is introduced in this iteration. Existing dated story events remain available through their relationships. Do not invent responses or sales forecasts solely to populate the new sections.

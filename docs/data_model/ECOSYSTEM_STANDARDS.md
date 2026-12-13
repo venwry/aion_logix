@@ -65,11 +65,11 @@ The UI shows the target name followed by the date in brackets, and a relationshi
 
 ## Current state
 
-The standard-family consolidation and earlier chapter conversions are approved. The description/impact restructuring is pending in Changes confirm; its evidence and source limits are in `data_storytelling/review_evidence/external-impact-revision/`. The three empty affiliation records were deleted through Changes confirm; the unused dataset, schema and registry entry are now retired. Historical decisions and evidence remain intact. Plug and Execute remains a discussion and retains its interface kind.
+The standard-family consolidation and the chapter conversions are approved. The unused affiliation dataset, schema and registry entry are retired. Plug and Execute remains a discussion and retains its interface kind.
 
 The active campaign schema now accepts only the timeline shape. Its temporary launch-ownership bridge remains where existing campaigns still need it; schema cleanup does not rewire story ownership.
 
-[Market-response impact sections](MARKET_RESPONSES.md) and [annual sales calculations](../../data_calculation/README.md) are implemented separately. Existing response subjects and descriptions await a later reviewed migration.
+[Market-response impact sections](MARKET_RESPONSES.md) and [annual sales calculations](../CALCULATION_GUIDE.md) are implemented separately. Existing response subjects and descriptions await a later reviewed migration.
 
 ## Core families and chronology
 

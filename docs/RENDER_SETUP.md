@@ -33,7 +33,7 @@ Run `npm run validate:data`, `npm run validate:calculation`, `npm run validate:d
 
 Run `npm ci` and `npm run build` before publishing the documentation viewer; `assets/app.js` and `assets/chunks/` are generated and ignored by Git. The current Dockerfile installs production dependencies and does not build this bundle, so a fresh Render build supports the story application but requires separately built assets for the documentation viewer. GitHub Pages publishing must include generated assets.
 
-The Render static preview allows the archive directory for preserved evidence and `data_calculation` for read-only calculation documentation/data. This does not add calculation writes to the review API. The documentation viewer reads the deployed filesystem snapshot; connecting the story application does not refresh these documentation/calculation files from GitHub. Publish updated static assets/data (or redeploy the preview) to refresh that snapshot. The archive is excluded from live dataset discovery and authorization writes. Both deployed code and `AION_BRANCH` should target the current model on `main`. A branch name in an archived migration report is historical.
+The Render static preview serves `data_calculation` as read-only calculation data. This does not add calculation writes to the review API. The documentation viewer reads the deployed filesystem snapshot; connecting the story application does not refresh these documentation/calculation files from GitHub. Publish updated static assets/data (or redeploy the preview) to refresh that snapshot. Both deployed code and `AION_BRANCH` should target the current model on `main`.
 
 ## Memory use and interrupted saves
 

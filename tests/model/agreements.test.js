@@ -17,7 +17,7 @@ test('agreement_id is optional and singular; arrays and empty strings are reject
  const d=docs();delete d.event.event[0].agreement_id;delete d.process.process[0].agreement_id;assert.deepEqual(validateDocuments(d).errors,[]);
 });
 const legacyDocs=()=>{
- const d=docs();const old=read('archived_no_longer_valid/model_0.4.0_agreement_migration/data_foundation/clause.json').clause;
+ const d=docs();const old=read('tests/fixtures/snapshots/model-0.4.0-clause.json').clause;
  for(const a of d.agreement.agreement){a.clauses=old.filter(c=>c.agreement_id===a.id).map(({agreement_id,...c})=>c);}
  return d;
 };

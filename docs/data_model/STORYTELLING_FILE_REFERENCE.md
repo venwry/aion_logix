@@ -17,9 +17,9 @@ Each save appends one index row per decision, atomically with the reviewed chang
 
 ## Authorization and decisions
 
-Authorization entries contain `id`, `record_id`, `state` (`authorized` or `unauthorized`), `content_sha256` and optional `decision_id`. The hash covers the whole record with recursively sorted object keys and preserved array order. Missing or mismatching authorization is Pending authorization. References never authorize their targets. Older entries can lack a direct-save decision ID; preserved evidence remains historical.
+Authorization entries contain `id`, `record_id`, `state` (`authorized` or `unauthorized`), `content_sha256` and optional `decision_id`. The hash covers the whole record with recursively sorted object keys and preserved array order. Missing or mismatching authorization is Pending authorization. References never authorize their targets. Older entries can lack a direct-save decision ID.
 
-The backend reads the compact decision index instead of downloading the full historical archive during ordinary state loading and saves. Preserve index targets and archived decisions; do not manually update them to simulate approval.
+The backend reads the decision index during state loading and saves. Do not edit it by hand to simulate approval.
 
 Decisions contain `id`, `action`, reviewer `actor`, `decided_at` and `target[]`. Actions include `authorize_record`, `authorize_records`, `approve_change` and `remove_change`. Targets preserve whole before/after snapshots and hashes; null represents creation/removal. Proposal approvals retain `change_id`, `proposal_sha256` and the complete proposal. Removed records lose their current authorization entry only in the approved transaction; their historical decisions remain unchanged.
 
@@ -51,9 +51,9 @@ The manifest record declares `schema_version`, `foundation_datasets[]` and `foun
 
 Sources retain their inherited bibliography format. A source citation or an old status is not current authorization. Source paths/pointers refer to the pinned source repository/snapshot, not necessarily a current file in this repository. Foundation schemas do not accept embedded provenance or old confirmation fields.
 
-Open issues record editorial questions and affected IDs. Later migrations can retire those IDs; verify an issue's current applicability rather than treating a historical backlog as canonical. Archiving a report does not resolve an issue or authorize its suggested answer.
+Open issues record editorial questions and affected IDs. Later migrations can retire those IDs; verify an issue's current applicability rather than treating a historical backlog as canonical.
 
-`review_evidence/` holds machine-readable audit material for current work, such as proposal hashes, reference dispositions, temporary subject exceptions and validation results. It is read by specific review tools, not merged into the foundation registry. The live pending queue remains authoritative. Completed/superseded narrative reports belong in [docs/archived](../archived/README.md); older model/source evidence remains in the [legacy archive](../../archived_no_longer_valid/README.md).
+`data_storytelling/` has no subdirectories and holds no rationale or evidence files. Open points are discussions in `change.json`.
 
 ## Annotations and refinement feedback
 

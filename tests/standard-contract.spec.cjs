@@ -2,7 +2,7 @@ const {test, expect} = require('@playwright/test');
 const fs = require('node:fs');
 
 test('follow an implementation claim to the complete contract and inspect mode parameters', async ({page}) => {
-  const guide = fs.readFileSync('data_storytelling/STANDARD_CONTRACT.md','utf8');
+  const guide = fs.readFileSync('docs/data_model/STANDARD_CONTRACTS.md','utf8');
   const [example,claim] = Array.from(guide.matchAll(/```json\n([\s\S]*?)\n```/g), m => JSON.parse(m[1]));
   const devices = JSON.parse(fs.readFileSync('data_foundation/device.json','utf8'));
   const host = devices.device[0];

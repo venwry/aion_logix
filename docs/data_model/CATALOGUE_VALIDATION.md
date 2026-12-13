@@ -20,17 +20,9 @@ Graph checks resolve internal-product launches through campaign/process ownershi
 
 Technical-fact migration needs a corresponding canonical field, not merely an equal scalar elsewhere. Preserve qualifications, explicit unknowns, pinned child versions and commercial entitlements. Current composition lines are fixed required contents; historical conditional-supply text is evidence, not a current field. Any proposed composition-version renumbering must check live version references and retain the old snapshot.
 
-The live queue is `data_storytelling/change.json`. Concrete proposals contain complete before/after records; Discussion entries contain problems and findings without edits. The latter accept remarks and cannot be authorized. Audit inventories under `data_storytelling/review_evidence/` identify their source commit and check scope; their counts are historical snapshots, not permanent catalogue-size rules.
+The live queue is `data_storytelling/change.json`. Concrete proposals contain complete before/after records; Discussion entries contain problems and findings without edits. The latter accept remarks and cannot be authorized.
 
-The historical unused-field cleanup is checked by `node tools/verify-unused-field-cleanup.js`, selected by `verify-closeout-audit.js` when its audit exists. It verifies exact empty-only deletions, independent and batch authorization, unchanged nonempty data and the strict catalogue profile.
-
-The earlier fixed-composition offering and role-consolidation proposals are checked by `node tools/verify-fixed-composition-offerings.js`, selected by `verify-closeout-audit.js` when its evidence exists. It validates independent/batch authorization, platform splits, fixed commercial contents, preserved role text and the strict catalogue profile without applying proposals to disk.
-
-The earlier technology prose refinement is checked by `node tools/verify-technology-prose.js`; `verify-technology-chapters.js` delegates to it when refinement evidence exists. The original technology chapter proposals are checked by `node tools/verify-technology-chapters.js` when no refinement is present; `verify-closeout-audit.js` selects that verifier when its migration evidence exists. It validates direct conversion, authorization-state preservation, source coverage and independent/batch approval.
-
-The earlier closeout feedback amendment is verified with `node tools/verify-closeout-feedback.js` (selected by `verify-closeout-audit.js` when no later technology migration evidence exists). It checks feedback lineage, non-overlapping snapshots, independent/batch approval, revision boundaries, first-use ordering and physical diskette quantities, without writing foundation or authorization files.
-
-Phase-specific verifiers are historical regression tools with pinned expectations. Use the ordinary validators for ongoing work and the verifier associated with the active proposal set for approval simulations. The superseded phase-7 walkthrough is [archived](../archived/CATALOGUE_PHASE7_VALIDATION.md).
+Use the ordinary validators for ongoing work. One-off verifiers written for a particular proposal set are not kept after it is authorized.
 
 Authorization accepts exact content; it does not approve referenced records, prove a qualification result, certify historical sourcing or make forecasts reproducible. Non-quantitative agreement values may intentionally be null. An internal assembly may have no manufacturer ordering code. Foundation records do not store commercial pricing; the separate Product Pricing calculation layer models provisional retail scenarios. Regular Support’s existing 10% depot-repair discount is an explicit retained author exception. Manufacturing costs, investments and observed stock-market data have separate meanings.
 

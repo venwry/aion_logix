@@ -1,0 +1,263 @@
+# Calculation guide
+
+Costs, prices, sales, company values and Adam's ledger are calculated, not stored in the foundation. The files in `data_calculation/` are data for the application and the generators; they are not meant to be read directly. Inputs end in `_assumptions.json` and are edited by hand. Everything else there is generated and must not be hand-edited.
+
+## Rules in force
+
+- **Dealer margin:** 25% of retail on hardware, 35% on packaged software, none on services.
+- **List price:** the midpoint between break-even and the competition, capped at 2.25 times cost for computers and bundles and twice cost for other hardware. A list price is never raised after launch, except for services and where break-even requires it. Packaged software is priced at 40% of its comparison.
+- **AION chips:** fully loaded factory cost plus 25%.
+- **Experience after launch:** labour falls to 90%, 80%, 73% and 70% of launch hours at half a year, one, one and a half and two years; bought-in parts cost 5% less from the second year.
+- **Sales estimate:** one estimate per offering with a low and a high case; money figures use the middle.
+- **Dealer credit:** dealers pay in 90 days, suppliers are paid in 30; the difference is working capital.
+- **Owner loans:** Adam's later money is an interest-free loan, one per company per year. The capital page of his ledger shows each company as the value of his shares plus his loans to it.
+- **Not yet modelled:** offerings listed under `not_yet_modelled` in `manufacturing_cost_assumptions.json` are left out of cost, price and sales until their launch is reviewed.
+
+## Regenerating
+
+Run after every authorized foundation change and after every input change:
+
+```
+node tools/generate-manufacturing-costs.js
+node tools/generate-product-pricing.js
+node tools/generate-sales.js
+node tools/generate-equity-valuations.js
+node tools/generate-launch-baseline.js aurelia_1978
+npm run validate:calculation
+```
+
+## Datasets
+
+These files are estimation data outside foundation authorization and Changes confirm. Product Pricing use **nominal USD at each snapshot date**; see the [cost model guide](#manufacturing-costs-and-product-pricing) and [Product Pricing page](../code/manufacturing-costs.html). Run `npm run validate:calculation` to validate both datasets.
+
+### Annual sales estimates
+
+`annual_sales.json` has envelope `{"annual_sales": [...]}` and is validated against `schemas/calculation/annual_sales.schema.json`. It is intentionally outside foundation datasets, authorization hashes and Changes confirm. Scenario estimates are generated from sales assumptions and dated prices. See the [sales and ROI methodology](#sales) and [interactive results](../code/sales.html).
+
+Run `npm run validate:calculation` (or `node tools/validate-calculation.js path/to/file.json`). Validation checks the schema, actual product references, duplicate scopes, consistent units, ranges and pre-release sales warnings. It never writes foundation records or authorization data.
+
+| Attribute | Required | Meaning |
+| --- | --- | --- |
+| `id` | Yes | Unique `annual_sales.*` ID. |
+| `product_id` | Yes | Existing `product.*` or `external_product.*`. |
+| `year` | Yes | Calendar year, integer 1–9999. |
+| `geography` | Yes | Nonblank geographic label. |
+| `segment` | Yes | Nonblank customer segment label. |
+| `unit` | Yes | `computer`, `peripheral`, `software_license`, `service_enrolment`, `service_contract`, `other`. |
+| `unit_description` | If unit is `other` | Explain what one unit means; also useful for multi-user licences. |
+| `estimated_units` | Yes | Nonnegative integer estimate of end-customer sales during the year. |
+| `low_units`, `high_units` | No; both together | Nonnegative integers satisfying low ≤ estimate ≤ high. |
+| `basis` | Yes | Nonblank explanation of the estimate and counting convention. |
+| `scenario` | No | Omission means `baseline`. |
+| `assumptions` | No | Nonempty list of nonblank scenario assumptions. |
+| `foundation_revision` | No | Full 40-character lowercase Git SHA assessed. |
+| `updated_at` | No | RFC 3339 timestamp with timezone. |
+
+Use stable labels such as `US`, `Western Europe`, `World` and `business`, `education`, `all`. Do not mix spelling variants. There are no geography or segment entities.
+
+Within each effective scenario, a product/year/geography/segment combination is unique. Unit must remain consistent across records for a product. Zero is meaningful. Unknown estimates are omitted rather than stored as null or invented quantities.
+
+Do not add World to its constituent regions, all to its constituent segments, different scenarios, or different units. Free-text scopes cannot be proven disjoint by the validator. Select an explicit non-overlapping scope when reporting totals. Do not count both dealer shipments and end-customer resale, or both a computer bundle and its included computer. Optional peripheral sales are not inferred from host sales. Software licences do not necessarily equal computers or unique users.
+
+A partial launch year remains that calendar year; explain the selling period in the basis. Positive estimates before a known release produce reassessment warnings. A foundation update does not automatically recalculate estimates. Revenue, market share and ROI are derived in the companion sales forecast. Manufacturing cost estimates are maintained separately in the files described above.
+
+Manufacturing model 1.1.0 includes AION chip costs with a 25% markup, equivalent-part cost checks and dated RAM alternatives in `ram_cost_scenarios.json`. The [cost guide](#manufacturing-costs-and-product-pricing) explains the market evidence, qualification limits and regeneration.
+
+Product Pricing adds `product_pricing_assumptions.json` and generated `product_pricing.json`, with calculation-only schemas. Use `npm run calculate:pricing` to refresh costs, RAM alternatives and all four pricing values together. See [the pricing guide](#product-pricing-and-competition-reassessment) for provisional comparisons and the dealer margin on retail value.
+
+### Launch baselines (temporary)
+
+`launch_baseline_<launch>.json` freezes the result of a finished launch review: each offering's cost, list price and margin at launch, its estimated units by scenario, the Logix programme by half-year and the company estimates of that review. It is written by `node tools/generate-launch-baseline.js <launch>` from the generated calculation files and from `launch_baseline_assumptions.json`, and records the SHA-256 of its sources. Baselines are review aids, not foundation data, are not checked by the calculation validator, and are deleted when the whole story review is finished. Regenerating a baseline after later launch reviews overwrites the frozen figures; do that only on purpose.
+
+## Manufacturing costs and Product Pricing
+
+The [Product Pricing page](../code/manufacturing-costs.html) lists every internal `product.*` offering against June 15 and December 15, from June 1978 through December 1984. **Every amount is nominal USD for its column date**, suitable for comparison with a selling price in dollars of that same period. These are recurring supply-cost estimates, not retail prices, recorded expenditure or net-profit figures. No authorization or Changes confirm step is required.
+
+### Files and regeneration
+
+- `manufacturing_cost_assumptions.json`: editable per-part procurement/fabrication allowances, dated fabrication learning states, labour, assembly operations, service scope, licensing allowances and currency indices.
+- `manufacturing_costs.json`: generated estimates with product/launch references, composition version, category breakdown, sensitivity range and source fingerprints.
+- `ram_cost_scenarios.json`: reproducible dated chip, complete RAM assembly and host-population alternatives; does not replace the recorded product BOMs. Its [schema](../schemas/calculation/ram_cost_scenarios.schema.json) is calculation-only.
+- [Assumption schema](../schemas/calculation/manufacturing_cost_assumptions.schema.json) and [estimate schema](../schemas/calculation/manufacturing_costs.schema.json) validate these calculation-only files. They do not extend the foundation contract.
+
+Edit assumptions directly, reassess their relationship to current foundation data, then run:
+
+```sh
+npm run calculate:manufacturing
+npm run validate:calculation
+node --test tests/calculation/*.test.js
+```
+
+Generation never writes foundation records or authorizations. Assumptions exist for each base part and each assembly/software/product operation; there is no silent unpriced-component fallback. A missing component, quantity, dated root composition or fabrication route stops generation. Input hashes detect stale foundation or assumption data. A calculation-only schema version is stored independently of the foundation runtime version.
+
+### Dates, currency and product identity
+
+A snapshot is populated only on or after the product's launch event. A June 16 launch therefore has an empty June 15 cell. Each dated root composition is selected using start-inclusive/end-exclusive bounds. Descendant composition versions remain those explicitly pinned in the BOM; the engine does not substitute the latest module or processor. Unknown or conflicting child revision dates are retained as visible calculation flags. A future foundation revision must be reviewed before regenerating.
+
+The model continues to estimate the cost of supplying the recorded offering through 1984, without asserting continued sales or production. External products are not separate rows, although third-party software supplied within an internal offering can contribute a licence allowance. Assemblies are recursively expanded; only their incremental assembly/test operations are added to their constituent parts.
+
+Engineering monetary anchors are expressed in June 1978 dollars. Dated historical RAM market observations instead use nominal dollars directly; they are normalized internally and converted back exactly once, without an extra inflation charge. Component-specific real price changes, process learning and yield changes are applied first. The result is converted **once** to nominal dollars using the relevant month's US CPI-U divided by June 1978 CPI-U. This also applies to service labour, licence allowances and purchased-component engineering allowances; it does not re-inflate the dated nominal market series. Costs need not decline monotonically: inflation, changed bundles or new parts can outweigh production improvements.
+
+The fourteen historical index observations are from [BLS CPI-U, all items, U.S. city average, not seasonally adjusted, via FRED (CPIAUCNS)](https://fred.stlouisfed.org/data/CPIAUCNS), retrieved 13 November 2026. June/December monthly averages approximate the corresponding 15th; there is no daily CPI observation. This retrospective convention does not imply the full month's index was available on the 15th. CPI is a broad dollar-cost escalation proxy, not a semiconductor purchasing index. Cambridge costs are dollar-denominated planning budgets without a separate sterling exchange-rate model. The real component-price assumptions supply the industry-specific learning effects.
+
+### Manufacturing and fulfilment scope
+
+Included: purchased components/materials, AION fabricated chips, incremental assembly/testing, assembly-site overhead, unrecovered assembly/rework loss, third-party licensing allowances and expected delivery of included services. AION chip costs include a **25% markup on manufacturing cost** (15% until 9 December 2026), shown separately as `aion_chip_markup`: transfer price = manufacturing cost × 1.25. The author asked for a margin covering AION Labs’ operating costs outside the factory and a small profit; 25% is taken as about 15% for development and administration and 10% profit. This is a markup, not a selling-price margin. It is charged once on every fabricated AION chip and explicitly AION-made ROM/BIOS allowance, including chips inside composite assemblies. Purchased commercial chips and complete modules do not receive another AION markup. These are costs to Logix; a consolidated Logix/AION profit calculation would eliminate the internal markup. Wafer processing costs include raw wafers, fab labour, utilities, maintenance and normal depreciation; these costs are not charged again at final assembly.
+
+Excluded: retail/dealer margins, sales tax, corporate marketing and general administration, non-recurring R&D/mask/launch work, outbound freight, finance and additional idle/expansion capital. A selling price less this estimate is a **modelled unit contribution before those exclusions**, not net company profit. Manufacturing and service costs included in a computer are not separately added again when interpreting its total.
+
+For an AION chip:
+
+```text
+accepted die per wafer start = gross candidate die × wafer completion × electrical yield × grade fraction
+manufacturing cost per accepted packaged chip = (loaded wafer cost / accepted die per start + package/test cost) / final acceptance yield
+AION transfer cost per chip = manufacturing cost × 1.25
+```
+
+Use the declared wafer diameter and available die-size parameters. Where the accepted early-memory plan supplies candidate die counts, use those counts: 260 for 16 Kbit DRAM and 160 for 4 Kbit SRAM. Other routes use an area/edge-loss estimate. The 1978 DRAM model uses 90% wafer completion, 60% electrical yield and 95% final acceptance; SRAM uses 50% electrical yield. The compact first-generation 4116 baseline includes three years of Cambridge scale-up. Its loaded cost uses the 444,000 good chips/month planning case (344,000 internal plus 100,000 externally allocated). Dated states represent cumulative learning without assuming actual sales. From June 1981 the route uses 95% completion, 84% electrical yield, 98% final acceptance and June 1981 nominal allowances of $250 per wafer and $0.60 for packaging/test. Store these in June 1978 dollars and apply CPI once. The dated packaging allowance overrides the part default. Subsequent snapshots hold these real inputs until new evidence supports a change.
+
+Later 64 Kbit routes are gated by their actual release/review events. A month-only June release becomes available at June 30, so it cannot improve the June 15 estimate. The initial route receives no repair benefit. Repair approximates recovery of a stated share of single-defect die, not a validated redundancy simulator. The 2.75 µm review is a conditional cost candidate: select it only if cheaper than an available qualified route. The generic 4164 can use the lowest-cost released compatible recipe; an explicitly 2 µm part remains on that route. ERAv1 remains 3 µm, including the 8 MHz grade. Conservative grade costing gives no credit for selling rejected/lower-speed bins. Process availability is not proof of a particular custom chip's electrical qualification.
+
+The existing 4164 planning anchors of $235/$255 per wafer have no recorded currency base. This calculation explicitly interprets them as June 1978-dollar anchors before CPI conversion. ERA²/Danica receives provisional estimates despite the legacy note excluding it from earlier cost studies; the calculation does not claim new production qualification or modify that note.
+
+### Uncertainty and service units
+
+Experience after launch (10 December 2026): conversion labour and the overhead charged on it fall with the offering's age (90% of launch hours after half a year, 80% after one year, 73% after eighteen months, 70% from two years), and bought-in parts cost 5% less from the second year. The table is in `experience` in the cost assumptions; it is sized on the Aurelia build plan and is an estimate. Dated market price series and AION chips are excluded.
+
+Purchased parts use explicit engineering allowances, not supplier quotations. A generic functional-set record is costed as its named set, while individual keyboard switches, keycaps and diodes follow their individual BOM quantities. The unresolved CP/M module RAM implementation uses an explicit eight-chip AION 64K×1 allowance plus local interconnect, confined to calculation inputs. Existing generic packout lines remain included; possible overlap requires separate foundation review.
+
+Software estimates cover media/documentation, duplication, fulfilment and applicable third-party rights. Estimated royalties are not signed contractual terms. Support costs are expected delivery per covered year; unlimited reasonable support does not imply every customer consumes unlimited labour. Cartridge exchanges include the replacement BOM and handling, with no assumed salvage credit.
+
+Training is costed per student enrolment using eight students per class and the defined course duration; Pulse and General Ledger courses use explicitly provisional two-/three-day assumptions. Undefined compatibility-support and certification offerings use stated eight-/24-engineer-hour budget units. These assumptions do not establish commercial entitlements. Updating them does not require foundation authorization.
+
+The product displayed range is 70%–150% of the central estimate, an initial sensitivity allowance rather than a statistical confidence interval. The page exposes cost categories, component/activity quantities, assumptions and fabrication inputs. Small rounding differences between detailed lines and category totals can arise because categories are rounded only after summing their unrounded constituents.
+
+### Page behaviour
+
+Search and offering-type filters retain the full date grid. Product names link to Data browser. Selecting an amount opens its saved breakdown and, when source hashes match, its detailed reproducible calculation. Source changes produce a visible stale-estimate notice and disable detailed live recomputation; the saved breakdown remains available. Current launch dates still suppress pre-launch cells. A new product without estimates displays **Not estimated**, not an empty pre-launch cell. CSV export includes the visible products, unit convention and nominal-dollar basis. Saving service visibility follows the other application pages, but calculation editing and regeneration happen directly in Git.
+
+### Reassessed monetary bases and equivalent parts
+
+Calculation model 1.1.0 fixes two unsupported discrepancies. The Danica and Danica Server 256 KiB ROM storage banks now share the same $35 June-1978-dollar allowance at their June-1983 learning anchor. The physical chip organization remains unresolved: equality removes an unsupported Server discount, but does not turn that allowance into a quote. All five Shugart SA450 identities use the same bare-mechanism price curve, including the Danica drives. Controller/cable and integration costs remain separate. `equivalent_cost_groups` is validated to prevent the same part acquiring a different cost because its host name changes.
+
+Eighteen AION-made ROM/BIOS allowances had previously been treated as purchased materials: twelve records name AION as manufacturer, and the six newly authorized cartridge storage definitions identify AION mask-ROM manufacture as the production baseline. They now use provisional AION manufacturing allowances and receive the same 15% markup. Their legacy monetary amounts are retained until image size, chip count, masks/programming and yield are specified (Business Tools Aurelia now fixes 16 KiB, but its two candidate chip populations are not yet released); the markup does not establish those missing facts.
+
+The remaining large functional sets, unquoted purchased mechanisms, generic operation times and flat assembly loss remain estimates. Shared price curves correct internal inconsistencies; they are not evidence of supplier commitments. Six cartridge storage definitions still lack complete chip organization, and Danica mainboard sets still need costed internal scope. The model does not automatically invent those technical definitions.
+
+RAM module conversion now distinguishes package counts: 0.08 handling hours plus 0.0015 placement hours per DRAM, followed by 0.20 operator test hours. A 64-chip module therefore no longer receives the same placement allowance as a 32-chip module. These are explicit production-planning assumptions, not observed factory timings; PCB dimensions and batch fixture throughput remain unresolved.
+
+### RAM market evidence and comparisons
+
+The previous smooth purchased-RAM learning curve is replaced by dated nominal acquisition scenarios. `sources` and `market_series` in the assumptions record the provenance and basis for each observation. Historical evidence comes from a [transcription of Jameco/JDR advertisements](https://stardot.org.uk/forums/viewtopic.php?t=12982), indexed [April 1978 BYTE advertising](https://vintageapple.org/byte/pdf/197804_Byte_Magazine_Vol_03-04_The_TDL_System.pdf), indexed [June 1983 Radio-Electronics advertising](https://www.worldradiohistory.com/Archive-Radio-Electronics/80s/1983/Radio-Electronics-1983-06.pdf), and the [1979 Mostek databook](https://www.bitsavers.org/components/mostek/_dataBooks/1979_Mostek_Memory_Data_Book_and_Designers_Guide.pdf). Accessed 13 November 2026; original advertisement scans were not independently verified. These remain low-confidence inputs, not wholesale contracts.
+
+Where only small-lot advertised prices are available, the central scenario assumes acquisition at 80% of that price. This OEM allowance is a modelling choice. The June 1982 16-Kbit observation uses the transcribed 100-piece price directly, with no additional discount. Early values without a suitable dated quotation are explicitly labelled planning estimates. Dates supported only by later evidence identify that evidence as a retrospective cross-check. Commercial 64-Kbit comparisons start in June 1980, conservatively after a 1979 catalogue entry; this does not claim that no samples existed earlier or that production-volume supply was assured.
+
+The 16-Kbit curve targets the 150/200 ns access class. A cheaper 250 ns access device can have a 410 ns cycle and is not automatically compatible with AION's 375 ns-cycle contract. For 64-Kbit sources the quoted access grade varies with the evidence. Access, cycle, setup/hold, power rails, pinout, refresh and loading still need complete electrical qualification. AION 4164 itself has open electrical release details in the foundation. Price comparison is not a substitute for qualification.
+
+**RAM comparisons** on the cost page shows:
+
+- Chip acquisition cost, with AION manufacturing cost and markup separated.
+- Full module or fixed-memory-subsystem alternatives, including their actual chip quantity, PCB/passives, conversion and assembly loss.
+- Exact-capacity host populations, restricted to dated host-listed modules, matched pairs, declared socket count and RAM limit. If the maximum socket count is unknown, use no more than the recorded fitted population.
+- Excluded module options and their reasons. One 256 KiB module does not replace two matched 128 KiB modules, and a 64-Kbit chip is not treated as a drop-in 16-Kbit replacement.
+- A lowest central estimate and sensitivity result. Commercial chip costs vary by −25%/+25%; AION manufacturing costs vary by −20%/+25%, with markup following the changed cost. Board/conversion costs stay fixed in this comparison. These are scenario ranges, not statistical confidence intervals or assurance of a supplier order.
+
+The comparison covers DRAM modules and Aurelia/Berenice main-memory subsystems. It does not redesign graphics/sprite memories or create an unsourced commercial SRAM alternative. Prototypes with unknown release dates are omitted from dated choices. Hypothetical host capacity targets come from recorded product compositions across their versions; availability still follows the host and module dates, not an assertion that every target was sold on every date. The recorded BOM remains the main product-cost grid; alternatives require separate technical review before changing product definitions.
+
+### Product Pricing and competition reassessment
+
+The page is now **Product Pricing**; `code/manufacturing-costs.html` remains its stable URL. Each eligible date shows manufacturing cost, competition price, retail price and profit. The existing manufacturing breakdown and RAM alternatives remain available. `npm run calculate:pricing` (or the retained `calculate:manufacturing` alias) regenerates manufacturing, RAM and pricing datasets together. `npm run validate:calculation` checks all three outputs.
+
+Since 9 December 2026 the dealer margin is a share of **retail value**, as in the authorized ComputerLand agreement: 25% on computers, bundles and other hardware, 35% on packaged software. Services are sold by Logix and its Academy directly and carry no dealer margin in this model. The earlier rule (a fee of 20% of manufacturing cost) is retired. Rates and the cap exemption are stored in `channel_policy` of `product_pricing_assumptions.json`.
+
+```text
+margin = dealer share of retail for the offering kind
+break-even = manufacturing cost + margin × retail
+competition = arithmetic mean of normalized comparable retail baskets
+retail halfway between break-even and competition  =>  retail = (competition + manufacturing cost) / (2 − margin)
+retail is capped at 2.25 × manufacturing cost for computers and bundles and at 2 × for other hardware; packaged software is outside the cap; a list price never rises above the previous dated price (services excepted; the break-even floor can override)
+packaged software instead: retail = 40% of the comparison basket
+retail is never below manufacturing cost ÷ (1 − margin)
+fee = round(margin × retail, 2); profit = retail − manufacturing cost − fee
+```
+
+Amounts are nominal USD, rounded to cents. Profit is unit contribution before the excluded corporate expenses, development, financing and tax; it is not accounting net profit. Packaged software is outside the cap by author decision, because its manufacturing cost is only media and manuals; its development cost is still not in the unit cost and must be recovered from contribution in the company statements. No offering is priced below break-even: where the comparison basket is too cheap, retail is raised to cost ÷ (1 − margin) and the contribution is zero. Pre-launch dates remain empty. The output field keeps the name `computerland_fee`.
+
+`product_pricing_assumptions.json` stores independently editable, dated competition profiles, evidence links and explicit scope mappings. `product_pricing.json` stores the four amounts, fee, break-even and full comparison basket for each product/date. Their schemas are in `schemas/calculation/`. These files are calculation data and do not create foundation prices or require Changes confirm. Fingerprints cover the foundation, manufacturing output and pricing assumptions; stale inputs produce a page warning, and stale pricing files are not paired with new costs. CSV includes all four fields for every date.
+
+#### What the competition figures mean
+
+The author explicitly authorized **clearly labelled provisional estimates from comparable components/services** where documented equivalent offerings are unavailable. All current comparisons carry that label. They are functional retail equivalents, not quotations for an identical Logix configuration and not claims of interface or processor-performance equivalence.
+
+The calculation walks the approved dated product composition, retaining pinned descendant revisions and actual quantities. At a mapped complete device/software/service it stops: its internal BOM is not charged a second time. For each supplied element it averages the independently specified comparable retail alternatives after explicit scope normalization, then sums those averages. This equals the average across every complete basket formed from those independent alternatives; it is **not** a market-share-weighted survey of named competing systems. Included certificates and packout have an intentional zero incremental retail price. Training uses the same course duration and per-student unit as the cost model; engineering and support comparisons keep their declared engagement/year units.
+
+Profiles use nominal annual planning observations, held through June and December of that year. Historical references include Apple II/Disk II, Microsoft's SoftCard and mouse, AutoCAD and the March 1983 IBM retail list. Earlier-year trajectories, non-identical hardware, advanced host premiums, network products, server rights and service rates are explicitly provisional. Later evidence may inform a retrospective earlier planning allowance; it does **not** establish that the later competitor existed then. No extra CPI is applied to these nominal retail profiles, and none is derived from our manufacturing cost. The page exposes each anchor, source, scope adjustment and quantity. Narrower contemporary quotes should replace the corresponding profile observations as evidence improves.
+
+Larger RAM, graphics and hub profiles use explicit capacity/port multipliers. They do not establish linear performance scaling or physical interchangeability, and can overestimate a more integrated competitor's price. Advanced 32-bit/server host allowances are particularly uncertain. The model is a transparent pricing scenario, not proof of market willingness to pay; a GlyphUI/standards premium is not silently added. Switching `allow_planning` off leaves unsupported competition/retail/profit unpriced instead of inventing zero prices.
+
+## Sales
+
+[Open Sales & ROI](../code/sales.html). Select a scenario and year to inspect the computer market, financial return, rival brands and sales of individual offerings. Each half-year is an estimate of final purchases. Annual sales are the sum of the two periods. Annual share divides summed units by summed market units. Annual ROI is the December cumulative figure.
+
+### Market and competition
+
+The US is the primary geography because the foundation quantifies its post-launch market expansion. Historical domestic sales of 1.11, 3.53, 6.90 and 7.61 million PCs in 1981–84 come from Future Computing/Datapro, reproduced in [US Statistical Abstract table 1278](https://www2.census.gov/library/publications/1993/compendia/statab/113ed/1993-07.pdf#page=24). For 1978 use a 175,000-unit baseline: Tandy sold about 100,000 TRS-80s and Apple 25,000 Apple IIs that year, and other makers are taken at about 50,000. The 250,000 and 400,000 planning proxies for 1979 and 1980 follow [contemporary industry estimates](https://publications.gc.ca/collections/collection_2019/isde-ised/Co22/Co22-246-1982-2-eng.pdf#page=114). Their category coverage differs across sources. Early shares carry greater denominator uncertainty. Allocate 45% of annual units to January–June and the remainder to July–December.
+
+The foundation's post-NCC market expansion is 10–15%. Use its 12.5% midpoint after 5 June 1978, prorating the first half by days. Training before purchase, tuition credits, a consistent interface, supported peripherals and accessible dealers help previously unserved households, schools and businesses enter. All suppliers can win these buyers. This uplift is a scenario premise; it is not an empirically identified effect of Academy spending. In 1983 the baseline adds 862,500 US buyers to 6.90 million historical sales.
+
+Split the period market among three mutually exclusive primary purchase needs before allocating vendor units. Annual segment proportions and vendor fit multipliers in [the assumptions](../data_calculation/sales_assumptions.json) are estimates, not measured customer surveys. Within each segment multiply annual vendor reach by fit and launch exposure, then normalise to its buyer count. Logix’s reach weight is held at 16 in 1980–81; the home boom enters explicitly via buyer mix. The scenario preference factor applies once. For office and advanced buyers, apply the eligible Logix systems’ mix-weighted complete-basket price advantage (maximum 1.5). For entry buyers the low Logix fit represents the upfront cost of a complete system, so no complete-basket premium applies.
+
+In 1981 the assumed mix is 55% entry, 37% productivity and 8% beyond 8-bit. An Apple II Plus with 48 KB was advertised at $1,129–1,250; adding its drive and controller brings the same dealer baskets to $1,648–1,810 before a dedicated monitor. Aurelia Mono includes drive, display, CP/M and support for $1,830.64 in December. Sources: [August BYTE](https://byte.tsundoku.io/pdfs/198108_Byte_Magazine_Vol_06-08_Smalltalk.pdf#page=178) and [October Mini’app’les](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/magazines/miniapples/miniapples_v04n10_1981-10.pdf#page=7). Historical ads calibrate the relative fit; they are not counterfactual invoices. Apple retains office demand for Peachtree, native applications, existing peripherals and familiar dealers. CP/M, business applications, Academy support and integrated peripherals favour Logix in complete systems. Entry Logix purchases use single-host 8-bit computer configurations. Beyond-8-bit Logix purchases require actual Corinna or Danica hosts. Independent Unix/workstation and multiuser suppliers compete in the residual group; the 8-bit Apple II has no advanced allocation. Later IBM and qualified partner brands enter on their scenario release dates. Separate future competitor architectures without a scenario-supported launch are not given a product-specific sales forecast.
+
+Tandy and Apple retain their independent sales and benefit from software or peripheral compatibility. Commodore and Atari compete for growing home demand; the central IBM alternative enters in March 1982 with service reach and a limited initial OS ecosystem. North Star and Vector licensed systems enter in January 1982 and count once, under their own brands. Remaining suppliers share a residual group. Vendor shares are counterfactual estimates, not historical vendor measurements. Detailed shares for every small peripheral supplier cannot be inferred. The scenarios jointly vary US expansion, Logix preference and capital/fixed spending; they are sensitivity cases, not statistical confidence limits.
+
+For 1984 the assumed buyer mix is 60% entry, 30% productivity and 10% advanced. This shifts demand toward office systems after the 1983 home boom. Existing US licensed manufacturers receive a 15% relative increase in reach, prorated from the November separation. Equal access can expand distribution, but the model assumes no immediate new brand launch.
+
+### Channel limit, 1978–79
+
+In its first eighteen months Logix sells as many computers as its channel can demonstrate and deliver, not as many as the market-share weights allow. `logix_channel_limit` in the assumptions caps Logix computers per half-year: 11,000 in 1978 and 55,000 in 1979 in the baseline, set by analogy with the Osborne 1 and requiring independent dealers beside ComputerLand and the Academy. Where the cap binds, Logix's reach is scaled down and the other vendors take the buyers. Conservative and upside use 8,000/42,000 and 14,000/65,000. Through December 1979 the four Aurelia launch programs use explicit attach rates per new computer (`attach_rates_per_new_computer`) instead of the weight-based split. `system_mix_weights` replaces the generic bundle weight for the two C development bundles, so that each takes about 4% of its family's systems instead of about 14%. `sales_end` stops an offering on the date of a named foundation event (FlexiPrint40 at the Corinna launch); in the half-year of the end it sells only for the days before it. Apple's 1979 and 1980 vendor weights are about a fifth lower than first set, because the first values let Apple match its real sales with Aurelia in the market. `campaign_spending_usd` adds launch-campaign money beyond ordinary selling expense in the half-year it is spent (USD 0.5m and 3.5m in the two halves of 1978). `dealer_credit` adds the capital tied up by the 90-day credit of the retail agreement, less 30 days of supplier credit, to capital employed.
+
+### Selling quantities and capacity
+
+Allocate branded host units across released system offers according to comparable-price advantage, retail affordability, launch exposure, age and specialist demand. Count physical base computers recursively through pinned compositions. Allocate multi-host packages in whole numbers and assign rounding residues to single hosts. The catalogue mix is provisional; price profiles do not establish benchmark or feature parity. Use the June/December price as the period representative. For an offering first released after the 15th, use the next available price as a proxy for its few selling days. Standalone hardware, software and service demand are separate purchasing pools per new branded computer. Distribute them across eligible offers; bundled contents generate no extra sale. These rates approximate aggregate incremental purchases, including cross-platform customers and installed-base upgrades. They do not measure orders or enforce individual host ownership. Multi-computer bundles are reported in packages in annual_sales.json; the market denominator counts physical computers.
+
+The plan reserves forecast demand plus 5% good-output capacity. The first-year baseline sells about 11,000 computers after launch. Later scale depends on funding and qualifying additional capacity. Annual or half-year averages do not demonstrate monthly peak supply. External memory reservations are not host sales. The European channel panel estimates West German, French, Spanish and UK units from assumed productive outlet counts and sell-through per outlet/month beginning in 1982. Partner sales and the unsettled Aion Tech ownership are excluded from US branded share and ROI. No worldwide market share is inferred.
+
+### Combined platform adoption
+
+The Sales page reports combined CP/M Alliance and ERAline-32 platform adoption across the modeled US and European channels. Partner inputs pool the two architectures, so separate platform shares cannot be inferred. Tandy’s partially compatible Model II remains in the Tandy vendor group. Count Aion Tech’s UK sell-through once, irrespective of where its machines were built. SKS, Goupil and EINA form the continental subtotal. Period totals count units sold across these covered markets. Combined US platform share divides covered US platform units by all US PC sales. The buyer segment table uses each segment’s US buyer count and shows IBM and independent IBM clones separately. IBM alone sells its closed-OS platform. Independent IBM clone demand is zero in every segment. Independent manufacturers can supply licensed configurations. Logix branded share is already included in combined platform share. Peripheral or software compatibility alone does not count a host as a standard computer.
+
+### Financial scope
+
+Revenue is complete offerings sold times dated retail. Contribution deducts recorded recurring supply costs and the dealer margin on retail (25% hardware, 35% packaged software, none on services). The model measures the US Logix programme at transfer prices and excludes external chip profits, clone royalties without priced contracts, independent publisher income, Adam's securities portfolio and unrealised equity valuations.
+
+Cumulative operating earnings start with an $11.3m pre-launch development, organisation and launch expense; with the first half of 1978 this is $13.0m to June 1978, built bottom-up from staff numbers and the launch campaign. Deduct separately budgeted fixed operations, a variable 14% of retail for programme administration, selling, logistics and ongoing development, and promotional purchase credits. Expected redemption is 35% of qualifying standalone Academy enrolments, once per course sale: half tuition for Fundamentals, $150 for the other three. This is a period-average proxy for redemption timing. Recurring service fulfilment, manufacturing overhead and channel fees are already charged in the pricing model. Fixed programme expenses cover central staff, marketing/Academy infrastructure and engineering outside unit fulfilment. The annual 1981 envelope includes Team engineering; its development provision is not added twice.
+
+Capital employed starts at $4.5m for plant, tooling, Academy sites and laboratories to the end of 1977; with the 1978 first-half addition this is $6.5m before launch (same evidence file). Subsequent capital additions follow the annual budget in the assumptions, split equally between halves. Add one quarter of inventory at the half-year supply-cost run rate as a working-capital proxy for advance funding; release/revalue this balance each period. The denominator is contributed programme capital plus this inventory requirement. The numerator is cumulative operating earnings before financing and tax. Capital additions enter the denominator; normal factory depreciation is already loaded in recurring cost. ROI is a nominal cumulative return, not annualised IRR, enterprise valuation or Adam's personal return. The foundation's $251.6m 1977 portfolio value is not a record of capital invested in this programme. Budgets, SKU demand, conversion, spending and factory loading remain assumptions. Actual cost accounts and end-customer sales are unavailable.
+
+The Logix public offering finances the company. The shareholder buyout transfers ownership. Neither transaction earns operating income. Adam’s trading gains and AION Labs’ independently financed semiconductor investments are outside this programme. Development projects enter sales only when the foundation defines a released commercial offering.
+
+### Reproduction
+
+Run `npm run calculate:sales` after updating prices or scenario inputs, followed by `npm run validate:calculation`. The generator writes all three scenarios to annual_sales.json and all 14 half-years per scenario to sales_forecast.json. Sum only one scenario and a single unit convention. The calculation does not modify foundation records or the authorisation queue.
+
+## Equity valuations
+
+The June and December series values the entire common equity of each company in nominal USD. The ledger multiplies that value by Adam’s economic fraction at the reporting date. Transactions determine ownership whenever available, including the complete 1984 Logix exit. The private estimates represent a central scenario. Their uncertainty is greatest before commercial releases and after the US sales forecast ends in 1984.
+
+| Company | Valuation inputs | Ownership |
+| --- | --- | --- |
+| Logix | Prelaunch estimates grow from paid-in capital of $0.5m in December 1974 to $14m in December 1977. From launch use trailing modeled retail sales and a multiple calibrated to the $3.75bn pre-IPO valuation divided by full-year 1984 sales. Keep the $14m prelaunch floor. December 1984 uses the $4.412bn post-issue price. | 90% at founding under the founding agreement, with Comstock holding 10% founder shares. Apply the recorded 1978 transfer of 20%, the 1982 grant, the dilution and the November 1984 sale. |
+| AION Labs | 12 times scenario normalized annual earnings, in millions: 0.0625 (1974, so that the value equals the $0.75m paid in at founding), 0.5 (1976), 2 (1978), 8 (1980), 75 (1984), 140 (1986), 300 (1989). These estimates reflect the transition from pilot silicon to memory production and later processor and graphics releases. | 100% under the founding agreement. |
+| AION Software | 12 times estimated earnings, in millions: 0.45 (1975), 1.5 (1978), 5 (1980), 32 (1984), 85 (1989). Contract services give way to a larger licensing business. | 70% at the CAP acquisition. Letwin’s unexercised option creates no issued stake. |
+| DRI | 10 times estimated earnings, in millions: 0.0833 (1974, so that the value equals the $0.833m implied by $250,000 for 30%), 0.5 (1978), 4 (1981), 8 (1984), 12 (1989). Later growth moderates as Kinetix expands. | 30% fully diluted as an economic proxy under the founding agreement. |
+
+Private earnings figures are assumptions about sustainable profits, including development potential at founding. Standalone audited earnings are unavailable. Intervening dates use constant compound growth between December anchors. Estimates are rounded to the nearest $1,000. The Logix multiple uses later IPO information retrospectively. Generate the series with `node tools/generate-equity-valuations.js` after revising the forecasts or assumptions.
+
+## Adam's ledger: posting rules
+
+- Use nominal USD and positive integer cents on both sides. Each side can have multiple postings. Sum with exact integer arithmetic and require equal totals. The account field uses stable identifiers from the schema. Group owned assets, liabilities, opening equity, income and expenses by their prefix. Distinct asset accounts identify the holding being acquired or sold.
+- Accept one time object. A literal calendar year, month or day follows the common date convention. An event anchor uses e.g. `{"value":"event.logix_separation_1984","precision":"event"}` and resolves against the current event. A missing event or unresolved date prevents booking. Annual postings count in the closing year balance. For a midyear query, report unresolved within-period activity separately until the whole recorded period has elapsed.
+- Validate unique transaction IDs, existing owner and source records, nonblank descriptions, unique parameter keys and resolution of every local `{key}`. Render the narrative using the existing substitution convention. The postings supply the authoritative amounts. Render them alongside the narrative. Use sources for traceability and check for duplicate economic activity even when two records cite different sources.
+- Derive a closing asset account balance as cumulative debits less credits. Liability balances use credits less debits. Personal net assets at carrying value equal total assets less liabilities. Keep cash, trading portfolio, private-company investments, income and expenses visible separately. Record a supported opening position once per account at the start of coverage. Mark balances incomplete for holdings whose opening amounts remain unknown. Share percentages and market valuations require independent evidence.
+- For corrections, authorize a replacement through Changes confirm. For a real subsequent refund, repayment or reversal, book a new dated entry. Derive subtotals and closing balances in the calculation layer. Use published story totals as reconciliation checks.

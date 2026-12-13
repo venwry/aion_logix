@@ -1,6 +1,6 @@
 # Application guide
 
-The application explores and reviews the alternative history stored in JSON. Display settings do not change the story model or authorize records. For editing rules see the [editing guide](EDITING_GUIDE.md); for fields and relationships see the [model guide](data_model/MODEL_GUIDE.md) and [foundation specification](data_model/FOUNDATION_SPECIFICATION.md).
+The application explores and reviews the alternative history stored in JSON. Display settings do not change the story model or authorize records. For editing rules see the [editing rules](EDITING_RULES.md); for fields and relationships see the [model guide](data_model/MODEL_GUIDE.md) and the JSON schemas in `schemas/`.
 
 ## Pages and navigation
 
@@ -110,7 +110,7 @@ The uncommitted count counts changed annotations, not keystrokes. **Save annotat
 
 **Go Back**, left of Save annotations, returns to the previous selection, including reference navigation. It restores the composition version and detail scroll position. Repeated selection and filter redraws do not add history entries. Filters do not prevent opening a previous record's details. Selection history lasts for the page session; drafts also survive reloads.
 
-For exact authorization file structures see the [storytelling reference](data_model/STORYTELLING_FILE_REFERENCE.md). Current pending proposals, feedback and open questions live in the storytelling JSON; archived backlog reports are historical only.
+For exact authorization file structures see the [storytelling reference](data_model/STORYTELLING_FILE_REFERENCE.md). Current pending proposals, feedback and open questions live in the storytelling JSON.
 
 Agreement details show simplified clause columns: id, kind, statement, value and unit. Non-quantitative clauses use null values; quantities and ranges summarize the full statement. All current agreement records use these simplified clauses. The renderer can still display legacy historical clauses, but the active schema rejects that representation. Review each whole agreement independently in Changes confirm. Frontend, saving backend and manifest must use the matching current schema contract.
 
@@ -165,7 +165,7 @@ Manufacturing production-line details include a dated configuration selector. Ea
 
 ## Product Pricing
 
-The cost page reads calculation files directly and remains outside authorization. It uses nominal dollars for each June 15/December 15 snapshot, preserves dated compositions and shows software/service delivery costs with explicit units. Source fingerprints flag stale estimates. Search, offering filters, CSV export and cell breakdowns support review. See the [calculation guide](../data_calculation/MANUFACTURING_COSTS.md) for yield, inflation, scope and regeneration.
+The cost page reads calculation files directly and remains outside authorization. It uses nominal dollars for each June 15/December 15 snapshot, preserves dated compositions and shows software/service delivery costs with explicit units. Source fingerprints flag stale estimates. Search, offering filters, CSV export and cell breakdowns support review. See the [calculation guide](CALCULATION_GUIDE.md) for yield, inflation, scope and regeneration.
 
 On Product Pricing, **RAM comparisons** opens a dated comparison of commercial and AION chip sources, complete modules and host-listed RAM populations. A cost cell also links to comparisons for its date. Alternatives preserve capacity and socket rules but still require electrical qualification; they do not replace the recorded BOM grid. AION chip manufacturing cost and its 15% markup appear as separate breakdown categories.
 

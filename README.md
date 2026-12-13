@@ -1,22 +1,51 @@
 # Aion Logix
 
-A structured alternative-history project with technical product definitions, a timeline, a data browser and author-controlled review. The story is stored in JSON; application displays and documentation do not authorize it.
+An alternative history of the personal-computer industry, kept as structured data with an application to read, review and authorize it.
 
-Start with the [current documentation](docs/README.md), [model principles](DATA_MODEL_PRINCIPLES.md), [reference rules](docs/data_model/REFERENCE_RULES.md) and [editing guide](docs/EDITING_GUIDE.md).
+## The story in brief
 
-The current schema contract is **0.23.0**, with seventeen foundation datasets. The catalogue migration is accepted. The optional strict catalogue profile passes, while the runtime schema retains compatibility with earlier record shapes; see [catalogue validation](docs/data_model/CATALOGUE_VALIDATION.md). Live records, proposals, feedback and exact-content authorizations determine the current state; old phase reports do not.
+Vincent, a time traveller from the 2020s, settles in 1972 as Adam Pleskot, with knowledge of what is to come. He builds a fortune on the stock market and, to give that fortune a visible and unsuspicious origin, becomes one of the founders of the microcomputer era. He owns AION Labs (chips, Cambridge), controls AION Software (London) and founds Logix (computers, San Jose), which launches the Aurelia in June 1978 and later machines on an open platform that other makers can build to. He leaves Logix in 1984. Everything serves a later aim: to help Poland through the economic transformation that begins in 1989.
 
-| Layer | Location |
+This is only an introduction. The story itself lives in the foundation records; start with the assumption `assumption.adam_purpose` in the application's Data browser.
+
+## Directories
+
+| Directory | Contents |
 | --- | --- |
-| World entities and technical definitions | `data_foundation/` |
-| Author review, decisions, sources and evidence | `data_storytelling/` |
-| Revisable annual sales estimates, outside foundation authorization | [`data_calculation/`](data_calculation/README.md) |
-| Schemas, application and saving backend | `schemas/`, `code/`, `server/` |
-| Current guides and model documentation | `docs/`, `docs/data_model/` |
-| Historical documentation | [docs/archived](docs/archived/README.md) |
-| Earlier immutable model/source evidence | [archived_no_longer_valid](archived_no_longer_valid/README.md) |
+| `data_foundation/` | The story: seventeen foundation datasets of records. Changed only through proposals the author authorizes. |
+| `data_storytelling/` | The review state the application reads and writes: pending proposals and discussions, authorizations, feedback. |
+| `data_calculation/` | Calculation inputs and generated estimates of cost, price, sales and company value. Data only. |
+| `schemas/` | JSON Schemas for all three data layers. |
+| `code/`, `assets/`, `index.html` | The browser application and the document viewer. |
+| `server/` | The saving service that commits authorized changes to GitHub. |
+| `tools/` | Validators, calculation generators and proposal checks. |
+| `tests/` | Automated tests. |
+| `docs/` | All guides. |
 
-The [repository map](docs/REPOSITORY_MAP.md) explains runtime entry points and supporting files.
+The [repository map](docs/REPOSITORY_MAP.md) describes every file and whether the application uses it. The schema contract is **0.23.0**.
+
+## Guides
+
+These are all the markdown documents in the repository.
+
+| Guide | Purpose |
+| --- | --- |
+| [Repository map](docs/REPOSITORY_MAP.md) | Every directory and file: purpose, and whether the application uses it. |
+| [Application guide](docs/APPLICATION_GUIDE.md) | How to use the Timeline, Data browser, Product Catalog, Changes confirm, pricing, sales and ledger pages. |
+| [Editing rules](docs/EDITING_RULES.md) | General rules: what needs the author's permission, where information belongs, record quality, proposals, checks, data model principles. |
+| [Launch review process](docs/LAUNCH_REVIEW_PROCESS.md) | The step-by-step method for reviewing the story one product launch at a time. |
+| [Calculation guide](docs/CALCULATION_GUIDE.md) | How costs, prices, sales, company values and Adam's ledger are calculated, and the rules in force. |
+| [Render setup](docs/RENDER_SETUP.md) | Deployment of the saving service and the static site. |
+| [Model guide](docs/data_model/MODEL_GUIDE.md) | What each kind of record is responsible for. |
+| [Reference rules](docs/data_model/REFERENCE_RULES.md) | How records may refer to one another. |
+| [Catalogue validation](docs/data_model/CATALOGUE_VALIDATION.md) | The strict product-catalogue checks. |
+| [Campaign timelines](docs/data_model/CAMPAIGN_TIMELINES.md) | How campaigns, steps and presentations are structured. |
+| [External products and standards](docs/data_model/ECOSYSTEM_STANDARDS.md) | How real and competing products and standards are recorded. |
+| [Market responses](docs/data_model/MARKET_RESPONSES.md) | How the market's reactions to the story are recorded. |
+| [Standard contracts](docs/data_model/STANDARD_CONTRACTS.md) | How published specifications and conformance are authored. |
+| [Storytelling file reference](docs/data_model/STORYTELLING_FILE_REFERENCE.md) | The structure of the review-state files. |
+
+## Running
 
 ```sh
 npm ci
@@ -24,18 +53,14 @@ npm run build
 npm run preview
 ```
 
-Serve the repository root over HTTP. Open `/` for Timeline, `/code/browser.html` for Data browser, `/code/product-catalog.html` for Product Catalog, `/code/changes-confirm.html` for concrete proposals and discussion entries, or `/docs/viewer.html` for documentation. The documentation viewer requires generated assets; story pages use native JavaScript modules.
-
-The [application guide](docs/APPLICATION_GUIDE.md) explains navigation, annotations, comparisons and saving. [Render setup](docs/RENDER_SETUP.md) explains the GitHub saving service and static publication. The backend holds the GitHub credential; the browser uses a separate access key. Tests simulate transactions and never authorize live data.
+Serve the repository root over HTTP. Open `/` for the Timeline, `/code/browser.html` for the Data browser, `/code/product-catalog.html` for the Product Catalog, `/code/changes-confirm.html` for proposals and discussions, and `/docs/viewer.html` for the guides.
 
 ```sh
 npm run validate:data
+npm run validate:model
 npm run validate:catalogue
 npm run validate:calculation
-node --test tests/model/*.test.js tests/review/*.test.js tests/server/*.test.js
+npm run validate:docs
+node --test tests/model/*.test.js tests/review/*.test.js tests/server/*.test.js tests/calculation/*.test.js
 CHROMIUM_PATH=/usr/bin/chromium npm test
 ```
-
-Run migration-evidence checks when changing archives or migration logic. Follow the editing guide for validation of complete proposal groups and generated schema documentation.
-
-[Product Pricing](code/manufacturing-costs.html) compares all internal offerings at June/December snapshots from 1978 through 1983, in nominal dollars for each date. The [calculation guide](data_calculation/MANUFACTURING_COSTS.md) documents assumptions, yield inputs and regeneration; estimates do not require authorization.

@@ -25,8 +25,8 @@ test('overlapping children use distinct tracks but a common card edge',async({pa
 });
 test('campaign badge and agreement badge open the right records',async({page})=>{
  // Pin the legacy representation: live campaigns are individually converted and their processes retired.
- const campaignBefore=JSON.parse(fs.readFileSync('data_storytelling/review_evidence/campaign-timelines/proposals.json')).change[0].elements[0].before;
- const history=JSON.parse(fs.readFileSync('data_storytelling/review_evidence/ncc1978-reorganisation/proposals.json')).change[0].elements;
+ const campaignBefore=JSON.parse(fs.readFileSync('tests/fixtures/snapshots/campaign-timelines-proposals.json')).change[0].elements[0].before;
+ const history=JSON.parse(fs.readFileSync('tests/fixtures/snapshots/ncc1978-reorganisation-proposals.json')).change[0].elements;
  const processBefore=history.find(e=>e.record_id==='process.ncc1978_campaign').before;processBefore.period.end=history.find(e=>e.record_id==='event.bpi_dealer_program').before.time;
  for(const [type,record] of [['campaign',campaignBefore],['process',processBefore]])await page.route('**/data_foundation/'+type+'.json',async route=>{const doc=await(await route.fetch()).json();doc[type]=doc[type].filter(r=>r.id!==record.id);doc[type].push(record);await route.fulfill({json:doc});});
  await ready(page);const campaign=card(page,'campaign.ncc1978');await expect(campaign).toHaveCount(1);await expect(card(page,'process.ncc1978_campaign')).toHaveCount(0);

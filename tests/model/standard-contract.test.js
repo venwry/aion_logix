@@ -47,7 +47,7 @@ test('implementation claims resolve inside the stated revision',()=>{
 test('guide examples validate together with a real device in memory', async()=>{
   const {readFileSync}=await import('node:fs');
   const {readDocuments}=await import('../../tools/validate-model.js');
-  const guide=readFileSync('data_storytelling/STANDARD_CONTRACT.md','utf8');
+  const guide=readFileSync('docs/data_model/STANDARD_CONTRACTS.md','utf8');
   const [example,claim]=Array.from(guide.matchAll(/```json\n([\s\S]*?)\n```/g),m=>JSON.parse(m[1]));
   const docs=readDocuments('data_foundation');
   docs.standard_contract.standard_contract.push(example);

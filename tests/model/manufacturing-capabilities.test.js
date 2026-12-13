@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {readDocuments,validateDocuments} from '../../tools/validate-model.js';
-const proposal=JSON.parse(fs.readFileSync('data_storytelling/review_evidence/aion-memory-production/proposals.json')).change[0];
+const proposal=JSON.parse(fs.readFileSync('tests/fixtures/snapshots/aion-memory-production-proposals.json')).change[0];
 const lineId='manufacturing_capability.aion_cambridge_nmos_line';
 function fixture(){const docs=readDocuments('data_foundation');for(const e of proposal.elements){const list=docs[e.record_type][e.record_type],i=list.findIndex(r=>r.id===e.record_id);if(i>=0)list.splice(i,1);if(e.after)list.push(structuredClone(e.after));}return docs;}
 function check(change){const docs=fixture(),line=docs.manufacturing_capability.manufacturing_capability.find(r=>r.id===lineId);change(line,docs);return validateDocuments(docs).errors.join('\n');}

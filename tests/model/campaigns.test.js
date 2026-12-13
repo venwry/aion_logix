@@ -5,7 +5,7 @@ import {readDocuments,validateDocuments} from '../../tools/validate-model.js';
 import {validateCampaigns} from '../../code/campaigns.js';
 import {validateProductLaunches} from '../../code/product-launches.js';
 const original=readDocuments('data_foundation');
-const proposal=JSON.parse(fs.readFileSync('data_storytelling/review_evidence/campaign-timelines/proposals.json')).change[0];
+const proposal=JSON.parse(fs.readFileSync('tests/fixtures/snapshots/campaign-timelines-proposals.json')).change[0];
 function converted(){const docs=structuredClone(original);for(const e of proposal.elements){const rows=docs[e.record_type][e.record_type];rows[rows.findIndex(r=>r.id===e.record_id)]=structuredClone(e.after);}return docs;}
 const errors=d=>validateDocuments(d).errors.join('\n');
 test('legacy and mixed campaign formats validate while hybrid records fail',()=>{

@@ -1,6 +1,6 @@
 const {expandTimelineLanes}=require('./expand-timeline-lanes.cjs');
 const {test,expect}=require('@playwright/test');const fs=require('node:fs');
-const proposals=JSON.parse(fs.readFileSync('data_storytelling/review_evidence/campaign-timelines/proposals.json')).change;
+const proposals=JSON.parse(fs.readFileSync('tests/fixtures/snapshots/campaign-timelines-proposals.json')).change;
 async function converted(page,ps=proposals){for(const type of ['campaign','process'])await page.route('**/data_foundation/'+type+'.json',async route=>{const doc=await(await route.fetch()).json();doc[type]=doc[type].map(r=>ps.flatMap(p=>p.elements).find(e=>e.record_id===r.id)?.after||proposals.flatMap(p=>p.elements).find(e=>e.record_id===r.id)?.before||r);await route.fulfill({json:doc});});}
 test('converted campaign and old execution render separately under their parent, in light red',async({page})=>{
  await converted(page);await page.goto('/code/timeline.html#campaign.ncc1978');await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expandTimelineLanes(page);
