@@ -1,0 +1,38 @@
+// Generate OEM sales of AION Labs and its yearly statement from the cost model,
+// the Logix sales estimate and data_calculation/oem_assumptions.json.
+import fs from 'node:fs';
+import {createCostEstimator} from '../code/manufacturing-cost-model.js';
+import {readCostFoundation} from './generate-manufacturing-costs.js';
+const read=n=>JSON.parse(fs.readFileSync(new URL('../data_calculation/'+n+'.json',import.meta.url)));
+const round=(v,d=0)=>Math.round(v*10**d)/10**d;
+export function buildOem(index,costAssumptions,a,annualSales){
+ const model=createCostEstimator(index,costAssumptions);
+ const quote=(part,year)=>{const override=a.cost_overrides_usd?.[year]?.[part];let q;for(const d of [year+'-06-15',year+'-12-15',(year+1)+'-06-15'])try{q=model.partQuote(part,d);if(q)break;}catch{}
+  if(!q)throw Error('No cost for '+part+' in '+year);return override?{...q,fabrication_cost:override,unit_cost:override*(1+costAssumptions.aion_chip_markup_rate)}:q;};
+ // Chips costed by allowance carry no die count; they use no counted wafers.
+ const goodPerWafer=q=>{const n=q.gross_die*q.wafer_completion*q.electrical_yield*(q.grade_fraction??1)*q.package_yield;return Number.isFinite(n)&&n>0?n:Infinity;};
+ const lines=[],statement=[];
+ for(const year of a.years){
+  let outsideRevenue=0,outsideCost=0,wafers=0;
+  for(const line of a.lines){const units=line.outside_units[year]||0;if(!units)continue;
+   if(!index.has(line.part_id))throw Error('Unknown part '+line.part_id);
+   const q=quote(line.part_id,year),price=line.rule==='market_price'?line.price_usd[year]:round(q.fabrication_cost*line.cost_multiple[year],2);
+   if(!(price>0))throw Error('No price for '+line.id+' in '+year);
+   const revenue=units*price,cost=units*q.fabrication_cost;outsideRevenue+=revenue;outsideCost+=cost;wafers+=units/goodPerWafer(q);
+   lines.push({line_id:line.id,name:line.name,product_id:line.product_id,part_id:line.part_id,year,units,price_usd:price,unit_cost_usd:round(q.fabrication_cost,2),revenue_usd:round(revenue),cost_usd:round(cost),profit_usd:round(revenue-cost)});
+  }
+  let logixRevenue=0,logixCost=0;
+  for(const s of annualSales.filter(s=>s.scenario==='baseline'&&s.year===year)){let e;try{e=model.estimate(s.product_id,year+'-12-15');}catch{continue;}if(!e)continue;
+   for(const l of e.lines)if(l.category==='fabricated_parts'){let q;try{q=model.partQuote(l.record_id,year+'-12-15');}catch{continue;}const n=s.estimated_units*l.quantity;logixRevenue+=n*q.unit_cost;logixCost+=n*q.fabrication_cost;wafers+=n/goodPerWafer(q);}
+  }
+  if(year<a.statement_from_year)continue;
+  const load=Math.min(1,wafers/a.factory.wafer_starts_per_year),unabsorbed=a.factory.fixed_cost_usd*(1-load),development=a.development_and_administration_usd[year]||0;
+  statement.push({year,outside_revenue_usd:round(outsideRevenue),logix_revenue_usd:round(logixRevenue),chip_cost_usd:round(outsideCost+logixCost),wafers_used:round(wafers),line_load:round(load,2),wafers_over_capacity:Math.max(0,round(wafers-a.factory.wafer_starts_per_year)),unused_factory_cost_usd:round(unabsorbed),development_and_administration_usd:development,result_usd:round(outsideRevenue+logixRevenue-outsideCost-logixCost-unabsorbed-development)});
+ }
+ return {oem_sales:{basis:a.basis,company_id:'actor.labs',lines,statement}};
+}
+if(import.meta.url===`file://${process.argv[1]}`){
+ const out=buildOem(readCostFoundation(),read('manufacturing_cost_assumptions'),read('oem_assumptions'),read('annual_sales').annual_sales);
+ fs.writeFileSync(new URL('../data_calculation/oem_sales.json',import.meta.url),JSON.stringify(out,null,2)+'\n');
+ console.log('Wrote OEM sales: '+out.oem_sales.lines.length+' line-years, '+out.oem_sales.statement.length+' statement years.');
+}

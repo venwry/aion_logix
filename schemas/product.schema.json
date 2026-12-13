@@ -101,7 +101,9 @@
             "computer_system",
             "service",
             "peripheral",
-            "software_cartridge"
+            "software_cartridge",
+            "oem_component",
+            "oem_licence"
           ]
         },
         "technical_identity": {
@@ -147,11 +149,31 @@
       "additionalProperties": false,
       "description": "Logix/AION customer-facing offering. Legacy identities remain accepted during catalogue migration.",
       "dependentRequired": {
-        "launch_event_id": [
-          "launch_campaign_id"
-        ],
         "launch_campaign_id": [
           "launch_event_id"
+        ]
+      },
+      "if": {
+        "required": [
+          "launch_event_id"
+        ],
+        "not": {
+          "required": [
+            "offering_category"
+          ],
+          "properties": {
+            "offering_category": {
+              "enum": [
+                "oem_component",
+                "oem_licence"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "launch_campaign_id"
         ]
       }
     }

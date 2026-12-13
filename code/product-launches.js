@@ -20,6 +20,8 @@ export function validateProductLaunches(records) {
  for(const product of records.values()) {
   if(!product.id.startsWith('product.')||(!product.launch_campaign_id&&!product.launch_event_id))continue;
   const fail=message=>errors.push(`${product.id}: ${message}`);
+  // OEM offerings are released by an event alone; they have no retail launch campaign.
+  if(product.offering_category?.startsWith('oem_')&&!product.launch_campaign_id)continue;
   if(!product.launch_campaign_id||!product.launch_event_id){fail('launch campaign and event must be supplied together');continue;}
   const campaign=records.get(product.launch_campaign_id),event=records.get(product.launch_event_id),process=campaign?.period?campaign:records.get(campaign?.process_id);
   if(!campaign||!event||!process)continue; // Schema reference validation reports missing targets.

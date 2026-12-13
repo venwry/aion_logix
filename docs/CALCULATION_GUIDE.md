@@ -6,7 +6,8 @@ Costs, prices, sales, company values and Adam's ledger are calculated, not store
 
 - **Dealer margin:** 25% of retail on hardware, 35% on packaged software, none on services.
 - **List price:** the midpoint between break-even and the competition, capped at 2.25 times cost for computers and bundles and twice cost for other hardware. A list price is never raised after launch, except for services and where break-even requires it. Packaged software is priced at 40% of its comparison.
-- **AION chips:** fully loaded factory cost plus 25%.
+- **AION chips to Logix:** fully loaded factory cost plus 25%.
+- **AION chips to other makers:** commodity memory at the market price, and only while that price is above cost; chips unique to AION Labs on equal terms with Logix, at a margin set per line and year.
 - **Experience after launch:** labour falls to 90%, 80%, 73% and 70% of launch hours at half a year, one, one and a half and two years; bought-in parts cost 5% less from the second year.
 - **Sales estimate:** one estimate per offering with a low and a high case; money figures use the middle.
 - **Dealer credit:** dealers pay in 90 days, suppliers are paid in 30; the difference is working capital.
@@ -22,6 +23,7 @@ node tools/generate-manufacturing-costs.js
 node tools/generate-product-pricing.js
 node tools/generate-sales.js
 node tools/generate-equity-valuations.js
+node tools/generate-oem.js
 node tools/generate-launch-baseline.js aurelia_1978
 npm run validate:calculation
 ```
@@ -240,6 +242,17 @@ The Logix public offering finances the company. The shareholder buyout transfers
 ### Reproduction
 
 Run `npm run calculate:sales` after updating prices or scenario inputs, followed by `npm run validate:calculation`. The generator writes all three scenarios to annual_sales.json and all 14 half-years per scenario to sales_forecast.json. Sum only one scenario and a single unit convention. The calculation does not modify foundation records or the authorisation queue.
+
+## OEM sales and the AION Labs statement
+
+OEM offerings are foundation products with the category `oem_component` or `oem_licence`. They are released by an event alone, have no retail launch campaign, and are left out of the retail cost, price and sales files.
+
+`oem_assumptions.json` holds, for each OEM line, the units sold to makers outside the Logix family and the price rule: a market price per year for commodity memory, or a multiple of cost for chips only AION Labs makes. `node tools/generate-oem.js` writes `oem_sales.json` with two parts:
+
+- **Lines:** units, price, cost, revenue and profit per line and year.
+- **Statement:** for AION Labs per year, revenue from outside makers and from Logix (Logix's chip use is taken from the bills of materials and the baseline sales estimate), the cost of the chips, wafers used against the line's capacity, the unused share of the factory's fixed cost, development and administration, and the result. `wafers_over_capacity` shows where demand exceeds the factory.
+
+The model covers 16 Kbit memory and the FlexiBUS controllers for 1977–81. Later lines are added launch by launch. The statement does not yet feed the company valuation.
 
 ## Equity valuations
 

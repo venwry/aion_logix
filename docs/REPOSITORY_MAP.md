@@ -68,6 +68,8 @@ Data only; see the [calculation guide](CALCULATION_GUIDE.md). Files ending in `_
 | `sales_forecast.json` | Generated half-year programme and earnings. | Sales page |
 | `company_equity_valuation.json` | Generated company values. | Adam's ledger |
 | `adam_ledger_coverage.json` | Which ledger periods are complete. | Adam's ledger |
+| `oem_assumptions.json` | OEM inputs: units and price rules per line, factory capacity, development cost. | No |
+| `oem_sales.json` | Generated OEM sales per line and the yearly AION Labs statement. | No |
 | `launch_baseline_assumptions.json` | Inputs for frozen launch results. | No |
 | `launch_baseline_aurelia_1978.json` | Frozen result of the Aurelia launch review. | No |
 
@@ -127,6 +129,7 @@ All files are used by the application.
 | `validate-calculation.js`, `validate-manufacturing-costs.js`, `validate-product-pricing.js` | Check calculation files and that they match the foundation. |
 | `validate-documentation.js` | Checks guide links, the viewer list and the markdown rules. |
 | `generate-manufacturing-costs.js`, `generate-product-pricing.js`, `generate-sales.js`, `generate-equity-valuations.js` | Regenerate the calculation files. |
+| `generate-oem.js` | Generates OEM sales and the AION Labs statement. |
 | `generate-launch-baseline.js` | Freezes the result of a finished launch review. |
 | `proposal_metadata.py` | Normalizes `created_at` and `priority` on proposals. |
 | `review/check-proposals.py` | Checks pending proposals against the schemas. |
