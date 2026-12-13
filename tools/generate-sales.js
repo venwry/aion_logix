@@ -113,6 +113,21 @@ export function generateSales(){
    let result=runPeriod(1);
    if(limit!==undefined&&result.vendorUnits[0]>limit){let low=0,high=1;for(let n=0;n<40;n++){const mid=(low+high)/2;if(runPeriod(mid).vendorUnits[0]>limit)high=mid;else low=mid;}result=runPeriod(low);}
    const {vendorUnits,segments,sales}=result;
+   // Direct sales by Logix's own salesmen at the Academy centres. Part of what they sell goes to customers the shops would not have reached; those computers come on top of the channel.
+   const ds=a.direct_sales;let directUnits=0,newUnits=0,directFixed=0,directRetail=0;
+   if(ds){
+    const from=Date.parse(ds.start_date),months=6*Math.max(0,Math.min(1,(end-Math.max(start,from))/(end-start)));
+    if(months>0){
+     const sinceStart=Math.max(0,((start+end)/2-from)/2629800000),centres=Math.min(ds.centres_max??Infinity,ds.centres_at_start+sinceStart/ds.months_per_new_centre);
+     const salesmen=centres*Math.min(ds.salesmen_per_centre_mature,ds.salesmen_per_centre_at_start+sinceStart/12*ds.salesmen_per_centre_growth_per_year);
+     directUnits=Math.round(salesmen*ds.computers_per_salesman_month[year]*months*s.logix_demand);newUnits=Math.round(directUnits*ds.new_customer_share);
+     const total=systems.reduce((n,p)=>n+(sales.get(p.product_id)||0)*p.hosts,0);
+     if(total>0){let added=0;for(const p of systems){const old=sales.get(p.product_id)||0,next=Math.round(old*(1+newUnits/total));added+=(next-old)*p.hosts;sales.set(p.product_id,next);}vendorUnits[0]+=added;newUnits=added;const office=segments.find(x=>x.id===ds.segment_id);if(!office)throw Error('Unknown direct-sales segment');office.market+=added;office.vendorUnits[0]+=added;}else newUnits=0;
+     const sold=systems.reduce((n,p)=>n+(sales.get(p.product_id)||0),0),value=systems.reduce((n,p)=>n+(sales.get(p.product_id)||0)*p.retail_price,0);
+     directRetail=sold?directUnits*value/sold:0;
+     directFixed=(salesmen*ds.fixed_cost_per_salesman_usd+centres*ds.fixed_cost_per_centre_usd)*ds.cost_index_by_year[year]*months/12;
+    }
+   }
    for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
     // Offerings with an explicit attach rate take that share of new computers; the rest of the pool is shared by weight.
     const fixed=date<=(a.attach_rates_per_new_computer?.until||'')?a.attach_rates_per_new_computer.rates:{};
@@ -142,15 +157,20 @@ export function generateSales(){
    }
    // A launch campaign beyond ordinary selling expense is added in the half-year it is spent.
    const expense=a.fixed_operating_expense_usd[i]*s.fixed_spending/2+revenue*a.variable_operating_fraction_of_retail+(a.campaign_spending_usd?.periods?.[year+'H'+(half+1)]||0);
-   earnings+=contribution-expense-credits;
+   // On a direct sale Logix keeps the dealer's margin and pays commission, volume discount and the installing dealer's fee out of it.
+   const directMargin=ds?directRetail*(ds.retained_dealer_margin-ds.commission_of_retail-ds.volume_discount_of_retail-ds.dealer_fee_of_retail):0;
+   contribution+=directMargin;
+   const expenseAll=expense+directFixed;
+   earnings+=contribution-expenseAll-credits;
    capital+=a.additional_capital_usd[i]*s.fixed_spending/2;
    const inventoryCapital=supplyCost*a.inventory_months/6;
    // Dealers pay after the agreed credit period; suppliers are paid sooner. The difference is capital tied up in the channel.
    const credit=a.dealer_credit,channelCapital=credit?Math.max(0,revenue*credit.wholesale_fraction_of_retail*credit.dealer_days-supplyCost*credit.supplier_days)/182:0;
    const investedCapital=capital+inventoryCapital+channelCapital;
    const partnerSales=a.european_channel.map(channel=>year<1982?0:Math.round(6*channel.outlets[year-1982]*channel.systems_per_outlet_month[year-1982]*s.logix_demand));
-   periods.push({segments,partnerSales,year,half:half+1,historical:base,market,added:market-base,computers:vendorUnits[0],vendorUnits,
-    revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expense),credits:Math.round(credits),
+   const marketAll=market+newUnits;
+   periods.push({segments,partnerSales,year,half:half+1,historical:base,market:marketAll,added:marketAll-base,computers:vendorUnits[0],vendorUnits,directUnits,directNewUnits:newUnits,directCost:Math.round(directFixed),
+    revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expenseAll),credits:Math.round(credits),
     earnings:Math.round(earnings),inventoryCapital:Math.round(inventoryCapital),capital:Math.round(investedCapital),roi:earnings/investedCapital});
   }
   forecast[scenario]=periods;annual.push(...yearSales.values());
