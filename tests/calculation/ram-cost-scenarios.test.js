@@ -12,7 +12,7 @@ test('25% markup covers all AION chips and ROM allowances once, including nested
  const q=model.partQuote('base_part.device.artemis_cpm80_module.local_64_kib_ram_implementation','1983-12-15');assert.equal(q.components[0].unit_cost,model.partQuote('base_part.aion_4164','1983-12-15').unit_cost);
  const price=model.partQuote('base_part.dram_16kbit','1983-12-15');assert.equal(price.aion_markup,undefined);
 });
-test('equal ROM banks and the five SA450 aliases retain identical dated cost curves',()=>{
+test('equal ROM banks and the SA450 aliases retain identical dated cost curves',()=>{
  for(const g of a.equivalent_cost_groups)for(const date of costDates)assert.equal(new Set(g.record_ids.map(id=>model.partQuote(id,date).unit_cost)).size,1,g.id);
  const changed=structuredClone(a);changed.parts.find(p=>p.record_id==='base_part.athena_server.system_rom').unit_cost++;
  assert(validateManufacturingCosts(costs,changed,index).errors.some(e=>e.includes('Equivalent parts have inconsistent cost bases')));
