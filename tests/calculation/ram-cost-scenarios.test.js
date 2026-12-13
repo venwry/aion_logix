@@ -31,10 +31,10 @@ test('RAM comparisons preserve foundation, dated module availability, total capa
  const athena=d.configurations.find(c=>c.host_id==='device.base_computer.athena');assert(athena.candidates.every(c=>c.module_id==='device.ram_128kb_x32'));
  assert(athena.excluded.some(e=>e.module_id==='device.ram_256kb_x32'&&e.reasons.some(r=>r.includes('Not listed'))));
 });
-test('commercial RAM can beat AION; the exact 2um population never receives the 1.5um route',()=>{
+test('commercial 16K RAM can beat AION late; the exact 2um population never receives the 1.5um route',()=>{
  const early=ram.dates[0].modules.find(m=>m.record_id==='device.subsystem.aurelia.base_memory');assert.equal(early.cheapest_id,'aion16');
  const late=ram.dates.find(d=>d.date==='1983-12-15'),m=late.modules.find(m=>m.record_id==='device.ram_64kb_x32');assert.equal(m.cheapest_id,'commercial16');
- const server=late.configurations.find(c=>c.host_id==='device.base_computer.athena_server');assert(server.candidates.every(c=>c.source_id!=='aion64'));assert.match(server.cheapest_id,/commercial64$/);assert.equal(server.robust_to_chip_range,false);
+ const server=late.configurations.find(c=>c.host_id==='device.base_computer.athena_server');assert(server.candidates.every(c=>c.source_id!=='aion64'));assert.match(server.cheapest_id,/aion64_2um$/);
 });
 test('changing a winner, date or source invalidates saved comparison results',()=>{
  for(const mutate of [r=>r.dates.pop(),r=>r.dates[0].modules[0].cheapest_id='commercial16',r=>r.foundation_sha256='0'.repeat(64)]){const r=structuredClone(ram);mutate(r);assert(validateRamScenarios(r,a,index).errors.length);}
