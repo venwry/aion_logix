@@ -116,7 +116,10 @@ export function generateSales(){
    for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
     // Offerings with an explicit attach rate take that share of new computers; the rest of the pool is shared by weight.
     const fixed=date<=(a.attach_rates_per_new_computer?.until||'')?a.attach_rates_per_new_computer.rates:{};
-    const all=offers.filter(p=>!p.hosts&&p.kind===kind),pinned=all.filter(p=>p.product_id in fixed),group=all.filter(p=>!(p.product_id in fixed));
+    // Cards for other makers' computers follow that maker's sales, not Logix's.
+    const hostAttach=a.external_host_attach?.offerings||{};
+    const all=offers.filter(p=>!p.hosts&&p.kind===kind&&!(p.product_id in hostAttach)),pinned=all.filter(p=>p.product_id in fixed),group=all.filter(p=>!(p.product_id in fixed));
+    for(const p of offers.filter(p=>p.kind===kind&&p.product_id in hostAttach)){const h=hostAttach[p.product_id],v=a.vendors.findIndex(x=>x.name===h.vendor);if(v<0)throw Error('Unknown vendor '+h.vendor);sales.set(p.product_id,Math.round(vendorUnits[v]*h.rate*activeFraction(p.launch_date,start,end)));}
     let used=0;
     for(const p of pinned){const r=fixed[p.product_id]*activeFraction(p.launch_date,start,end);used+=r;sales.set(p.product_id,Math.round(vendorUnits[0]*r));}
     const units=allocate(Math.round(vendorUnits[0]*Math.max(0,rate-used)),group.map(p=>p.weight));
