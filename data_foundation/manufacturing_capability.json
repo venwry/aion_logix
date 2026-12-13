@@ -1382,6 +1382,140 @@
       "base_part_ids": [
         "base_part.graphics_2d3d"
       ]
+    },
+    {
+      "id": "manufacturing_capability.aion_cambridge_line2",
+      "name": "AION Cambridge second production line (125 mm)",
+      "actor_id": "actor.labs",
+      "technology_id": "technology.nmos_275um",
+      "location_id": "location.aion_cambridge_fab",
+      "description": "Second production line at Cambridge, built for 125 mm wafers and reduction steppers. It carries the 64 Kbit memory from 1981 and the 2 µm and 1.5 µm processes as each is qualified. It shares site utilities with the first line; its capacity is counted separately.",
+      "qualification_requirements": [
+        {
+          "number": 1,
+          "type": "acceptance_criterion",
+          "description": "Accept every recipe on this line with independent lots before production moves to it; a release on the first line does not qualify a recipe here."
+        }
+      ],
+      "capability_kind": "production_line",
+      "configuration_history": [
+        {
+          "version_number": 1,
+          "effective_from": "1981-02-01",
+          "effective_until": "1982-01-01",
+          "description": "First installed capacity: reached during 1981, for the 64 Kbit memory.",
+          "equipment": [
+            {
+              "id": "stepper",
+              "name": "Reduction stepper",
+              "quantity": 4,
+              "description": "Matched reduction steppers for 125 mm wafers with reticle inspection; counts are installed tools."
+            },
+            {
+              "id": "process",
+              "name": "Processing train",
+              "quantity": 1,
+              "description": "Resist, diffusion, implant, deposition, plasma etch and metal groups for 125 mm wafers."
+            },
+            {
+              "id": "metrology",
+              "name": "Metrology and inspection group",
+              "quantity": 1,
+              "description": "Overlay, line-width, film and electrical measurement, with defect inspection."
+            },
+            {
+              "id": "test",
+              "name": "Memory and logic test group",
+              "quantity": 1,
+              "description": "Wafer probe with laser repair for memory, final test and reliability stations."
+            }
+          ],
+          "technical_specification": {
+            "chapters": [
+              {
+                "number": 1,
+                "chapter_name": "Wafer handling and capacity",
+                "description": "The line handles {diameter_mm} mm wafers and is planned for {starts_per_month} wafer starts a month."
+              }
+            ],
+            "parameters": [
+              {
+                "key": "diameter_mm",
+                "value": 125
+              },
+              {
+                "key": "starts_per_month",
+                "value": 3000
+              }
+            ]
+          },
+          "constraints": [
+            {
+              "number": 1,
+              "type": "acceptance_criterion",
+              "description": "Count good tested chips against the orders of Logix and outside customers with one stepper unavailable; engineering lots use reserved starts and do not displace released production."
+            }
+          ]
+        },
+        {
+          "version_number": 2,
+          "effective_from": "1982-01-01",
+          "effective_until": null,
+          "description": "Full first-phase capacity: for memory and the 2 µm process. The building has room to double this.",
+          "equipment": [
+            {
+              "id": "stepper",
+              "name": "Reduction stepper",
+              "quantity": 8,
+              "description": "Matched reduction steppers for 125 mm wafers with reticle inspection; counts are installed tools."
+            },
+            {
+              "id": "process",
+              "name": "Processing train",
+              "quantity": 2,
+              "description": "Resist, diffusion, implant, deposition, plasma etch and metal groups for 125 mm wafers."
+            },
+            {
+              "id": "metrology",
+              "name": "Metrology and inspection group",
+              "quantity": 1,
+              "description": "Overlay, line-width, film and electrical measurement, with defect inspection."
+            },
+            {
+              "id": "test",
+              "name": "Memory and logic test group",
+              "quantity": 2,
+              "description": "Wafer probe with laser repair for memory, final test and reliability stations."
+            }
+          ],
+          "technical_specification": {
+            "chapters": [
+              {
+                "number": 1,
+                "chapter_name": "Wafer handling and capacity",
+                "description": "The line handles {diameter_mm} mm wafers and is planned for {starts_per_month} wafer starts a month."
+              }
+            ],
+            "parameters": [
+              {
+                "key": "diameter_mm",
+                "value": 125
+              },
+              {
+                "key": "starts_per_month",
+                "value": 6000
+              }
+            ]
+          },
+          "constraints": [
+            {
+              "number": 1,
+              "type": "acceptance_criterion",
+              "description": "Count good tested chips against the orders of Logix and outside customers with one stepper unavailable; engineering lots use reserved starts and do not displace released production."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
