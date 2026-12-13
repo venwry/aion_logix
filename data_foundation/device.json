@@ -2085,10 +2085,9 @@
                   ],
                   "supported_rates_kbps": [
                     100,
-                    250,
-                    500
+                    250
                   ],
-                  "qualified_max_rate_kbps": 500,
+                  "qualified_max_rate_kbps": 250,
                   "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
                   "computer_id": "device.base_computer.aurelia_plus"
                 }
@@ -2105,7 +2104,7 @@
                 "local_packet_ram_target_bytes": 4096,
                 "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
                 "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
-                "host_service": "No per-byte interrupt requirement. Aurelia at 250 kbit/s has 128 CPU clocks per raw byte at 4 MHz; Berenice at 500 kbit/s has 96 at 6 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
+                "host_service": "No per-byte interrupt requirement. Aurelia and Berenice at 250 kbit/s have 128 CPU clocks per raw byte at 4 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
               }
             },
             "host_qualification": {
@@ -2129,10 +2128,9 @@
                 ],
                 "supported_rates_kbps": [
                   100,
-                  250,
-                  500
+                  250
                 ],
-                "qualified_max_rate_kbps": 500,
+                "qualified_max_rate_kbps": 250,
                 "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
                 "computer_id": "device.base_computer.aurelia_plus"
               }
@@ -2289,7 +2287,7 @@
           {
             "number": 2,
             "chapter_name": "Packet buffering and host service",
-            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM. Its chip population remains unresolved; transmit/receive partitions, metadata, maximum frame length and IP MTU must be qualified together.\n\nAt the respective host ceilings, Aurelia has 128 CPU clocks per raw byte at 4 MHz and Berenice has 96 at 6 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
+            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM. Its chip population remains unresolved; transmit/receive partitions, metadata, maximum frame length and IP MTU must be qualified together.\n\nAt the respective host ceilings, Aurelia and Berenice have 128 CPU clocks per raw byte at 4 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
           }
         ],
         "parameters": [
@@ -2323,7 +2321,7 @@
           },
           {
             "key": "aurelia_plus_rates_kbps",
-            "value": "100, 250, 500"
+            "value": "100, 250"
           },
           {
             "key": "packet_ram_target_bytes",
@@ -2412,7 +2410,7 @@
                 "local_packet_ram_target_bytes": 4096,
                 "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
                 "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
-                "host_service": "No per-byte interrupt requirement. Aurelia at 250 kbit/s has 128 CPU clocks per raw byte at 4 MHz; Berenice at 500 kbit/s has 96 at 6 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
+                "host_service": "No per-byte interrupt requirement. Aurelia and Berenice at 250 kbit/s have 128 CPU clocks per raw byte at 4 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
               }
             },
             "planned_compatible_with": [
@@ -10869,7 +10867,7 @@
             {
               "number": 15,
               "kind": "testing",
-              "description": "Qualify CPU bus handover at 4 and 6 MHz, bounded DMA bursts, device-ready waits, completion interrupts and abort/reset recovery."
+              "description": "Qualify CPU bus handover at 4 MHz, bounded DMA bursts, device-ready waits, completion interrupts and abort/reset recovery."
             },
             {
               "number": 16,
@@ -11353,7 +11351,7 @@
           },
           "technical_definition": {
             "processor": {
-              "part_id": "base_part.z80b"
+              "part_id": "base_part.z80a"
             },
             "form_factor": "slim desktop",
             "io_and_expansion": {
@@ -11469,7 +11467,7 @@
             {
               "id": "line_1",
               "target": {
-                "record_id": "base_part.z80b"
+                "record_id": "base_part.z80a"
               },
               "quantity": 1,
               "element_type": "CPU"
@@ -11599,7 +11597,7 @@
             {
               "number": 1,
               "kind": "testing",
-              "description": "Confirm package/pinout, supply rails, retention, refresh deadlines and 6 MHz host timing."
+              "description": "Confirm package/pinout, supply rails, retention, refresh deadlines and 4 MHz host timing."
             },
             {
               "number": 2,
@@ -11609,7 +11607,7 @@
             {
               "number": 3,
               "kind": "testing",
-              "description": "Qualify dual-drive controller/mechanisms, ROM images/capacities, 6 MHz host timing and PSU/thermal deltas."
+              "description": "Qualify dual-drive controller/mechanisms, ROM images/capacities, 4 MHz host timing and PSU/thermal deltas."
             },
             {
               "number": 4,
@@ -11649,7 +11647,7 @@
             {
               "number": 11,
               "kind": "testing",
-              "description": "Qualify CPU bus handover at 4 and 6 MHz, bounded DMA bursts, device-ready waits, completion interrupts and abort/reset recovery."
+              "description": "Qualify CPU bus handover at 4 MHz, bounded DMA bursts, device-ready waits, completion interrupts and abort/reset recovery."
             },
             {
               "number": 12,
@@ -11784,7 +11782,7 @@
         "parameters": [
           {
             "key": "processor_id",
-            "ref_id": "base_part.z80b",
+            "ref_id": "base_part.z80a",
             "ref_role": "Processor fitted to this computer"
           },
           {
