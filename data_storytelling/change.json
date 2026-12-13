@@ -6569,6 +6569,2807 @@
         },
         {
           "description": "Decided 13 December 2026: production moves to 100 mm in mid-1978, not late 1977, and the factory makes the same number of chips from fewer wafers, so the line can be somewhat smaller. To be built as proposals and cost-model changes."
+        },
+        "100 mm move (proposal change.aion_100mm_wafers_1978): not verified when 100 mm projection aligners could be delivered and whether 75 mm machines could be refitted; the 1.4 cost ratio of a 100 mm to a 75 mm processed wafer and the three-point yield dip at the conversion are estimates.",
+        "After the 100 mm move the line is 60% loaded in 1979 and 75% in 1980, and still about 4,600 wafers short in 1981. Decide whether outside 16K memory sales grow in 1979-80 to use the free capacity, and size the 125 mm second line from the 100 mm figures.",
+        "Cheaper chips lower Logix list prices, because a launch price is capped at a multiple of cost. Decide at the Berenice costing step whether that is wanted."
+      ]
+    },
+    {
+      "id": "change.aion_100mm_wafers_1978",
+      "category": "foundation",
+      "created_at": "2026-12-13T20:09:43Z",
+      "title": "Move Cambridge production to 100 mm wafers in July 1978",
+      "reason": "The records kept AION Labs on 75 mm wafers for its whole life, although 100 mm wafers were introduced in 1976. The author decided that preparation starts in 1976 and production moves to 100 mm in mid-1978, after the 75 mm line is accepted, and that the factory then makes the same number of chips from fewer wafers: 5,500 starts a month in place of 8,000. Aurelia, Berenice and Corinna all gain from cheaper chips. The later 2.75, 2 and 1.5 µm processes are on 100 mm from the start. Not verified: when 100 mm projection aligners could be delivered.",
+      "elements": [
+        {
+          "record_type": "event",
+          "record_id": "event.aion_100mm_conversion",
+          "before": null,
+          "after": {
+            "id": "event.aion_100mm_conversion",
+            "title": "Cambridge production moves to 100 mm wafers",
+            "kind": "activity",
+            "description": "Prepared since 1976, when Adam had the third and fourth aligners ordered in a form that could be refitted for the new wafer size, the Cambridge factory moves its released memory and logic recipes from 75 mm to 100 mm wafers once sustained output on 75 mm has been accepted. Each recipe is requalified on the larger wafer with independent lots before its 75 mm starts stop. The two original aligners stay on 75 mm for development work. The factory now makes the same number of chips from fewer wafer starts.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer"
+              }
+            ],
+            "time": {
+              "value": "1978-07",
+              "precision": "month"
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Sustained memory output on 75 mm wafers has been accepted.",
+                "event_id": "event.aion_3um_repeatable"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "The shared Cambridge line runs on 100 mm wafers, with nearly twice the chips from each wafer.",
+                "subject_ids": [
+                  "manufacturing_capability.aion_cambridge_nmos_line"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "technology",
+          "record_id": "technology.nmos_3um",
+          "before": {
+            "id": "technology.nmos_3um",
+            "name": "3.0 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "3.0 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "3"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "Micralign projection"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 3,
+              "wafer_diameter_mm": 75,
+              "lithography_method": "Micralign projection"
+            }
+          },
+          "after": {
+            "id": "technology.nmos_3um",
+            "name": "3.0 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "3.0 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "3"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "Micralign projection"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 3,
+              "wafer_diameter_mm": 100,
+              "lithography_method": "Micralign projection; 75 mm wafers until the conversion of July 1978, 100 mm afterwards"
+            }
+          }
+        },
+        {
+          "record_type": "technology",
+          "record_id": "technology.nmos_275um",
+          "before": {
+            "id": "technology.nmos_275um",
+            "name": "2.75 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "2.75 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nTool/optics upgrades qualified per node.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "2.75"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "GCA reduction stepper"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 2.75,
+              "wafer_diameter_mm": 75,
+              "lithography_method": "GCA reduction stepper; tool/optics upgrades qualified per node"
+            }
+          },
+          "after": {
+            "id": "technology.nmos_275um",
+            "name": "2.75 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "2.75 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nTool/optics upgrades qualified per node.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "2.75"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "GCA reduction stepper"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 2.75,
+              "wafer_diameter_mm": 100,
+              "lithography_method": "GCA reduction stepper; tool/optics upgrades qualified per node"
+            }
+          }
+        },
+        {
+          "record_type": "technology",
+          "record_id": "technology.nmos_2um",
+          "before": {
+            "id": "technology.nmos_2um",
+            "name": "2.0 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "2.0 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nTool/optics upgrades qualified per node.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "2"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "GCA reduction stepper"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 2,
+              "wafer_diameter_mm": 75,
+              "lithography_method": "GCA reduction stepper; tool/optics upgrades qualified per node"
+            }
+          },
+          "after": {
+            "id": "technology.nmos_2um",
+            "name": "2.0 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "2.0 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nTool/optics upgrades qualified per node.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "2"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "GCA reduction stepper"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 2,
+              "wafer_diameter_mm": 100,
+              "lithography_method": "GCA reduction stepper; tool/optics upgrades qualified per node"
+            }
+          }
+        },
+        {
+          "record_type": "technology",
+          "record_id": "technology.nmos_15um",
+          "before": {
+            "id": "technology.nmos_15um",
+            "name": "1.5 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "1.5 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nTool/optics upgrades qualified per node.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "1.5"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "GCA reduction stepper"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 1.5,
+              "wafer_diameter_mm": 75,
+              "lithography_method": "GCA reduction stepper; tool/optics upgrades qualified per node"
+            }
+          },
+          "after": {
+            "id": "technology.nmos_15um",
+            "name": "1.5 µm NMOS manufacturing process",
+            "kind": "fabrication",
+            "description": "1.5 µm NMOS manufacturing process",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Process geometry and recipe qualification",
+                "description": "This fabrication technology defines a process family. Geometry and lithography parameters describe its baseline; logic, memories and analog circuits still require separate recipes and qualification. The feature size is {Feature size (µm)} µm and the lithography method is {Lithography method}.\n\nLogic, SRAM, DRAM capacitor/sense circuits and analog require separate qualification. One metal baseline; additional polysilicon is recipe-specific.\n\nTool/optics upgrades qualified per node.\n\nThe baseline wafer diameter is {Wafer diameter (mm)} mm.",
+                "parameters": [
+                  {
+                    "key": "Feature size (µm)",
+                    "value": "1.5"
+                  },
+                  {
+                    "key": "Wafer diameter (mm)",
+                    "value": "75"
+                  },
+                  {
+                    "key": "Lithography method",
+                    "value": "GCA reduction stepper"
+                  }
+                ]
+              }
+            ],
+            "fabrication": {
+              "feature_size_um": 1.5,
+              "wafer_diameter_mm": 100,
+              "lithography_method": "GCA reduction stepper; tool/optics upgrades qualified per node"
+            }
+          }
+        },
+        {
+          "record_type": "manufacturing_capability",
+          "record_id": "manufacturing_capability.aion_cambridge_nmos_line",
+          "before": {
+            "id": "manufacturing_capability.aion_cambridge_nmos_line",
+            "name": "AION Cambridge shared 75 mm NMOS production line",
+            "capability_kind": "production_line",
+            "actor_id": "actor.labs",
+            "location_id": "location.aion_cambridge_fab",
+            "technology_id": "technology.nmos_3um",
+            "description": "One shared physical factory serving separately qualified ROM, SRAM, DRAM and logic recipes. Dated configurations specify installed resource groups and operating constraints; capacity is counted once. The configuration continuing beyond 1978 does not claim later smaller-geometry equipment or immutable future throughput.",
+            "qualification_requirements": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Accept utilities and process-control test structures before pilot release."
+              },
+              {
+                "number": 2,
+                "type": "acceptance_criterion",
+                "description": "Accept recipe-specific product lots separately from physical installation."
+              },
+              {
+                "number": 3,
+                "type": "acceptance_criterion",
+                "description": "Before the Aurelia launch, demonstrate the committed memory mix, redundancy policy and tested output with traceable lot records."
+              }
+            ],
+            "configuration_history": [
+              {
+                "version_number": 1,
+                "description": "Pilot line and early commercial routes",
+                "effective_from": "1975-12-15",
+                "effective_until": "1977-01-01",
+                "equipment": [
+                  {
+                    "id": "projection",
+                    "name": "Micralign-compatible projection aligner",
+                    "quantity": 2,
+                    "description": "75 mm wafer route; matched masks, overlay and critical-dimension acceptance. Counts are installed tools, not independent factories."
+                  },
+                  {
+                    "id": "resist",
+                    "name": "Independent resist coating, baking and development route",
+                    "quantity": 2,
+                    "description": "Each route includes coating, bake and development; qualify cross-route film and alignment consistency."
+                  },
+                  {
+                    "id": "thermal",
+                    "name": "Qualified oxidation/diffusion furnace bank",
+                    "quantity": 2,
+                    "description": "Independently maintainable banks with segregated clean oxidation and dopant tubes; qualify load sizes and turnaround against the recipe mix."
+                  },
+                  {
+                    "id": "implant",
+                    "name": "Ion implantation and annealing route",
+                    "quantity": 1,
+                    "description": "Implanter with qualified anneal access, spare critical assemblies and a qualified external implant fallback; fallback turnaround must meet the cycle-time gate."
+                  },
+                  {
+                    "id": "deposition",
+                    "name": "Silicon and dielectric deposition route",
+                    "quantity": 2,
+                    "description": "Independent qualified routes for the selected recipe films; no assumption that SRAM and DRAM capacitor stacks are interchangeable."
+                  },
+                  {
+                    "id": "wet",
+                    "name": "Segregated wet-clean and etch bench group",
+                    "quantity": 2,
+                    "description": "Contamination-controlled chemistry delivery, exhaust and compatible wafer handling; segregate metal-contaminated work."
+                  },
+                  {
+                    "id": "metal",
+                    "name": "Aluminium deposition and pattern route",
+                    "quantity": 2,
+                    "description": "Qualified metallisation routes with contact-chain, adhesion and step-coverage checks."
+                  },
+                  {
+                    "id": "utilities",
+                    "name": "Clean-area and high-purity utilities system",
+                    "quantity": 1,
+                    "description": "Filtered air, ultrapure water, gases, chemical handling, exhaust and safe backup power/cooling; critical pumps and filters have maintained spares."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Process-control and failure-analysis laboratory",
+                    "quantity": 1,
+                    "description": "Film-thickness, sheet-resistance, transistor/leakage and optical inspection stations; contracted SEM and physical failure-analysis access."
+                  },
+                  {
+                    "id": "wafer_probe",
+                    "name": "Independent memory probe and test station",
+                    "quantity": 2,
+                    "description": "Temperature-capable probe plus qualified patterns; station hours and measured test/handling time must support every wafer and candidate die."
+                  },
+                  {
+                    "id": "final_test",
+                    "name": "Independent packaged-memory test station",
+                    "quantity": 2,
+                    "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
+                  },
+                  {
+                    "id": "reliability",
+                    "name": "Controlled reliability and screening laboratory",
+                    "quantity": 1,
+                    "description": "Powered-life ovens, temperature cycling and package/bond checks with calibrated conditions and segregated qualification samples."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Installed route and operating envelope",
+                      "description": "The factory processes {wafer_diameter_mm} mm wafers. Equipment groups below share material handling, utilities and staff; duplicate recipe records do not create extra machines. This configuration provisions capacity; dated acceptance events establish qualification."
+                    },
+                    {
+                      "number": 2,
+                      "chapter_name": "Production scheduling",
+                      "description": "Operate engineering and released customer lots under separate travellers. Match operator staffing, probe, assembly and final test to each accepted route before increasing releases; this configuration makes no Aurelia-volume throughput claim."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "wafer_diameter_mm",
+                      "value": 75
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Supplier acceptance verifies uniformity, overlay, contamination and electrical results on the actual recipes. These equipment groups are procurement and qualification commitments; unspecified vendor model numbers or external supplier contracts are not represented as executed agreements."
+                  },
+                  {
+                    "number": 2,
+                    "type": "acceptance_criterion",
+                    "description": "Protect released customer lots from development experiments; qualify tools and trained shifts before transferring work."
+                  },
+                  {
+                    "number": 3,
+                    "type": "acceptance_criterion",
+                    "description": "For the mature 16 Kbit DRAM route, require wafer completion at least 90%, pooled accepted electrical die yield at least 60% across ten independent lots, no qualification lot below 50%, and assembly/final acceptance at least 95%. At the earlier DRAM release, 50% electrical die yield is the minimum. The 4 Kbit SRAM capacity case uses at least 50% electrical die yield and the same completion/assembly minima; ROM, 1 Kbit SRAM and logic retain their own grade-specific acceptance limits."
+                  },
+                  {
+                    "number": 4,
+                    "type": "acceptance_criterion",
+                    "description": "Measure throughput at the released grade over sustained production, including probe, package, screening and final test. Two stations at each test stage are initial installed minima, not proof of adequate throughput. Demonstrate hours at measured test times, and add stations before output acceptance if needed."
+                  },
+                  {
+                    "number": 5,
+                    "type": "acceptance_criterion",
+                    "description": "Qualify external package assembly with a second approved route; reserve at least the accepted-output requirement divided by 95% in die-loading capacity. Separate engineering and reliability samples from customer stock."
+                  },
+                  {
+                    "number": 6,
+                    "type": "acceptance_criterion",
+                    "description": "At the March 1978 gate, wafer cycle time has median at most 35 days and 90th percentile at most 45 days; assembly and final test take at most 14 additional days. Schedule lot cohorts and inventory by these delays."
+                  },
+                  {
+                    "number": 7,
+                    "type": "acceptance_criterion",
+                    "description": "The mature capacity calculation uses 260 candidate 4116 DRAM die per wafer and 160 candidate 4 Kbit SRAM die per wafer. Replace these planning values with the actual mask map and exclusions at acceptance; if output is insufficient, increase demonstrated capacity before claiming readiness."
+                  }
+                ]
+              },
+              {
+                "version_number": 2,
+                "description": "Memory qualification and controlled ramp",
+                "effective_from": "1977-01-01",
+                "effective_until": "1977-12-01",
+                "equipment": [
+                  {
+                    "id": "projection",
+                    "name": "Micralign-compatible projection aligner",
+                    "quantity": 3,
+                    "description": "75 mm wafer route; matched masks, overlay and critical-dimension acceptance. Counts are installed tools, not independent factories."
+                  },
+                  {
+                    "id": "resist",
+                    "name": "Independent resist coating, baking and development route",
+                    "quantity": 2,
+                    "description": "Each route includes coating, bake and development; qualify cross-route film and alignment consistency."
+                  },
+                  {
+                    "id": "thermal",
+                    "name": "Qualified oxidation/diffusion furnace bank",
+                    "quantity": 2,
+                    "description": "Independently maintainable banks with segregated clean oxidation and dopant tubes; qualify load sizes and turnaround against the recipe mix."
+                  },
+                  {
+                    "id": "implant",
+                    "name": "Ion implantation and annealing route",
+                    "quantity": 1,
+                    "description": "Implanter with qualified anneal access, spare critical assemblies and a qualified external implant fallback; fallback turnaround must meet the cycle-time gate."
+                  },
+                  {
+                    "id": "deposition",
+                    "name": "Silicon and dielectric deposition route",
+                    "quantity": 2,
+                    "description": "Independent qualified routes for the selected recipe films; no assumption that SRAM and DRAM capacitor stacks are interchangeable."
+                  },
+                  {
+                    "id": "wet",
+                    "name": "Segregated wet-clean and etch bench group",
+                    "quantity": 2,
+                    "description": "Contamination-controlled chemistry delivery, exhaust and compatible wafer handling; segregate metal-contaminated work."
+                  },
+                  {
+                    "id": "metal",
+                    "name": "Aluminium deposition and pattern route",
+                    "quantity": 2,
+                    "description": "Qualified metallisation routes with contact-chain, adhesion and step-coverage checks."
+                  },
+                  {
+                    "id": "utilities",
+                    "name": "Clean-area and high-purity utilities system",
+                    "quantity": 1,
+                    "description": "Filtered air, ultrapure water, gases, chemical handling, exhaust and safe backup power/cooling; critical pumps and filters have maintained spares."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Process-control and failure-analysis laboratory",
+                    "quantity": 1,
+                    "description": "Film-thickness, sheet-resistance, transistor/leakage and optical inspection stations; contracted SEM and physical failure-analysis access."
+                  },
+                  {
+                    "id": "wafer_probe",
+                    "name": "Independent memory probe and test station",
+                    "quantity": 2,
+                    "description": "Temperature-capable probe plus qualified patterns; station hours and measured test/handling time must support every wafer and candidate die."
+                  },
+                  {
+                    "id": "final_test",
+                    "name": "Independent packaged-memory test station",
+                    "quantity": 2,
+                    "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
+                  },
+                  {
+                    "id": "reliability",
+                    "name": "Controlled reliability and screening laboratory",
+                    "quantity": 1,
+                    "description": "Powered-life ovens, temperature cycling and package/bond checks with calibrated conditions and segregated qualification samples."
+                  },
+                  {
+                    "id": "plasma",
+                    "name": "Plasma strip and selective dry-etch cell",
+                    "quantity": 1,
+                    "description": "Qualify each layer for residues, damage and dimensions before replacing a wet step; retained wet routes remain the fallback until acceptance."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Installed route and operating envelope",
+                      "description": "The factory processes {wafer_diameter_mm} mm wafers. Equipment groups below share material handling, utilities and staff; duplicate recipe records do not create extra machines. This configuration provisions capacity; dated acceptance events establish qualification."
+                    },
+                    {
+                      "number": 2,
+                      "chapter_name": "Production scheduling",
+                      "description": "Operate engineering and released customer lots under separate travellers. Match operator staffing, probe, assembly and final test to each accepted route before increasing releases; this configuration makes no Aurelia-volume throughput claim."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "wafer_diameter_mm",
+                      "value": 75
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Supplier acceptance verifies uniformity, overlay, contamination and electrical results on the actual recipes. These equipment groups are procurement and qualification commitments; unspecified vendor model numbers or external supplier contracts are not represented as executed agreements."
+                  },
+                  {
+                    "number": 2,
+                    "type": "acceptance_criterion",
+                    "description": "Protect released customer lots from development experiments; qualify tools and trained shifts before transferring work."
+                  },
+                  {
+                    "number": 3,
+                    "type": "acceptance_criterion",
+                    "description": "For the mature 16 Kbit DRAM route, require wafer completion at least 90%, pooled accepted electrical die yield at least 60% across ten independent lots, no qualification lot below 50%, and assembly/final acceptance at least 95%. At the earlier DRAM release, 50% electrical die yield is the minimum. The 4 Kbit SRAM capacity case uses at least 50% electrical die yield and the same completion/assembly minima; ROM, 1 Kbit SRAM and logic retain their own grade-specific acceptance limits."
+                  },
+                  {
+                    "number": 4,
+                    "type": "acceptance_criterion",
+                    "description": "Measure throughput at the released grade over sustained production, including probe, package, screening and final test. Two stations at each test stage are initial installed minima, not proof of adequate throughput. Demonstrate hours at measured test times, and add stations before output acceptance if needed."
+                  },
+                  {
+                    "number": 5,
+                    "type": "acceptance_criterion",
+                    "description": "Qualify external package assembly with a second approved route; reserve at least the accepted-output requirement divided by 95% in die-loading capacity. Separate engineering and reliability samples from customer stock."
+                  },
+                  {
+                    "number": 6,
+                    "type": "acceptance_criterion",
+                    "description": "At the March 1978 gate, wafer cycle time has median at most 35 days and 90th percentile at most 45 days; assembly and final test take at most 14 additional days. Schedule lot cohorts and inventory by these delays."
+                  },
+                  {
+                    "number": 7,
+                    "type": "acceptance_criterion",
+                    "description": "The mature capacity calculation uses 260 candidate 4116 DRAM die per wafer and 160 candidate 4 Kbit SRAM die per wafer. Replace these planning values with the actual mask map and exclusions at acceptance; if output is insufficient, increase demonstrated capacity before claiming readiness."
+                  }
+                ]
+              },
+              {
+                "version_number": 3,
+                "description": "Aurelia supply configuration",
+                "effective_from": "1977-12-01",
+                "effective_until": null,
+                "equipment": [
+                  {
+                    "id": "projection",
+                    "name": "Micralign-compatible projection aligner",
+                    "quantity": 4,
+                    "description": "75 mm wafer route; matched masks, overlay and critical-dimension acceptance. Counts are installed tools, not independent factories."
+                  },
+                  {
+                    "id": "resist",
+                    "name": "Independent resist coating, baking and development route",
+                    "quantity": 2,
+                    "description": "Each route includes coating, bake and development; qualify cross-route film and alignment consistency."
+                  },
+                  {
+                    "id": "thermal",
+                    "name": "Qualified oxidation/diffusion furnace bank",
+                    "quantity": 2,
+                    "description": "Independently maintainable banks with segregated clean oxidation and dopant tubes; qualify load sizes and turnaround against the recipe mix."
+                  },
+                  {
+                    "id": "implant",
+                    "name": "Ion implantation and annealing route",
+                    "quantity": 1,
+                    "description": "Implanter with qualified anneal access, spare critical assemblies and a qualified external implant fallback; fallback turnaround must meet the cycle-time gate."
+                  },
+                  {
+                    "id": "deposition",
+                    "name": "Silicon and dielectric deposition route",
+                    "quantity": 2,
+                    "description": "Independent qualified routes for the selected recipe films; no assumption that SRAM and DRAM capacitor stacks are interchangeable."
+                  },
+                  {
+                    "id": "wet",
+                    "name": "Segregated wet-clean and etch bench group",
+                    "quantity": 2,
+                    "description": "Contamination-controlled chemistry delivery, exhaust and compatible wafer handling; segregate metal-contaminated work."
+                  },
+                  {
+                    "id": "metal",
+                    "name": "Aluminium deposition and pattern route",
+                    "quantity": 2,
+                    "description": "Qualified metallisation routes with contact-chain, adhesion and step-coverage checks."
+                  },
+                  {
+                    "id": "utilities",
+                    "name": "Clean-area and high-purity utilities system",
+                    "quantity": 1,
+                    "description": "Filtered air, ultrapure water, gases, chemical handling, exhaust and safe backup power/cooling; critical pumps and filters have maintained spares."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Process-control and failure-analysis laboratory",
+                    "quantity": 1,
+                    "description": "Film-thickness, sheet-resistance, transistor/leakage and optical inspection stations; contracted SEM and physical failure-analysis access."
+                  },
+                  {
+                    "id": "wafer_probe",
+                    "name": "Independent memory probe and test station",
+                    "quantity": 2,
+                    "description": "Temperature-capable probe plus qualified patterns; station hours and measured test/handling time must support every wafer and candidate die."
+                  },
+                  {
+                    "id": "final_test",
+                    "name": "Independent packaged-memory test station",
+                    "quantity": 2,
+                    "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
+                  },
+                  {
+                    "id": "logic_test",
+                    "name": "Programmable logic test system",
+                    "quantity": 2,
+                    "description": "Stored-pattern functional and parametric test of the custom logic chips, one system fitted for wafer probe and one for packaged parts, each able to take over the other’s work. Test patterns come from the same design data as the masks."
+                  },
+                  {
+                    "id": "reliability",
+                    "name": "Controlled reliability and screening laboratory",
+                    "quantity": 1,
+                    "description": "Powered-life ovens, temperature cycling and package/bond checks with calibrated conditions and segregated qualification samples."
+                  },
+                  {
+                    "id": "plasma",
+                    "name": "Plasma strip and selective dry-etch cell",
+                    "quantity": 1,
+                    "description": "Qualify each layer for residues, damage and dimensions before replacing a wet step; retained wet routes remain the fallback until acceptance."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Installed route and operating envelope",
+                      "description": "The factory processes {wafer_diameter_mm} mm wafers. Equipment groups below share material handling, utilities and staff; duplicate recipe records do not create extra machines. This configuration provisions capacity; dated acceptance events establish qualification."
+                    },
+                    {
+                      "number": 2,
+                      "chapter_name": "Production scheduling",
+                      "description": "Plan {total_starts_per_month} wafer starts per month over {operating_days} days with round-the-clock shifts. Reserve {dram_starts_per_month} starts for 16 Kbit DRAM. The remaining 2,000 starts cover 4 Kbit SRAM, ROM/1 Kbit SRAM, logic and engineering in four 500-start allocations. From January 1979 logic takes {logic_starts_from_1979} starts and the DRAM reservation falls to {dram_starts_from_1979}. At {lithography_visits} projection visits per wafer, each available aligner must sustain {passes_per_hour} accepted wafer passes per hour at {availability_percent}% scheduled availability. These are factory acceptance thresholds, not vendor performance claims."
+                    },
+                    {
+                      "number": 3,
+                      "chapter_name": "Test-station loading",
+                      "description": "Qualify a mean DRAM probe cycle of at most {probe_seconds_per_die} seconds per candidate die and a mean final-test cycle of at most {final_seconds_per_part} seconds per assembled part, including handling and production retests. The two stations at each stage supply {station_hours_per_month} combined available hours per month under the stated schedule. Reserve the balance for SRAM, ROM and setup; custom logic is probed and final-tested on the two logic test systems, which also give yield analysis the failing-pattern data per chip; prove the complete mix and add stations before release if its measured loading exceeds availability. Qualification corner testing uses separately scheduled samples and does not silently consume production slots."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "wafer_diameter_mm",
+                      "value": 75
+                    },
+                    {
+                      "key": "total_starts_per_month",
+                      "value": 8000
+                    },
+                    {
+                      "key": "operating_days",
+                      "value": 26
+                    },
+                    {
+                      "key": "dram_starts_per_month",
+                      "value": 6000
+                    },
+                    {
+                      "key": "lithography_visits",
+                      "value": 10
+                    },
+                    {
+                      "key": "passes_per_hour",
+                      "value": 55
+                    },
+                    {
+                      "key": "availability_percent",
+                      "value": 75
+                    },
+                    {
+                      "key": "probe_seconds_per_die",
+                      "value": 2
+                    },
+                    {
+                      "key": "final_seconds_per_part",
+                      "value": 3
+                    },
+                    {
+                      "key": "station_hours_per_month",
+                      "value": 936
+                    },
+                    {
+                      "key": "logic_starts_from_1979",
+                      "value": 800
+                    },
+                    {
+                      "key": "dram_starts_from_1979",
+                      "value": 5700
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Supplier acceptance verifies uniformity, overlay, contamination and electrical results on the actual recipes. These equipment groups are procurement and qualification commitments; unspecified vendor model numbers or external supplier contracts are not represented as executed agreements."
+                  },
+                  {
+                    "number": 2,
+                    "type": "acceptance_criterion",
+                    "description": "Freeze production recipes and qualify every alternate route. With one projection tool unavailable, prioritize the 7,000 memory starts; pause the 500 engineering starts and up to 500 logic starts rather than claim full 8,000-start redundancy."
+                  },
+                  {
+                    "number": 3,
+                    "type": "acceptance_criterion",
+                    "description": "For the mature 16 Kbit DRAM route, require wafer completion at least 90%, pooled accepted electrical die yield at least 60% across ten independent lots, no qualification lot below 50%, and assembly/final acceptance at least 95%. At the earlier DRAM release, 50% electrical die yield is the minimum. The 4 Kbit SRAM capacity case uses at least 50% electrical die yield and the same completion/assembly minima; ROM, 1 Kbit SRAM and logic retain their own grade-specific acceptance limits."
+                  },
+                  {
+                    "number": 4,
+                    "type": "acceptance_criterion",
+                    "description": "Measure throughput at the released grade over sustained production, including probe, package, screening and final test. Two stations at each test stage are initial installed minima, not proof of adequate throughput. Demonstrate hours at measured test times, and add stations before output acceptance if needed."
+                  },
+                  {
+                    "number": 5,
+                    "type": "acceptance_criterion",
+                    "description": "Qualify external package assembly with a second approved route; reserve at least the accepted-output requirement divided by 95% in die-loading capacity. Separate engineering and reliability samples from customer stock."
+                  },
+                  {
+                    "number": 6,
+                    "type": "acceptance_criterion",
+                    "description": "At the March 1978 gate, wafer cycle time has median at most 35 days and 90th percentile at most 45 days; assembly and final test take at most 14 additional days. Schedule lot cohorts and inventory by these delays."
+                  },
+                  {
+                    "number": 7,
+                    "type": "acceptance_criterion",
+                    "description": "The mature capacity calculation uses 260 candidate 4116 DRAM die per wafer and 160 candidate 4 Kbit SRAM die per wafer. Replace these planning values with the actual mask map and exclusions at acceptance; if output is insufficient, increase demonstrated capacity before claiming readiness."
+                  },
+                  {
+                    "number": 8,
+                    "type": "acceptance_criterion",
+                    "description": "Check every thermal, implant, deposition, wet, metallisation and resist route using the actual wafer starts × recipe visits × cycle time, including batch fill, queueing and maintenance. Installed group counts do not establish throughput; any bottleneck must be expanded or its schedule reduced before the accepted-output gate. Verify contracted implant fallback and assembly reservations before crediting them as outage protection."
+                  },
+                  {
+                    "number": 9,
+                    "type": "acceptance_criterion",
+                    "description": "Maintain two qualified 75 mm starting-wafer supply routes and at least 16,000 accepted starting wafers as the two-month buffer for the 8,000-start schedule. Incoming release controls crystal orientation, resistivity, thickness, flatness, surface defects and lot traceability against the approved recipe specification. Qualify alternate critical gases, chemicals, masks and package materials, with replenishment lead times covered by funded stock or contracted backup. Raw-material stock is separate from finished-memory launch inventory."
+                  }
+                ]
+              }
+            ]
+          },
+          "after": {
+            "id": "manufacturing_capability.aion_cambridge_nmos_line",
+            "name": "AION Cambridge shared NMOS production line",
+            "capability_kind": "production_line",
+            "actor_id": "actor.labs",
+            "location_id": "location.aion_cambridge_fab",
+            "technology_id": "technology.nmos_3um",
+            "description": "One shared physical factory serving separately qualified ROM, SRAM, DRAM and logic recipes. Dated configurations specify installed resource groups and operating constraints; capacity is counted once. The configuration continuing beyond 1978 does not claim later smaller-geometry equipment or immutable future throughput.",
+            "qualification_requirements": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Accept utilities and process-control test structures before pilot release."
+              },
+              {
+                "number": 2,
+                "type": "acceptance_criterion",
+                "description": "Accept recipe-specific product lots separately from physical installation."
+              },
+              {
+                "number": 3,
+                "type": "acceptance_criterion",
+                "description": "Before the Aurelia launch, demonstrate the committed memory mix, redundancy policy and tested output with traceable lot records."
+              }
+            ],
+            "configuration_history": [
+              {
+                "version_number": 1,
+                "description": "Pilot line and early commercial routes",
+                "effective_from": "1975-12-15",
+                "effective_until": "1977-01-01",
+                "equipment": [
+                  {
+                    "id": "projection",
+                    "name": "Micralign-compatible projection aligner",
+                    "quantity": 2,
+                    "description": "75 mm wafer route; matched masks, overlay and critical-dimension acceptance. Counts are installed tools, not independent factories."
+                  },
+                  {
+                    "id": "resist",
+                    "name": "Independent resist coating, baking and development route",
+                    "quantity": 2,
+                    "description": "Each route includes coating, bake and development; qualify cross-route film and alignment consistency."
+                  },
+                  {
+                    "id": "thermal",
+                    "name": "Qualified oxidation/diffusion furnace bank",
+                    "quantity": 2,
+                    "description": "Independently maintainable banks with segregated clean oxidation and dopant tubes; qualify load sizes and turnaround against the recipe mix."
+                  },
+                  {
+                    "id": "implant",
+                    "name": "Ion implantation and annealing route",
+                    "quantity": 1,
+                    "description": "Implanter with qualified anneal access, spare critical assemblies and a qualified external implant fallback; fallback turnaround must meet the cycle-time gate."
+                  },
+                  {
+                    "id": "deposition",
+                    "name": "Silicon and dielectric deposition route",
+                    "quantity": 2,
+                    "description": "Independent qualified routes for the selected recipe films; no assumption that SRAM and DRAM capacitor stacks are interchangeable."
+                  },
+                  {
+                    "id": "wet",
+                    "name": "Segregated wet-clean and etch bench group",
+                    "quantity": 2,
+                    "description": "Contamination-controlled chemistry delivery, exhaust and compatible wafer handling; segregate metal-contaminated work."
+                  },
+                  {
+                    "id": "metal",
+                    "name": "Aluminium deposition and pattern route",
+                    "quantity": 2,
+                    "description": "Qualified metallisation routes with contact-chain, adhesion and step-coverage checks."
+                  },
+                  {
+                    "id": "utilities",
+                    "name": "Clean-area and high-purity utilities system",
+                    "quantity": 1,
+                    "description": "Filtered air, ultrapure water, gases, chemical handling, exhaust and safe backup power/cooling; critical pumps and filters have maintained spares."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Process-control and failure-analysis laboratory",
+                    "quantity": 1,
+                    "description": "Film-thickness, sheet-resistance, transistor/leakage and optical inspection stations; contracted SEM and physical failure-analysis access."
+                  },
+                  {
+                    "id": "wafer_probe",
+                    "name": "Independent memory probe and test station",
+                    "quantity": 2,
+                    "description": "Temperature-capable probe plus qualified patterns; station hours and measured test/handling time must support every wafer and candidate die."
+                  },
+                  {
+                    "id": "final_test",
+                    "name": "Independent packaged-memory test station",
+                    "quantity": 2,
+                    "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
+                  },
+                  {
+                    "id": "reliability",
+                    "name": "Controlled reliability and screening laboratory",
+                    "quantity": 1,
+                    "description": "Powered-life ovens, temperature cycling and package/bond checks with calibrated conditions and segregated qualification samples."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Installed route and operating envelope",
+                      "description": "The factory processes {wafer_diameter_mm} mm wafers. Equipment groups below share material handling, utilities and staff; duplicate recipe records do not create extra machines. This configuration provisions capacity; dated acceptance events establish qualification."
+                    },
+                    {
+                      "number": 2,
+                      "chapter_name": "Production scheduling",
+                      "description": "Operate engineering and released customer lots under separate travellers. Match operator staffing, probe, assembly and final test to each accepted route before increasing releases; this configuration makes no Aurelia-volume throughput claim."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "wafer_diameter_mm",
+                      "value": 75
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Supplier acceptance verifies uniformity, overlay, contamination and electrical results on the actual recipes. These equipment groups are procurement and qualification commitments; unspecified vendor model numbers or external supplier contracts are not represented as executed agreements."
+                  },
+                  {
+                    "number": 2,
+                    "type": "acceptance_criterion",
+                    "description": "Protect released customer lots from development experiments; qualify tools and trained shifts before transferring work."
+                  },
+                  {
+                    "number": 3,
+                    "type": "acceptance_criterion",
+                    "description": "For the mature 16 Kbit DRAM route, require wafer completion at least 90%, pooled accepted electrical die yield at least 60% across ten independent lots, no qualification lot below 50%, and assembly/final acceptance at least 95%. At the earlier DRAM release, 50% electrical die yield is the minimum. The 4 Kbit SRAM capacity case uses at least 50% electrical die yield and the same completion/assembly minima; ROM, 1 Kbit SRAM and logic retain their own grade-specific acceptance limits."
+                  },
+                  {
+                    "number": 4,
+                    "type": "acceptance_criterion",
+                    "description": "Measure throughput at the released grade over sustained production, including probe, package, screening and final test. Two stations at each test stage are initial installed minima, not proof of adequate throughput. Demonstrate hours at measured test times, and add stations before output acceptance if needed."
+                  },
+                  {
+                    "number": 5,
+                    "type": "acceptance_criterion",
+                    "description": "Qualify external package assembly with a second approved route; reserve at least the accepted-output requirement divided by 95% in die-loading capacity. Separate engineering and reliability samples from customer stock."
+                  },
+                  {
+                    "number": 6,
+                    "type": "acceptance_criterion",
+                    "description": "At the March 1978 gate, wafer cycle time has median at most 35 days and 90th percentile at most 45 days; assembly and final test take at most 14 additional days. Schedule lot cohorts and inventory by these delays."
+                  },
+                  {
+                    "number": 7,
+                    "type": "acceptance_criterion",
+                    "description": "The mature capacity calculation uses 260 candidate 4116 DRAM die per wafer and 160 candidate 4 Kbit SRAM die per wafer. Replace these planning values with the actual mask map and exclusions at acceptance; if output is insufficient, increase demonstrated capacity before claiming readiness."
+                  }
+                ]
+              },
+              {
+                "version_number": 2,
+                "description": "Memory qualification and controlled ramp",
+                "effective_from": "1977-01-01",
+                "effective_until": "1977-12-01",
+                "equipment": [
+                  {
+                    "id": "projection",
+                    "name": "Micralign-compatible projection aligner",
+                    "quantity": 3,
+                    "description": "75 mm wafer route; matched masks, overlay and critical-dimension acceptance. Counts are installed tools, not independent factories."
+                  },
+                  {
+                    "id": "resist",
+                    "name": "Independent resist coating, baking and development route",
+                    "quantity": 2,
+                    "description": "Each route includes coating, bake and development; qualify cross-route film and alignment consistency."
+                  },
+                  {
+                    "id": "thermal",
+                    "name": "Qualified oxidation/diffusion furnace bank",
+                    "quantity": 2,
+                    "description": "Independently maintainable banks with segregated clean oxidation and dopant tubes; qualify load sizes and turnaround against the recipe mix."
+                  },
+                  {
+                    "id": "implant",
+                    "name": "Ion implantation and annealing route",
+                    "quantity": 1,
+                    "description": "Implanter with qualified anneal access, spare critical assemblies and a qualified external implant fallback; fallback turnaround must meet the cycle-time gate."
+                  },
+                  {
+                    "id": "deposition",
+                    "name": "Silicon and dielectric deposition route",
+                    "quantity": 2,
+                    "description": "Independent qualified routes for the selected recipe films; no assumption that SRAM and DRAM capacitor stacks are interchangeable."
+                  },
+                  {
+                    "id": "wet",
+                    "name": "Segregated wet-clean and etch bench group",
+                    "quantity": 2,
+                    "description": "Contamination-controlled chemistry delivery, exhaust and compatible wafer handling; segregate metal-contaminated work."
+                  },
+                  {
+                    "id": "metal",
+                    "name": "Aluminium deposition and pattern route",
+                    "quantity": 2,
+                    "description": "Qualified metallisation routes with contact-chain, adhesion and step-coverage checks."
+                  },
+                  {
+                    "id": "utilities",
+                    "name": "Clean-area and high-purity utilities system",
+                    "quantity": 1,
+                    "description": "Filtered air, ultrapure water, gases, chemical handling, exhaust and safe backup power/cooling; critical pumps and filters have maintained spares."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Process-control and failure-analysis laboratory",
+                    "quantity": 1,
+                    "description": "Film-thickness, sheet-resistance, transistor/leakage and optical inspection stations; contracted SEM and physical failure-analysis access."
+                  },
+                  {
+                    "id": "wafer_probe",
+                    "name": "Independent memory probe and test station",
+                    "quantity": 2,
+                    "description": "Temperature-capable probe plus qualified patterns; station hours and measured test/handling time must support every wafer and candidate die."
+                  },
+                  {
+                    "id": "final_test",
+                    "name": "Independent packaged-memory test station",
+                    "quantity": 2,
+                    "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
+                  },
+                  {
+                    "id": "reliability",
+                    "name": "Controlled reliability and screening laboratory",
+                    "quantity": 1,
+                    "description": "Powered-life ovens, temperature cycling and package/bond checks with calibrated conditions and segregated qualification samples."
+                  },
+                  {
+                    "id": "plasma",
+                    "name": "Plasma strip and selective dry-etch cell",
+                    "quantity": 1,
+                    "description": "Qualify each layer for residues, damage and dimensions before replacing a wet step; retained wet routes remain the fallback until acceptance."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Installed route and operating envelope",
+                      "description": "The factory processes {wafer_diameter_mm} mm wafers. Equipment groups below share material handling, utilities and staff; duplicate recipe records do not create extra machines. This configuration provisions capacity; dated acceptance events establish qualification."
+                    },
+                    {
+                      "number": 2,
+                      "chapter_name": "Production scheduling",
+                      "description": "Operate engineering and released customer lots under separate travellers. Match operator staffing, probe, assembly and final test to each accepted route before increasing releases; this configuration makes no Aurelia-volume throughput claim."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "wafer_diameter_mm",
+                      "value": 75
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Supplier acceptance verifies uniformity, overlay, contamination and electrical results on the actual recipes. These equipment groups are procurement and qualification commitments; unspecified vendor model numbers or external supplier contracts are not represented as executed agreements."
+                  },
+                  {
+                    "number": 2,
+                    "type": "acceptance_criterion",
+                    "description": "Protect released customer lots from development experiments; qualify tools and trained shifts before transferring work."
+                  },
+                  {
+                    "number": 3,
+                    "type": "acceptance_criterion",
+                    "description": "For the mature 16 Kbit DRAM route, require wafer completion at least 90%, pooled accepted electrical die yield at least 60% across ten independent lots, no qualification lot below 50%, and assembly/final acceptance at least 95%. At the earlier DRAM release, 50% electrical die yield is the minimum. The 4 Kbit SRAM capacity case uses at least 50% electrical die yield and the same completion/assembly minima; ROM, 1 Kbit SRAM and logic retain their own grade-specific acceptance limits."
+                  },
+                  {
+                    "number": 4,
+                    "type": "acceptance_criterion",
+                    "description": "Measure throughput at the released grade over sustained production, including probe, package, screening and final test. Two stations at each test stage are initial installed minima, not proof of adequate throughput. Demonstrate hours at measured test times, and add stations before output acceptance if needed."
+                  },
+                  {
+                    "number": 5,
+                    "type": "acceptance_criterion",
+                    "description": "Qualify external package assembly with a second approved route; reserve at least the accepted-output requirement divided by 95% in die-loading capacity. Separate engineering and reliability samples from customer stock."
+                  },
+                  {
+                    "number": 6,
+                    "type": "acceptance_criterion",
+                    "description": "At the March 1978 gate, wafer cycle time has median at most 35 days and 90th percentile at most 45 days; assembly and final test take at most 14 additional days. Schedule lot cohorts and inventory by these delays."
+                  },
+                  {
+                    "number": 7,
+                    "type": "acceptance_criterion",
+                    "description": "The mature capacity calculation uses 260 candidate 4116 DRAM die per wafer and 160 candidate 4 Kbit SRAM die per wafer. Replace these planning values with the actual mask map and exclusions at acceptance; if output is insufficient, increase demonstrated capacity before claiming readiness."
+                  }
+                ]
+              },
+              {
+                "version_number": 3,
+                "description": "Aurelia supply configuration",
+                "effective_from": "1977-12-01",
+                "effective_until": "1978-07-01",
+                "equipment": [
+                  {
+                    "id": "projection",
+                    "name": "Micralign-compatible projection aligner",
+                    "quantity": 4,
+                    "description": "75 mm wafer route; matched masks, overlay and critical-dimension acceptance. Counts are installed tools, not independent factories."
+                  },
+                  {
+                    "id": "resist",
+                    "name": "Independent resist coating, baking and development route",
+                    "quantity": 2,
+                    "description": "Each route includes coating, bake and development; qualify cross-route film and alignment consistency."
+                  },
+                  {
+                    "id": "thermal",
+                    "name": "Qualified oxidation/diffusion furnace bank",
+                    "quantity": 2,
+                    "description": "Independently maintainable banks with segregated clean oxidation and dopant tubes; qualify load sizes and turnaround against the recipe mix."
+                  },
+                  {
+                    "id": "implant",
+                    "name": "Ion implantation and annealing route",
+                    "quantity": 1,
+                    "description": "Implanter with qualified anneal access, spare critical assemblies and a qualified external implant fallback; fallback turnaround must meet the cycle-time gate."
+                  },
+                  {
+                    "id": "deposition",
+                    "name": "Silicon and dielectric deposition route",
+                    "quantity": 2,
+                    "description": "Independent qualified routes for the selected recipe films; no assumption that SRAM and DRAM capacitor stacks are interchangeable."
+                  },
+                  {
+                    "id": "wet",
+                    "name": "Segregated wet-clean and etch bench group",
+                    "quantity": 2,
+                    "description": "Contamination-controlled chemistry delivery, exhaust and compatible wafer handling; segregate metal-contaminated work."
+                  },
+                  {
+                    "id": "metal",
+                    "name": "Aluminium deposition and pattern route",
+                    "quantity": 2,
+                    "description": "Qualified metallisation routes with contact-chain, adhesion and step-coverage checks."
+                  },
+                  {
+                    "id": "utilities",
+                    "name": "Clean-area and high-purity utilities system",
+                    "quantity": 1,
+                    "description": "Filtered air, ultrapure water, gases, chemical handling, exhaust and safe backup power/cooling; critical pumps and filters have maintained spares."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Process-control and failure-analysis laboratory",
+                    "quantity": 1,
+                    "description": "Film-thickness, sheet-resistance, transistor/leakage and optical inspection stations; contracted SEM and physical failure-analysis access."
+                  },
+                  {
+                    "id": "wafer_probe",
+                    "name": "Independent memory probe and test station",
+                    "quantity": 2,
+                    "description": "Temperature-capable probe plus qualified patterns; station hours and measured test/handling time must support every wafer and candidate die."
+                  },
+                  {
+                    "id": "final_test",
+                    "name": "Independent packaged-memory test station",
+                    "quantity": 2,
+                    "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
+                  },
+                  {
+                    "id": "logic_test",
+                    "name": "Programmable logic test system",
+                    "quantity": 2,
+                    "description": "Stored-pattern functional and parametric test of the custom logic chips, one system fitted for wafer probe and one for packaged parts, each able to take over the other’s work. Test patterns come from the same design data as the masks."
+                  },
+                  {
+                    "id": "reliability",
+                    "name": "Controlled reliability and screening laboratory",
+                    "quantity": 1,
+                    "description": "Powered-life ovens, temperature cycling and package/bond checks with calibrated conditions and segregated qualification samples."
+                  },
+                  {
+                    "id": "plasma",
+                    "name": "Plasma strip and selective dry-etch cell",
+                    "quantity": 1,
+                    "description": "Qualify each layer for residues, damage and dimensions before replacing a wet step; retained wet routes remain the fallback until acceptance."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Installed route and operating envelope",
+                      "description": "The factory processes {wafer_diameter_mm} mm wafers. Equipment groups below share material handling, utilities and staff; duplicate recipe records do not create extra machines. This configuration provisions capacity; dated acceptance events establish qualification."
+                    },
+                    {
+                      "number": 2,
+                      "chapter_name": "Production scheduling",
+                      "description": "Plan {total_starts_per_month} wafer starts per month over {operating_days} days with round-the-clock shifts. Reserve {dram_starts_per_month} starts for 16 Kbit DRAM. The remaining 2,000 starts cover 4 Kbit SRAM, ROM/1 Kbit SRAM, logic and engineering in four 500-start allocations. From January 1979 logic takes {logic_starts_from_1979} starts and the DRAM reservation falls to {dram_starts_from_1979}. At {lithography_visits} projection visits per wafer, each available aligner must sustain {passes_per_hour} accepted wafer passes per hour at {availability_percent}% scheduled availability. These are factory acceptance thresholds, not vendor performance claims."
+                    },
+                    {
+                      "number": 3,
+                      "chapter_name": "Test-station loading",
+                      "description": "Qualify a mean DRAM probe cycle of at most {probe_seconds_per_die} seconds per candidate die and a mean final-test cycle of at most {final_seconds_per_part} seconds per assembled part, including handling and production retests. The two stations at each stage supply {station_hours_per_month} combined available hours per month under the stated schedule. Reserve the balance for SRAM, ROM and setup; custom logic is probed and final-tested on the two logic test systems, which also give yield analysis the failing-pattern data per chip; prove the complete mix and add stations before release if its measured loading exceeds availability. Qualification corner testing uses separately scheduled samples and does not silently consume production slots."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "wafer_diameter_mm",
+                      "value": 75
+                    },
+                    {
+                      "key": "total_starts_per_month",
+                      "value": 8000
+                    },
+                    {
+                      "key": "operating_days",
+                      "value": 26
+                    },
+                    {
+                      "key": "dram_starts_per_month",
+                      "value": 6000
+                    },
+                    {
+                      "key": "lithography_visits",
+                      "value": 10
+                    },
+                    {
+                      "key": "passes_per_hour",
+                      "value": 55
+                    },
+                    {
+                      "key": "availability_percent",
+                      "value": 75
+                    },
+                    {
+                      "key": "probe_seconds_per_die",
+                      "value": 2
+                    },
+                    {
+                      "key": "final_seconds_per_part",
+                      "value": 3
+                    },
+                    {
+                      "key": "station_hours_per_month",
+                      "value": 936
+                    },
+                    {
+                      "key": "logic_starts_from_1979",
+                      "value": 800
+                    },
+                    {
+                      "key": "dram_starts_from_1979",
+                      "value": 5700
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Supplier acceptance verifies uniformity, overlay, contamination and electrical results on the actual recipes. These equipment groups are procurement and qualification commitments; unspecified vendor model numbers or external supplier contracts are not represented as executed agreements."
+                  },
+                  {
+                    "number": 2,
+                    "type": "acceptance_criterion",
+                    "description": "Freeze production recipes and qualify every alternate route. With one projection tool unavailable, prioritize the 7,000 memory starts; pause the 500 engineering starts and up to 500 logic starts rather than claim full 8,000-start redundancy."
+                  },
+                  {
+                    "number": 3,
+                    "type": "acceptance_criterion",
+                    "description": "For the mature 16 Kbit DRAM route, require wafer completion at least 90%, pooled accepted electrical die yield at least 60% across ten independent lots, no qualification lot below 50%, and assembly/final acceptance at least 95%. At the earlier DRAM release, 50% electrical die yield is the minimum. The 4 Kbit SRAM capacity case uses at least 50% electrical die yield and the same completion/assembly minima; ROM, 1 Kbit SRAM and logic retain their own grade-specific acceptance limits."
+                  },
+                  {
+                    "number": 4,
+                    "type": "acceptance_criterion",
+                    "description": "Measure throughput at the released grade over sustained production, including probe, package, screening and final test. Two stations at each test stage are initial installed minima, not proof of adequate throughput. Demonstrate hours at measured test times, and add stations before output acceptance if needed."
+                  },
+                  {
+                    "number": 5,
+                    "type": "acceptance_criterion",
+                    "description": "Qualify external package assembly with a second approved route; reserve at least the accepted-output requirement divided by 95% in die-loading capacity. Separate engineering and reliability samples from customer stock."
+                  },
+                  {
+                    "number": 6,
+                    "type": "acceptance_criterion",
+                    "description": "At the March 1978 gate, wafer cycle time has median at most 35 days and 90th percentile at most 45 days; assembly and final test take at most 14 additional days. Schedule lot cohorts and inventory by these delays."
+                  },
+                  {
+                    "number": 7,
+                    "type": "acceptance_criterion",
+                    "description": "The mature capacity calculation uses 260 candidate 4116 DRAM die per wafer and 160 candidate 4 Kbit SRAM die per wafer. Replace these planning values with the actual mask map and exclusions at acceptance; if output is insufficient, increase demonstrated capacity before claiming readiness."
+                  },
+                  {
+                    "number": 8,
+                    "type": "acceptance_criterion",
+                    "description": "Check every thermal, implant, deposition, wet, metallisation and resist route using the actual wafer starts × recipe visits × cycle time, including batch fill, queueing and maintenance. Installed group counts do not establish throughput; any bottleneck must be expanded or its schedule reduced before the accepted-output gate. Verify contracted implant fallback and assembly reservations before crediting them as outage protection."
+                  },
+                  {
+                    "number": 9,
+                    "type": "acceptance_criterion",
+                    "description": "Maintain two qualified 75 mm starting-wafer supply routes and at least 16,000 accepted starting wafers as the two-month buffer for the 8,000-start schedule. Incoming release controls crystal orientation, resistivity, thickness, flatness, surface defects and lot traceability against the approved recipe specification. Qualify alternate critical gases, chemicals, masks and package materials, with replenishment lead times covered by funded stock or contracted backup. Raw-material stock is separate from finished-memory launch inventory."
+                  }
+                ]
+              },
+              {
+                "version_number": 4,
+                "description": "100 mm production configuration",
+                "effective_from": "1978-07-01",
+                "effective_until": null,
+                "equipment": [
+                  {
+                    "id": "projection",
+                    "name": "Micralign-compatible projection aligner",
+                    "quantity": 3,
+                    "description": "100 mm wafer route: two aligners refitted and one added; matched masks, overlay and critical-dimension acceptance. Counts are installed tools, not independent factories."
+                  },
+                  {
+                    "id": "projection_development",
+                    "name": "Micralign-compatible projection aligner, 75 mm",
+                    "quantity": 2,
+                    "description": "The two original aligners, kept on 75 mm wafers for development and engineering lots; not counted in production capacity."
+                  },
+                  {
+                    "id": "resist",
+                    "name": "Independent resist coating, baking and development route",
+                    "quantity": 2,
+                    "description": "Each route includes coating, bake and development; qualify cross-route film and alignment consistency."
+                  },
+                  {
+                    "id": "thermal",
+                    "name": "Qualified oxidation/diffusion furnace bank",
+                    "quantity": 2,
+                    "description": "Independently maintainable banks with segregated clean oxidation and dopant tubes; qualify load sizes and turnaround against the recipe mix."
+                  },
+                  {
+                    "id": "implant",
+                    "name": "Ion implantation and annealing route",
+                    "quantity": 1,
+                    "description": "Implanter with qualified anneal access, spare critical assemblies and a qualified external implant fallback; fallback turnaround must meet the cycle-time gate."
+                  },
+                  {
+                    "id": "deposition",
+                    "name": "Silicon and dielectric deposition route",
+                    "quantity": 2,
+                    "description": "Independent qualified routes for the selected recipe films; no assumption that SRAM and DRAM capacitor stacks are interchangeable."
+                  },
+                  {
+                    "id": "wet",
+                    "name": "Segregated wet-clean and etch bench group",
+                    "quantity": 2,
+                    "description": "Contamination-controlled chemistry delivery, exhaust and compatible wafer handling; segregate metal-contaminated work."
+                  },
+                  {
+                    "id": "metal",
+                    "name": "Aluminium deposition and pattern route",
+                    "quantity": 2,
+                    "description": "Qualified metallisation routes with contact-chain, adhesion and step-coverage checks."
+                  },
+                  {
+                    "id": "utilities",
+                    "name": "Clean-area and high-purity utilities system",
+                    "quantity": 1,
+                    "description": "Filtered air, ultrapure water, gases, chemical handling, exhaust and safe backup power/cooling; critical pumps and filters have maintained spares."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Process-control and failure-analysis laboratory",
+                    "quantity": 1,
+                    "description": "Film-thickness, sheet-resistance, transistor/leakage and optical inspection stations; contracted SEM and physical failure-analysis access."
+                  },
+                  {
+                    "id": "wafer_probe",
+                    "name": "Independent memory probe and test station",
+                    "quantity": 2,
+                    "description": "Temperature-capable probe plus qualified patterns; station hours and measured test/handling time must support every wafer and candidate die."
+                  },
+                  {
+                    "id": "final_test",
+                    "name": "Independent packaged-memory test station",
+                    "quantity": 2,
+                    "description": "Fixtures for each package and grade with correlated electrical results. Add parallel fixtures/stations if demonstrated cycle times require them."
+                  },
+                  {
+                    "id": "logic_test",
+                    "name": "Programmable logic test system",
+                    "quantity": 2,
+                    "description": "Stored-pattern functional and parametric test of the custom logic chips, one system fitted for wafer probe and one for packaged parts, each able to take over the other’s work. Test patterns come from the same design data as the masks."
+                  },
+                  {
+                    "id": "reliability",
+                    "name": "Controlled reliability and screening laboratory",
+                    "quantity": 1,
+                    "description": "Powered-life ovens, temperature cycling and package/bond checks with calibrated conditions and segregated qualification samples."
+                  },
+                  {
+                    "id": "plasma",
+                    "name": "Plasma strip and selective dry-etch cell",
+                    "quantity": 1,
+                    "description": "Qualify each layer for residues, damage and dimensions before replacing a wet step; retained wet routes remain the fallback until acceptance."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Installed route and operating envelope",
+                      "description": "The factory processes {wafer_diameter_mm} mm wafers. Equipment groups below share material handling, utilities and staff; duplicate recipe records do not create extra machines. This configuration provisions capacity; dated acceptance events establish qualification."
+                    },
+                    {
+                      "number": 2,
+                      "chapter_name": "Production scheduling",
+                      "description": "Plan {total_starts_per_month} wafer starts per month over {operating_days} days with round-the-clock shifts. Reserve {dram_starts_per_month} starts for 16 Kbit DRAM; the rest cover 4 Kbit SRAM, ROM/1 Kbit SRAM, logic and engineering. From January 1979 logic takes {logic_starts_from_1979} starts. On 100 mm wafers this gives about the same number of chips as the earlier 8,000 starts on 75 mm, with room for the 64 Kbit memory and the next processors. At {lithography_visits} projection visits per wafer, each available aligner must sustain {passes_per_hour} accepted wafer passes per hour at {availability_percent}% scheduled availability. These are factory acceptance thresholds, not vendor performance claims."
+                    },
+                    {
+                      "number": 3,
+                      "chapter_name": "Test-station loading",
+                      "description": "Qualify a mean DRAM probe cycle of at most {probe_seconds_per_die} seconds per candidate die and a mean final-test cycle of at most {final_seconds_per_part} seconds per assembled part, including handling and production retests. The two stations at each stage supply {station_hours_per_month} combined available hours per month under the stated schedule. Reserve the balance for SRAM, ROM and setup; custom logic is probed and final-tested on the two logic test systems, which also give yield analysis the failing-pattern data per chip; prove the complete mix and add stations before release if its measured loading exceeds availability. Qualification corner testing uses separately scheduled samples and does not silently consume production slots."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "wafer_diameter_mm",
+                      "value": 100
+                    },
+                    {
+                      "key": "total_starts_per_month",
+                      "value": 5500
+                    },
+                    {
+                      "key": "operating_days",
+                      "value": 26
+                    },
+                    {
+                      "key": "dram_starts_per_month",
+                      "value": 3200
+                    },
+                    {
+                      "key": "lithography_visits",
+                      "value": 10
+                    },
+                    {
+                      "key": "passes_per_hour",
+                      "value": 55
+                    },
+                    {
+                      "key": "availability_percent",
+                      "value": 75
+                    },
+                    {
+                      "key": "probe_seconds_per_die",
+                      "value": 2
+                    },
+                    {
+                      "key": "final_seconds_per_part",
+                      "value": 3
+                    },
+                    {
+                      "key": "station_hours_per_month",
+                      "value": 936
+                    },
+                    {
+                      "key": "logic_starts_from_1979",
+                      "value": 800
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Supplier acceptance verifies uniformity, overlay, contamination and electrical results on the actual recipes. These equipment groups are procurement and qualification commitments; unspecified vendor model numbers or external supplier contracts are not represented as executed agreements."
+                  },
+                  {
+                    "number": 2,
+                    "type": "acceptance_criterion",
+                    "description": "Freeze production recipes and qualify every alternate route on the 100 mm wafer before its 75 mm starts stop. With one projection tool unavailable, give priority to memory starts and pause engineering and up to 500 logic starts."
+                  },
+                  {
+                    "number": 3,
+                    "type": "acceptance_criterion",
+                    "description": "For the mature 16 Kbit DRAM route, require wafer completion at least 90%, pooled accepted electrical die yield at least 60% across ten independent lots, no qualification lot below 50%, and assembly/final acceptance at least 95%. At the earlier DRAM release, 50% electrical die yield is the minimum. The 4 Kbit SRAM capacity case uses at least 50% electrical die yield and the same completion/assembly minima; ROM, 1 Kbit SRAM and logic retain their own grade-specific acceptance limits."
+                  },
+                  {
+                    "number": 4,
+                    "type": "acceptance_criterion",
+                    "description": "Measure throughput at the released grade over sustained production, including probe, package, screening and final test. Two stations at each test stage are initial installed minima, not proof of adequate throughput. Demonstrate hours at measured test times, and add stations before output acceptance if needed."
+                  },
+                  {
+                    "number": 5,
+                    "type": "acceptance_criterion",
+                    "description": "Qualify external package assembly with a second approved route; reserve at least the accepted-output requirement divided by 95% in die-loading capacity. Separate engineering and reliability samples from customer stock."
+                  },
+                  {
+                    "number": 6,
+                    "type": "acceptance_criterion",
+                    "description": "At the March 1978 gate, wafer cycle time has median at most 35 days and 90th percentile at most 45 days; assembly and final test take at most 14 additional days. Schedule lot cohorts and inventory by these delays."
+                  },
+                  {
+                    "number": 7,
+                    "type": "acceptance_criterion",
+                    "description": "The mature capacity calculation uses 260 candidate 4116 DRAM die per wafer and 160 candidate 4 Kbit SRAM die per wafer. Replace these planning values with the actual mask map and exclusions at acceptance; if output is insufficient, increase demonstrated capacity before claiming readiness."
+                  },
+                  {
+                    "number": 8,
+                    "type": "acceptance_criterion",
+                    "description": "Check every thermal, implant, deposition, wet, metallisation and resist route using the actual wafer starts × recipe visits × cycle time, including batch fill, queueing and maintenance. Installed group counts do not establish throughput; any bottleneck must be expanded or its schedule reduced before the accepted-output gate. Verify contracted implant fallback and assembly reservations before crediting them as outage protection."
+                  },
+                  {
+                    "number": 9,
+                    "type": "acceptance_criterion",
+                    "description": "Maintain two qualified 75 mm starting-wafer supply routes and at least 16,000 accepted starting wafers as the two-month buffer for the 8,000-start schedule. Incoming release controls crystal orientation, resistivity, thickness, flatness, surface defects and lot traceability against the approved recipe specification. Qualify alternate critical gases, chemicals, masks and package materials, with replenishment lead times covered by funded stock or contracted backup. Raw-material stock is separate from finished-memory launch inventory."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "location",
+          "record_id": "location.aion_cambridge_fab",
+          "before": {
+            "id": "location.aion_cambridge_fab",
+            "name": "AION Labs Cambridge wafer fabrication and test facility",
+            "kind": "facility",
+            "parent_location_id": "location.cambridge",
+            "description": "AION-operated 75 mm wafer fabrication, metrology, probe, final test and reliability facilities. External die assembly is a separately qualified supply route; the secret design facility is not a wafer factory."
+          },
+          "after": {
+            "id": "location.aion_cambridge_fab",
+            "name": "AION Labs Cambridge wafer fabrication and test facility",
+            "kind": "facility",
+            "parent_location_id": "location.cambridge",
+            "description": "AION-operated wafer fabrication (75 mm wafers until July 1978, 100 mm afterwards), metrology, probe, final test and reliability facilities. External die assembly is a separately qualified supply route; the secret design facility is not a wafer factory."
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.aion_4116",
+          "before": {
+            "id": "base_part.aion_4116",
+            "name": "AION 4116-equivalent 16Kx1 NMOS DRAM",
+            "kind": "integrated_circuit",
+            "description": "AION 4116-equivalent 16Kx1 NMOS DRAM",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": "AION 4116-375",
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_kbit": 16,
+                "organization_words": 16384,
+                "data_width_bits": 1,
+                "ports": [
+                  "single random read/write port"
+                ],
+                "array_rows": 128,
+                "array_columns": 128,
+                "random_cycle_target_ns": 375,
+                "serial_register_bits": 0,
+                "refresh": "Refresh all 128 rows within 2 ms, including hidden pages. Apply substrate bias before positive rails and remove it last; validate controller and power sequencing at board qualification.",
+                "package": "16-pin DIP; 4116-compatible pinout",
+                "supply_rails_v": [
+                  12,
+                  5,
+                  -5
+                ],
+                "manufacturing_planning": {
+                  "die_area_mm2_central": 14.2
+                }
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "The production release must approve the grade-specific electrical drawing, independent-lot results and reliability plan. Later capacity qualification is separate from initial part release."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Organization and ordering grade",
+                  "description": "AION 4116-375 provides {capacity_kbit} Kibit as {organization_words} one-bit words in a 16-pin 4116-compatible DIP. Its {array_geometry} array has a maximum random read/write cycle of {random_cycle_target_ns} ns; this is cycle time, not access time. The data interface is {data_width_bits} bit wide."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Operating limits and integration",
+                  "description": "Operate at {temperature_range_c} °C from {supply_rails_v} V rails, each within ±{supply_tolerance_percent}%. Refresh all 128 rows within 2 ms, including pages hidden by the memory mapper. Apply −5 V substrate bias before positive rails and remove it last. Release a complete access, setup/hold, RAS/CAS, current and sequencing drawing before shipment; qualify the host controller against it."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacturing planning",
+                  "description": "The first production layout targets {central_die_area_mm2} mm² and places {gross_die_per_wafer} candidate die on the qualified 75 mm wafer map after edge and scribe exclusions."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kbit",
+                  "value": 16
+                },
+                {
+                  "key": "organization_words",
+                  "value": 16384
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 1
+                },
+                {
+                  "key": "array_geometry",
+                  "value": "128 × 128"
+                },
+                {
+                  "key": "random_cycle_target_ns",
+                  "value": 375
+                },
+                {
+                  "key": "supply_rails_v",
+                  "value": "12, 5, -5"
+                },
+                {
+                  "key": "central_die_area_mm2",
+                  "value": 14.2
+                },
+                {
+                  "key": "temperature_range_c",
+                  "value": "0–70"
+                },
+                {
+                  "key": "supply_tolerance_percent",
+                  "value": 5
+                },
+                {
+                  "key": "gross_die_per_wafer",
+                  "value": 260
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.aion_4116",
+            "name": "AION 4116-equivalent 16Kx1 NMOS DRAM",
+            "kind": "integrated_circuit",
+            "description": "AION 4116-equivalent 16Kx1 NMOS DRAM",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": "AION 4116-375",
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_kbit": 16,
+                "organization_words": 16384,
+                "data_width_bits": 1,
+                "ports": [
+                  "single random read/write port"
+                ],
+                "array_rows": 128,
+                "array_columns": 128,
+                "random_cycle_target_ns": 375,
+                "serial_register_bits": 0,
+                "refresh": "Refresh all 128 rows within 2 ms, including hidden pages. Apply substrate bias before positive rails and remove it last; validate controller and power sequencing at board qualification.",
+                "package": "16-pin DIP; 4116-compatible pinout",
+                "supply_rails_v": [
+                  12,
+                  5,
+                  -5
+                ],
+                "manufacturing_planning": {
+                  "die_area_mm2_central": 14.2
+                }
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "The production release must approve the grade-specific electrical drawing, independent-lot results and reliability plan. Later capacity qualification is separate from initial part release."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Organization and ordering grade",
+                  "description": "AION 4116-375 provides {capacity_kbit} Kibit as {organization_words} one-bit words in a 16-pin 4116-compatible DIP. Its {array_geometry} array has a maximum random read/write cycle of {random_cycle_target_ns} ns; this is cycle time, not access time. The data interface is {data_width_bits} bit wide."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Operating limits and integration",
+                  "description": "Operate at {temperature_range_c} °C from {supply_rails_v} V rails, each within ±{supply_tolerance_percent}%. Refresh all 128 rows within 2 ms, including pages hidden by the memory mapper. Apply −5 V substrate bias before positive rails and remove it last. Release a complete access, setup/hold, RAS/CAS, current and sequencing drawing before shipment; qualify the host controller against it."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacturing planning",
+                  "description": "The first production layout targets {central_die_area_mm2} mm² and places {gross_die_per_wafer} candidate die on the qualified 75 mm wafer map after edge and scribe exclusions. On the 100 mm wafer used from July 1978 the map holds {gross_die_per_100mm_wafer} candidate die."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kbit",
+                  "value": 16
+                },
+                {
+                  "key": "organization_words",
+                  "value": 16384
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 1
+                },
+                {
+                  "key": "array_geometry",
+                  "value": "128 × 128"
+                },
+                {
+                  "key": "random_cycle_target_ns",
+                  "value": 375
+                },
+                {
+                  "key": "supply_rails_v",
+                  "value": "12, 5, -5"
+                },
+                {
+                  "key": "central_die_area_mm2",
+                  "value": 14.2
+                },
+                {
+                  "key": "temperature_range_c",
+                  "value": "0–70"
+                },
+                {
+                  "key": "supply_tolerance_percent",
+                  "value": 5
+                },
+                {
+                  "key": "gross_die_per_wafer",
+                  "value": 260
+                },
+                {
+                  "key": "gross_die_per_100mm_wafer",
+                  "value": 494
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.aion_4164",
+          "before": {
+            "id": "base_part.aion_4164",
+            "name": "AION 64 Kbit DRAM (4164-equivalent)",
+            "kind": "integrated_circuit",
+            "description": "AION 64 Kbit DRAM (4164-equivalent)",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_kbit": 64,
+                "organization_words": 65536,
+                "data_width_bits": 1,
+                "package": null,
+                "supply_rails_v": null,
+                "organization": "64K × 1",
+                "manufacturing_planning": {
+                  "die_area_mm2": 26,
+                  "wafer_mm": 75,
+                  "revision_policy": "Evaluate 2.75 um against repaired 3 um; apply only if cheaper. Later 2/1.5 um releases are prospective.",
+                  "recipe_variants": [
+                    {
+                      "id": "dram64_3um_control",
+                      "node_um": "3.0",
+                      "die_area_mm2": 26,
+                      "defect_density_cm2": 2,
+                      "processed_wafer_usd": 235,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_control"
+                    },
+                    {
+                      "id": "dram64_3um_repair",
+                      "node_um": "3.0",
+                      "die_area_mm2": 27.5,
+                      "defect_density_cm2": 1.7,
+                      "processed_wafer_usd": 255,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_repair"
+                    }
+                  ]
+                },
+                "electrical_contract": "64K x 1; released pinout/rails/timing/refresh remain gates. Common module interface only after retention, speed and all-bank qualification; no capacity or bus-width change."
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Purchased DRAM maturity is not evidence of AION production yield."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Memory organization",
+                  "description": "This dynamic RAM provides {capacity_kbit} Kibit organized as {organization_words} words with a {data_width_bits}-bit data interface.  Package, supply rails, pinout, timing, retention and refresh remain release gates. A common module interface requires all-bank qualification; this definition does not change capacity or bus width."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Fabrication alternatives",
+                  "description": "Two 3 µm routes are compared on {wafer_mm} mm wafers. The baseline {control_recipe_id} uses a {control_die_mm2} mm² die, defect density {control_defects_cm2} cm⁻² and processed-wafer estimate {control_wafer_cost_usd} USD; {repair_recipe_id} uses {repair_die_mm2} mm², {repair_defects_cm2} cm⁻² and {repair_wafer_cost_usd} USD. These are manufacturing estimates.\n\nEvaluate 2.75 µm against repaired 3 µm only if it reduces cost; later 2/1.5 µm releases are prospective."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kbit",
+                  "value": 64
+                },
+                {
+                  "key": "organization_words",
+                  "value": 65536
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 1
+                },
+                {
+                  "key": "wafer_mm",
+                  "value": 75
+                },
+                {
+                  "key": "control_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_control",
+                  "ref_role": "Control fabrication recipe"
+                },
+                {
+                  "key": "control_die_mm2",
+                  "value": 26
+                },
+                {
+                  "key": "control_defects_cm2",
+                  "value": 2
+                },
+                {
+                  "key": "control_wafer_cost_usd",
+                  "value": 235
+                },
+                {
+                  "key": "repair_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_repair",
+                  "ref_role": "Repair-enabled fabrication recipe"
+                },
+                {
+                  "key": "repair_die_mm2",
+                  "value": 27.5
+                },
+                {
+                  "key": "repair_defects_cm2",
+                  "value": 1.7
+                },
+                {
+                  "key": "repair_wafer_cost_usd",
+                  "value": 255
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.aion_4164",
+            "name": "AION 64 Kbit DRAM (4164-equivalent)",
+            "kind": "integrated_circuit",
+            "description": "AION 64 Kbit DRAM (4164-equivalent)",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_kbit": 64,
+                "organization_words": 65536,
+                "data_width_bits": 1,
+                "package": null,
+                "supply_rails_v": null,
+                "organization": "64K × 1",
+                "manufacturing_planning": {
+                  "die_area_mm2": 26,
+                  "wafer_mm": 100,
+                  "revision_policy": "Evaluate 2.75 um against repaired 3 um; apply only if cheaper. Later 2/1.5 um releases are prospective.",
+                  "recipe_variants": [
+                    {
+                      "id": "dram64_3um_control",
+                      "node_um": "3.0",
+                      "die_area_mm2": 26,
+                      "defect_density_cm2": 2,
+                      "processed_wafer_usd": 235,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_control"
+                    },
+                    {
+                      "id": "dram64_3um_repair",
+                      "node_um": "3.0",
+                      "die_area_mm2": 27.5,
+                      "defect_density_cm2": 1.7,
+                      "processed_wafer_usd": 255,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_repair"
+                    }
+                  ]
+                },
+                "electrical_contract": "64K x 1; released pinout/rails/timing/refresh remain gates. Common module interface only after retention, speed and all-bank qualification; no capacity or bus-width change."
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Purchased DRAM maturity is not evidence of AION production yield."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Memory organization",
+                  "description": "This dynamic RAM provides {capacity_kbit} Kibit organized as {organization_words} words with a {data_width_bits}-bit data interface.  Package, supply rails, pinout, timing, retention and refresh remain release gates. A common module interface requires all-bank qualification; this definition does not change capacity or bus width."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Fabrication alternatives",
+                  "description": "Two 3 µm routes are compared on {wafer_mm} mm wafers. The baseline {control_recipe_id} uses a {control_die_mm2} mm² die, defect density {control_defects_cm2} cm⁻² and processed-wafer estimate {control_wafer_cost_usd} USD; {repair_recipe_id} uses {repair_die_mm2} mm², {repair_defects_cm2} cm⁻² and {repair_wafer_cost_usd} USD. These are manufacturing estimates.\n\nEvaluate 2.75 µm against repaired 3 µm only if it reduces cost; later 2/1.5 µm releases are prospective."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kbit",
+                  "value": 64
+                },
+                {
+                  "key": "organization_words",
+                  "value": 65536
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 1
+                },
+                {
+                  "key": "wafer_mm",
+                  "value": 100
+                },
+                {
+                  "key": "control_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_control",
+                  "ref_role": "Control fabrication recipe"
+                },
+                {
+                  "key": "control_die_mm2",
+                  "value": 26
+                },
+                {
+                  "key": "control_defects_cm2",
+                  "value": 2
+                },
+                {
+                  "key": "control_wafer_cost_usd",
+                  "value": 235
+                },
+                {
+                  "key": "repair_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_repair",
+                  "ref_role": "Repair-enabled fabrication recipe"
+                },
+                {
+                  "key": "repair_die_mm2",
+                  "value": 27.5
+                },
+                {
+                  "key": "repair_defects_cm2",
+                  "value": 1.7
+                },
+                {
+                  "key": "repair_wafer_cost_usd",
+                  "value": 255
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.aion_labs_contribution_1978",
+          "before": {
+            "id": "financial_transaction.aion_labs_contribution_1978",
+            "title": "Loan to AION Labs, 1978",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1978",
+              "precision": "year"
+            },
+            "source_ids": [
+              "agreement.logix_labs_founding",
+              "process.aion_fab_establishment",
+              "process.aion_manufacturing_maturation"
+            ],
+            "description": "Adam lends portfolio capital to AION Labs, free of interest, for {programme}.",
+            "parameters": [
+              {
+                "key": "programme",
+                "value": "running costs and stock in the first half of the year, before outside memory sales carry the factory"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.aion_labs",
+                "usd_cents": 1000000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 1000000000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.aion_labs_contribution_1978",
+            "title": "Loan to AION Labs, 1978",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1978",
+              "precision": "year"
+            },
+            "source_ids": [
+              "agreement.logix_labs_founding",
+              "process.aion_fab_establishment",
+              "process.aion_manufacturing_maturation"
+            ],
+            "description": "Adam lends portfolio capital to AION Labs, free of interest, for {programme}.",
+            "parameters": [
+              {
+                "key": "programme",
+                "value": "running costs and stock in the first half of the year, and the move of production to 100 mm wafers, before outside memory sales carry the factory"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.aion_labs",
+                "usd_cents": 1000000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 1000000000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "manufacturing_capability",
+          "record_id": "manufacturing_capability.cambridge_cmos_150mm",
+          "before": {
+            "id": "manufacturing_capability.cambridge_cmos_150mm",
+            "name": "Cambridge 150 mm CMOS logic line",
+            "actor_id": "actor.labs",
+            "technology_id": "technology.cambridge_cmos",
+            "location_id": "location.aion_cambridge_fab",
+            "description": "Separate logic line at Cambridge, sharing site infrastructure with the legacy 75 mm operation.",
+            "qualification_requirements": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Correlate wafer and package test, independent lots, speed grades and package reliability for the assigned product."
+              }
+            ],
+            "capability_kind": "production_line",
+            "configuration_history": [
+              {
+                "version_number": 1,
+                "effective_from": "1984-12-31",
+                "effective_until": "1985-12-31",
+                "description": "150 mm engineering configuration accepted by December 1984 for controller, SRAM and interconnect test vehicles. Capacity is reserved for engineering lots and characterization.",
+                "equipment": [
+                  {
+                    "id": "lithography",
+                    "name": "Engineering lithography tool",
+                    "quantity": 1,
+                    "description": "First tool for 150 mm pilot lots and overlay characterization."
+                  },
+                  {
+                    "id": "process",
+                    "name": "CMOS processing train",
+                    "quantity": 1,
+                    "description": "CMOS processing train for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Overlay and electrical metrology group",
+                    "quantity": 1,
+                    "description": "Overlay and electrical metrology group for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "test",
+                    "name": "Probe, package and reliability group",
+                    "quantity": 1,
+                    "description": "Probe, package and reliability group for the 150 mm route; group counts describe installed resources."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Wafer handling",
+                      "description": "The line handles {diameter_mm} mm wafers."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "diameter_mm",
+                      "value": 150
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Reconcile monthly good packaged parts by speed grade with peak commitments, reserved launch stock and one-tool-down capacity. Count OEM orders and engineering lots once against shared resources."
+                  }
+                ]
+              },
+              {
+                "version_number": 2,
+                "effective_from": "1985-12-31",
+                "effective_until": null,
+                "description": "Matched-tool engineering and qualification configuration by December 1985. Released output is established separately for each CPU or graphics recipe.",
+                "equipment": [
+                  {
+                    "id": "lithography",
+                    "name": "Matched lithography tools",
+                    "quantity": 2,
+                    "description": "Matched lithography tools for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "process",
+                    "name": "CMOS processing train",
+                    "quantity": 1,
+                    "description": "CMOS processing train for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Overlay and electrical metrology group",
+                    "quantity": 1,
+                    "description": "Overlay and electrical metrology group for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "test",
+                    "name": "Probe, package and reliability group",
+                    "quantity": 1,
+                    "description": "Probe, package and reliability group for the 150 mm route; group counts describe installed resources."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Wafer handling",
+                      "description": "The line handles {diameter_mm} mm wafers."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "diameter_mm",
+                      "value": 150
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Reconcile monthly good packaged parts by speed grade with peak commitments, reserved launch stock and one-tool-down capacity. Count OEM orders and engineering lots once against shared resources."
+                  }
+                ]
+              }
+            ]
+          },
+          "after": {
+            "id": "manufacturing_capability.cambridge_cmos_150mm",
+            "name": "Cambridge 150 mm CMOS logic line",
+            "actor_id": "actor.labs",
+            "technology_id": "technology.cambridge_cmos",
+            "location_id": "location.aion_cambridge_fab",
+            "description": "Separate logic line at Cambridge, sharing site infrastructure with the legacy NMOS operation.",
+            "qualification_requirements": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Correlate wafer and package test, independent lots, speed grades and package reliability for the assigned product."
+              }
+            ],
+            "capability_kind": "production_line",
+            "configuration_history": [
+              {
+                "version_number": 1,
+                "effective_from": "1984-12-31",
+                "effective_until": "1985-12-31",
+                "description": "150 mm engineering configuration accepted by December 1984 for controller, SRAM and interconnect test vehicles. Capacity is reserved for engineering lots and characterization.",
+                "equipment": [
+                  {
+                    "id": "lithography",
+                    "name": "Engineering lithography tool",
+                    "quantity": 1,
+                    "description": "First tool for 150 mm pilot lots and overlay characterization."
+                  },
+                  {
+                    "id": "process",
+                    "name": "CMOS processing train",
+                    "quantity": 1,
+                    "description": "CMOS processing train for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Overlay and electrical metrology group",
+                    "quantity": 1,
+                    "description": "Overlay and electrical metrology group for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "test",
+                    "name": "Probe, package and reliability group",
+                    "quantity": 1,
+                    "description": "Probe, package and reliability group for the 150 mm route; group counts describe installed resources."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Wafer handling",
+                      "description": "The line handles {diameter_mm} mm wafers."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "diameter_mm",
+                      "value": 150
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Reconcile monthly good packaged parts by speed grade with peak commitments, reserved launch stock and one-tool-down capacity. Count OEM orders and engineering lots once against shared resources."
+                  }
+                ]
+              },
+              {
+                "version_number": 2,
+                "effective_from": "1985-12-31",
+                "effective_until": null,
+                "description": "Matched-tool engineering and qualification configuration by December 1985. Released output is established separately for each CPU or graphics recipe.",
+                "equipment": [
+                  {
+                    "id": "lithography",
+                    "name": "Matched lithography tools",
+                    "quantity": 2,
+                    "description": "Matched lithography tools for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "process",
+                    "name": "CMOS processing train",
+                    "quantity": 1,
+                    "description": "CMOS processing train for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "metrology",
+                    "name": "Overlay and electrical metrology group",
+                    "quantity": 1,
+                    "description": "Overlay and electrical metrology group for the 150 mm route; group counts describe installed resources."
+                  },
+                  {
+                    "id": "test",
+                    "name": "Probe, package and reliability group",
+                    "quantity": 1,
+                    "description": "Probe, package and reliability group for the 150 mm route; group counts describe installed resources."
+                  }
+                ],
+                "technical_specification": {
+                  "chapters": [
+                    {
+                      "number": 1,
+                      "chapter_name": "Wafer handling",
+                      "description": "The line handles {diameter_mm} mm wafers."
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "key": "diameter_mm",
+                      "value": 150
+                    }
+                  ]
+                },
+                "constraints": [
+                  {
+                    "number": 1,
+                    "type": "acceptance_criterion",
+                    "description": "Reconcile monthly good packaged parts by speed grade with peak commitments, reserved launch stock and one-tool-down capacity. Count OEM orders and engineering lots once against shared resources."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.cambridge_logic_expansion",
+          "before": {
+            "id": "process.cambridge_logic_expansion",
+            "title": "Cambridge logic investment and manufacturing expansion",
+            "kind": "development",
+            "description": "Build the 150 mm CMOS operation alongside the released 75 mm routes. Continue economic legacy ROM, SRAM, DRAM and service supply; direct new investment to logic, embedded SRAM and displays.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "semiconductor development and production"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1979-01-01",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1989",
+                "precision": "year"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "1979–80: secure expansion space, reserve utility capacity, recruit a dedicated process-integration team and fund independent metrology and failure analysis. Maintain the existing NMOS memory and stepper milestones on their own allocation."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "1981–82: install pilot CMOS processing and isolation test structures, qualify suppliers and develop cache SRAM and two-metal interconnect test vehicles. Contract long-lead tools, matched optics and service training for the 150 mm route."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "1983–84: complete cleanroom and utility work, qualify wafer handling and establish an engineering configuration by December 1984. Use controller and SRAM test vehicles to learn overlay, via yield and electrical limits alongside existing ERA² supply."
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "1985: match production tools, qualify packaging and probe/final-test correlation, run independent lots, and reserve time and stock for the 1986 ERA and 2D launches."
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "1986–87: release product-specific grades and allocate good packaged parts to independent OEMs and Logix on equal terms. Expand constrained tools and test shifts against their combined orders."
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "1988–89: fund parallel silicon revisions, thermal and reliability qualification and OEM validation. Sustain 1.2 µm CMOS in volume and demonstrate 1.0 µm pilot lots by December 1989. Verify good output with one critical tool unavailable."
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Annual interest-free loans from Adam cover engineering and construction alongside the existing NMOS production programme. Procurement and staffing can proceed as soon as the engineering work requires them.",
+                "process_id": "process.international_market_investment"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "The successor programme qualifies the 150 mm logic line for production at 1.2 µm and demonstrates 1.0 µm pilot silicon.",
+                "subject_ids": [
+                  "manufacturing_capability.cambridge_cmos_150mm",
+                  "technology.cambridge_cmos_12um",
+                  "technology.cambridge_cmos_10um"
+                ]
+              }
+            ],
+            "category": "Logix/AION investment",
+            "agreement_id": "agreement.cambridge_logic_expansion"
+          },
+          "after": {
+            "id": "process.cambridge_logic_expansion",
+            "title": "Cambridge logic investment and manufacturing expansion",
+            "kind": "development",
+            "description": "Build the 150 mm CMOS operation alongside the released NMOS routes. Continue economic legacy ROM, SRAM, DRAM and service supply; direct new investment to logic, embedded SRAM and displays.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "semiconductor development and production"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1979-01-01",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1989",
+                "precision": "year"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "1979–80: secure expansion space, reserve utility capacity, recruit a dedicated process-integration team and fund independent metrology and failure analysis. Maintain the existing NMOS memory and stepper milestones on their own allocation."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "1981–82: install pilot CMOS processing and isolation test structures, qualify suppliers and develop cache SRAM and two-metal interconnect test vehicles. Contract long-lead tools, matched optics and service training for the 150 mm route."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "1983–84: complete cleanroom and utility work, qualify wafer handling and establish an engineering configuration by December 1984. Use controller and SRAM test vehicles to learn overlay, via yield and electrical limits alongside existing ERA² supply."
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "1985: match production tools, qualify packaging and probe/final-test correlation, run independent lots, and reserve time and stock for the 1986 ERA and 2D launches."
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "1986–87: release product-specific grades and allocate good packaged parts to independent OEMs and Logix on equal terms. Expand constrained tools and test shifts against their combined orders."
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "1988–89: fund parallel silicon revisions, thermal and reliability qualification and OEM validation. Sustain 1.2 µm CMOS in volume and demonstrate 1.0 µm pilot lots by December 1989. Verify good output with one critical tool unavailable."
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Annual interest-free loans from Adam cover engineering and construction alongside the existing NMOS production programme. Procurement and staffing can proceed as soon as the engineering work requires them.",
+                "process_id": "process.international_market_investment"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "The successor programme qualifies the 150 mm logic line for production at 1.2 µm and demonstrates 1.0 µm pilot silicon.",
+                "subject_ids": [
+                  "manufacturing_capability.cambridge_cmos_150mm",
+                  "technology.cambridge_cmos_12um",
+                  "technology.cambridge_cmos_10um"
+                ]
+              }
+            ],
+            "category": "Logix/AION investment",
+            "agreement_id": "agreement.cambridge_logic_expansion"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.aion_manufacturing_maturation",
+          "before": {
+            "id": "process.aion_manufacturing_maturation",
+            "title": "AION Labs manufacturing establishment and maturation",
+            "kind": "development",
+            "description": "Establish Cambridge fabrication from the 1974 founding, accelerate qualified ROM/SRAM and 16 Kbit DRAM production for Aurelia in June 1978, then qualify ERAv1 for 1980 and continue the existing stepper programme through 1983. Adam funds capital, qualification and working capital; early external memory sales provide operating revenue without an assumed self-financing ramp.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer, process developer and employer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1975-01-01",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1983-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The founding establishes AION Labs and its semiconductor investment mandate.",
+                "event_id": "event.companies"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The supply rules cover outside customers, shared capacity, demonstrated output and protected production.",
+                "subject_ids": [
+                  "assumption.aion_memory_supply_1978"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "1. Establish the manufacturing team and pilot line.",
+                "process_id": "process.aion_fab_establishment"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "2. Qualify commercial mask-ROM and SRAM manufacture.",
+                "process_id": "process.aion_rom_sram_business"
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "3. Develop and qualify 16 Kbit DRAM.",
+                "process_id": "process.aion_dram16_development"
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Establish factory control early, and accept sustained production.",
+                "process_id": "process.aion_yield_engineering"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "5. Develop 64 Kbit DRAM and continue the existing stepper programme.",
+                "process_id": "process.aion_memory_scaling"
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "6. Qualify 3 µm ERAv1 production for the 1980 launch.",
+                "process_id": "process.aion_erav1_qualification"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "Cambridge process-control and test methods support separately qualified logic, ROM, SRAM and DRAM recipes.",
+                "subject_ids": [
+                  "technology.nmos_3um",
+                  "technology.aion_fab_process_control",
+                  "technology.aion_memory_test",
+                  "manufacturing_capability.aion_nmos_3um_logic",
+                  "manufacturing_capability.aion_mask_rom_3um",
+                  "manufacturing_capability.aion_sram_3um",
+                  "manufacturing_capability.aion_dram16_3um",
+                  "manufacturing_capability.dram64_3um_launch",
+                  "manufacturing_capability.aion_erav1_3um",
+                  "manufacturing_capability.aion_cambridge_nmos_line",
+                  "manufacturing_capability.aion_sram4_3um"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "deliverable",
+                "description": "The existing stepper programme delivers its separately dated smaller-geometry qualification outcomes.",
+                "subject_ids": [
+                  "technology.nmos_275um",
+                  "technology.nmos_2um",
+                  "technology.nmos_15um",
+                  "manufacturing_capability.aion_nmos_275um_logic",
+                  "manufacturing_capability.aion_nmos_2um_logic",
+                  "manufacturing_capability.aion_nmos_15um_logic"
+                ]
+              }
+            ],
+            "category": "Logix/AION investment"
+          },
+          "after": {
+            "id": "process.aion_manufacturing_maturation",
+            "title": "AION Labs manufacturing establishment and maturation",
+            "kind": "development",
+            "description": "Establish Cambridge fabrication from the 1974 founding, accelerate qualified ROM/SRAM and 16 Kbit DRAM production for Aurelia in June 1978, then qualify ERAv1 for 1980 and continue the existing stepper programme through 1983. Adam funds capital, qualification and working capital; early external memory sales provide operating revenue without an assumed self-financing ramp.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer, process developer and employer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1975-01-01",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1983-12-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The founding establishes AION Labs and its semiconductor investment mandate.",
+                "event_id": "event.companies"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The supply rules cover outside customers, shared capacity, demonstrated output and protected production.",
+                "subject_ids": [
+                  "assumption.aion_memory_supply_1978"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "1. Establish the manufacturing team and pilot line.",
+                "process_id": "process.aion_fab_establishment"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "2. Qualify commercial mask-ROM and SRAM manufacture.",
+                "process_id": "process.aion_rom_sram_business"
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "3. Develop and qualify 16 Kbit DRAM.",
+                "process_id": "process.aion_dram16_development"
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Establish factory control early, and accept sustained production.",
+                "process_id": "process.aion_yield_engineering"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "5. Develop 64 Kbit DRAM and continue the existing stepper programme.",
+                "process_id": "process.aion_memory_scaling"
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "6. Qualify 3 µm ERAv1 production for the 1980 launch.",
+                "process_id": "process.aion_erav1_qualification"
+              },
+              {
+                "number": 7,
+                "type": "milestone",
+                "description": "7. Move production to 100 mm wafers in July 1978, after sustained output on 75 mm is accepted.",
+                "event_id": "event.aion_100mm_conversion"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "Cambridge process-control and test methods support separately qualified logic, ROM, SRAM and DRAM recipes.",
+                "subject_ids": [
+                  "technology.nmos_3um",
+                  "technology.aion_fab_process_control",
+                  "technology.aion_memory_test",
+                  "manufacturing_capability.aion_nmos_3um_logic",
+                  "manufacturing_capability.aion_mask_rom_3um",
+                  "manufacturing_capability.aion_sram_3um",
+                  "manufacturing_capability.aion_dram16_3um",
+                  "manufacturing_capability.dram64_3um_launch",
+                  "manufacturing_capability.aion_erav1_3um",
+                  "manufacturing_capability.aion_cambridge_nmos_line",
+                  "manufacturing_capability.aion_sram4_3um"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "deliverable",
+                "description": "The existing stepper programme delivers its separately dated smaller-geometry qualification outcomes.",
+                "subject_ids": [
+                  "technology.nmos_275um",
+                  "technology.nmos_2um",
+                  "technology.nmos_15um",
+                  "manufacturing_capability.aion_nmos_275um_logic",
+                  "manufacturing_capability.aion_nmos_2um_logic",
+                  "manufacturing_capability.aion_nmos_15um_logic"
+                ]
+              }
+            ],
+            "category": "Logix/AION investment"
+          }
         }
       ]
     }

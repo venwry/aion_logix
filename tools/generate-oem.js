@@ -26,8 +26,9 @@ export function buildOem(index,costAssumptions,a,annualSales){
    for(const l of e.lines)if(l.category==='fabricated_parts'){let q;try{q=model.partQuote(l.record_id,year+'-12-15');}catch{continue;}const n=s.estimated_units*l.quantity;logixRevenue+=n*q.unit_cost;logixCost+=n*q.fabrication_cost;wafers+=n/goodPerWafer(q);}
   }
   if(year<a.statement_from_year)continue;
-  const load=Math.min(1,wafers/a.factory.wafer_starts_per_year),unabsorbed=a.factory.fixed_cost_usd*(1-load),development=a.development_and_administration_usd[year]||0;
-  statement.push({year,outside_revenue_usd:round(outsideRevenue),logix_revenue_usd:round(logixRevenue),chip_cost_usd:round(outsideCost+logixCost),wafers_used:round(wafers),line_load:round(load,2),wafers_over_capacity:Math.max(0,round(wafers-a.factory.wafer_starts_per_year)),unused_factory_cost_usd:round(unabsorbed),development_and_administration_usd:development,result_usd:round(outsideRevenue+logixRevenue-outsideCost-logixCost-unabsorbed-development)});
+  const starts=a.factory.wafer_starts_per_year[year],fixed=a.factory.fixed_cost_usd[year];if(!starts||!fixed)throw Error('No factory capacity for '+year);
+  const load=Math.min(1,wafers/starts),unabsorbed=fixed*(1-load),development=a.development_and_administration_usd[year]||0;
+  statement.push({year,outside_revenue_usd:round(outsideRevenue),logix_revenue_usd:round(logixRevenue),chip_cost_usd:round(outsideCost+logixCost),wafers_used:round(wafers),line_load:round(load,2),wafer_starts:starts,wafers_over_capacity:Math.max(0,round(wafers-starts)),unused_factory_cost_usd:round(unabsorbed),development_and_administration_usd:development,result_usd:round(outsideRevenue+logixRevenue-outsideCost-logixCost-unabsorbed-development)});
  }
  return {oem_sales:{basis:a.basis,company_id:'actor.labs',lines,statement}};
 }

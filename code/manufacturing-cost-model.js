@@ -41,13 +41,15 @@ export function chipQuote(profile,date,index,assumptions){
   const route=assumptions.fabrication_routes.find(x=>x.id===routeId);if(!route)throw Error('Missing route '+routeId);
   if(eventCostDate(index,route.release_event_id)>date)continue;
   const capability=index.get(route.capability_id);if(!capability)throw Error('Missing capability '+route.capability_id);
-  const technology=index.get(capability.technology_id);const diameter=technology?.fabrication?.wafer_diameter_mm;if(!diameter)throw Error('Missing wafer diameter '+capability.technology_id);
+  const technology=index.get(capability.technology_id);const dated=latest(route.learning,date);
+  // Wafer size can change during a process's life: a dated learning state, then the route, then the technology record decide it.
+  const diameter=dated?.wafer_diameter_mm??route.wafer_diameter_mm??technology?.fabrication?.wafer_diameter_mm;if(!diameter)throw Error('Missing wafer diameter '+capability.technology_id);
   const params=parameterValues(index.get(profile.record_id)?.technical_specification?.parameters);
   const area=route.die_area_mm2??(profile.die_area_parameter?params.get(profile.die_area_parameter):profile.die_area_mm2);
   if(!(area>0))throw Error('Missing die-area estimate '+profile.record_id);
   const state=latest(route.learning,date);if(!state)throw Error('No learning state '+route.id+' on '+date);
   const electrical=state.electrical_yield??Math.min(.95,Math.exp(-state.defects_cm2*area/100)*(1+(route.repair_recovery||0)*state.defects_cm2*area/100));
-  const grade=profile.grade_fraction??1,dieYield=electrical*grade,gross=route.gross_die_per_wafer??grossDieCount(diameter,area);
+  const grade=profile.grade_fraction??1,dieYield=electrical*grade,gross=state.gross_die_per_wafer??route.gross_die_per_wafer??grossDieCount(diameter,area);
   const waferCost=state.processed_wafer_cost;
   // Wafer cost already includes fab labour, utilities, maintenance and depreciation.
   // Package/test is spent on each accepted die entering assembly, including final rejects.

@@ -53,10 +53,10 @@ test('training and undefined service scopes have explicit per-unit assumptions; 
 test('costs are nominal USD on each date and general inflation is separate from real learning',()=>{
  const first=model.estimate('product.service_regular_support','1978-06-15'),last=model.estimate('product.service_regular_support','1983-12-15');
  assert.equal(costs.currency_basis,'nominal_usd');assert.equal(first.total,23);assert.equal(last.total,Math.round(23*101.3/65.2*100)/100);assert.equal(last.currency_index,101.3);
- assert(Math.abs(model.partQuote('base_part.aion_4116','1983-12-15').fabrication_cost-((250/(260*.95*.84)+.60)/.98)*(101.3/90.6))<1e-10);
+ assert(Math.abs(model.partQuote('base_part.aion_4116','1983-12-15').fabrication_cost-((350/(494*.95*.84)+.60)/.98)*(101.3/90.6))<1e-10);
  const june=model.partQuote('base_part.aion_4116','1981-06-15');
- assert.equal(june.fabrication_cost.toFixed(2),'1.84');
- assert.equal(june.unit_cost.toFixed(2),'2.30');
+ assert.equal(june.fabrication_cost.toFixed(2),'1.52');
+ assert.equal(june.unit_cost.toFixed(2),'1.90');
  assert(Math.abs(june.package_test_cost-.60)<1e-10);
  const composite=model.partQuote('base_part.device.artemis_cpm80_module.local_64_kib_ram_implementation','1983-12-15');
  assert.equal(composite.components[0].unit_cost,model.partQuote('base_part.aion_4164','1983-12-15').unit_cost);
