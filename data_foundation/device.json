@@ -11748,7 +11748,6 @@
                   "connection": "internal_storage",
                   "capacity": 2,
                   "compatible_device_ids": [
-                    "device.storage.computer.aurelia_plus.525_inch_double_density_floppy_mechanism",
                     "device.storage.computer.aurelia_plus.525_inch_single_sided_floppy_mechanism"
                   ],
                   "requirements": [
@@ -11842,66 +11841,6 @@
           "description": "Host implementation with the matching GlyphOS CP/M system cartridge and firmware. Application workspace depends on the fitted configuration."
         }
       ]
-    },
-    {
-      "id": "device.storage.computer.aurelia_plus.525_inch_double_density_floppy_mechanism",
-      "name": "5.25-inch double density floppy mechanism",
-      "kind": "storage_device",
-      "description": "5.25-inch double density floppy mechanism",
-      "provider_actor_ids": [
-        "actor.logix"
-      ],
-      "technology_ids": [],
-      "composition_history": [
-        {
-          "version_number": 1,
-          "description": "Product definition revision 1",
-          "effective_from": {
-            "kind": "event",
-            "event_id": "event.plus_launch"
-          },
-          "effective_until": {
-            "kind": "simulation_end"
-          },
-          "technical_definition": {
-            "connection": "internal_storage",
-            "specification": {
-              "size_inch": 5.25,
-              "density": "double density"
-            }
-          },
-          "composition_definition": [
-            {
-              "id": "line_1",
-              "target": {
-                "record_id": "base_part.computer.aurelia_plus.525_inch_double_density_floppy_mechanism"
-              },
-              "quantity": 1
-            }
-          ],
-          "assembly_requirements": []
-        }
-      ],
-      "requirements": [],
-      "technical_specification": {
-        "chapters": [
-          {
-            "number": 1,
-            "chapter_name": "Storage mechanism",
-            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording."
-          }
-        ],
-        "parameters": [
-          {
-            "key": "diameter_inches",
-            "value": 5.25
-          },
-          {
-            "key": "density",
-            "value": "double density"
-          }
-        ]
-      }
     },
     {
       "id": "device.subsystem.aurelia_plus.base_memory",
@@ -15910,9 +15849,9 @@
     },
     {
       "id": "device.storage.computer.aurelia_plus.525_inch_single_sided_floppy_mechanism",
-      "name": "5.25-inch single-sided double density floppy mechanism",
+      "name": "5.25-inch single-sided 40-track floppy mechanism",
       "kind": "storage_device",
-      "description": "Single-sided 5.25-inch mechanism of the kind fitted to the 1978 Aurelia, used with the Berenice controller in double-density recording.",
+      "description": "Single-sided 5.25-inch mechanism with 40 tracks, fitted to the Aurelia+ and Berenice computers and used with the Berenice controller in double-density recording.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -15939,7 +15878,7 @@
             {
               "id": "line_1",
               "target": {
-                "record_id": "base_part.computer.aurelia.525_inch_single_density_floppy_mechanism"
+                "record_id": "base_part.computer.aurelia_plus.525_inch_40_track_floppy_mechanism"
               },
               "quantity": 1
             }
@@ -15953,7 +15892,12 @@
           {
             "number": 1,
             "chapter_name": "Storage mechanism",
-            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording."
+            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording on {tracks} tracks."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Diskette formats and exchange",
+            "description": "When formatting a diskette the user chooses {format_tracks} tracks. A 35-track diskette can be used in every Logix drive. The system also reads, writes and formats the single-density 35-track diskettes of the 1978 Aurelia, so programs and data pass in both directions; a double-density diskette cannot be read by the 1978 Aurelia."
           }
         ],
         "parameters": [
@@ -15964,6 +15908,14 @@
           {
             "key": "density",
             "value": "single-sided double density"
+          },
+          {
+            "key": "tracks",
+            "value": 40
+          },
+          {
+            "key": "format_tracks",
+            "value": "35 or 40"
           }
         ]
       }
