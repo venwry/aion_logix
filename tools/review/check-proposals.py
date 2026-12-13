@@ -58,7 +58,7 @@ for c in json.load(open(R + '/data_storytelling/change.json', encoding='utf-8'))
     if c.get('category') != 'discussion': continue
     for e in Draft202012Validator(dsch).iter_errors(c):
         derr += 1; print('  ', c['id'], list(e.absolute_path)[:3], e.message[:140])
-    for rid in list(c.get('affected_record_ids', [])) + [f.get('record_id') for f in c.get('findings', []) if isinstance(f, dict)]:
+    for rid in list(c.get('affected_record_ids', [])) + [f['record_id'] for f in c.get('findings', []) if isinstance(f, dict) and 'record_id' in f]:
         if rid not in known: derr += 1; print('  ', c['id'], 'names a record that does not exist:', rid)
 print('discussion errors', derr)
 sys.exit(1 if total or derr else 0)
