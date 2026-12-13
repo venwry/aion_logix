@@ -14,7 +14,8 @@ import {datasets as names} from '../code/model-contract.js';
 export const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
 export const hash=x=>crypto.createHash('sha256').update(JSON.stringify(stable(x))).digest('hex');
 export const records=files=>names.flatMap(n=>files[datasetPath(n)][n]);
-export const get= (files,name)=>files[`data_storytelling/${name}.json`][name];
+// Full decision records are not stored; an absent list is empty and staging creates it.
+export const get= (files,name)=>name==='authorization_decision'?files['data_storytelling/authorization_decision.json']?.authorization_decision??[]:files[`data_storytelling/${name}.json`][name];
 const validDate=editorialValidator.compile({type:'string',format:'date-time',pattern:'Z$'});
 function metadataError(p){
  if(!['discussion','foundation'].includes(p.category))return 'Unsupported proposal category.';

@@ -1,12 +1,11 @@
 # Storytelling data — current file reference
 
-Contract **0.23.0**. `data_storytelling/` contains nine root JSON files. Consult those files and the application for live counts and review state. Supporting evidence can be stored in subdirectories; it is not another foundation collection or authorization target.
+Contract **0.23.0**. `data_storytelling/` contains eight root JSON files. Consult those files and the application for live counts and review state. Supporting evidence can be stored in subdirectories; it is not another foundation collection or authorization target.
 
 | File | Current responsibility |
 | --- | --- |
 | [authorization.json](../../data_storytelling/authorization.json) | Whole-record state and exact content hashes. |
-| [authorization_decision.json](../../data_storytelling/authorization_decision.json) | Preserved original decision archive; not rewritten on new saves. |
-| [authorization_decision_index.json](../../data_storytelling/authorization_decision_index.json) | Decision identities, actions, proposal hashes and archive/shard paths for retry and dependency checks. |
+| [authorization_decision_index.json](../../data_storytelling/authorization_decision_index.json) | One row per decision: identity, action, proposal id and hash, time and actor. Used for retry and dependency checks. Full decision records are not stored. |
 | [change.json](../../data_storytelling/change.json) | Current concrete proposals, discussion entries and transport metadata. |
 | [manifest.json](../../data_storytelling/manifest.json) | Schema version, foundation types and filename exceptions. |
 | [annotation.json](../../data_storytelling/annotation.json) | Append-only revisions of record annotations. |
@@ -14,7 +13,7 @@ Contract **0.23.0**. `data_storytelling/` contains nine root JSON files. Consult
 | [source.json](../../data_storytelling/source.json) | Source bibliography and evidence catalogue. |
 | [reconciliation_issue.json](../../data_storytelling/reconciliation_issue.json) | Inherited editorial questions with current target reconciliation; the live Changes confirm queue holds actionable proposals and discussions. |
 
-New decisions are immutable JSON shards under `authorization_decisions/`. Each contains `authorization_decision[]`; the index and new shards are saved atomically with the reviewed changes. These subdirectory files do not add root datasets or foundation types.
+Each save appends one index row per decision, atomically with the reviewed changes. Git history is the record of what each decision changed.
 
 ## Authorization and decisions
 

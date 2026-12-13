@@ -43,7 +43,7 @@ allocations and JSON parsing. Preserve that setting if defining `NODE_OPTIONS`
 explicitly in Render; increasing the JavaScript heap can exhaust the instance
 before Node reports a heap error.
 
-The saving backend reads GitHub blobs as raw JSON sequentially and stages one mutable copy per review. Existing decisions remain in the immutable `data_storytelling/authorization_decision.json` archive. A compact `authorization_decision_index.json` records each decision’s identity, action, proposal hash and archive path; future decisions are written individually under `data_storytelling/authorization_decisions/`. The backend loads the index instead of the historical archive for save-time dependency and retry checks. Each new shard, the index and changed foundation files are committed atomically. Historical full snapshots are preserved and can be recovered through their indexed paths. Do not remove or manually edit the index or referenced archive files.
+The saving backend reads GitHub blobs as raw JSON sequentially and stages one mutable copy per review. Decisions are kept only as rows in `data_storytelling/authorization_decision_index.json`: identity, action, proposal id and hash, time and actor. The backend loads this index for save-time dependency and retry checks and commits the extended index atomically with the changed files. Full decision records, with their copies of each proposal, are not stored; Git history holds what every save changed. Do not remove or manually edit the index.
 It streams changed files into separate GitHub blobs and builds a small tree of
 blob SHAs. One commit and one non-forced branch update still publish the entire
 review atomically. Failed uploads cannot partially apply the review. The

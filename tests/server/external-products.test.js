@@ -24,8 +24,7 @@ test('new external records are pending without authorization and support direct 
 });
 test('GitHub reader fetches external_products.json and save never introduces a singular filename',async()=>{
  const files=fixture(),paths=Object.keys(files);const calls=[];
- // Indexed decisions refer to shard paths in the Git tree, without loading their contents.
- const treePaths=[...new Set([...paths,...(files['data_storytelling/authorization_decision_index.json']?.authorization_decision_index||[]).map(row=>row.path)])];
+ const treePaths=paths;
  const store=new GitHubStore({repository:'test/repo',token:'test'});
  store.api=async(path,method='GET',body,options)=>{
   calls.push({path,method,body});
@@ -40,5 +39,5 @@ test('GitHub reader fetches external_products.json and save never introduces a s
  const tree=calls.find(c=>c.path==='/git/trees'&&c.method==='POST');assert.deepEqual(tree.body.tree.map(e=>e.path),['data_foundation/external_products.json']);
  assert.equal(calls.at(-1).body.force,false);
  calls.length=0;const light=await store.read({includeHistory:false});assert(!('data_storytelling/authorization_decision.json' in light.files));
- const historyIndex=paths.indexOf('data_storytelling/authorization_decision.json');assert(!calls.some(c=>c.path==='/git/blobs/'+historyIndex));
+ assert(!calls.some(c=>c.path==='/git/blobs/'+paths.indexOf('data_storytelling/authorization_decision_index.json')));
 });

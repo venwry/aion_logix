@@ -1,10 +1,10 @@
-// Audit decisions are append-only. Copy the array for staging, but share its
-// immutable existing entries instead of deep-copying the entire growing archive
-// for every approval, feedback step and mixed-review transaction.
+// Decisions made in one save are collected in a list that always starts from
+// the stored state (empty: full decision records are not kept) and is turned
+// into index rows on saving. Everything else is deep-copied for staging.
 export function stageFiles(original) {
  const path='data_storytelling/authorization_decision.json';
  const {[path]:history,...mutable}=original;
  const files=structuredClone(mutable);
- if(history)files[path]={...history,authorization_decision:[...history.authorization_decision]};
+ files[path]={...history,authorization_decision:[...(history?.authorization_decision||[])]};
  return files;
 }

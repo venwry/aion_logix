@@ -28,9 +28,9 @@ test('changed files stream sequentially into blobs and one atomic tree/commit/re
   }
   body=JSON.parse(options.body);calls.push({path,body});return Response.json({sha:path==='/git/trees'?'tree-new':'commit-new'});
  }});
- const previous={revision:'head-old',tree:'tree-old',files:{'data_storytelling/authorization_decision.json':{authorization_decision:[{id:'old'}]},'data_foundation/actor.json':{actor:[]},'unchanged.json':{a:1,b:2}}};
- const next={...previous.files,'data_storytelling/authorization_decision.json':{authorization_decision:[{id:'old'},{id:'new'}]},'data_foundation/actor.json':{actor:[{id:'actor.new'}]},'unchanged.json':{b:2,a:1}};
- assert.equal(await store.save(previous,next),'commit-new');assert.equal(calls.filter(c=>c.path==='/git/blobs').length,2);
+ const previous={revision:'head-old',tree:'tree-old',files:{'data_foundation/actor.json':{actor:[]},'unchanged.json':{a:1,b:2}}};
+ const next={...previous.files,'data_foundation/actor.json':{actor:[{id:'actor.new'}]},'unchanged.json':{b:2,a:1}};
+ assert.equal(await store.save(previous,next),'commit-new');assert.equal(calls.filter(c=>c.path==='/git/blobs').length,1);
  const tree=calls.find(c=>c.path==='/git/trees').body;assert.equal(tree.base_tree,'tree-old');
  for(const entry of tree.tree){assert(!('content' in entry));assert.equal(documents.get(entry.sha),JSON.stringify(next[entry.path],null,2)+'\n');}
  assert.deepEqual(calls.find(c=>c.path==='/git/commits').body.parents,['head-old']);assert.deepEqual(calls.at(-1).body,{sha:'commit-new',force:false});

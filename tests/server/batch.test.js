@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {hash,records,transact} from '../../server/model.js';
 import {createServer} from '../../server/index.js';
 function fixture(){
- const files={};for(const dir of ['data_foundation','data_storytelling'])for(const f of fs.readdirSync(dir).filter(n=>n.endsWith('.json')))files[dir+'/'+f]=JSON.parse(fs.readFileSync(dir+'/'+f));
+ const files={};files['data_storytelling/authorization_decision.json']={authorization_decision:[]};for(const dir of ['data_foundation','data_storytelling'])for(const f of fs.readdirSync(dir).filter(n=>n.endsWith('.json')))files[dir+'/'+f]=JSON.parse(fs.readFileSync(dir+'/'+f));
  const selected=records(files).slice(0,3);files['data_storytelling/authorization.json'].authorization=files['data_storytelling/authorization.json'].authorization.filter(a=>!selected.some(r=>r.id===a.record_id));
  return {files,request:{action:'authorize_records',records:selected.map(r=>({record_id:r.id,content_sha256:hash(r)}))}};
 }
