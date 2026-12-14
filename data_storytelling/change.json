@@ -5346,6 +5346,9 @@
         {
           "record_id": "event.ncc1980_followup",
           "description": "Identify which regional offices could provide institutional demonstrations and training after the Corinna expansion."
+        },
+        {
+          "description": "Checked at the close of the Berenice review: the courses run two, five, six and five days. Paid enrolments in the sales estimate need about 5,100 seat-days in 1978, 23,700 in 1979 and 17,800 in 1980; two fitted rooms of eight a centre give about 17,000, 49,000 and 71,000. The Academy is at most half full (six tenths in the high case). Not counted: dealers' staff, free sessions and salesmen's demonstrations. Course sales fall in 1980 while computer sales nearly double, an effect of the shared add-on pool to correct at the Corinna review."
         }
       ],
       "priority": 8,
@@ -6586,6 +6589,804 @@
         },
         {
           "description": "Independent FlexiBUS drives would undercut FlexiDisk II as the printers undercut FlexiPrint40; the add-on shares for drives do not yet allow for it."
+        }
+      ]
+    },
+    {
+      "id": "change.adam_1979_tax_and_costs",
+      "category": "foundation",
+      "created_at": "2026-12-14T13:00:00Z",
+      "title": "Book Adam's 1979 tax and running costs the way 1978 is booked",
+      "reason": "Adam's ledger had a 1979 gain of USD 250 million described as after tax, no tax entry, and no living, office or facility costs after 1978. Author decision of 14 December 2026: his after-tax wealth stays as recorded, but the gain is shown before tax (USD 357.14 million) with 30% tax owed at the year end and paid in June 1980, as for 1978. The three cost series continue about a tenth higher than in 1978. Later years follow at their own reviews.",
+      "elements": [
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.trading_gain_1979",
+          "before": {
+            "id": "financial_transaction.trading_gain_1979",
+            "title": "Net trading gain, 1979",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979",
+              "precision": "year"
+            },
+            "source_ids": [
+              "process.international_market_investment",
+              "assumption.finance"
+            ],
+            "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+            "parameters": [
+              {
+                "key": "markets",
+                "value": "New York, London, Frankfurt and Hong Kong"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 25000000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 25000000000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.trading_gain_1979",
+            "title": "Trading gain, 1979",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979",
+              "precision": "year"
+            },
+            "source_ids": [
+              "process.international_market_investment",
+              "assumption.finance"
+            ],
+            "description": "Adam earns the combined gain across {markets}, after trading expenses and before personal tax.",
+            "parameters": [
+              {
+                "key": "markets",
+                "value": "New York, London, Frankfurt and Hong Kong"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 35714285714
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 35714285714
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_provision_1979",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.tax_provision_1979",
+            "title": "Tax owed on 1979 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.international_market_investment"
+            ],
+            "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 357,142,857.14"
+              },
+              {
+                "key": "net",
+                "value": "USD 250,000,000.00"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 10714285714
+              }
+            ],
+            "credit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 10714285714
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_payment_1979",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.tax_payment_1979",
+            "title": "Payment of tax on 1979 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-06",
+              "precision": "month"
+            },
+            "source_ids": [
+              "process.international_market_investment",
+              "financial_transaction.tax_provision_1979"
+            ],
+            "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+            "parameters": [
+              {
+                "key": "year",
+                "value": "1979"
+              }
+            ],
+            "debit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 10714285714
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 10714285714
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.living_1979_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.living_1979_h1",
+            "title": "Living expenses and ordinary travel, 1979 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam pays for {scope} during the half-year.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "housing at his three homes, meals, clothing and ordinary travel"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 2000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 2000000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.living_1979_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.living_1979_h2",
+            "title": "Living expenses and ordinary travel, 1979 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam pays for {scope} during the half-year.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "housing at his three homes, meals, clothing and ordinary travel"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 2000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 2000000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.analysis_office_1979_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1979_h1",
+            "title": "Analysis-office operations, 1979 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 5300000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 5300000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.analysis_office_1979_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1979_h2",
+            "title": "Analysis-office operations, 1979 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 5300000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 5300000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.private_facility_1979_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.private_facility_1979_h1",
+            "title": "Private facility operations, 1979 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.facility",
+              "assumption.secret_facility"
+            ],
+            "description": "Adam pays the facility’s {scope}.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "rent, utilities, security, consumables and maintenance"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3600000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3600000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.private_facility_1979_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.private_facility_1979_h2",
+            "title": "Private facility operations, 1979 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1979-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.facility",
+              "assumption.secret_facility"
+            ],
+            "description": "Adam pays the facility’s {scope}.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "rent, utilities, security, consumables and maintenance"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 3600000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3600000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.aurelia_era_small_points",
+      "category": "foundation",
+      "created_at": "2026-12-14T13:00:00Z",
+      "title": "Close three small open points from the Aurelia period",
+      "reason": "Three discussions about the Aurelia period were still open. The 16 KB memory card had no start date: it is taken as first supplied with the Aurelia launch, the prototypes of 1977 being development hardware. The two services for manufacturers did not say how a request starts and ends: each gets one sentence of scope, which is the reviewer's wording and can be changed.",
+      "elements": [
+        {
+          "record_type": "device",
+          "record_id": "device.aurelia_ram_16kb_card",
+          "before": {
+            "id": "device.aurelia_ram_16kb_card",
+            "name": "Logix Aurelia 16 KB RAM expansion card",
+            "kind": "memory_module",
+            "description": "Optional 16 KB RAM card occupying one Plug and Execute expansion slot. On Aurelia it increases installed RAM from 48 KB to 64 KB. The mapper exposes its four 4 KB pages at B000–EFFF in the normal application view; ROM and video RAM can temporarily overlay those pages without erasing their contents.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "unknown"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "capacity_kb": 16,
+                  "compatible_with": [
+                    "device.base_computer.aurelia"
+                  ],
+                  "memory_mapping": {
+                    "page_size_kb": 4,
+                    "page_count": 4,
+                    "normal_cpu_range": "B000–EFFF",
+                    "slot_count": 1,
+                    "configuration": "Firmware discovers the card at startup and maps its pages; no manual address switches.",
+                    "system_workspace": "The existing 4 KB common system RAM remains at F000–FFFF; the card adds 16 KB to lower RAM.",
+                    "service_calls": "The common-memory runtime saves the RAM mapping, selects ROM/video RAM for a service and restores the card pages before returning.",
+                    "installation": "Install with power off, then restart so firmware can discover and test the card.",
+                    "application_memory": "Lower RAM rises from 44 KB to 60 KB, before other system and workspace reservations."
+                  },
+                  "physical_population": {
+                    "chip_id": "base_part.aion_4116",
+                    "data_chip_count": 8,
+                    "data_width_bits": 8,
+                    "capacity_kb": 16,
+                    "refresh_owner": "Host-controlled 128-row refresh within 2 ms independent of CPU mapping; card decoder forwards refresh while deselected and blocks ordinary accesses."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.aion_4116"
+                    },
+                    "quantity": 8
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.ram_card_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.slot_connector_contacts"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.mapper_decode_and_refresh_interface"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.identification_storage_and_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.external_cable_and_regional_mains_packout"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Fit the specified AION 4116-375 parts and test voltage/temperature timing, substrate-bias sequencing and refresh of all 128 rows within 2 ms, including memory hidden by ROM/video overlays. The host schedules refresh independently of the selected CPU mapping; the card decoder forwards refresh to its bank while suppressing ordinary accesses when deselected."
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Fit the specified AION 4116-375 parts and test voltage/temperature timing, substrate-bias sequencing and refresh of all 128 rows within 2 ms, including memory hidden by ROM/video overlays. The host schedules refresh independently of the selected CPU mapping; the card decoder forwards refresh to its bank while suppressing ordinary accesses when deselected."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Expansion and address mapping",
+                  "description": "The card adds {capacity_kb} KiB to {host_base_computer_aurelia}, raising lower RAM from 44 to 60 KiB before workspace reservations. Eight {dram_id} chips form an 8-bit bank. Its four 4 KiB pages occupy B000–EFFF in the normal mapping; the existing common system RAM remains at F000–FFFF.\n\nThe card occupies one expansion slot. Install it with power off and restart: firmware discovers, tests and maps the pages without address switches. Common-memory service routines save the mapping, temporarily select ROM or video RAM and restore the card pages on return. The host schedules refresh independently of CPU mapping and refreshes all 128 rows within 2 ms even while the card is overlaid. The card decoder forwards those refresh cycles while suppressing ordinary accesses when deselected; board acceptance tests this interface and the three-rail power sequencing with the released AION part."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Computer expanded by this card"
+                },
+                {
+                  "key": "dram_id",
+                  "ref_id": "base_part.aion_4116",
+                  "ref_role": "DRAM used on the expansion card"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.aurelia_ram_16kb_card",
+            "name": "Logix Aurelia 16 KB RAM expansion card",
+            "kind": "memory_module",
+            "description": "Optional 16 KB RAM card occupying one Plug and Execute expansion slot. On Aurelia it increases installed RAM from 48 KB to 64 KB. The mapper exposes its four 4 KB pages at B000–EFFF in the normal application view; ROM and video RAM can temporarily overlay those pages without erasing their contents.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.aurelia_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "capacity_kb": 16,
+                  "compatible_with": [
+                    "device.base_computer.aurelia"
+                  ],
+                  "memory_mapping": {
+                    "page_size_kb": 4,
+                    "page_count": 4,
+                    "normal_cpu_range": "B000–EFFF",
+                    "slot_count": 1,
+                    "configuration": "Firmware discovers the card at startup and maps its pages; no manual address switches.",
+                    "system_workspace": "The existing 4 KB common system RAM remains at F000–FFFF; the card adds 16 KB to lower RAM.",
+                    "service_calls": "The common-memory runtime saves the RAM mapping, selects ROM/video RAM for a service and restores the card pages before returning.",
+                    "installation": "Install with power off, then restart so firmware can discover and test the card.",
+                    "application_memory": "Lower RAM rises from 44 KB to 60 KB, before other system and workspace reservations."
+                  },
+                  "physical_population": {
+                    "chip_id": "base_part.aion_4116",
+                    "data_chip_count": 8,
+                    "data_width_bits": 8,
+                    "capacity_kb": 16,
+                    "refresh_owner": "Host-controlled 128-row refresh within 2 ms independent of CPU mapping; card decoder forwards refresh while deselected and blocks ordinary accesses."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.aion_4116"
+                    },
+                    "quantity": 8
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.ram_card_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.slot_connector_contacts"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.mapper_decode_and_refresh_interface"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.identification_storage_and_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.aurelia_ram_16kb_card.external_cable_and_regional_mains_packout"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Fit the specified AION 4116-375 parts and test voltage/temperature timing, substrate-bias sequencing and refresh of all 128 rows within 2 ms, including memory hidden by ROM/video overlays. The host schedules refresh independently of the selected CPU mapping; the card decoder forwards refresh to its bank while suppressing ordinary accesses when deselected."
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Fit the specified AION 4116-375 parts and test voltage/temperature timing, substrate-bias sequencing and refresh of all 128 rows within 2 ms, including memory hidden by ROM/video overlays. The host schedules refresh independently of the selected CPU mapping; the card decoder forwards refresh to its bank while suppressing ordinary accesses when deselected."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Expansion and address mapping",
+                  "description": "The card adds {capacity_kb} KiB to {host_base_computer_aurelia}, raising lower RAM from 44 to 60 KiB before workspace reservations. Eight {dram_id} chips form an 8-bit bank. Its four 4 KiB pages occupy B000–EFFF in the normal mapping; the existing common system RAM remains at F000–FFFF.\n\nThe card occupies one expansion slot. Install it with power off and restart: firmware discovers, tests and maps the pages without address switches. Common-memory service routines save the mapping, temporarily select ROM or video RAM and restore the card pages on return. The host schedules refresh independently of CPU mapping and refreshes all 128 rows within 2 ms even while the card is overlaid. The card decoder forwards those refresh cycles while suppressing ordinary accesses when deselected; board acceptance tests this interface and the three-rail power sequencing with the released AION part."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Computer expanded by this card"
+                },
+                {
+                  "key": "dram_id",
+                  "ref_id": "base_part.aion_4116",
+                  "ref_role": "DRAM used on the expansion card"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.service_aurelia_compatibility_support",
+          "before": {
+            "id": "product.service_aurelia_compatibility_support",
+            "name": "CP/M Alliance application engineering support",
+            "kind": "service",
+            "description": "Optional service for manufacturers and independent system integrators.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "scope",
+                "description": "AION Software reviews a manufacturer’s adapter implementation, reproduces reported application failures and supplies integration guidance for the agreed host."
+              }
+            ],
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_developer_presentation",
+            "offering_category": "service"
+          },
+          "after": {
+            "id": "product.service_aurelia_compatibility_support",
+            "name": "CP/M Alliance application engineering support",
+            "kind": "service",
+            "description": "Optional service for manufacturers and independent system integrators.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "scope",
+                "description": "AION Software reviews a manufacturer’s adapter implementation, reproduces reported application failures and supplies integration guidance for the agreed host."
+              },
+              {
+                "number": 2,
+                "type": "scope",
+                "description": "A manufacturer asks for support in writing, naming the host configuration and the application that fails. An investigation ends with a written finding and recommendation. Questions on the same fault within sixty days are included; a new fault or a changed design is a new request."
+              }
+            ],
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_developer_presentation",
+            "offering_category": "service"
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.service_aurelia_compatibility_certification",
+          "before": {
+            "id": "product.service_aurelia_compatibility_certification",
+            "name": "GlyphOS CP/M application compatibility testing",
+            "kind": "service",
+            "description": "Optional service for manufacturers and independent system integrators.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "scope",
+                "description": "AION Software tests the agreed application builds on the submitted configuration and supplies a report listing passed checks, observed limits and failures. The manufacturer may include the report with a DRI application."
+              }
+            ],
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_developer_presentation",
+            "offering_category": "service"
+          },
+          "after": {
+            "id": "product.service_aurelia_compatibility_certification",
+            "name": "GlyphOS CP/M application compatibility testing",
+            "kind": "service",
+            "description": "Optional service for manufacturers and independent system integrators.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "type": "scope",
+                "description": "AION Software tests the agreed application builds on the submitted configuration and supplies a report listing passed checks, observed limits and failures. The manufacturer may include the report with a DRI application."
+              },
+              {
+                "number": 2,
+                "type": "scope",
+                "description": "The workloads are agreed with the manufacturer before testing starts. The report applies to the build and configuration tested; a later build or a changed configuration needs a new engagement. The report is AION Software's finding and is not the Digital Research certification mark."
+              }
+            ],
+            "launch_campaign_id": "campaign.ncc1978",
+            "launch_event_id": "event.aurelia_developer_presentation",
+            "offering_category": "service"
+          }
         }
       ]
     }

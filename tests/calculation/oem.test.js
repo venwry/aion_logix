@@ -3,7 +3,7 @@ import {buildOem} from '../../tools/generate-oem.js';import {readCostFoundation}
 const read=n=>JSON.parse(fs.readFileSync('data_calculation/'+n+'.json'));
 const a=read('oem_assumptions'),stored=read('oem_sales');
 test('stored OEM sales are reproducible from the inputs',()=>{
- assert.deepEqual(buildOem(readCostFoundation(),read('manufacturing_cost_assumptions'),a,read('annual_sales').annual_sales),stored);
+ assert.deepEqual(buildOem(readCostFoundation(),read('manufacturing_cost_assumptions'),a,read('annual_sales').annual_sales,read('product_pricing')),stored);
 });
 test('every OEM line-year has a price above zero and consistent money figures',()=>{
  for(const l of stored.oem_sales.lines){assert(l.price_usd>0&&l.units>0);assert.equal(l.revenue_usd,l.destinations?l.destinations.reduce((n,d)=>n+d.revenue_usd,0):Math.round(l.units*l.price_usd));if(l.destinations)assert.equal(l.destinations.reduce((n,d)=>n+d.units,0),l.units);assert.equal(l.profit_usd,l.revenue_usd-l.cost_usd);}

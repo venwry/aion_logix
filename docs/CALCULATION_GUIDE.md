@@ -279,6 +279,8 @@ OEM offerings are foundation products with the category `oem_component` or `oem_
 
 Commodity memory is split by destination (`destinations`): half to US buyers, who pay the US duty, so AION Labs keeps the market price less the duty; 15% to the United Kingdom and 35% to the other EEC countries, duty-free, at 10% above the US price because American and Japanese chips pay 17% duty there. Each memory line reports units, duty and net price per destination. Chips only AION Labs makes are not split; their buyer pays any duty.
 
+`aion_software` adds a yearly statement of AION Software's product business to the same file (`aion_software_statement`): the margin on its own programs after the dealer's 35% and the package cost, the margin on editions sold through another maker's shops (Abacus for the Tandy Model II), development cost and the result.
+
 The model covers 16 Kbit memory and the FlexiBUS controllers for 1977–81. Later lines are added launch by launch. The statement does not yet feed the company valuation.
 
 ## Equity valuations

@@ -5,7 +5,7 @@ import {createCostEstimator} from '../code/manufacturing-cost-model.js';
 import {readCostFoundation} from './generate-manufacturing-costs.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../data_calculation/'+n+'.json',import.meta.url)));
 const round=(v,d=0)=>Math.round(v*10**d)/10**d;
-export function buildOem(index,costAssumptions,a,annualSales){
+export function buildOem(index,costAssumptions,a,annualSales,pricing){
  const model=createCostEstimator(index,costAssumptions);
  const quote=(part,year)=>{const override=a.cost_overrides_usd?.[year]?.[part];let q;for(const d of [year+'-06-15',year+'-12-15',(year+1)+'-06-15'])try{q=model.partQuote(part,d);if(q)break;}catch{}
   if(!q)throw Error('No cost for '+part+' in '+year);return override?{...q,fabrication_cost:override,unit_cost:override*(1+costAssumptions.aion_chip_markup_rate)}:q;};
@@ -36,10 +36,20 @@ export function buildOem(index,costAssumptions,a,annualSales){
   const load=Math.min(1,wafers/starts),unabsorbed=fixed*(1-load)+(second?.fixed_cost_usd[year]||0)*(1-load2),development=a.development_and_administration_usd[year]||0;
   statement.push({year,outside_revenue_usd:round(outsideRevenue),logix_revenue_usd:round(logixRevenue),chip_cost_usd:round(outsideCost+logixCost),wafers_used:round(wafers),line_load:round(load,2),wafer_starts:starts,wafers_over_capacity:Math.max(0,round(wafers-starts)),second_line_wafers_used:round(wafers2),second_line_wafer_starts:starts2,second_line_load:round(load2,2),unused_factory_cost_usd:round(unabsorbed),development_and_administration_usd:development,result_usd:round(outsideRevenue+logixRevenue-outsideCost-logixCost-unabsorbed-development)});
  }
- return {oem_sales:{basis:a.basis,company_id:'actor.labs',lines,statement}};
+ // AION Software: what its own programs earn after dealer margin and cost, less development. Programs sold through another maker's shops are shown apart.
+ const sw=a.aion_software,software=[];
+ if(sw){const price=new Map(pricing.product_pricing.map(p=>[p.product_id,p.estimates]));
+  for(const year of sw.years){let own=0,partner=0,partnerUnits=0;
+   for(const s of annualSales.filter(s=>s.scenario==='baseline'&&s.year===year&&s.estimated_units>0)){
+    if(!index.get(s.product_id)?.provider_actor_ids?.includes(sw.company_id))continue;
+    const e=price.get(s.product_id)?.find(x=>x.date===year+'-12-15'&&x.retail_price);if(!e)continue;
+    if(sw.partner_editions.includes(s.product_id)){partner+=s.estimated_units*e.profit;partnerUnits+=s.estimated_units;}else own+=s.estimated_units*e.profit;}
+   const development=sw.development_cost_usd[year];if(development===undefined)throw Error('No AION Software development cost for '+year);
+   software.push({year,own_programs_margin_usd:round(own),partner_edition_units:partnerUnits,partner_editions_margin_usd:round(partner),development_cost_usd:development,result_usd:round(own+partner-development)});}}
+ return {oem_sales:{basis:a.basis,company_id:'actor.labs',lines,statement,...(sw?{aion_software_statement:software}:{})}};
 }
 if(import.meta.url===`file://${process.argv[1]}`){
- const out=buildOem(readCostFoundation(),read('manufacturing_cost_assumptions'),read('oem_assumptions'),read('annual_sales').annual_sales);
+ const out=buildOem(readCostFoundation(),read('manufacturing_cost_assumptions'),read('oem_assumptions'),read('annual_sales').annual_sales,read('product_pricing'));
  fs.writeFileSync(new URL('../data_calculation/oem_sales.json',import.meta.url),JSON.stringify(out,null,2)+'\n');
  console.log('Wrote OEM sales: '+out.oem_sales.lines.length+' line-years, '+out.oem_sales.statement.length+' statement years.');
 }
