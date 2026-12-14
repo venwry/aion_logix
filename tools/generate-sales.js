@@ -52,7 +52,7 @@ export function generateSales(){
  const saleEnds=new Map((a.sales_end?.offerings||[]).map(x=>{const e=index.get(x.event_id);if(!e)throw Error('Missing end-of-sale event '+x.event_id);return [x.product_id,Date.parse(e.time.value)];}));
  for(const [scenario,s] of Object.entries(a.scenarios)){
   let capital=a.prelaunch_capital_usd*s.fixed_spending,earnings=-a.prelaunch_expense_usd*s.fixed_spending;
-  const periods=[],yearSales=new Map();
+  const periods=[],yearSales=new Map(),backlog=new Map();
   for(const [i,year] of a.years.entries())for(const half of [0,1]){
    const start=Date.UTC(year,half*6,1),end=Date.UTC(year,(half+1)*6,1);
    const date=year+(half?'-12-15':'-06-15');
@@ -74,7 +74,8 @@ export function generateSales(){
    const historical=Math.round(a.us_historical_units[i]*a.first_half_fraction);
    const base=half?a.us_historical_units[i]-historical:historical;
    const exposure=activeFraction('1978-06-05',start,end);
-   const market=Math.round(base*(1+s.market_uplift*exposure));
+   const cg=a.customer_groups,useGroups=Boolean(cg&&cg.years.includes(year));
+   let market=Math.round(base*(1+s.market_uplift*exposure));
    const segmentSizes=allocate(market,a.buyer_segments.map(segment=>segment.mix[i]));
    // Early sales are limited by the number of places that can demonstrate and sell the system.
    // Where a channel limit is set for the period, scale Logix's reach down until its units fit; other vendors take the rest.
@@ -109,13 +110,56 @@ export function generateSales(){
     }
    return {vendorUnits,segments,sales};
    };
+   // Customer-group model: each group has a size from real history, a Logix effect, a fair share and a channel split; dealers and salesmen have a counted capacity.
+   const runGroups=()=>{
+    const key=year+'H'+(half+1),ds=a.direct_sales,uplift=s.market_uplift/a.scenarios.baseline.market_uplift;
+    const selling=systems.length?Math.max(...systems.map(p=>activeFraction(p.launch_date,start,end))):0,months=6*selling;
+    const mixTotal=systems.reduce((n,p)=>n+p.weight,0);
+    const value=mixTotal?systems.reduce((n,p)=>n+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/mixTotal/cg.reference_value:0;
+    const sizes=allocate(base,cg.groups.map(g=>g.base_share[year]));
+    const rows=cg.groups.map((g,k)=>{
+     const old=backlog.get(g.id)||{dealer:0,direct:0};
+     const fresh=Math.round(sizes[k]*(1+(g.logix_effect[year]-1)*exposure*uplift));
+     const share=Math.min(cg.share_cap,g.fit[year]*(g.value_sensitive?value:1)*s.logix_demand);
+     const want=Math.round(fresh*share*selling),direct=Math.round(want*g.direct_share);
+     return {g,old,market:fresh+old.dealer+old.direct,dealerWant:want-direct+old.dealer,directWant:direct+old.direct};
+    });
+    const dealers=cg.dealers[key]*cg.scenario_dealer_factor[scenario],dealerCapacity=Math.round(dealers*cg.computers_per_dealer_month*months);
+    const sinceStart=Math.max(0,((start+end)/2-Date.parse(ds.start_date))/2629800000),centres=months?Math.min(ds.centres_max??Infinity,ds.centres_at_start+sinceStart/ds.months_per_new_centre):0;
+    const planned=centres*Math.min(ds.salesmen_per_centre_mature,ds.salesmen_per_centre_at_start+sinceStart/12*ds.salesmen_per_centre_growth_per_year);
+    const perSalesman=cg.contracts_per_salesman_month[year]*cg.computers_per_contract*months;
+    const dealerDemand=rows.reduce((n,r)=>n+r.dealerWant,0),directDemand=rows.reduce((n,r)=>n+r.directWant,0);
+    const dealerServed=allocate(Math.min(dealerDemand,dealerCapacity),rows.map(r=>r.dealerWant));
+    const directServed=allocate(Math.min(directDemand,Math.round(planned*perSalesman)),rows.map(r=>r.directWant));
+    const salesmen=perSalesman?Math.min(planned,directDemand/perSalesman*(1+cg.salesman_slack)):0;
+    const vendorUnits=a.vendors.map(()=>0),segments=[];let waiting=0,lost=0;
+    rows.forEach((r,k)=>{
+     const wait={dealer:Math.round((r.dealerWant-dealerServed[k])*cg.waiting_share),direct:Math.round((r.directWant-directServed[k])*cg.waiting_share)};
+     backlog.set(r.g.id,wait);waiting+=wait.dealer+wait.direct;lost+=r.dealerWant+r.directWant-dealerServed[k]-directServed[k]-wait.dealer-wait.direct;
+     const logix=dealerServed[k]+directServed[k],groupMarket=r.market-wait.dealer-wait.direct;
+     const weights=a.vendors.map((v,j)=>j?v.weights[i]*v.fit[r.g.rival_fit]*(v.from?activeFraction(v.from,start,end):1):0);
+     const units=allocate(groupMarket-logix,weights);units[0]=logix;
+     units.forEach((n,j)=>vendorUnits[j]+=n);
+     segments.push({id:r.g.id,market:groupMarket,vendorUnits:units,dealerUnits:dealerServed[k],directUnits:directServed[k]});
+    });
+    const sales=new Map(),targets=allocate(vendorUnits[0],systems.map(p=>p.weight));let remainder=0;
+    systems.forEach((p,j)=>{sales.set(p.product_id,Math.floor(targets[j]/p.hosts));remainder+=targets[j]%p.hosts;});
+    const single=systems.find(p=>p.hosts===1);if(single)sales.set(single.product_id,(sales.get(single.product_id)||0)+remainder);
+    const directUnits=directServed.reduce((n,x)=>n+x,0),sold=systems.reduce((n,p)=>n+(sales.get(p.product_id)||0),0),retail=systems.reduce((n,p)=>n+(sales.get(p.product_id)||0)*p.retail_price,0);
+    return {vendorUnits,segments,sales,directUnits,directRetail:sold?directUnits*retail/sold:0,
+     directFixed:(salesmen*ds.fixed_cost_per_salesman_usd+centres*ds.fixed_cost_per_centre_usd)*ds.cost_index_by_year[year]*months/12,
+     channel:{dealers:Math.round(dealers),dealerCapacity,dealerDemand,dealerUnits:dealerServed.reduce((n,x)=>n+x,0),salesmenPlanned:Math.round(planned),salesmen:Math.round(salesmen),directDemand,waiting,lost}};
+   };
    const limit=a.logix_channel_limit?.periods?.[year+'H'+(half+1)]?.[scenario];
-   let result=runPeriod(1);
-   if(limit!==undefined&&result.vendorUnits[0]>limit){let low=0,high=1;for(let n=0;n<40;n++){const mid=(low+high)/2;if(runPeriod(mid).vendorUnits[0]>limit)high=mid;else low=mid;}result=runPeriod(low);}
+   let result,grouped;
+   if(useGroups){grouped=runGroups();result=grouped;market=grouped.segments.reduce((n,x)=>n+x.market,0);}
+   else{result=runPeriod(1);
+   if(limit!==undefined&&result.vendorUnits[0]>limit){let low=0,high=1;for(let n=0;n<40;n++){const mid=(low+high)/2;if(runPeriod(mid).vendorUnits[0]>limit)high=mid;else low=mid;}result=runPeriod(low);}}
    const {vendorUnits,segments,sales}=result;
    // Direct sales by Logix's own salesmen at the Academy centres. Part of what they sell goes to customers the shops would not have reached; those computers come on top of the channel.
    const ds=a.direct_sales;let directUnits=0,newUnits=0,directFixed=0,directRetail=0;
-   if(ds){
+   if(grouped)({directUnits,directFixed,directRetail}=grouped);
+   else if(ds){
     const from=Date.parse(ds.start_date),months=6*Math.max(0,Math.min(1,(end-Math.max(start,from))/(end-start)));
     if(months>0){
      const sinceStart=Math.max(0,((start+end)/2-from)/2629800000),centres=Math.min(ds.centres_max??Infinity,ds.centres_at_start+sinceStart/ds.months_per_new_centre);
@@ -128,16 +172,34 @@ export function generateSales(){
      directFixed=(salesmen*ds.fixed_cost_per_salesman_usd+centres*ds.fixed_cost_per_centre_usd)*ds.cost_index_by_year[year]*months/12;
     }
    }
+   // Cheaper memory from AION Labs lets other makers sell more computers; most of the extra buyers go to the named vendor.
+   const me=a.memory_market_enlargement;let memoryUnits=0;
+   if(me){
+    const extra=Math.round(base*(me.fraction_of_base_market[year]||0)*s.market_uplift/a.scenarios.baseline.market_uplift);
+    if(extra>0){
+     const v=a.vendors.findIndex(x=>x.name===me.vendor);if(v<0)throw Error('Unknown vendor '+me.vendor);
+     const main=Math.round(extra*me.vendor_share),rest=allocate(extra-main,vendorUnits.map((n,j)=>j===0||j===v?0:n));
+     const put=(id,j,n)=>{const g=segments.find(x=>x.id===id);if(!g)throw Error('Unknown segment '+id);g.market+=n;g.vendorUnits[j]+=n;vendorUnits[j]+=n;};
+     put(useGroups?me.vendor_group_id:me.vendor_segment_id,v,main);rest.forEach((n,j)=>put(useGroups?me.other_group_id:me.other_segment_id,j,n));
+     memoryUnits=extra;
+    }
+   }
+   // Offerings sold to buyers of named computers: units follow those computers, which then leave the general pool for that kind.
+   const bh=a.attach_rates_by_host,bhOn=bh&&date>=bh.from&&date<=bh.until,hostRates=bhOn?bh.rates:{};
+   const hostUnits=name=>{if(!bh.hosts[name])throw Error('Unknown host group '+name);return bh.hosts[name].reduce((n,id)=>n+(sales.get(id)||0),0);};
    for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
     // Offerings with an explicit attach rate take that share of new computers; the rest of the pool is shared by weight.
     const fixed=date<=(a.attach_rates_per_new_computer?.until||'')?a.attach_rates_per_new_computer.rates:{};
     // Cards for other makers' computers follow that maker's sales, not Logix's.
     const hostAttach=a.external_host_attach?.offerings||{};
-    const all=offers.filter(p=>!p.hosts&&p.kind===kind&&!(p.product_id in hostAttach)),pinned=all.filter(p=>p.product_id in fixed),group=all.filter(p=>!(p.product_id in fixed));
+    const byHost=offers.filter(p=>!p.hosts&&p.kind===kind&&p.product_id in hostRates);
+    for(const p of byHost){const stop=saleEnds.get(p.product_id),open=activeFraction(p.launch_date,start,end)*(stop&&stop<end?(stop-start)/(end-start):1);sales.set(p.product_id,Math.round(hostRates[p.product_id].reduce((n,r)=>n+hostUnits(r.host)*r.rate,0)*open));}
+    const covered=byHost.length?new Set(byHost.flatMap(p=>hostRates[p.product_id].flatMap(r=>bh.hosts[r.host]))):new Set(),poolComputers=vendorUnits[0]-[...covered].reduce((n,id)=>n+(sales.get(id)||0),0);
+    const all=offers.filter(p=>!p.hosts&&p.kind===kind&&!(p.product_id in hostAttach)&&!(p.product_id in hostRates)),pinned=all.filter(p=>p.product_id in fixed),group=all.filter(p=>!(p.product_id in fixed));
     for(const p of offers.filter(p=>p.kind===kind&&p.product_id in hostAttach)){const h=hostAttach[p.product_id],v=a.vendors.findIndex(x=>x.name===h.vendor);if(v<0)throw Error('Unknown vendor '+h.vendor);sales.set(p.product_id,Math.round(vendorUnits[v]*h.rate*activeFraction(p.launch_date,start,end)));}
     let used=0;
     for(const p of pinned){const r=fixed[p.product_id]*activeFraction(p.launch_date,start,end);used+=r;sales.set(p.product_id,Math.round(vendorUnits[0]*r));}
-    const units=allocate(Math.round(vendorUnits[0]*Math.max(0,rate-used)),group.map(p=>p.weight));
+    const units=allocate(Math.round(poolComputers*Math.max(0,rate-used)),group.map(p=>p.weight));
     group.forEach((p,j)=>sales.set(p.product_id,units[j]));
    }
    let revenue=0,contribution=0,credits=0,supplyCost=0;
@@ -168,8 +230,8 @@ export function generateSales(){
    const credit=a.dealer_credit,channelCapital=credit?Math.max(0,revenue*credit.wholesale_fraction_of_retail*credit.dealer_days-supplyCost*credit.supplier_days)/182:0;
    const investedCapital=capital+inventoryCapital+channelCapital;
    const partnerSales=a.european_channel.map(channel=>year<1982?0:Math.round(6*channel.outlets[year-1982]*channel.systems_per_outlet_month[year-1982]*s.logix_demand));
-   const marketAll=market+newUnits;
-   periods.push({segments,partnerSales,year,half:half+1,historical:base,market:marketAll,added:marketAll-base,computers:vendorUnits[0],vendorUnits,directUnits,directNewUnits:newUnits,directCost:Math.round(directFixed),
+   const marketAll=market+newUnits+memoryUnits;
+   periods.push({segments,partnerSales,year,half:half+1,historical:base,market:marketAll,added:marketAll-base,computers:vendorUnits[0],vendorUnits,directUnits,directNewUnits:newUnits,memoryUnits,...(grouped?{channel:grouped.channel}:{}),directCost:Math.round(directFixed),
     revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expenseAll),credits:Math.round(credits),
     earnings:Math.round(earnings),inventoryCapital:Math.round(inventoryCapital),capital:Math.round(investedCapital),roi:earnings/investedCapital});
   }

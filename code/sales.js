@@ -49,7 +49,9 @@ try{
    row(el('standard-history'),[group.length===1?p.year+' H'+p.half:p.year,count(branded),count(clones),count(usStandard),pct(usStandard/sum(group,'market')),count(uk),count(europe-uk),count(usStandard+europe)]);
    row(el('history'),[group.length===1?p.year+' H'+p.half:p.year,...['historical','added','market','computers'].map(k=>count(sum(group,k))),pct(sum(group,'computers')/sum(group,'market')),money(sum(group,'revenue')),money(p.capital),pct(p.roi)]);
   }
-  for(const segment of a.buyer_segments){
+  // Years on the customer-group model report its groups; other years report the three buyer segments.
+  const segmentNames=new Map([...a.buyer_segments,...(a.customer_groups?.groups||[])].map(x=>[x.id,x.name]));
+  for(const segment of selected[0].segments.map(x=>({id:x.id,name:segmentNames.get(x.id)||x.id}))){
    const parts=selected.map(p=>p.segments.find(s=>s.id===segment.id));
    const buyers=sum(parts,'market');
    const shares=['Logix','Apple','Tandy','Commodore','IBM','Independent IBM clones'].map(name=>{

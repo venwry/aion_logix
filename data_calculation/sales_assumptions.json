@@ -9,9 +9,9 @@
     1984
   ],
   "us_historical_units": [
-    175000,
-    250000,
-    400000,
+    150000,
+    225000,
+    330000,
     1110000,
     3530000,
     6900000,
@@ -377,31 +377,6 @@
     "reach_increment": 0.15,
     "basis": "Apply a 15% uplift in existing US licensed OEM reach only for days following equal-access commencement. No instant launch of additional clone brands."
   },
-  "logix_channel_limit": {
-    "basis": "Aurelia sales in 1978–79 are limited by the channel, not by demand: ComputerLand, the Academy cities and independent dealers signed from the launch. The baseline is the hype case set by analogy with the Osborne 1 (11,000 units in its first eight months; a peak of 10,000 a month a year later): about 11,000 computers in 1978 and 55,000 in 1979. Conservative assumes a slower dealer build-up; upside a faster one. Author decision of 9 December 2026. The 1978 market baseline is raised from 125,000 to 175,000 because Tandy (about 100,000) and Apple (25,000) alone account for 125,000.",
-    "periods": {
-      "1978H1": {
-        "conservative": 400,
-        "baseline": 600,
-        "upside": 800
-      },
-      "1978H2": {
-        "conservative": 7600,
-        "baseline": 10400,
-        "upside": 13200
-      },
-      "1979H1": {
-        "conservative": 17000,
-        "baseline": 22000,
-        "upside": 26000
-      },
-      "1979H2": {
-        "conservative": 25000,
-        "baseline": 33000,
-        "upside": 39000
-      }
-    }
-  },
   "attach_rates_per_new_computer": {
     "basis": "Separate purchases per new Logix computer for the Aurelia launch software. Logix sells no bundles (author decision, 13 December 2026); dealers combine computer and software, so every copy is a separate sale. Abacus is the reason to buy the computer and goes to six buyers in ten; Business Tools to about a third; the C IDE and the developer package to a few percent. Estimates. The rates apply through December 1979; from 1980 the weight-based split applies until the Berenice and Corinna sales are reviewed.",
     "until": "1979-12-15",
@@ -429,6 +404,10 @@
       },
       {
         "product_id": "product.device_flexidisk",
+        "event_id": "event.plus_launch"
+      },
+      {
+        "product_id": "product.abacus_1",
         "event_id": "event.plus_launch"
       }
     ]
@@ -463,6 +442,10 @@
       },
       "product.device_s100_video_card": {
         "vendor": "Other suppliers",
+        "rate": 0.05
+      },
+      "product.abacus_1.model_ii": {
+        "vendor": "Tandy",
         "rate": 0.05
       }
     }
@@ -502,5 +485,244 @@
       "1983": 1.53,
       "1984": 1.59
     }
+  },
+  "memory_market_enlargement": {
+    "basis": "AION Labs sells 16K memory chips to other makers from September 1977, 13 million in 1979 and 12 million in 1980. Memory is cheaper and easier to get than in real history, so makers of 48K and 64K computers sell more of them. The extra buyers are taken as 4% of the historical market in 1980 and 5% from 1981; three quarters go to the CP/M Alliance makers inside other suppliers, the rest to the other makers in proportion to their sales. Logix gains nothing here: its cheaper chips are already in its prices. Author decision on the direction; the percentages are reviewer estimates, and those from 1981 are to be looked at again at the Corinna review.",
+    "fraction_of_base_market": {
+      "1980": 0.04,
+      "1981": 0.05,
+      "1982": 0.05,
+      "1983": 0.05,
+      "1984": 0.05
+    },
+    "vendor": "Other suppliers",
+    "vendor_share": 0.75,
+    "vendor_segment_id": "office",
+    "other_segment_id": "entry",
+    "vendor_group_id": "small_business",
+    "other_group_id": "home"
+  },
+  "attach_rates_by_host": {
+    "basis": "Separate purchases per new Aurelia+ or Berenice computer in 1980, set at the Berenice review (13 December 2026). Abacus 2.0, Business Tools, the C compiler and the developer package keep the shares their predecessors had in 1979; Pulse goes to four buyers in ten. A second drive (FlexiDisk II) goes to about a third of Aurelia+ buyers, who have one drive, and to few Berenice buyers, who have two. FlexiPrint40 keeps its 1979 share of about a quarter until its sale ends. Purchases by owners of the 1978 Aurelia are not counted. Estimates. From 1981 the weight-based split applies until the next review.",
+    "from": "1980-06-15",
+    "until": "1980-12-15",
+    "hosts": {
+      "eight_bit": [
+        "product.aurelia_plus_entry",
+        "product.aurelia_plus_mono",
+        "product.aurelia_plus_color"
+      ],
+      "aurelia_plus": [
+        "product.aurelia_plus_entry"
+      ],
+      "berenice": [
+        "product.aurelia_plus_mono",
+        "product.aurelia_plus_color"
+      ]
+    },
+    "rates": {
+      "product.abacus_2": [
+        {
+          "host": "eight_bit",
+          "rate": 0.6
+        }
+      ],
+      "product.pulse_1": [
+        {
+          "host": "eight_bit",
+          "rate": 0.4
+        }
+      ],
+      "product.business_tools_aurelia": [
+        {
+          "host": "eight_bit",
+          "rate": 0.35
+        }
+      ],
+      "product.simple_c_z80": [
+        {
+          "host": "eight_bit",
+          "rate": 0.08
+        }
+      ],
+      "product.aurelia_sdk": [
+        {
+          "host": "eight_bit",
+          "rate": 0.06
+        }
+      ],
+      "product.aion_c_2_cpm": [
+        {
+          "host": "eight_bit",
+          "rate": 0.03
+        }
+      ],
+      "product.service_pulse_training": [
+        {
+          "host": "eight_bit",
+          "rate": 0.04
+        }
+      ],
+      "product.device_flexidisk_ii": [
+        {
+          "host": "aurelia_plus",
+          "rate": 0.35
+        },
+        {
+          "host": "berenice",
+          "rate": 0.03
+        }
+      ],
+      "product.device_flexiprint40": [
+        {
+          "host": "eight_bit",
+          "rate": 0.27
+        }
+      ]
+    }
+  },
+  "customer_groups": {
+    "basis": "Sales model for 1978-80, set at the Berenice review (14 December 2026); docs/CALCULATION_GUIDE.md explains it. Group sizes are Dataquest's split of 1977-80 sales by user (Farner, MIT 1982, appendix B) applied to the US base. Everything else is a reviewer estimate.",
+    "years": [
+      1978,
+      1979,
+      1980
+    ],
+    "reference_value": 1.3,
+    "share_cap": 0.6,
+    "waiting_share": 0.5,
+    "computers_per_dealer_month": 10,
+    "dealers": {
+      "1978H1": 60,
+      "1978H2": 130,
+      "1979H1": 280,
+      "1979H2": 420,
+      "1980H1": 560,
+      "1980H2": 700
+    },
+    "scenario_dealer_factor": {
+      "conservative": 0.8,
+      "baseline": 1,
+      "upside": 1.2
+    },
+    "contracts_per_salesman_month": {
+      "1978": 3,
+      "1979": 5,
+      "1980": 5
+    },
+    "computers_per_contract": 6,
+    "salesman_slack": 0.15,
+    "groups": [
+      {
+        "id": "small_business",
+        "name": "Small business, one computer",
+        "base_share": {
+          "1978": 0.108,
+          "1979": 0.148,
+          "1980": 0.24
+        },
+        "logix_effect": {
+          "1978": 1.9,
+          "1979": 2.0,
+          "1980": 1.35
+        },
+        "fit": {
+          "1978": 0.45,
+          "1979": 0.45,
+          "1980": 0.45
+        },
+        "value_sensitive": true,
+        "direct_share": 0.05,
+        "rival_fit": "office"
+      },
+      {
+        "id": "institutions",
+        "name": "Larger firms and institutions",
+        "base_share": {
+          "1978": 0.046,
+          "1979": 0.063,
+          "1980": 0.16
+        },
+        "logix_effect": {
+          "1978": 1.9,
+          "1979": 2.0,
+          "1980": 1.35
+        },
+        "fit": {
+          "1978": 0.45,
+          "1979": 0.45,
+          "1980": 0.5
+        },
+        "value_sensitive": true,
+        "direct_share": 0.75,
+        "rival_fit": "office"
+      },
+      {
+        "id": "education",
+        "name": "Schools and universities",
+        "base_share": {
+          "1978": 0.086,
+          "1979": 0.106,
+          "1980": 0.11
+        },
+        "logix_effect": {
+          "1978": 1.2,
+          "1979": 1.3,
+          "1980": 1.3
+        },
+        "fit": {
+          "1978": 0.2,
+          "1979": 0.2,
+          "1980": 0.2
+        },
+        "value_sensitive": true,
+        "direct_share": 0.75,
+        "rival_fit": "entry"
+      },
+      {
+        "id": "technical",
+        "name": "Technical and scientific",
+        "base_share": {
+          "1978": 0.074,
+          "1979": 0.106,
+          "1980": 0.09
+        },
+        "logix_effect": {
+          "1978": 1.15,
+          "1979": 1.2,
+          "1980": 1.2
+        },
+        "fit": {
+          "1978": 0.25,
+          "1979": 0.25,
+          "1980": 0.35
+        },
+        "value_sensitive": true,
+        "direct_share": 0.3,
+        "rival_fit": "office"
+      },
+      {
+        "id": "home",
+        "name": "Home and hobby",
+        "base_share": {
+          "1978": 0.686,
+          "1979": 0.577,
+          "1980": 0.4
+        },
+        "logix_effect": {
+          "1978": 1.03,
+          "1979": 1.03,
+          "1980": 1.03
+        },
+        "fit": {
+          "1978": 0.03,
+          "1979": 0.03,
+          "1980": 0.03
+        },
+        "value_sensitive": false,
+        "direct_share": 0,
+        "rival_fit": "entry"
+      }
+    ]
   }
 }
