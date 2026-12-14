@@ -12054,7 +12054,7 @@
       "id": "device.base_computer.artemis",
       "name": "Logix Corinna — base computer",
       "kind": "base_computer",
-      "description": "Logix Corinna — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
+      "description": "Logix Corinna — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for memory modules.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -12110,22 +12110,21 @@
             "configuration_requirements": {
               "scope": "complete_system",
               "rules": [
-                "RAM must satisfy the selected configuration; removable modules are fitted in matched pairs where specified.",
+                "RAM must satisfy the selected configuration.",
                 "Installed cartridges must match software platform and socket role.",
                 "A monitor connects to an installed video provider, not to an empty video-card socket."
               ],
               "external_application_cartridges_supported": true
             },
             "memory_constraints": {
-              "max_ram_kib": 1024,
-              "mixed_module_types_allowed": false
+              "max_ram_kib": null,
+              "mixed_module_types_allowed": true
             },
             "technical_profile": {
               "memory": {
-                "population_policy": "Two matched 32-bit modules per capacity bank, selected independently on the 32-bit bus. Fill banks in order; all ranks require decoding and refresh. Cross-host connector/timing qualification pending.",
-                "upgrade_policy": "Use the shared module catalogue. Install matched pairs; preserve specified capacity. Replace all modules when changing density. Previous 16-bit population recipes are superseded.",
+                "population_policy": "Independent 32-bit MemSocket32 modules, one per socket, in any order; sockets may stay empty.",
+                "upgrade_policy": "Add or exchange single modules; capacities may be mixed where the socket forms allow.",
                 "reliability_policy": "No parity or ECC is fitted; any future parity design requires a separate qualified BOM.",
-                "bank_data_width_bits": 32,
                 "parity_bits": 0
               },
               "software_compatibility": {
@@ -12297,14 +12296,10 @@
                   "name": "RAM sockets",
                   "connection": "memory_module",
                   "capacity": 8,
-                  "compatible_device_ids": [
-                    "device.ram_64kb_x32",
-                    "device.ram_128kb_x32",
-                    "device.ram_256kb_x32"
-                  ],
-                  "installation_multiple": 2,
-                  "matched_modules": true,
-                  "population_order": "Fill matched pairs consecutively, starting with sockets 1 and 2."
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Takes MemSocket32 modules. Sockets 1 and 2 are the long form for modules of three-supply chips; sockets 3 to 8 are the short form."
+                  ]
                 }
               ]
             },
@@ -12423,7 +12418,7 @@
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. The system RAM limit is {maximum_ram_kib} KiB. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
           }
         ],
         "parameters": [
@@ -12437,13 +12432,14 @@
             "value": 32
           },
           {
-            "key": "maximum_ram_kib",
-            "value": 1024
-          },
-          {
             "key": "application_api_id",
             "ref_id": "technology.aion_c_portability_framework",
             "ref_role": "Portable application interface on this host"
+          },
+          {
+            "key": "memory_standard_id",
+            "ref_id": "technology.memsocket32",
+            "ref_role": "Standard of the memory module sockets"
           }
         ]
       }
@@ -12512,7 +12508,7 @@
       "id": "device.base_computer.artemis_pro",
       "name": "Logix Corinna PRO — base computer",
       "kind": "base_computer",
-      "description": "Logix Corinna PRO — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
+      "description": "Logix Corinna PRO — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for memory modules.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -12568,28 +12564,27 @@
             "configuration_requirements": {
               "scope": "complete_system",
               "rules": [
-                "RAM must satisfy the selected configuration; removable modules are fitted in matched pairs where specified.",
+                "RAM must satisfy the selected configuration.",
                 "Installed cartridges must match software platform and socket role.",
                 "A monitor connects to an installed video provider, not to an empty video-card socket."
               ],
               "external_application_cartridges_supported": true
             },
             "memory_constraints": {
-              "max_ram_kib": 1024,
-              "mixed_module_types_allowed": false
+              "max_ram_kib": null,
+              "mixed_module_types_allowed": true
             },
             "integration_requirements": {
-              "sourcing_policy": "Qualified AION 64K×1 grades for 256 KB modules: 64/128 chips for the 512 KB/1 MB shipping capacities. The 768 KB target uses paired 128 KB two-rank 16K×1 modules. Shared interface and full-population qualification pending."
+              "sourcing_policy": "Qualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending."
             },
             "role": "network server",
             "technical_profile": {
               "memory": {
-                "population_policy": "Two matched 32-bit modules per capacity bank, selected independently on the 32-bit bus. Fill banks in order; all ranks require decoding and refresh. Cross-host connector/timing qualification pending.",
-                "upgrade_policy": "Use the shared module catalogue. Install matched pairs; preserve specified capacity. Replace all modules when changing density. Previous 16-bit population recipes are superseded.",
+                "population_policy": "Independent 32-bit MemSocket32 modules, one per socket, in any order; sockets may stay empty.",
+                "upgrade_policy": "Add or exchange single modules; capacities may be mixed where the socket forms allow.",
                 "reliability_policy": "No parity or ECC is fitted; any future parity design requires a separate qualified BOM.",
-                "bank_data_width_bits": 32,
                 "parity_bits": 0,
-                "sourcing_policy": "Qualified AION 64K×1 grades for 256 KB modules: 64/128 chips for the 512 KB/1 MB shipping capacities. The 768 KB target uses paired 128 KB two-rank 16K×1 modules. Shared interface and full-population qualification pending."
+                "sourcing_policy": "Qualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending."
               },
               "software_compatibility": {
                 "native_target": "era_aionix",
@@ -12782,13 +12777,10 @@
                   "name": "RAM sockets",
                   "connection": "memory_module",
                   "capacity": 8,
-                  "compatible_device_ids": [
-                    "device.ram_256kb_x32",
-                    "device.ram_128kb_x32"
-                  ],
-                  "installation_multiple": 2,
-                  "matched_modules": true,
-                  "population_order": "Fill matched pairs consecutively, starting with sockets 1 and 2."
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Takes MemSocket32 modules. Sockets 1 and 2 are the long form for modules of three-supply chips; sockets 3 to 8 are the short form."
+                  ]
                 }
               ]
             },
@@ -12906,7 +12898,7 @@
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. The system RAM limit is {maximum_ram_kib} KiB. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nQualified AION 64K×1 grades for 256 KB modules: 64/128 chips for the 512 KB/1 MB shipping capacities. The 768 KB target uses paired 128 KB two-rank 16K×1 modules. Shared interface and full-population qualification pending.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nQualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
           },
           {
             "number": 3,
@@ -12923,10 +12915,6 @@
           {
             "key": "expansion_bus_bits",
             "value": 32
-          },
-          {
-            "key": "maximum_ram_kib",
-            "value": 1024
           },
           {
             "key": "application_api_id",
@@ -12946,6 +12934,11 @@
           {
             "key": "supported_network_rates_kbps",
             "value": "100, 250, 500, 1000"
+          },
+          {
+            "key": "memory_standard_id",
+            "ref_id": "technology.memsocket32",
+            "ref_role": "Standard of the memory module sockets"
           }
         ]
       }
@@ -13083,7 +13076,7 @@
       "id": "device.base_computer.athena",
       "name": "Logix Danica — base computer",
       "kind": "base_computer",
-      "description": "Logix Danica — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
+      "description": "Logix Danica — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for memory modules.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -13120,7 +13113,7 @@
             "configuration_requirements": {
               "scope": "complete_system",
               "rules": [
-                "RAM must satisfy the selected configuration; removable modules are fitted in matched pairs where specified.",
+                "RAM must satisfy the selected configuration.",
                 "Installed cartridges must match software platform and socket role.",
                 "A monitor connects to an installed video provider, not to an empty video-card socket."
               ],
@@ -13128,13 +13121,12 @@
             },
             "memory_constraints": {
               "max_ram_kib": null,
-              "mixed_module_types_allowed": false
+              "mixed_module_types_allowed": true
             },
             "technical_profile": {
               "memory": {
-                "population_policy": "Two matched 32-bit modules per capacity bank, selected independently on the 32-bit bus. Fill banks in order; all ranks require decoding and refresh. Cross-host connector/timing qualification pending.",
-                "capacity_policy": "Installed configuration is specified; maximum board capacity/socket count remain open and are not the CPU address-space limit.",
-                "bank_data_width_bits": 32,
+                "population_policy": "Independent 32-bit MemSocket32 modules, one per socket, in any order; sockets may stay empty.",
+                "capacity_policy": "Installed memory is bounded by the eight sockets and the modules that exist.",
                 "os_rom": {
                   "capacity_bytes": 262144,
                   "execution": "Directly executable shared read-only Kinetix 2 code; private writable data and patch overlays in DRAM.",
@@ -13226,13 +13218,11 @@
                   "id": "ram",
                   "name": "RAM sockets",
                   "connection": "memory_module",
-                  "capacity": null,
-                  "compatible_device_ids": [
-                    "device.ram_128kb_x32"
-                  ],
-                  "installation_multiple": 2,
-                  "matched_modules": true,
-                  "population_order": "Fill matched pairs consecutively, starting with sockets 1 and 2."
+                  "capacity": 8,
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Takes MemSocket32 modules. All eight sockets are the short form."
+                  ]
                 }
               ]
             },
@@ -13320,7 +13310,7 @@
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. Maximum motherboard RAM and socket count remain unspecified and are distinct from the CPU address-space limit.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. All eight are the short form, for modules of single-supply chips. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
           }
         ],
         "parameters": [
@@ -13337,6 +13327,11 @@
             "key": "recommended_system_id",
             "ref_id": "software_edition.aionix2",
             "ref_role": "Operating-system implementation for this host"
+          },
+          {
+            "key": "memory_standard_id",
+            "ref_id": "technology.memsocket32",
+            "ref_role": "Standard of the memory module sockets"
           }
         ]
       }
@@ -13585,7 +13580,7 @@
       "id": "device.base_computer.athena_server",
       "name": "Logix Danica Server — base computer",
       "kind": "base_computer",
-      "description": "Logix Danica Server — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for matched memory pairs.",
+      "description": "Logix Danica Server — base computer This ERAline-32 computer uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for memory modules.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -13622,7 +13617,7 @@
             "configuration_requirements": {
               "scope": "complete_system",
               "rules": [
-                "RAM must satisfy the selected configuration; removable modules are fitted in matched pairs where specified.",
+                "RAM must satisfy the selected configuration.",
                 "Installed cartridges must match software platform and socket role.",
                 "A monitor connects to an installed video provider, not to an empty video-card socket."
               ],
@@ -13630,13 +13625,12 @@
             },
             "memory_constraints": {
               "max_ram_kib": null,
-              "mixed_module_types_allowed": false
+              "mixed_module_types_allowed": true
             },
             "technical_profile": {
               "memory": {
-                "population_policy": "Two matched 32-bit modules per capacity bank, selected independently on the 32-bit bus. Fill banks in order; all ranks require decoding and refresh. Cross-host connector/timing qualification pending.",
-                "capacity_policy": "Installed configuration is specified; maximum board capacity/socket count remain open and are not the CPU address-space limit.",
-                "bank_data_width_bits": 32,
+                "population_policy": "Independent 32-bit MemSocket32 modules, one per socket, in any order; sockets may stay empty.",
+                "capacity_policy": "Installed memory is bounded by the eight sockets and the modules that exist.",
                 "os_rom": {
                   "capacity_bytes": 262144,
                   "execution": "Directly executable shared read-only Kinetix 2 code; private writable data and patch overlays in DRAM.",
@@ -13728,13 +13722,11 @@
                   "id": "ram",
                   "name": "RAM sockets",
                   "connection": "memory_module",
-                  "capacity": null,
-                  "compatible_device_ids": [
-                    "device.ram_256kb_x32_2um"
-                  ],
-                  "installation_multiple": 2,
-                  "matched_modules": true,
-                  "population_order": "Fill matched pairs consecutively, starting with sockets 1 and 2."
+                  "capacity": 8,
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Takes MemSocket32 modules. All eight sockets are the short form."
+                  ]
                 }
               ]
             },
@@ -13822,7 +13814,7 @@
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Two matched 32-bit modules form each capacity bank, selected independently on the shared bus. Fill banks in order; decode and refresh every rank. Replace the population when changing density rather than mixing module types. Cross-host connector and timing qualification remains open. Maximum motherboard RAM and socket count remain unspecified and are distinct from the CPU address-space limit.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. All eight are the short form, for modules of single-supply chips. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
           }
         ],
         "parameters": [
@@ -13839,6 +13831,11 @@
             "key": "recommended_system_id",
             "ref_id": "software_edition.aionix2",
             "ref_role": "Operating-system implementation for this host"
+          },
+          {
+            "key": "memory_standard_id",
+            "ref_id": "technology.memsocket32",
+            "ref_role": "Standard of the memory module sockets"
           }
         ]
       }
@@ -14918,7 +14915,7 @@
           },
           {
             "chapter_name": "Computer",
-            "description": "12 MHz ERA² with 512 KiB in one matched bank and a 256 KiB executable Kinetix 2 ROM. Start locally with the office network absent. The travelling disk carries the working files. Restart and reopen saved work after moving.",
+            "description": "12 MHz ERA² with 512 KiB in two memory modules and a 256 KiB executable Kinetix 2 ROM. Start locally with the office network absent. The travelling disk carries the working files. Restart and reopen saved work after moving.",
             "number": 2
           },
           {
