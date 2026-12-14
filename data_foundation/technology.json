@@ -1165,7 +1165,9 @@
         "actor.logix",
         "actor.labs"
       ],
-      "related_technology_ids": [],
+      "related_technology_ids": [
+        "technology.memsocket32"
+      ],
       "specification": [
         {
           "number": 1,
@@ -1235,7 +1237,7 @@
         {
           "number": 34,
           "chapter_name": "Timing and unresolved implementation work",
-          "description": "Translation uses a conservative wait/ready interface. Faster internal clocks are an option to qualify, not a promise that DRAM access or software refill becomes free.\n\nBegin with a conservative registered translation stage and an explicit wait/ready handshake. Do not promise zero wait states.\n\nEvaluate {Base MMU clock} MMU at {Base CPU clock} CPU and {Fast MMU clock} MMU at {Fast CPU clock} CPU, phase-locked to the CPU clock. A two-phase translation/permission lookup may reduce hit latency only if address setup, comparison and output timing close.\n\nMeasure hit/miss latency, context-switch cost, DMA contention and workload hit rate. A faster MMU clock cannot remove DRAM wait time or software refill cost.\n\nThe design still needs decisions on physical address map.\n\nThe design still needs decisions on silicon timing and area.\n\nThe design still needs decisions on TLB entry count tuning.\n\nThe design still needs decisions on final mapping-record layout.\n\nThe design still needs decisions on DMA interface and electrical implementation of the specified paired-bank memory organization.",
+          "description": "Translation uses a conservative wait/ready interface. Faster internal clocks are an option to qualify, not a promise that DRAM access or software refill becomes free.\n\nBegin with a conservative registered translation stage and an explicit wait/ready handshake. Do not promise zero wait states.\n\nEvaluate {Base MMU clock} MMU at {Base CPU clock} CPU and {Fast MMU clock} MMU at {Fast CPU clock} CPU, phase-locked to the CPU clock. A two-phase translation/permission lookup may reduce hit latency only if address setup, comparison and output timing close.\n\nMeasure hit/miss latency, context-switch cost, DMA contention and workload hit rate. A faster MMU clock cannot remove DRAM wait time or software refill cost.\n\nThe design still needs decisions on physical address map.\n\nThe design still needs decisions on silicon timing and area.\n\nThe design still needs decisions on TLB entry count tuning.\n\nThe design still needs decisions on final mapping-record layout.\n\nThe design still needs decisions on DMA interface and electrical implementation of the memory sockets.",
           "parameters": [
             {
               "key": "Base MMU clock",
@@ -1257,15 +1259,11 @@
         },
         {
           "number": 42,
-          "chapter_name": "Physical RAM banks",
-          "description": "A module and its selected bank each transfer {Physical memory design module data width bits} bits. Banks require independent rank selection, refresh, byte writes and a qualified electrical interface.\n\nIndependently select both full-width modules and each rank within a capacity bank; 32-bit data bus shared by selected module. Multiplex row/column addresses and refresh every rank.\n\nShared module edge interface with separate board routing for selected DRAM rails; no chip-footprint interchangeability assumption.\n\nFour byte write enables per 32-bit bank; defined aligned byte/halfword/word access and alignment faults.\n\nRAS/CAS/WE timing, data buffers, refresh arbitration and DMA contention handling.\n\nExplicit READY/wait handshake; full-width data transfer is not a zero-wait guarantee.\n\nCapacity straps, pair matching, boot memory test and incomplete-bank rejection.\n\nPhysical memory implementation still needs decisions on exact controller ASIC versus discrete logic partition and physical component counts.\n\nPhysical memory implementation still needs decisions on connector/pinout/keying and rails.\n\nPhysical memory implementation still needs decisions on supplier-specific refresh and speed grades.\n\nPhysical memory implementation still needs decisions on contiguous physical bank decoding and reset ROM map.\n\nPhysical memory implementation still needs decisions on worst-case loading and power with eight modules.\n\nPhysical memory implementation still needs decisions on optional server byte-parity variant.\n\nEach selected bank transfers {Physical memory design bank data width bits} bits. The corresponding chassis definitions are {Physical memory design chassis references}; display memory is specified separately by {Display memory design device references}.",
+          "chapter_name": "Physical memory",
+          "description": "Physical memory is supplied by MemSocket32 modules. Each module transfers {Physical memory design module data width bits} bits and is selected on its own; the selected module alone drives the data bus. The controller multiplexes row and column addresses according to the capacity each module reports, refreshes every module, and arbitrates refresh against processor and DMA access.\n\nFour byte write enables serve each module; aligned byte, halfword and word accesses are defined and misaligned ones fault.\n\nAn explicit READY/wait handshake paces every access; full-width data transfer is not a zero-wait guarantee.\n\nEach socket has a fixed address window. The start-up memory test reads the capacity straps, tests the fitted modules and gives the kernel the list of page frames it found; the frames need not form one unbroken block.\n\nPhysical memory implementation still needs decisions on exact controller ASIC versus discrete logic partition and physical component counts.\n\nPhysical memory implementation still needs decisions on connector pinout and rails for the two socket forms.\n\nPhysical memory implementation still needs decisions on supplier-specific refresh and speed grades.\n\nPhysical memory implementation still needs decisions on socket address windows and reset ROM map.\n\nPhysical memory implementation still needs decisions on worst-case loading and power with eight modules.\n\nPhysical memory implementation still needs decisions on optional server byte-parity variant.\n\nThe corresponding chassis definitions are {Physical memory design chassis references}; display memory is specified separately by {Display memory design device references}.",
           "parameters": [
             {
               "key": "Physical memory design module data width bits",
-              "value": "32"
-            },
-            {
-              "key": "Physical memory design bank data width bits",
               "value": "32"
             },
             {
@@ -1280,13 +1278,9 @@
         },
         {
           "number": 61,
-          "chapter_name": "Installed capacity and upgrade rules",
-          "description": "Populate capacity banks with matched full-width modules and distinguish installed capacity from the CPU address-space limit. The current parity-bit count is {Population rules parity bits}; a later parity design requires its own BOM.\n\nInstalled configuration is specified; maximum board capacity/socket count remain open and are not the CPU address-space limit.\n\nTwo matched 32-bit modules per capacity bank, selected independently on the 32-bit bus. Fill banks in order; all ranks require decoding and refresh. Cross-host connector/timing qualification pending.\n\nUse the shared module catalogue. Install matched pairs; preserve specified capacity. Replace all modules when changing density. Previous 16-bit population recipes are superseded.\n\nNo parity or ECC is fitted; any future parity design requires a separate qualified BOM.\n\nA populated bank presents a {Population rules bank data width bits}-bit data path.",
+          "chapter_name": "Installed capacity",
+          "description": "Installed capacity is the sum of the fitted modules. It is bounded by the sockets a computer has and the modules that exist, and finally by the 24-bit physical address space of 16 MiB; no smaller limit is set.\n\nModules are added or exchanged one at a time, and capacities may be mixed where the socket forms allow.\n\nNo parity or ECC is fitted ({Population rules parity bits} parity bits); any future parity design requires a separate qualified BOM.",
           "parameters": [
-            {
-              "key": "Population rules bank data width bits",
-              "value": "32"
-            },
             {
               "key": "Population rules parity bits",
               "value": "0"
@@ -3243,7 +3237,7 @@
       "id": "technology.memsocket32",
       "name": "MemSocket32",
       "kind": "hardware_standard",
-      "description": "ERAline-32 interface for removable memory modules installed in matched pairs.",
+      "description": "Interface for removable 32-bit memory modules. Each module is a complete memory and works alone in its socket.",
       "owner_actor_ids": [
         "actor.labs"
       ],
@@ -3251,8 +3245,26 @@
       "specification": [
         {
           "number": 1,
-          "chapter_name": "Bank configuration and acceptance",
-          "description": "Two matched 32-bit modules form a capacity bank. The controller selects the modules independently on its 32-bit bus. An implementer declares the connector revision, voltage, organisation, capacity, access and cycle times, refresh, loading and supported pair populations. Test the actual host, module revision and pair at the specified timing. Board capacity, socket count and qualified populations belong to each implementation. Cross-generation interchange requires matching electrical specifications and qualification.",
+          "chapter_name": "Module",
+          "description": "A module carries a whole 32-bit word. Thirty-two one-bit dynamic memory chips share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, allow byte and half-word writes. The module carries its own buffers and decoupling, and strap pins that report its capacity. No module depends on another: there is no pairing and no matching.",
+          "parameters": []
+        },
+        {
+          "number": 2,
+          "chapter_name": "Socket forms and supply",
+          "description": "There are two socket forms. The short socket supplies +5 V and serves modules whose chips need a single supply. The long socket has a further contact section with +12 V and −5 V for modules whose chips need three supplies. A module of three-supply chips has the matching longer edge and fits only a long socket; a module of single-supply chips has the short edge and fits both forms. A long module cannot enter a short socket, so a module cannot be damaged by being put in the wrong place. A host with long sockets brings up −5 V before +12 V.",
+          "parameters": []
+        },
+        {
+          "number": 3,
+          "chapter_name": "Addressing, refresh and timing",
+          "description": "The controller selects one socket for each access; the selected module supplies all 32 bits and the others stay off the bus. Each socket has a fixed address window declared by the host. Sockets may be filled in any order and may stay empty: system software finds the installed memory at start-up and does not need one unbroken block. The controller reads the capacity straps and presents seven multiplexed address bits to a module of 16 Kbit chips and eight to a module of 64 Kbit chips. One eight-bit refresh counter serves both. The controller runs at the slower of the fitted timing grades or inserts a wait for the selected socket.",
+          "parameters": []
+        },
+        {
+          "number": 4,
+          "chapter_name": "Capacity and acceptance",
+          "description": "The standard sets no memory limit. What a host can hold follows from its address space, its sockets and the modules that exist. An implementer declares the socket count and forms, the address windows, the connector revision, access and cycle times, refresh and loading. Test each module in the actual host at the declared timing. Interchange between host generations requires matching electrical specifications and qualification.",
           "parameters": []
         }
       ]
@@ -3279,13 +3291,13 @@
         {
           "number": 1,
           "chapter_name": "Platform contract",
-          "description": "Run AION Software’s Unix-style Kinetix and its documented application ABI on a supported AION Labs Extreme RISC Architecture processor. Implement FlexiBUS, AION Video Link, PCbus32 general expansion, VPCbus32 primary video (fixed or removable) and MemSocket32 paired memory. Report the ERA generation, card and monitor capabilities. Mosaic UI is an optional Kinetix capability on the 64, 128 and 256 KiB controllers. The 16 and 32 KiB cards use GlyphUI. Non-ERA Kinetix ports remain separately licensed.",
+          "description": "Run AION Software’s Unix-style Kinetix and its documented application ABI on a supported AION Labs Extreme RISC Architecture processor. Implement FlexiBUS, AION Video Link, PCbus32 general expansion, VPCbus32 primary video (fixed or removable) and MemSocket32 memory modules. Report the ERA generation, card and monitor capabilities. Mosaic UI is an optional Kinetix capability on the 64, 128 and 256 KiB controllers. The 16 and 32 KiB cards use GlyphUI. Non-ERA Kinetix ports remain separately licensed.",
           "parameters": []
         },
         {
           "number": 2,
           "chapter_name": "Certification and licensing",
-          "description": "AION Software and AION Labs jointly administer the ERAline-32 specification and certification mark. Software qualifies the Kinetix edition and ABI; Labs qualifies the ERA processor and host interfaces. Test the named OEM hardware, firmware, memory pairs, display configuration, expansion and OS build. Publish the exact scope and record material revisions for reassessment. Logix supplies reference implementations.",
+          "description": "AION Software and AION Labs jointly administer the ERAline-32 specification and certification mark. Software qualifies the Kinetix edition and ABI; Labs qualifies the ERA processor and host interfaces. Test the named OEM hardware, firmware, memory modules, display configuration, expansion and OS build. Publish the exact scope and record material revisions for reassessment. Logix supplies reference implementations.",
           "parameters": []
         }
       ]
