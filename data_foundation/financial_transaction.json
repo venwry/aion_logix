@@ -249,7 +249,7 @@
     },
     {
       "id": "financial_transaction.trading_gain_1979",
-      "title": "Net trading gain, 1979",
+      "title": "Trading gain, 1979",
       "owner_id": "actor.adam",
       "time": {
         "value": "1979",
@@ -259,7 +259,7 @@
         "process.international_market_investment",
         "assumption.finance"
       ],
-      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and before personal tax.",
       "parameters": [
         {
           "key": "markets",
@@ -269,13 +269,13 @@
       "debit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 25000000000
+          "usd_cents": 35714285714
         }
       ],
       "credit": [
         {
           "account": "income.trading_gain",
-          "usd_cents": 25000000000
+          "usd_cents": 35714285714
         }
       ]
     },
@@ -4872,6 +4872,267 @@
         {
           "account": "asset.trading_portfolio",
           "usd_cents": 3907000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1979",
+      "title": "Tax owed on 1979 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.international_market_investment"
+      ],
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 357,142,857.14"
+        },
+        {
+          "key": "net",
+          "value": "USD 250,000,000.00"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 10714285714
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 10714285714
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1979",
+      "title": "Payment of tax on 1979 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "financial_transaction.tax_provision_1979"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1979"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 10714285714
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 10714285714
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.living_1979_h1",
+      "title": "Living expenses and ordinary travel, 1979 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "Adam pays for {scope} during the half-year.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "housing at his three homes, meals, clothing and ordinary travel"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 2000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 2000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.living_1979_h2",
+      "title": "Living expenses and ordinary travel, 1979 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "Adam pays for {scope} during the half-year.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "housing at his three homes, meals, clothing and ordinary travel"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 2000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 2000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.analysis_office_1979_h1",
+      "title": "Analysis-office operations, 1979 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam funds {scope} for his private analysis office.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 5300000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 5300000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.analysis_office_1979_h2",
+      "title": "Analysis-office operations, 1979 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam funds {scope} for his private analysis office.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 5300000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 5300000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.private_facility_1979_h1",
+      "title": "Private facility operations, 1979 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "event.facility",
+        "assumption.secret_facility"
+      ],
+      "description": "Adam pays the facility’s {scope}.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "rent, utilities, security, consumables and maintenance"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 3600000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 3600000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.private_facility_1979_h2",
+      "title": "Private facility operations, 1979 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1979-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "event.facility",
+        "assumption.secret_facility"
+      ],
+      "description": "Adam pays the facility’s {scope}.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "rent, utilities, security, consumables and maintenance"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 3600000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 3600000
         }
       ]
     }
