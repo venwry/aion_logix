@@ -185,7 +185,7 @@ export function generateSales(){
     }
    }
    // Offerings sold to buyers of named computers: units follow those computers, which then leave the general pool for that kind.
-   const bh=a.attach_rates_by_host,bhOn=bh&&date>=bh.from&&date<=bh.until,hostRates=bhOn?bh.rates:{};
+   const bh=[a.attach_rates_by_host||[]].flat().find(x=>date>=x.from&&date<=x.until),hostRates=bh?bh.rates:{};
    const hostUnits=name=>{if(!bh.hosts[name])throw Error('Unknown host group '+name);return bh.hosts[name].reduce((n,id)=>n+(sales.get(id)||0),0);};
    for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
     // Offerings with an explicit attach rate take that share of new computers; the rest of the pool is shared by weight.
