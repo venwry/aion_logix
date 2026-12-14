@@ -5559,23 +5559,35 @@
     {
       "id": "change.artemis_legacy_ram_first_use",
       "category": "discussion",
-      "title": "Identify first-use events for the two legacy Artemis RAM modules",
-      "reason": "Reassessed 2026-11-13 against 229bb9c. Open — both legacy Artemis RAM module revisions still start at kind=unknown and end at simulation_end. Current foundation references do not place either module in a dated delivery or containing composition. Later shared-memory qualification is not evidence of these two legacy modules’ first use.",
+      "title": "Unused memory module records: candidates for removal",
+      "reason": "Found at the Corinna launch review (14 December 2026) while the memory design moved to independent full-width modules. Nothing in the foundation uses these records: two module devices without a start date and the parts of the half-width and older module designs. The author keeps them for now; decide on removal at a later review.",
       "elements": [],
       "affected_record_ids": [
         "device.artemis_ram_module_64kb",
-        "device.artemis_ram_module_prototype"
+        "device.artemis_ram_module_prototype",
+        "base_part.artemis_ram_module_32kb_x16.module_pcb",
+        "base_part.artemis_ram_module_32kb_x16.module_connector_contacts",
+        "base_part.artemis_ram_module_32kb_x16.decoupling_and_bulk_capacitors",
+        "base_part.artemis_ram_module_32kb_x16.data_buffers_and_byte_enable_logic",
+        "base_part.artemis_ram_module_32kb_x16.capacity_identification_straps",
+        "base_part.device.artemis_ram_64kb_bank_kit.kit_packout_and_instructions"
       ],
       "findings": [
         {
           "record_id": "device.artemis_ram_module_prototype",
-          "path": "/composition_history/0/effective_from",
-          "description": "Open — live effective_from is {\"kind\": \"unknown\"}. No dated direct use is established; effective_until is simulation_end."
+          "description": "Prototype module of sixteen 16 Kbit chips. No offering or computer contains it and it has no start date. Its three parts (board, connector, passive components) are used by nothing else. Candidate for removal with those parts."
         },
         {
           "record_id": "device.artemis_ram_module_64kb",
-          "path": "/composition_history/0/effective_from",
-          "description": "Open — live effective_from is {\"kind\": \"unknown\"}. No dated direct use is established; effective_until is simulation_end."
+          "description": "'Corinna RAM Module 1', an eight-chip board of an earlier design, named after a computer and told by its own requirements to be superseded. No offering or computer contains it and it has no start date. Its three parts are used by nothing else. Candidate for removal with those parts."
+        },
+        {
+          "record_id": "base_part.artemis_ram_module_32kb_x16.module_pcb",
+          "description": "Five parts of a half-width 32 KB module (board, connector contacts, capacitors, buffers, capacity straps). No device contains them. Candidates for removal."
+        },
+        {
+          "record_id": "base_part.device.artemis_ram_64kb_bank_kit.kit_packout_and_instructions",
+          "description": "Packout for a kit of two 64 KB modules. No offering contains it. Candidate for removal."
         }
       ],
       "priority": 3,

@@ -33,6 +33,7 @@ The story is set into real history. A real event stands as it happened unless a 
 - **Share splits live in agreements.**
 - **Few, distinct records.** Avoid many similar schematic records.
 - **Plain language.** Records and reports are written for a reader, not for a parser.
+- **No invented rules.** A limit or restriction in a record must follow from the design or be a decision of the author. Do not write a rule the author has not confirmed. A figure that only reflects what could be built at the time, such as the most memory that fitted the sockets with the chips then available, is stated as that and not as a limit.
 
 ## Proposals
 
