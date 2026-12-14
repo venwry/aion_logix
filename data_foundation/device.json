@@ -9322,17 +9322,19 @@
     },
     {
       "id": "device.ram_64kb_x32",
-      "name": "Logix 64 KB 32-bit DRAM module",
+      "name": "Logix 64 KiB memory module",
       "kind": "memory_module",
-      "description": "Logix 64 KB 32-bit DRAM module",
+      "description": "Removable 32-bit memory module of 64 KiB. It works alone in a long MemSocket32 socket.",
       "provider_actor_ids": [
         "actor.logix"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.memsocket32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
-          "description": "Product definition revision 1",
+          "description": "Independent full-width module",
           "effective_from": {
             "kind": "event",
             "event_id": "event.artemis_launch"
@@ -9345,28 +9347,21 @@
               "capacity_kb": 64,
               "data_width_bits": 32,
               "chips": 32,
-              "chip_type_id": "base_part.dram_16kbit",
+              "chip_type_id": "base_part.aion_4116",
               "chip_organization": "16K × 1",
-              "ranks": 1,
-              "chips_per_rank": 32,
-              "rank_capacity_kb": 64,
-              "modules_per_bank": 2,
-              "bank_data_width_bits": 32,
-              "bank_capacity_kb": 128,
               "parity_bits": 0,
-              "bank_organization": "Two independently selected 32-bit modules share a 32-bit data bus; address decoding selects one module and rank. The pair is a capacity bank, not concatenated data lanes.",
-              "installation": "Matched pairs, power off. Controller must decode all modules and ranks and refresh all arrays.",
-              "electrical_interface": "Shared Corinna/Danica interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
+              "installation": "One module per socket, with power off. Long socket only.",
+              "electrical_interface": "MemSocket32 long edge: +5 V, +12 V and −5 V."
             }
           },
           "composition_definition": [
             {
               "id": "line_1",
               "target": {
-                "record_id": "base_part.dram_16kbit"
+                "record_id": "base_part.aion_4116"
               },
               "quantity": 32,
-              "element_type": "32 data chips per rank; 1 rank(s)"
+              "element_type": "32 data chips, one per data line"
             },
             {
               "id": "line_2",
@@ -9404,38 +9399,27 @@
               "quantity": 1
             }
           ],
-          "assembly_requirements": [
-            {
-              "number": 1,
-              "kind": "testing",
-              "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
-            }
-          ]
+          "assembly_requirements": []
         }
       ],
       "requirements": [
         {
           "number": 1,
           "kind": "testing",
-          "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
+          "description": "Test every chip position, the four byte write enables and the capacity straps on the assembled module at the declared timing."
         }
       ],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Memory organization",
-            "description": "This module provides {capacity_kb} KiB from {chips} {chip_type_id} chips on a {data_width_bits}-bit interface. Each chip is organized as {chip_organization}. The module has {ranks} rank, each containing {chips_per_rank} chips and {rank_capacity_kib} KiB."
+            "chapter_name": "Organisation",
+            "description": "The module is a complete {data_width_bits}-bit memory of {capacity_kb} KiB. Its {chips} {chip_type_id} chips, each organised as {chip_organization}, share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, permit byte and half-word writes. Buffers on the module isolate its address, control and data lines from the socket, and strap pins report its capacity to the controller. No parity is fitted."
           },
           {
             "number": 2,
-            "chapter_name": "Bank installation and qualification",
-            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Corinna/Danica connector, rank selection, power, timing and loading qualification remain open for each controller."
+            "chapter_name": "Supply, socket and operation",
+            "description": "The chips need three supplies, so the module has the long {standard_id} edge, which adds +12 V and −5 V to +5 V, and fits only a long socket. The module works alone: the controller selects it by its socket and it needs no partner. The controller supplies the refresh cycles the chips require. Install or remove it with power off."
           }
         ],
         "parameters": [
@@ -9449,8 +9433,8 @@
           },
           {
             "key": "chip_type_id",
-            "ref_id": "base_part.dram_16kbit",
-            "ref_role": "DRAM chip used to populate this module"
+            "ref_id": "base_part.aion_4116",
+            "ref_role": "Memory chip fitted to this module"
           },
           {
             "key": "data_width_bits",
@@ -9461,28 +9445,9 @@
             "value": "16K × 1"
           },
           {
-            "key": "ranks",
-            "value": 1
-          },
-          {
-            "key": "chips_per_rank",
-            "value": 32
-          },
-          {
-            "key": "rank_capacity_kib",
-            "value": 64
-          },
-          {
-            "key": "modules_per_bank",
-            "value": 2
-          },
-          {
-            "key": "bank_capacity_kib",
-            "value": 128
-          },
-          {
-            "key": "bank_data_width_bits",
-            "value": 32
+            "key": "standard_id",
+            "ref_id": "technology.memsocket32",
+            "ref_role": "Standard of the module and its socket"
           }
         ]
       }
@@ -9656,20 +9621,22 @@
     },
     {
       "id": "device.ram_256kb_x32",
-      "name": "Logix 256 KB 32-bit DRAM module",
+      "name": "Logix 256 KiB memory module",
       "kind": "memory_module",
-      "description": "Logix 256 KB 32-bit DRAM module",
+      "description": "Removable 32-bit memory module of 256 KiB. It works alone in any MemSocket32 socket.",
       "provider_actor_ids": [
         "actor.logix"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.memsocket32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
-          "description": "Product definition revision 1",
+          "description": "Independent full-width module",
           "effective_from": {
             "kind": "event",
-            "event_id": "event.network_launch"
+            "event_id": "event.artemis_launch"
           },
           "effective_until": {
             "kind": "simulation_end"
@@ -9681,16 +9648,9 @@
               "chips": 32,
               "chip_type_id": "base_part.aion_4164",
               "chip_organization": "64K × 1",
-              "ranks": 1,
-              "chips_per_rank": 32,
-              "rank_capacity_kb": 256,
-              "modules_per_bank": 2,
-              "bank_data_width_bits": 32,
-              "bank_capacity_kb": 512,
               "parity_bits": 0,
-              "bank_organization": "Two independently selected 32-bit modules share a 32-bit data bus; address decoding selects one module and rank. The pair is a capacity bank, not concatenated data lanes.",
-              "installation": "Matched pairs, power off. Controller must decode all modules and ranks and refresh all arrays.",
-              "electrical_interface": "Shared Corinna/Danica interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
+              "installation": "One module per socket, with power off.",
+              "electrical_interface": "MemSocket32 short edge: +5 V only."
             }
           },
           "composition_definition": [
@@ -9700,7 +9660,7 @@
                 "record_id": "base_part.aion_4164"
               },
               "quantity": 32,
-              "element_type": "32 data chips per rank; 1 rank(s)"
+              "element_type": "32 data chips, one per data line"
             },
             {
               "id": "line_2",
@@ -9738,38 +9698,27 @@
               "quantity": 1
             }
           ],
-          "assembly_requirements": [
-            {
-              "number": 1,
-              "kind": "testing",
-              "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
-            }
-          ]
+          "assembly_requirements": []
         }
       ],
       "requirements": [
         {
           "number": 1,
           "kind": "testing",
-          "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
+          "description": "Test every chip position, the four byte write enables and the capacity straps on the assembled module at the declared timing."
         }
       ],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Memory organization",
-            "description": "This module provides {capacity_kb} KiB from {chips} {chip_type_id} chips on a {data_width_bits}-bit interface. Each chip is organized as {chip_organization}. The module has {ranks} rank, each containing {chips_per_rank} chips and {rank_capacity_kib} KiB."
+            "chapter_name": "Organisation",
+            "description": "The module is a complete {data_width_bits}-bit memory of {capacity_kb} KiB. Its {chips} {chip_type_id} chips, each organised as {chip_organization}, share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, permit byte and half-word writes. Buffers on the module isolate its address, control and data lines from the socket, and strap pins report its capacity to the controller. No parity is fitted."
           },
           {
             "number": 2,
-            "chapter_name": "Bank installation and qualification",
-            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Corinna/Danica connector, rank selection, power, timing and loading qualification remain open for each controller."
+            "chapter_name": "Supply, socket and operation",
+            "description": "The chips need +5 V only, so the module has the short {standard_id} edge and fits both socket forms. The module works alone: the controller selects it by its socket and it needs no partner. The controller supplies the refresh cycles the chips require. Install or remove it with power off."
           }
         ],
         "parameters": [
@@ -9784,7 +9733,7 @@
           {
             "key": "chip_type_id",
             "ref_id": "base_part.aion_4164",
-            "ref_role": "DRAM chip used to populate this module"
+            "ref_role": "Memory chip fitted to this module"
           },
           {
             "key": "data_width_bits",
@@ -9795,45 +9744,28 @@
             "value": "64K × 1"
           },
           {
-            "key": "ranks",
-            "value": 1
-          },
-          {
-            "key": "chips_per_rank",
-            "value": 32
-          },
-          {
-            "key": "rank_capacity_kib",
-            "value": 256
-          },
-          {
-            "key": "modules_per_bank",
-            "value": 2
-          },
-          {
-            "key": "bank_capacity_kib",
-            "value": 512
-          },
-          {
-            "key": "bank_data_width_bits",
-            "value": 32
+            "key": "standard_id",
+            "ref_id": "technology.memsocket32",
+            "ref_role": "Standard of the module and its socket"
           }
         ]
       }
     },
     {
       "id": "device.ram_256kb_x32_2um",
-      "name": "Logix 256 KB 32-bit DRAM module (2 µm)",
+      "name": "Logix 256 KiB memory module (2 µm chips)",
       "kind": "memory_module",
-      "description": "Logix 256 KB 32-bit DRAM module (2 µm)",
+      "description": "Removable 32-bit memory module of 256 KiB. It works alone in any MemSocket32 socket.",
       "provider_actor_ids": [
         "actor.logix"
       ],
-      "technology_ids": [],
+      "technology_ids": [
+        "technology.memsocket32"
+      ],
       "composition_history": [
         {
           "version_number": 1,
-          "description": "Product definition revision 1",
+          "description": "Independent full-width module",
           "effective_from": {
             "kind": "event",
             "event_id": "event.ncc83_athena_premiere"
@@ -9848,16 +9780,9 @@
               "chips": 32,
               "chip_type_id": "base_part.aion_4164_2um",
               "chip_organization": "64K × 1",
-              "ranks": 1,
-              "chips_per_rank": 32,
-              "rank_capacity_kb": 256,
-              "modules_per_bank": 2,
-              "bank_data_width_bits": 32,
-              "bank_capacity_kb": 512,
               "parity_bits": 0,
-              "bank_organization": "Two independently selected 32-bit modules share a 32-bit data bus; address decoding selects one module and rank. The pair is a capacity bank, not concatenated data lanes.",
-              "installation": "Matched pairs, power off. Controller must decode all modules and ranks and refresh all arrays.",
-              "electrical_interface": "Shared Corinna/Danica interface design target. Connector, rank selection, power, timing and loading qualification pending on each controller."
+              "installation": "One module per socket, with power off.",
+              "electrical_interface": "MemSocket32 short edge: +5 V only."
             }
           },
           "composition_definition": [
@@ -9867,7 +9792,7 @@
                 "record_id": "base_part.aion_4164_2um"
               },
               "quantity": 32,
-              "element_type": "32 data chips per rank; 1 rank(s)"
+              "element_type": "32 data chips, one per data line"
             },
             {
               "id": "line_2",
@@ -9905,38 +9830,27 @@
               "quantity": 1
             }
           ],
-          "assembly_requirements": [
-            {
-              "number": 1,
-              "kind": "testing",
-              "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
-            }
-          ]
+          "assembly_requirements": []
         }
       ],
       "requirements": [
         {
           "number": 1,
           "kind": "testing",
-          "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "32 ×1 DRAM chips per rank. Independently selected full-width modules; no 64-bit host bus implied."
+          "description": "Test every chip position, the four byte write enables and the capacity straps on the assembled module at the declared timing."
         }
       ],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Memory organization",
-            "description": "This module provides {capacity_kb} KiB from {chips} {chip_type_id} chips on a {data_width_bits}-bit interface. Each chip is organized as {chip_organization}. The module has {ranks} rank, each containing {chips_per_rank} chips and {rank_capacity_kib} KiB."
+            "chapter_name": "Organisation",
+            "description": "The module is a complete {data_width_bits}-bit memory of {capacity_kb} KiB. Its {chips} {chip_type_id} chips, each organised as {chip_organization}, share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, permit byte and half-word writes. Buffers on the module isolate its address, control and data lines from the socket, and strap pins report its capacity to the controller. No parity is fitted."
           },
           {
             "number": 2,
-            "chapter_name": "Bank installation and qualification",
-            "description": "Install matched pairs with power off: {modules_per_bank} independently selected modules form a {bank_capacity_kib} KiB capacity bank on the shared {bank_data_width_bits}-bit bus. The pair adds addressable capacity rather than concatenating data lanes. No parity bits are fitted.\n\nThe controller must decode every installed module and rank and refresh all arrays. Corinna/Danica connector, rank selection, power, timing and loading qualification remain open for each controller."
+            "chapter_name": "Supply, socket and operation",
+            "description": "The chips need +5 V only, so the module has the short {standard_id} edge and fits both socket forms. The module works alone: the controller selects it by its socket and it needs no partner. The controller supplies the refresh cycles the chips require. Install or remove it with power off."
           }
         ],
         "parameters": [
@@ -9951,7 +9865,7 @@
           {
             "key": "chip_type_id",
             "ref_id": "base_part.aion_4164_2um",
-            "ref_role": "DRAM chip used to populate this module"
+            "ref_role": "Memory chip fitted to this module"
           },
           {
             "key": "data_width_bits",
@@ -9962,28 +9876,9 @@
             "value": "64K × 1"
           },
           {
-            "key": "ranks",
-            "value": 1
-          },
-          {
-            "key": "chips_per_rank",
-            "value": 32
-          },
-          {
-            "key": "rank_capacity_kib",
-            "value": 256
-          },
-          {
-            "key": "modules_per_bank",
-            "value": 2
-          },
-          {
-            "key": "bank_capacity_kib",
-            "value": 512
-          },
-          {
-            "key": "bank_data_width_bits",
-            "value": 32
+            "key": "standard_id",
+            "ref_id": "technology.memsocket32",
+            "ref_role": "Standard of the module and its socket"
           }
         ]
       }
