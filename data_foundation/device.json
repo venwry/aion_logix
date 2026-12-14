@@ -1691,7 +1691,8 @@
             "event_id": "event.ncc79_campaign"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.plus_launch"
           },
           "technical_definition": {
             "specification": {
@@ -1719,6 +1720,109 @@
               "id": "line_2",
               "target": {
                 "record_id": "base_part.device.flexidisk_ii.aurelia_and_apple_ii_format_controller"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.flexibus_device_controller"
+              },
+              "quantity": 1,
+              "element_type": "One controller per owning device"
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "base_part.device.flexidisk_ii.local_firmware_processor_and_sector_ram"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "base_part.device.flexidisk_ii.drive_psu"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "base_part.device.flexidisk_ii.drive_enclosure"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_7",
+              "target": {
+                "record_id": "base_part.device.flexidisk_ii.passives_protection_and_internal_harnesses"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_8",
+              "target": {
+                "record_id": "base_part.device.flexidisk_ii.external_cable_and_regional_mains_packout"
+              },
+              "quantity": 1
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Exact mechanism/media geometry"
+            },
+            {
+              "number": 2,
+              "kind": "testing",
+              "description": "controller and firmware able to handle each specified encoding/format, sector/track buffering, local CPU/ROM/RAM, PSU/enclosure and separate format-interchange tests. Define formatting and read/write capability explicitly. Avoid silently using the standard FlexiDisk BOM if its controller cannot implement both formats."
+            },
+            {
+              "number": 3,
+              "kind": "testing",
+              "description": "Round-trip format, write and read on Aurelia FlexiDisk II and Apple Disk II; verify DOS catalogue/allocation, executable load/entry behaviour, write protection, full disks, damaged sectors and media interchange. Measure local encoding/sector-buffer timing independently of FlexiBUS transport."
+            }
+          ]
+        },
+        {
+          "version_number": 2,
+          "description": "December 1979 revision: 40-track double-density mechanism and three-format controller",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.plus_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "specification": {
+              "media": "5.25-inch FDD",
+              "connection": "FlexiBUS",
+              "disk_formats": [
+                "Aurelia single density (35 tracks)",
+                "Berenice double density (35 or 40 tracks)",
+                "Apple DOS 3.2-compatible 13-sector format"
+              ],
+              "usable_from": [
+                "Logix Aurelia",
+                "Logix Aurelia+ and Berenice",
+                "Apple II with Logix Apple II Expansion Card"
+              ]
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.computer.aurelia_plus.525_inch_40_track_floppy_mechanism"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.device.flexidisk_ii.three_format_controller"
               },
               "quantity": 1
             },
@@ -1838,6 +1942,11 @@
             "number": 3,
             "chapter_name": "Loading on Apple II",
             "description": "Move the completed diskette to a compatible Apple Disk II drive and load/run the binary under an existing Apple DOS 3.2 installation. This media-transfer route requires no Logix interface on the Apple. Alternatively, connect FlexiDisk II to the Apple through the Logix Apple II Expansion Card and its qualified disk-service adapter. Neither route runs CP/M on the Apple. Formatting a data disk does not supply or install Apple DOS; the developer uses an existing compatible boot disk. Later DOS 3.3 formats require a separately qualified update."
+          },
+          {
+            "number": 4,
+            "chapter_name": "December 1979 revision",
+            "description": "From the Berenice launch the drive carries the same single-sided 40-track mechanism as Aurelia+ and Berenice, so a diskette formatted in either computer can be used in it. The 40-track mechanism has the track spacing of the Apple drive and of the 1978 Aurelia drive and uses its first 35 tracks for their diskettes. Apple diskettes that rely on non-standard track positions, as some copy-protected programs do, are not supported. Drives of the first revision read only the 35-track single-density Aurelia format and the Apple format."
           }
         ],
         "parameters": [
