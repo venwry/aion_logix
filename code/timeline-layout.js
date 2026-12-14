@@ -15,6 +15,8 @@ export function timelineTree(items){
  for(const [id,list] of candidates){const node=nodes.get(id);list.sort((a,b)=>a.priority-b.priority||a.parent.localeCompare(b.parent));
   for(const candidate of list){const parent=nodes.get(candidate.parent);let ancestor=parent,cycle=false;while(ancestor){if(ancestor.id===id){cycle=true;break;}ancestor=nodes.get(ancestor.parent);}if(cycle)continue;
    // Never stretch a dated process or invent a missing child's dates just to fit membership.
+   // A child that overruns its owner is drawn on its own, but still belongs to the owner's lane.
+   node.declaredParent??=parent.id;
    if(node.date&&parent.date&&(node.date.start<parent.date.start||node.date.end>parent.date.end))continue;
    node.parent=parent.id;parent.children.push(id);break;
   }
@@ -45,7 +47,11 @@ export function timelineTree(items){
  function category(node){
   if(node.category!==undefined)return node.category;
   const owner=node.members.find(m=>m.type==='process')||node.members.find(m=>m.type==='event')||node.members.find(m=>m.type==='campaign');
-  return node.category=node.parent?category(nodes.get(node.parent)):(owner?.record.category||'');
+  if(node.parent)return node.category=category(nodes.get(node.parent));
+  const own=owner?.record.category||'',declared=nodes.get(node.declaredParent);
+  if(own||!declared)return node.category=own;
+  node.category='';// guards a declared-owner loop while it resolves
+  return node.category=category(declared);
  }
  for(const node of nodes.values())category(node);
  return {nodes,aliases,occurrences};

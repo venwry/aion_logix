@@ -2,7 +2,7 @@ import {pointBounds} from './temporal.js';
 import {parameterValues} from './technical-specification.js';
 
 export const costDates=Array.from({length:7},(_,i)=>[`${1978+i}-06-15`,`${1978+i}-12-15`]).flat();
-export const costCategories=['purchased_parts','fabricated_parts','aion_chip_markup','assembly_test','factory_overhead','assembly_loss','third_party_licensing','service_delivery'];
+export const costCategories=['purchased_parts','fabricated_parts','aion_chip_markup','import_duty','assembly_test','factory_overhead','assembly_loss','third_party_licensing','service_delivery'];
 export const costSourceTypes=['product','device','software_edition','base_part','event','process','manufacturing_capability','technology','agreement','assumption'];
 export const costSourceRecords=index=>[...index.values()].filter(r=>costSourceTypes.includes(r.id.split('.')[0])).map(({status,...r})=>r).sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const years=(date,base)=>(Date.parse(date)-Date.parse(base))/31557600000;
@@ -106,6 +106,9 @@ export function createCostEstimator(index,assumptions){
       const cost=q.fabrication_cost??q.unit_cost;
       charge(q.category,cost*quantity,q.record_id,quantity,q.basis,{unit_cost:cost,chip:q.route_id?q:undefined,market_observation:q.market_observation});
       if(q.aion_markup!==undefined)charge('aion_chip_markup',q.aion_markup*quantity,q.record_id,quantity,'AION Labs operational and profit markup: 25% of chip manufacturing cost, charged once.',{unit_cost:q.aion_markup});
+      // AION chips are made in Cambridge, England; the importer pays US duty on the transfer price.
+      const duty=q.aion_markup!==undefined?(assumptions.aion_chip_import_duty?.rates||[]).filter(x=>x.from<=date).at(-1)?.rate||0:0;
+      if(duty)charge('import_duty',(cost+q.aion_markup)*duty*quantity,q.record_id,quantity,'US import duty on chips from AION Labs in the United Kingdom, on the transfer price.',{unit_cost:(cost+q.aion_markup)*duty});
       if(q.route_id)routes.add(q.route_id);
      }
      if(q.confidence==='low')flags.add('Some components use provisional engineering allowances.');

@@ -7,6 +7,7 @@ Costs, prices, sales, company values and Adam's ledger are calculated, not store
 - **Dealer margin:** 25% of retail on hardware, 35% on packaged software, none on services.
 - **List price:** the midpoint between break-even and the competition, capped at 2.25 times cost for computers and bundles and twice cost for other hardware. A list price is never raised after launch, except for services and where break-even requires it. A margin cap may be set for a single offering (`margin_cap_usd_by_product`): Logix keeps at most USD 650 on an Aurelia+. Packaged software is priced at 40% of its comparison.
 - **AION chips to Logix:** fully loaded factory cost plus 25%.
+- **Duty on AION chips:** the chips are made in Cambridge, England. Logix imports them into the US and pays the duty on integrated circuits on the transfer price: 6% to 1979, 5.8% in 1980, 5.6% in 1981, 4.2% from 1982 (`aion_chip_import_duty`; cost category `import_duty`). Sales inside the United Kingdom and the EEC carry no duty.
 - **AION chips to other makers:** commodity memory at the market price, and only while that price is above cost; chips unique to AION Labs on equal terms with Logix, at a margin set per line and year.
 - **Experience after launch:** labour falls to 90%, 80%, 73% and 70% of launch hours at half a year, one, one and a half and two years; bought-in parts cost 5% less from the second year.
 - **Sales estimate:** one estimate per offering with a low and a high case; money figures use the middle.
@@ -275,6 +276,8 @@ OEM offerings are foundation products with the category `oem_component` or `oem_
 
 - **Lines:** units, price, cost, revenue and profit per line and year.
 - **Statement:** for AION Labs per year, revenue from outside makers and from Logix (Logix's chip use is taken from the bills of materials and the baseline sales estimate), the cost of the chips, wafers used against the line's capacity, the unused share of the factory's fixed cost, development and administration, and the result. `wafers_over_capacity` shows where demand exceeds the factory.
+
+Commodity memory is split by destination (`destinations`): half to US buyers, who pay the US duty, so AION Labs keeps the market price less the duty; 15% to the United Kingdom and 35% to the other EEC countries, duty-free, at 10% above the US price because American and Japanese chips pay 17% duty there. Each memory line reports units, duty and net price per destination. Chips only AION Labs makes are not split; their buyer pays any duty.
 
 The model covers 16 Kbit memory and the FlexiBUS controllers for 1977–81. Later lines are added launch by launch. The statement does not yet feed the company valuation.
 

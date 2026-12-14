@@ -6,7 +6,7 @@ test('stored OEM sales are reproducible from the inputs',()=>{
  assert.deepEqual(buildOem(readCostFoundation(),read('manufacturing_cost_assumptions'),a,read('annual_sales').annual_sales),stored);
 });
 test('every OEM line-year has a price above zero and consistent money figures',()=>{
- for(const l of stored.oem_sales.lines){assert(l.price_usd>0&&l.units>0);assert.equal(l.revenue_usd,Math.round(l.units*l.price_usd));assert.equal(l.profit_usd,l.revenue_usd-l.cost_usd);}
+ for(const l of stored.oem_sales.lines){assert(l.price_usd>0&&l.units>0);assert.equal(l.revenue_usd,l.destinations?l.destinations.reduce((n,d)=>n+d.revenue_usd,0):Math.round(l.units*l.price_usd));if(l.destinations)assert.equal(l.destinations.reduce((n,d)=>n+d.units,0),l.units);assert.equal(l.profit_usd,l.revenue_usd-l.cost_usd);}
 });
 test('commodity memory is not sold outside below cost',()=>{
  for(const l of stored.oem_sales.lines.filter(l=>l.line_id==='memory_16k'))assert(l.price_usd>l.unit_cost_usd,l.year+' sold below cost');

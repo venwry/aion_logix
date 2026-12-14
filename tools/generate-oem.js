@@ -20,8 +20,10 @@ export function buildOem(index,costAssumptions,a,annualSales){
    if(!index.has(line.part_id))throw Error('Unknown part '+line.part_id);
    const q=quote(line.part_id,year),price=line.rule==='market_price'?line.price_usd[year]:round(q.fabrication_cost*line.cost_multiple[year],2);
    if(!(price>0))throw Error('No price for '+line.id+' in '+year);
-   const revenue=units*price,cost=units*q.fabrication_cost;outsideRevenue+=revenue;outsideCost+=cost;use(q,units);
-   lines.push({line_id:line.id,name:line.name,product_id:line.product_id,part_id:line.part_id,year,units,price_usd:price,unit_cost_usd:round(q.fabrication_cost,2),revenue_usd:round(revenue),cost_usd:round(cost),profit_usd:round(revenue-cost)});
+   // A commodity line may be split by destination: each has its share of the units, a price against the US market price and the duty the buyer's country charges on chips from the United Kingdom.
+   const dests=line.rule==='market_price'&&a.destinations?Object.entries(a.destinations.markets).map(([id,d])=>{const duty=d.duty_by_year?.[year]||0,n=Math.round(units*d.share),net=price*d.price_factor/(1+duty);return {id,units:n,duty_rate:duty,net_price_usd:round(net,2),revenue_usd:round(n*net)};}):null;
+   const revenue=dests?dests.reduce((n,d)=>n+d.revenue_usd,0):units*price,cost=units*q.fabrication_cost;outsideRevenue+=revenue;outsideCost+=cost;use(q,units);
+   lines.push({line_id:line.id,name:line.name,product_id:line.product_id,part_id:line.part_id,year,units,price_usd:price,unit_cost_usd:round(q.fabrication_cost,2),revenue_usd:round(revenue),cost_usd:round(cost),profit_usd:round(revenue-cost),...(dests?{destinations:dests}:{})});
   }
   let logixRevenue=0,logixCost=0;
   for(const s of annualSales.filter(s=>s.scenario==='baseline'&&s.year===year)){let e;try{e=model.estimate(s.product_id,year+'-12-15');}catch{continue;}if(!e)continue;
