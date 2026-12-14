@@ -12408,6 +12408,468 @@
           }
         }
       ]
+    },
+    {
+      "id": "change.mpi_mp40_flexibus_edition",
+      "category": "foundation",
+      "created_at": "2026-12-14T11:20:00Z",
+      "title": "Grant the FlexiPrint40 design to MPI for its own FlexiBUS printer",
+      "reason": "Author decision of 14 December 2026: besides helping other printer makers, Logix gives MPI, the maker of the FlexiPrint40 mechanism, the whole printer design so MPI can sell an MP-40 FlexiBUS edition under its own brand as soon as it is ready. MPI already has the mechanism, so it is taken as ready in December 1978. The printer competes with FlexiPrint40 and stays on sale after Logix withdraws its own printer in May 1980.",
+      "elements": [
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.mpi_oem",
+          "before": {
+            "id": "agreement.mpi_oem",
+            "title": "MPI printer-mechanism OEM arrangement",
+            "kind": "supply",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.logix",
+                "role": "OEM customer"
+              },
+              {
+                "actor_id": "actor.mpi",
+                "role": "mechanism supplier"
+              }
+            ],
+            "description": "Reconstructed from narrative mentions; source-specific terms and legal capacity remain subject to review.",
+            "clauses": [
+              {
+                "id": "clause.mpi_oem_supply",
+                "kind": "responsibility",
+                "statement": "MPI supplies bare MP-40 printer mechanisms under the OEM purchasing and manufacturing arrangement. Logix integrates the mechanisms with FlexiBUS controllers.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.mpi_oem",
+            "title": "MPI printer-mechanism OEM arrangement",
+            "kind": "supply",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.logix",
+                "role": "OEM customer"
+              },
+              {
+                "actor_id": "actor.mpi",
+                "role": "mechanism supplier"
+              }
+            ],
+            "description": "Reconstructed from narrative mentions; source-specific terms and legal capacity remain subject to review.",
+            "clauses": [
+              {
+                "id": "clause.mpi_oem_supply",
+                "kind": "responsibility",
+                "statement": "MPI supplies bare MP-40 printer mechanisms under the OEM purchasing and manufacturing arrangement. Logix integrates the mechanisms with FlexiBUS controllers.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.mpi_oem_design_grant",
+                "kind": "rights",
+                "statement": "From the printer programme of June 1978, Logix grants MPI the complete FlexiPrint40 design free of charge and without exclusivity: electronics, firmware, enclosure and test procedure. MPI may build and sell the printer under its own name whenever it is ready and continues to supply Logix with bare mechanisms.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "external_product",
+          "record_id": "external_product.mpi_mp40_flexibus",
+          "before": null,
+          "after": {
+            "id": "external_product.mpi_mp40_flexibus",
+            "name": "MPI MP-40 — FlexiBUS edition",
+            "description": "",
+            "kind": "peripheral",
+            "provider_actor_ids": [
+              "actor.mpi"
+            ],
+            "release": "1978-12",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Vendor offering and estimated release",
+                "description": "Alternative-history offering. {vendor} owns, manufactures, brands, sells and supports the finished product. It is built to the design of {origin}, which Logix granted to MPI free of charge; AION Labs supplies the FlexiBUS device controller on the terms open to every maker. The release date is an estimated scenario month, not a historical release claim.",
+                "parameters": [
+                  {
+                    "key": "vendor",
+                    "value": "actor.mpi"
+                  },
+                  {
+                    "key": "origin",
+                    "value": "device.flexiprint40"
+                  }
+                ]
+              },
+              {
+                "number": 2,
+                "chapter_name": "Implementation",
+                "description": "MPI sells its own 40-column MP-40 mechanism as a complete FlexiBUS printer under the MPI name, with the electronics, firmware and enclosure design of FlexiPrint40. It works with every computer that has a FlexiBUS port. MPI sets its own price and channels.",
+                "parameters": []
+              },
+              {
+                "number": 3,
+                "chapter_name": "Transport and host integration",
+                "description": "The vendor implements FlexiBUS discovery, differential serial transport, framing, bounded requests/retries and flow control using Logix design assistance and AION-supplied interface components where needed. One device connects to each host port; this product supplies no implicit hub or daisy chain. Attach only while the port is quiescent. The peripheral has its own power supply unless the qualified keyboard power budget applies. Vendor-supplied Aurelia Z80/CP/M software handles this device; no arbitrary firmware auto-execution, cross-CPU binary compatibility or later networking/pointer support is implied.",
+                "parameters": []
+              },
+              {
+                "number": 4,
+                "chapter_name": "Device contract",
+                "description": "The existing printer class provides bounded output and status. Native print-language and graphics features remain vendor-specific. Report only available status and distinguish accepted data from physically completed output.",
+                "parameters": []
+              }
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.flexibus",
+                "relationship": "implements",
+                "date": "1978-12",
+                "assumption_description": "Alternative-history assessment at the estimated release month of this vendor-owned and vendor-sold Aurelia offering. The scenario assumes the described implementation and host integration are delivered; the date is not historical shipment evidence.",
+                "comparison_description": "Implements the FlexiBUS transport and the existing printer device contract.",
+                "outcomes_description": "Adds a vendor-owned Aurelia peripheral path and increases the usefulness of FlexiBUS. This does not imply Logix ownership, exclusive distribution or a measured sales multiplier.",
+                "parameters": []
+              }
+            ],
+            "impacted_products": [
+              {
+                "product_id": "product.aurelia_mono",
+                "relationship": "supports",
+                "date": "1978-12",
+                "assumption_description": "Alternative-history assessment at the estimated release month of this vendor-owned and vendor-sold Aurelia offering. The scenario assumes the described implementation and host integration are delivered; the date is not historical shipment evidence.",
+                "comparison_description": "The vendor supplies the stated peripheral and compatible host integration for the Aurelia platform, including its monochrome configuration. Any narrower display mode or software requirement is stated in the specification.",
+                "outcomes_description": "Expands what an Aurelia owner can purchase from an independent supplier; vendor ownership and sales remain separate from Logix.",
+                "parameters": []
+              },
+              {
+                "product_id": "product.device_flexiprint40",
+                "relationship": "competes_with",
+                "date": "1978-12",
+                "assumption_description": "Alternative-history assessment at the estimated release month of this vendor-owned and vendor-sold Aurelia offering. The scenario assumes the described implementation and host integration are delivered; the date is not historical shipment evidence.",
+                "comparison_description": "This independently sold compatible offering is an alternative purchase in the same peripheral role, within the stated feature and configuration differences.",
+                "outcomes_description": "Can take sales from the Logix offering while strengthening the shared ecosystem; cooperation does not eliminate product competition.",
+                "parameters": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.aion_mostek_patent_licence",
+      "category": "foundation",
+      "created_at": "2026-12-14T11:20:00Z",
+      "title": "Record AION Labs' paid-up patent licence from Mostek and the memory makers' answer",
+      "reason": "AION Labs sells 16 Kbit memory compatible with Mostek's from September 1977, and the record did not say on what legal footing. Author decision of 14 December 2026: a patent licence with one fee, signed in early 1977 before AION Labs has any market share. Period practice was mostly cross-licences or royalties of 2–5% of sales; a single fee is less usual but was possible. The fee of USD 1 million is a reviewer estimate. With the licence settled, the memory makers' reaction to AION Labs' outside sales is recorded.",
+      "elements": [
+        {
+          "record_type": "actor",
+          "record_id": "actor.mostek",
+          "before": null,
+          "after": {
+            "id": "actor.mostek",
+            "kind": "organisation",
+            "name": "Mostek Corporation",
+            "aliases": [
+              "Mostek"
+            ]
+          }
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.aion_mostek_patent_licence",
+          "before": null,
+          "after": {
+            "id": "agreement.aion_mostek_patent_licence",
+            "title": "Mostek patent licence to AION Labs",
+            "kind": "licence",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.mostek",
+                "role": "Patent licensor"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "Licensee"
+              }
+            ],
+            "description": "Paid-up licence under Mostek's memory patents, signed before AION Labs' 16 Kbit memory entered production. AION Labs' memory is its own design; it uses the multiplexed addressing and pin arrangement that Mostek introduced and that buyers expect.",
+            "clauses": [
+              {
+                "id": "clause.aion_mostek_rights",
+                "kind": "rights",
+                "statement": "Mostek grants AION Labs a non-exclusive, worldwide licence under its dynamic-memory patents, including multiplexed addressing, for memories of every size. The licence carries no limit on volume, customers or countries.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.aion_mostek_fee",
+                "kind": "funding",
+                "statement": "AION Labs pays one fee on signature. No royalty on sales is due then or later.",
+                "value": 1000000,
+                "unit": "USD"
+              },
+              {
+                "id": "clause.aion_mostek_scope",
+                "kind": "other",
+                "statement": "The licence covers patents only. Mostek supplies no masks, designs or process knowledge, and AION Labs grants Mostek no rights in return.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.aion_mostek_licence_signed",
+          "before": null,
+          "after": {
+            "id": "event.aion_mostek_licence_signed",
+            "title": "AION Labs takes a paid-up patent licence from Mostek",
+            "kind": "agreement_milestone",
+            "description": "Seven months before its 16 Kbit memory enters production, AION Labs buys a paid-up licence under Mostek's memory patents for a single fee. Mostek, the market leader, sees a small British newcomer and prefers money now to a royalty on sales it does not expect.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "licensee"
+              },
+              {
+                "actor_id": "actor.mostek",
+                "role": "licensor"
+              },
+              {
+                "actor_id": "actor.adam",
+                "role": "proposes the single fee and funds it through his 1977 loan"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "decision",
+                "description": "AION Labs may sell multiplexed-address memory of any size to anyone without royalty.",
+                "subject_ids": [
+                  "base_part.aion_4116"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1977-02",
+              "precision": "month"
+            },
+            "agreement_id": "agreement.aion_mostek_patent_licence"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.aion_dram16_development",
+          "before": {
+            "id": "process.aion_dram16_development",
+            "title": "16 Kbit DRAM development and production qualification",
+            "kind": "development",
+            "description": "Begin DRAM device and process work during pilot-fab construction, qualify the 16 Kbit route in September 1977, and supply the subsequent sustained-output and Aurelia integration gates.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer, process developer and employer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1975-06-01",
+                "precision": "day"
+              },
+              "end": {
+                "value": "event.aion_dram16_release",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The company provides funding and recruitment authority.",
+                "event_id": "event.companies"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Design, mask and test-structure support is available before the DRAM programme starts.",
+                "event_id": "event.facility"
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "June 1975: recruit a DRAM integration lead, capacitor/device engineer, sense-amplifier designer and memory-test lead. Offer relocation, equipment budgets and long-term incentives; recruitment conveys neither proprietary process rights nor an already qualified route."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "July–December 1975: choose the storage-cell/capacitor route and test structures; procure and qualify implant, annealing and film-patterning support with the fab team. Review oxide integrity, leakage, substrate bias and sensing margins before committing the full array. Design for a compact first production die on the Cambridge 75 mm line."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "December 1975: use the accepted pilot route for DRAM engineering wafers."
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "January–September 1976: use small arrays and a 4 Kbit engineering vehicle to isolate retention, refresh, disturb and pattern sensitivity. This vehicle is not a separate commercial offering."
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "October 1976–June 1977: iterate the 16K×1 array, 128-row refresh and 4116-compatible power/timing contract. Use Adam’s checked masks to shorten design iterations, without bypassing silicon characterization. Target 14.2 mm² and verify a 260-site map after scribe and edge exclusions. Classify retention and cycle-time rejects by lot."
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "July–September 1977: qualify at least three independent lots and the complete grade-specific electrical drawing, including voltage/temperature corners, package reliability and the 1,000-hour multi-lot life-test plan."
+              },
+              {
+                "number": 7,
+                "type": "milestone",
+                "description": "30 September 1977: release the AION 4116-375 recipe; the later sustained-output gate remains separate.",
+                "event_id": "event.aion_dram16_release"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "A released 16 Kbit DRAM recipe and controlled memory-test methods are available for sustained manufacturing and board integration.",
+                "subject_ids": [
+                  "manufacturing_capability.aion_dram16_3um",
+                  "technology.aion_memory_test"
+                ]
+              }
+            ]
+          },
+          "after": {
+            "id": "process.aion_dram16_development",
+            "title": "16 Kbit DRAM development and production qualification",
+            "kind": "development",
+            "description": "Begin DRAM device and process work during pilot-fab construction, qualify the 16 Kbit route in September 1977, and supply the subsequent sustained-output and Aurelia integration gates.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer, process developer and employer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1975-06-01",
+                "precision": "day"
+              },
+              "end": {
+                "value": "event.aion_dram16_release",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The company provides funding and recruitment authority.",
+                "event_id": "event.companies"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Design, mask and test-structure support is available before the DRAM programme starts.",
+                "event_id": "event.facility"
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "June 1975: recruit a DRAM integration lead, capacitor/device engineer, sense-amplifier designer and memory-test lead. Offer relocation, equipment budgets and long-term incentives; recruitment conveys neither proprietary process rights nor an already qualified route."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "July–December 1975: choose the storage-cell/capacitor route and test structures; procure and qualify implant, annealing and film-patterning support with the fab team. Review oxide integrity, leakage, substrate bias and sensing margins before committing the full array. Design for a compact first production die on the Cambridge 75 mm line."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "December 1975: use the accepted pilot route for DRAM engineering wafers."
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "January–September 1976: use small arrays and a 4 Kbit engineering vehicle to isolate retention, refresh, disturb and pattern sensitivity. This vehicle is not a separate commercial offering."
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "October 1976–June 1977: iterate the 16K×1 array, 128-row refresh and 4116-compatible power/timing contract. Use Adam’s checked masks to shorten design iterations, without bypassing silicon characterization. Target 14.2 mm² and verify a 260-site map after scribe and edge exclusions. Classify retention and cycle-time rejects by lot."
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "July–September 1977: qualify at least three independent lots and the complete grade-specific electrical drawing, including voltage/temperature corners, package reliability and the 1,000-hour multi-lot life-test plan."
+              },
+              {
+                "number": 7,
+                "type": "milestone",
+                "description": "30 September 1977: release the AION 4116-375 recipe; the later sustained-output gate remains separate.",
+                "event_id": "event.aion_dram16_release"
+              },
+              {
+                "number": 8,
+                "type": "action",
+                "description": "February 1977: take a paid-up patent licence from Mostek before production starts.",
+                "event_id": "event.aion_mostek_licence_signed"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "A released 16 Kbit DRAM recipe and controlled memory-test methods are available for sustained manufacturing and board integration.",
+                "subject_ids": [
+                  "manufacturing_capability.aion_dram16_3um",
+                  "technology.aion_memory_test"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "market_response",
+          "record_id": "market_response.memory_makers_1979",
+          "before": null,
+          "after": {
+            "id": "market_response.memory_makers_1979",
+            "title": "Memory makers answer AION Labs",
+            "kind": "market_response",
+            "respondent_actor_ids": [
+              "actor.mostek",
+              "actor.ti",
+              "actor.nec"
+            ],
+            "subject_ids": [
+              "event.aion_dram16_release",
+              "event.aion_dram64_release"
+            ],
+            "trigger_ids": [],
+            "description": "By 1979 AION Labs sells about a fifth of the world's 16 Kbit memory. The established makers, Mostek and Texas Instruments among them, and the Japanese entrants led by NEC match its prices, so the price falls about a year and a half earlier than in real history. Mostek cannot stop the sales: it sold AION Labs a paid-up patent licence in 1977. A trade complaint is not pursued, because AION Labs sells above its cost and pays the US duty. After AION Labs releases a 64 Kbit memory in November 1979, the others bring their own 64 Kbit programmes forward. No maker's price, volume or release date is established here."
+          }
+        }
+      ]
     }
   ]
 }
