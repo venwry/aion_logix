@@ -6583,6 +6583,973 @@
           "description": "Decided 13 December 2026: cheaper chips pass into lower Logix launch prices; free capacity of the first line in 1979-80 is used for more outside 16 Kbit memory (13 and 12 million chips). Not checked: whether the market price holds at USD 4 and 3 with that extra supply."
         }
       ]
+    },
+    {
+      "id": "change.flexidisk_ii_40_track_revision",
+      "category": "foundation",
+      "created_at": "2026-12-14T10:05:00Z",
+      "title": "Give FlexiDisk II the 40-track double-density drive from December 1979",
+      "reason": "Aurelia+ has one drive and its record says a second is added with FlexiDisk II, but FlexiDisk II had the 35-track single-density drive of 1978 and could not read a Berenice diskette. From the Berenice launch it gets the same 40-track mechanism and a controller for three recordings (author decision, 14 December 2026). Reading Apple diskettes stays possible: the Apple drive is the same 48-tracks-per-inch mechanism using 35 of the 40 track positions, and its recording needs only the controller FlexiDisk II already has. Copy-protected Apple diskettes with non-standard track positions are excluded.",
+      "elements": [
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.flexidisk_ii.three_format_controller",
+          "before": null,
+          "after": {
+            "id": "base_part.device.flexidisk_ii.three_format_controller",
+            "name": "FlexiDisk II three-format controller",
+            "kind": "supplied_assembly",
+            "description": "The December 1979 revision reads, writes and formats three recordings: the 1978 Aurelia single-density format (35 tracks), the Berenice double-density format (35 or 40 tracks, chosen at formatting) and the Apple DOS 3.2-compatible GCR format (35 tracks, 13 sectors per track, 256-byte sectors). Sector order, checksums, gaps and physical timing are kept locally; FlexiBUS carries commands and buffered sector data. Apple catalogue, allocation and executable headers belong to the Aurelia export software.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Logix supplies this complete assembly or kit; constituent suppliers remain subject to qualification. Keep this BOM element combined."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Disk interchange implementation",
+                  "description": "The December 1979 revision reads, writes and formats three recordings: the 1978 Aurelia single-density format (35 tracks), the Berenice double-density format (35 or 40 tracks, chosen at formatting) and the Apple DOS 3.2-compatible GCR format (35 tracks, 13 sectors per track, 256-byte sectors). Sector order, checksums, gaps and physical timing are kept locally; FlexiBUS carries commands and buffered sector data. Apple catalogue, allocation and executable headers belong to the Aurelia export software."
+                }
+              ],
+              "parameters": []
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.flexidisk_ii",
+          "before": {
+            "id": "device.flexidisk_ii",
+            "name": "Logix FlexiDisk II",
+            "kind": "storage_device",
+            "description": "Logix FlexiDisk II",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc79_campaign"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "media": "5.25-inch FDD",
+                    "connection": "FlexiBUS",
+                    "disk_formats": [
+                      "Aurelia",
+                      "Apple DOS 3.2-compatible 13-sector format at June 1979 launch"
+                    ],
+                    "usable_from": [
+                      "Logix Aurelia",
+                      "Apple II with Logix Apple II Expansion Card"
+                    ]
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.525_inch_dual_format_floppy_mechanism"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.aurelia_and_apple_ii_format_controller"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.flexibus_device_controller"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.local_firmware_processor_and_sector_ram"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.drive_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.drive_enclosure"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.external_cable_and_regional_mains_packout"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Exact mechanism/media geometry"
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "controller and firmware able to handle each specified encoding/format, sector/track buffering, local CPU/ROM/RAM, PSU/enclosure and separate format-interchange tests. Define formatting and read/write capability explicitly. Avoid silently using the standard FlexiDisk BOM if its controller cannot implement both formats."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "Round-trip format, write and read on Aurelia FlexiDisk II and Apple Disk II; verify DOS catalogue/allocation, executable load/entry behaviour, write protection, full disks, damaged sectors and media interchange. Measure local encoding/sector-buffer timing independently of FlexiBUS transport."
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Exact mechanism/media geometry"
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "controller and firmware able to handle each specified encoding/format, sector/track buffering, local CPU/ROM/RAM, PSU/enclosure and separate format-interchange tests. Define formatting and read/write capability explicitly. Avoid silently using the standard FlexiDisk BOM if its controller cannot implement both formats."
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 6,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              },
+              {
+                "number": 7,
+                "kind": "testing",
+                "description": "Round-trip format, write and read on Aurelia FlexiDisk II and Apple Disk II; verify DOS catalogue/allocation, executable load/entry behaviour, write protection, full disks, damaged sectors and media interchange. Measure local encoding/sector-buffer timing independently of FlexiBUS transport."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Removable storage and host access",
+                  "description": "This external drive uses {media} media and connects over {connection}. It handles {disk_formats} disk formats and is usable from {supported_hosts}."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Apple executable interchange from Aurelia",
+                  "description": "For AION C 2.0, Aurelia writes native Apple II executables to Apple DOS 3.2-compatible 13-sector diskettes through this drive. The launch format uses 35 tracks, 13 sectors per track and 256-byte sectors. The local controller implements Apple-compatible GCR encoding/decoding, sector addressing, checksums and format/read/write operations; the Aurelia export utility maintains catalogue, free-space allocation and binary-file load-address/length headers. A raw sector copy without a valid filesystem and executable header is not a runnable application disk."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Loading on Apple II",
+                  "description": "Move the completed diskette to a compatible Apple Disk II drive and load/run the binary under an existing Apple DOS 3.2 installation. This media-transfer route requires no Logix interface on the Apple. Alternatively, connect FlexiDisk II to the Apple through the Logix Apple II Expansion Card and its qualified disk-service adapter. Neither route runs CP/M on the Apple. Formatting a data disk does not supply or install Apple DOS; the developer uses an existing compatible boot disk. Later DOS 3.3 formats require a separately qualified update."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "media",
+                  "value": "5.25-inch FDD"
+                },
+                {
+                  "key": "connection",
+                  "value": "FlexiBUS"
+                },
+                {
+                  "key": "disk_formats",
+                  "value": "Aurelia and Apple DOS 3.2-compatible 13-sector formats"
+                },
+                {
+                  "key": "supported_hosts",
+                  "value": "Logix Aurelia, Apple II with Logix Apple II Expansion Card"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.flexidisk_ii",
+            "name": "Logix FlexiDisk II",
+            "kind": "storage_device",
+            "description": "Logix FlexiDisk II",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc79_campaign"
+                },
+                "effective_until": {
+                  "kind": "event",
+                  "event_id": "event.plus_launch"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "media": "5.25-inch FDD",
+                    "connection": "FlexiBUS",
+                    "disk_formats": [
+                      "Aurelia",
+                      "Apple DOS 3.2-compatible 13-sector format at June 1979 launch"
+                    ],
+                    "usable_from": [
+                      "Logix Aurelia",
+                      "Apple II with Logix Apple II Expansion Card"
+                    ]
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.525_inch_dual_format_floppy_mechanism"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.aurelia_and_apple_ii_format_controller"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.flexibus_device_controller"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.local_firmware_processor_and_sector_ram"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.drive_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.drive_enclosure"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.external_cable_and_regional_mains_packout"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Exact mechanism/media geometry"
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "controller and firmware able to handle each specified encoding/format, sector/track buffering, local CPU/ROM/RAM, PSU/enclosure and separate format-interchange tests. Define formatting and read/write capability explicitly. Avoid silently using the standard FlexiDisk BOM if its controller cannot implement both formats."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "Round-trip format, write and read on Aurelia FlexiDisk II and Apple Disk II; verify DOS catalogue/allocation, executable load/entry behaviour, write protection, full disks, damaged sectors and media interchange. Measure local encoding/sector-buffer timing independently of FlexiBUS transport."
+                  }
+                ]
+              },
+              {
+                "version_number": 2,
+                "description": "December 1979 revision: 40-track double-density mechanism and three-format controller",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.plus_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "media": "5.25-inch FDD",
+                    "connection": "FlexiBUS",
+                    "disk_formats": [
+                      "Aurelia single density (35 tracks)",
+                      "Berenice double density (35 or 40 tracks)",
+                      "Apple DOS 3.2-compatible 13-sector format"
+                    ],
+                    "usable_from": [
+                      "Logix Aurelia",
+                      "Logix Aurelia+ and Berenice",
+                      "Apple II with Logix Apple II Expansion Card"
+                    ]
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.computer.aurelia_plus.525_inch_40_track_floppy_mechanism"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.three_format_controller"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.flexibus_device_controller"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.local_firmware_processor_and_sector_ram"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.drive_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.drive_enclosure"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.device.flexidisk_ii.external_cable_and_regional_mains_packout"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Exact mechanism/media geometry"
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "controller and firmware able to handle each specified encoding/format, sector/track buffering, local CPU/ROM/RAM, PSU/enclosure and separate format-interchange tests. Define formatting and read/write capability explicitly. Avoid silently using the standard FlexiDisk BOM if its controller cannot implement both formats."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "Round-trip format, write and read on Aurelia FlexiDisk II and Apple Disk II; verify DOS catalogue/allocation, executable load/entry behaviour, write protection, full disks, damaged sectors and media interchange. Measure local encoding/sector-buffer timing independently of FlexiBUS transport."
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Exact mechanism/media geometry"
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "controller and firmware able to handle each specified encoding/format, sector/track buffering, local CPU/ROM/RAM, PSU/enclosure and separate format-interchange tests. Define formatting and read/write capability explicitly. Avoid silently using the standard FlexiDisk BOM if its controller cannot implement both formats."
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 6,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              },
+              {
+                "number": 7,
+                "kind": "testing",
+                "description": "Round-trip format, write and read on Aurelia FlexiDisk II and Apple Disk II; verify DOS catalogue/allocation, executable load/entry behaviour, write protection, full disks, damaged sectors and media interchange. Measure local encoding/sector-buffer timing independently of FlexiBUS transport."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Removable storage and host access",
+                  "description": "This external drive uses {media} media and connects over {connection}. It handles {disk_formats} disk formats and is usable from {supported_hosts}."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Apple executable interchange from Aurelia",
+                  "description": "For AION C 2.0, Aurelia writes native Apple II executables to Apple DOS 3.2-compatible 13-sector diskettes through this drive. The launch format uses 35 tracks, 13 sectors per track and 256-byte sectors. The local controller implements Apple-compatible GCR encoding/decoding, sector addressing, checksums and format/read/write operations; the Aurelia export utility maintains catalogue, free-space allocation and binary-file load-address/length headers. A raw sector copy without a valid filesystem and executable header is not a runnable application disk."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Loading on Apple II",
+                  "description": "Move the completed diskette to a compatible Apple Disk II drive and load/run the binary under an existing Apple DOS 3.2 installation. This media-transfer route requires no Logix interface on the Apple. Alternatively, connect FlexiDisk II to the Apple through the Logix Apple II Expansion Card and its qualified disk-service adapter. Neither route runs CP/M on the Apple. Formatting a data disk does not supply or install Apple DOS; the developer uses an existing compatible boot disk. Later DOS 3.3 formats require a separately qualified update."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "December 1979 revision",
+                  "description": "From the Berenice launch the drive carries the same single-sided 40-track mechanism as Aurelia+ and Berenice, so a diskette formatted in either computer can be used in it. The 40-track mechanism has the track spacing of the Apple drive and of the 1978 Aurelia drive and uses its first 35 tracks for their diskettes. Apple diskettes that rely on non-standard track positions, as some copy-protected programs do, are not supported. Drives of the first revision read only the 35-track single-density Aurelia format and the Apple format."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "media",
+                  "value": "5.25-inch FDD"
+                },
+                {
+                  "key": "connection",
+                  "value": "FlexiBUS"
+                },
+                {
+                  "key": "disk_formats",
+                  "value": "Aurelia and Apple DOS 3.2-compatible 13-sector formats"
+                },
+                {
+                  "key": "supported_hosts",
+                  "value": "Logix Aurelia, Apple II with Logix Apple II Expansion Card"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.device_flexidisk_ii",
+          "before": {
+            "id": "product.device_flexidisk_ii",
+            "name": "Logix FlexiDisk II",
+            "kind": "hardware",
+            "description": "Logix FlexiDisk II",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "technical_identity": {
+              "record_id": "device.flexidisk_ii"
+            },
+            "launch_campaign_id": "campaign.ncc1979",
+            "launch_event_id": "event.ncc79_campaign",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Commercial package supplying the specified device revision.",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc79_campaign"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "element_type": "main_product — Supplied device with its defined delivery items",
+                    "target": {
+                      "record_id": "device.flexidisk_ii",
+                      "version_number": 1
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "offering_category": "peripheral"
+          },
+          "after": {
+            "id": "product.device_flexidisk_ii",
+            "name": "Logix FlexiDisk II",
+            "kind": "hardware",
+            "description": "Logix FlexiDisk II",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "technical_identity": {
+              "record_id": "device.flexidisk_ii"
+            },
+            "launch_campaign_id": "campaign.ncc1979",
+            "launch_event_id": "event.ncc79_campaign",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Commercial package supplying the specified device revision.",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc79_campaign"
+                },
+                "effective_until": {
+                  "kind": "event",
+                  "event_id": "event.plus_launch"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "element_type": "main_product — Supplied device with its defined delivery items",
+                    "target": {
+                      "record_id": "device.flexidisk_ii",
+                      "version_number": 1
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": []
+              },
+              {
+                "version_number": 2,
+                "description": "Commercial package supplying the December 1979 device revision.",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.plus_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "element_type": "main_product — Supplied device with its defined delivery items",
+                    "target": {
+                      "record_id": "device.flexidisk_ii",
+                      "version_number": 2
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "offering_category": "peripheral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.display_tube_cost_rationale",
+      "category": "foundation",
+      "created_at": "2026-12-14T10:05:00Z",
+      "title": "Describe how the two Berenice display tube costs are estimated",
+      "reason": "No 1979 price was found for the 12-inch monochrome display tube or the medium-resolution colour tube. The author asked for a rough extrapolation with its rationale in the part description (14 December 2026). The description gives the method; the amounts stay in the calculation inputs because the foundation carries no prices.",
+      "elements": [
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.motorola_ds3000_140a_crt",
+          "before": {
+            "id": "base_part.motorola_ds3000_140a_crt",
+            "name": "Motorola DS3000-140A CRT display",
+            "kind": "supplied_assembly",
+            "description": "Motorola DS3000-140A display components purchased without HV, deflection electronics or PSU; those functions are supplied by the separate Logix assembly in the monitor BOM.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.motorola",
+            "supplier_actor_ids": [
+              "actor.motorola"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Motorola",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Confirm the exact orderable display components and tube/yoke contents within this supply boundary, raster/bandwidth, electrical compatibility and acceptance tests."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "prevent tube-plus-complete-monitor double counting."
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 6,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.motorola_ds3000_140a_crt",
+            "name": "Motorola DS3000-140A CRT display",
+            "kind": "supplied_assembly",
+            "description": "Motorola DS3000-140A display components purchased without HV, deflection electronics or PSU; those functions are supplied by the separate Logix assembly in the monitor BOM. Cost estimate: no 1979 quotation was found. The cost is placed between a mass-produced 12-inch black-and-white television tube with its yoke, at about a fifth of the shop price of such a set, and twice that amount for a data-display grade with a finer spot, green phosphor and tighter acceptance limits. Rough and unverified.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.motorola",
+            "supplier_actor_ids": [
+              "actor.motorola"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Motorola",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Confirm the exact orderable display components and tube/yoke contents within this supply boundary, raster/bandwidth, electrical compatibility and acceptance tests."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "prevent tube-plus-complete-monitor double counting."
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 6,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.medium_resolution_rgb_crt",
+          "before": {
+            "id": "base_part.medium_resolution_rgb_crt",
+            "name": "12-inch medium-resolution RGB CRT display assembly",
+            "kind": "supplied_assembly",
+            "description": "12-inch medium-resolution RGB display components purchased without HV, deflection electronics or PSU; those functions are supplied by the separate Logix assembly in the monitor BOM.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": null,
+            "supplier_actor_ids": [],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "unspecified display OEM",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Supplier and model remain unresolved. Specify dimensions, dot/stripe pitch, scan range, bandwidth and tube/yoke contents within this supply boundary; qualify compatibility with the separate HV, deflection and PSU assembly."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.medium_resolution_rgb_crt",
+            "name": "12-inch medium-resolution RGB CRT display assembly",
+            "kind": "supplied_assembly",
+            "description": "12-inch medium-resolution RGB display components purchased without HV, deflection electronics or PSU; those functions are supplied by the separate Logix assembly in the monitor BOM. Cost estimate: no 1979 quotation was found. The cost is extrapolated from a 13-inch colour television tube with its yoke, taken at somewhat over a third of the import value of a complete 13-inch colour set in 1979, and raised by about three quarters for the finer pitch and lower volume of a medium-resolution data tube. It lies below the Sony Trinitron assembly of the 1978 colour monitor. Rough and unverified.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": null,
+            "supplier_actor_ids": [],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "unspecified display OEM",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Supplier and model remain unresolved. Specify dimensions, dot/stripe pitch, scan range, bandwidth and tube/yoke contents within this supply boundary; qualify compatibility with the separate HV, deflection and PSU assembly."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.logix_dealer_network_size",
+      "category": "foundation",
+      "created_at": "2026-12-14T10:05:00Z",
+      "title": "Record the size of the Logix dealer network, 1978–80",
+      "reason": "The sales estimate for 1978–80 now rests on the number of dealers and what each sells, and the foundation stated neither. The numbers are a planning target beside the dealer programme; the event keeps only what was decided on the day.",
+      "elements": [
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.logix_dealer_network",
+          "before": null,
+          "after": {
+            "id": "assumption.logix_dealer_network",
+            "kind": "target",
+            "scope_ids": [
+              "actor.logix",
+              "event.independent_dealer_programme"
+            ],
+            "topic": "Size of the Logix dealer network",
+            "statements": [
+              "Logix counts as a dealer every shop that sells its computers under the dealer terms: ComputerLand stores and independent computer stores alike.",
+              "The network grows to about 130 dealers in the second half of 1978, 420 in the second half of 1979 and 700 in the second half of 1980.",
+              "A dealer sells about ten Logix computers a month. Until late 1979 the number of dealers, not demand, limits what the shops sell.",
+              "Dealer numbers and sales per dealer are planning estimates, not counted results."
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.independent_dealer_programme",
+          "before": {
+            "id": "event.independent_dealer_programme",
+            "title": "Logix opens its dealer programme to independent computer stores",
+            "kind": "decision",
+            "description": "On the last day of NCC, Logix offers independent computer stores the terms it agreed with ComputerLand. A store qualifies by sending a salesperson through the Academy’s Aurelia Fundamentals course and by keeping a demonstration system on show. Stores sign from the conference floor and through the summer.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "manufacturer and supplier"
+              },
+              {
+                "actor_id": "actor.academy",
+                "role": "trains dealer staff"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The ComputerLand agreement is non-exclusive and supplies the dealer terms offered to other stores.",
+                "event_id": "event.retail"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The premiere three days earlier gives stores a product to ask for.",
+                "event_id": "event.aurelia_launch"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "decision",
+                "description": "Aurelia is sold through independent dealers as well as ComputerLand and the Academy. No dealer count or sales volume is recorded here."
+              }
+            ],
+            "time": {
+              "value": "1978-06-08",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.anaheim"
+            ]
+          },
+          "after": {
+            "id": "event.independent_dealer_programme",
+            "title": "Logix opens its dealer programme to independent computer stores",
+            "kind": "decision",
+            "description": "On the last day of NCC, Logix offers independent computer stores the terms it agreed with ComputerLand. A store qualifies by sending a salesperson through the Academy’s Aurelia Fundamentals course and by keeping a demonstration system on show. Stores sign from the conference floor and through the summer.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "manufacturer and supplier"
+              },
+              {
+                "actor_id": "actor.academy",
+                "role": "trains dealer staff"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The ComputerLand agreement is non-exclusive and supplies the dealer terms offered to other stores.",
+                "event_id": "event.retail"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "The premiere three days earlier gives stores a product to ask for.",
+                "event_id": "event.aurelia_launch"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "decision",
+                "description": "Aurelia is sold through independent dealers as well as ComputerLand and the Academy."
+              }
+            ],
+            "time": {
+              "value": "1978-06-08",
+              "precision": "day"
+            },
+            "location_ids": [
+              "location.anaheim"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
