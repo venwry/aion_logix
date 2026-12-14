@@ -8,6 +8,7 @@ Costs, prices, sales, company values and Adam's ledger are calculated, not store
 - **List price:** the midpoint between break-even and the competition, capped at 2.25 times cost for computers and bundles and twice cost for other hardware. A list price is never raised after launch, except for services and where break-even requires it. A margin cap may be set for a single offering (`margin_cap_usd_by_product`): Logix keeps at most USD 650 on an Aurelia+. Packaged software is priced at 40% of its comparison.
 - **AION chips to Logix:** fully loaded factory cost plus 25%.
 - **Duty on AION chips:** the chips are made in Cambridge, England. Logix imports them into the US and pays the duty on integrated circuits on the transfer price: 6% to 1979, 5.8% in 1980, 5.6% in 1981, 4.2% from 1982 (`aion_chip_import_duty`; cost category `import_duty`). Sales inside the United Kingdom and the EEC carry no duty.
+- **Cheaper chips, lower prices:** when AION Labs makes a chip more cheaply (larger wafers, better yield), the saving passes into Logix's launch prices through the pricing rules; it is not kept as extra margin.
 - **AION chips to other makers:** commodity memory at the market price, and only while that price is above cost; chips unique to AION Labs on equal terms with Logix, at a margin set per line and year.
 - **Experience after launch:** labour falls to 90%, 80%, 73% and 70% of launch hours at half a year, one, one and a half and two years; bought-in parts cost 5% less from the second year.
 - **Sales estimate:** one estimate per offering with a low and a high case; money figures use the middle.
@@ -26,6 +27,7 @@ node tools/generate-sales.js
 node tools/generate-equity-valuations.js
 node tools/generate-oem.js
 node tools/generate-launch-baseline.js aurelia_1978
+node tools/generate-launch-baseline.js berenice_1979
 npm run validate:calculation
 ```
 
@@ -263,6 +265,12 @@ Cumulative operating earnings start with an $11.3m pre-launch development, organ
 Capital employed starts at $4.5m for plant, tooling, Academy sites and laboratories to the end of 1977; with the 1978 first-half addition this is $6.5m before launch (same evidence file). Subsequent capital additions follow the annual budget in the assumptions, split equally between halves. Add one quarter of inventory at the half-year supply-cost run rate as a working-capital proxy for advance funding; release/revalue this balance each period. The denominator is contributed programme capital plus this inventory requirement. The numerator is cumulative operating earnings before financing and tax. Capital additions enter the denominator; normal factory depreciation is already loaded in recurring cost. ROI is a nominal cumulative return, not annualised IRR, enterprise valuation or Adam's personal return. The foundation's $251.6m 1977 portfolio value is not a record of capital invested in this programme. Budgets, SKU demand, conversion, spending and factory loading remain assumptions. Actual cost accounts and end-customer sales are unavailable.
 
 The Logix public offering finances the company. The shareholder buyout transfers ownership. Neither transaction earns operating income. Adam’s trading gains and AION Labs’ independently financed semiconductor investments are outside this programme. Development projects enter sales only when the foundation defines a released commercial offering.
+
+### Price scenarios
+
+`node tools/price-scenarios.js <launch date> <first year> <last year> <product id> ...` runs the sales model four times for the computers named, each with a different launch price: halfway between break-even and the rule price, the rule price, the price of the comparable rival system, and 15% above it. Later prices of the same offering keep their proportion to the launch price. It prints the computers' units, all Logix computers, retail sales, margin and the Logix result over the years asked for, and writes nothing. The author chooses the price from the table.
+
+The scenarios show direction and rough size only. Logix's share moves with value for money against the rival system, within limits, and from 1981 the older method hardly reacts to price. On the December 1979 computers a price 43% higher lost only 35% of units, so every higher price earned more; that response is probably too weak and is to be set before the scenarios guide a decision.
 
 ### Reproduction
 

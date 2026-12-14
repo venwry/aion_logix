@@ -40,6 +40,10 @@ The story is set into real history. A real event stands as it happened unless a 
 - Each element has `record_type`, `record_id` and complete `before` and `after` content. `before: null` adds a record; `after: null` removes one.
 - Proposals apply in file order. When several touch one record, each `before` equals the previous `after`, and the later one names the earlier in `depends_on_change_ids`.
 - A discussion has `elements: []`, `affected_record_ids`, `findings[]` and a `priority`. It may name only records that already exist; naming a record that a pending proposal will create makes every authorization fail.
+- Each finding is an object with a `description` and, where it concerns one record, a `record_id` that is also listed in `affected_record_ids`. A finding written as plain text makes the application refuse to save.
+- A discussion that names a record blocks any proposal that removes that record.
+- A proposal the author has not yet authorized may be corrected in place. A proposal that needs another one names it in `depends_on_change_ids`; the application then asks for both to be selected.
+- A finished discussion is removed; a partly finished one is trimmed to what remains. Past rationales are not kept.
 - JSON uses two-space indentation, UTF-8 and a trailing newline.
 - Proposals are published directly to `main`. Pull before every piece of work, because the author authorizes between turns.
 
@@ -47,7 +51,7 @@ The story is set into real history. A real event stands as it happened unless a 
 
 Run the repository validators (`npm run validate:data`, `validate:model`, `validate:catalogue`, `validate:docs`, `validate:calculation`) and the tests that can run. Where the schema package cannot be installed, `tools/review/make-ajv-standin.sh` creates a stand-in so the graph checks run, `tools/review/check-proposals.py` checks pending proposals against the schemas, and `tools/review/approve-proposals.mjs` runs them through the server's approval code. Say plainly what was and was not run.
 
-After any authorized foundation change the calculation files are stale. Regenerate them with `npm run calculate:pricing` and `node tools/generate-product-pricing.js`.
+After any authorized foundation change the calculation files are stale. Before anything is pushed, pull, regenerate every calculation file in the order given in the [calculation guide](CALCULATION_GUIDE.md#regenerating), and run the foundation and calculation validators. This is the closing step of every piece of work; a push with a failing validator is reported to the author as a slip.
 
 ## Working together
 
