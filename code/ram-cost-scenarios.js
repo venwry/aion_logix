@@ -76,7 +76,7 @@ export function buildRamScenarios(index,assumptions){
    const limit=parameterValues(host.technical_specification?.parameters).get('maximum_ram_kib'),candidates=[],excluded=[];
    for(const m of modules.filter(m=>m.record_id.startsWith('device.ram_'))){
     const count=target.capacity_kib/m.capacity_kib,reasons=[];
-    if(!socket.compatible_device_ids.includes(m.record_id))reasons.push('Not listed by this host socket.');
+    if(socket.compatible_device_ids&&!socket.compatible_device_ids.includes(m.record_id))reasons.push('Not listed by this host socket.');
     if(!Number.isInteger(count)||count%(socket.installation_multiple||1))reasons.push('Cannot preserve capacity with complete matched pairs.');
     if(count>(socket.capacity??target.recorded_modules))reasons.push(socket.capacity?'Exceeds socket count.':'Additional sockets are not established.');
     if(limit&&target.capacity_kib>limit)reasons.push('Exceeds declared host RAM limit.');
