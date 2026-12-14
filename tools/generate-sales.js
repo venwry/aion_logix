@@ -116,7 +116,9 @@ export function generateSales(adjust=(id,e)=>e){
     const key=year+'H'+(half+1),ds=a.direct_sales,uplift=s.market_uplift/a.scenarios.baseline.market_uplift;
     const selling=systems.length?Math.max(...systems.map(p=>activeFraction(p.launch_date,start,end))):0,months=6*selling;
     const mixTotal=systems.reduce((n,p)=>n+p.weight,0);
-    const value=mixTotal?systems.reduce((n,p)=>n+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/mixTotal/cg.reference_value:0;
+    // Value for money against the comparable rival system, relative to the reference, raised to the year's price elasticity.
+    const elasticity=cg.price_elasticity?.by_year?.[year]??1;
+    const value=mixTotal?(systems.reduce((n,p)=>n+p.weight*Math.min(1.5,p.competition_price/p.retail_price),0)/mixTotal/cg.reference_value)**elasticity:0;
     const sizes=allocate(base,cg.groups.map(g=>g.base_share[year]));
     const rows=cg.groups.map((g,k)=>{
      const old=backlog.get(g.id)||{dealer:0,direct:0};
