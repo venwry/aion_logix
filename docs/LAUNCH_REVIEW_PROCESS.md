@@ -28,4 +28,4 @@ The price scenarios show the direction and rough size of the effect of price on 
 
 ## Reviewed so far
 
-The years 1972 to 1978 and the Aurelia launch of June 1978, including its campaign and Adam's personal years to 1978; the Berenice launch of December 1979, except Adam's personal year 1979, AION Software's 1979 result, the Academy's teaching capacity and the Poland programme of 1979, which are being closed before the next launch. The next launch in order is Corinna, May 1980. Everything after Berenice has not been through this process.
+The years 1972 to 1978 and the Aurelia launch of June 1978, including its campaign and Adam's personal years to 1978; the Berenice launch of December 1979, including its campaign, Adam's personal year 1979, AION Software's result and the Poland programme of 1979. The next launch in order is Corinna, May 1980. Everything after Berenice has not been through this process.
