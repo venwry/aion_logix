@@ -10,7 +10,7 @@ const sourceDefinitions=[
 ];
 const objects=[
  'device.subsystem.aurelia.base_memory','device.subsystem.aurelia_plus.base_memory',
- 'device.ram_64kb_x32','device.ram_128kb_x32','device.ram_256kb_x32','device.ram_256kb_x32_2um',
+ 'device.ram_64kb_x32','device.ram_256kb_x32','device.ram_256kb_x32_2um',
  'device.artemis_ram_module_prototype','device.artemis_ram_module_64kb'
 ];
 const safetyNote='Conditional electrical candidates, not production approvals. Preserve capacity, data width, matched pairs and host-listed modules. Confirm full access/cycle timing, rails, refresh, loading, pinout and grade; do not equate advertised access time with memory cycle time. No 16K-to-64K chip drop-in or new module design is assumed.';
@@ -72,12 +72,13 @@ export function buildRamScenarios(index,assumptions){
   const configurations=[];
   for(const target of targets.values()){
    const host=index.get(target.host_id);if(!start(host,index)||start(host,index)>date)continue;
-   const v=host.composition_history.find(v=>v.version_number===target.host_version),socket=v?.expansion_socket_groups?.flatMap(g=>g.sockets).find(s=>s.id==='ram');if(!socket)throw Error('Missing RAM socket '+target.host_id);
+   const v=host.composition_history.find(v=>v.version_number===target.host_version),memorySockets=v?.expansion_socket_groups?.flatMap(g=>g.sockets).filter(s=>s.connection==='memory_module')||[],base=memorySockets.find(s=>s.id==='ram'),longSockets=memorySockets.find(s=>s.id==='ram_long')?.capacity||0,socket=base&&{...base,capacity:base.capacity===null?null:memorySockets.reduce((n,s)=>n+(s.capacity||0),0)};if(!socket)throw Error('Missing RAM socket '+target.host_id);
    const limit=parameterValues(host.technical_specification?.parameters).get('maximum_ram_kib'),candidates=[],excluded=[];
    for(const m of modules.filter(m=>m.record_id.startsWith('device.ram_'))){
     const count=target.capacity_kib/m.capacity_kib,reasons=[];
     if(socket.compatible_device_ids&&!socket.compatible_device_ids.includes(m.record_id))reasons.push('Not listed by this host socket.');
-    if(!Number.isInteger(count)||count%(socket.installation_multiple||1))reasons.push('Cannot preserve capacity with complete matched pairs.');
+    if((index.get(m.record_id)?.composition_history?.find(x=>x.version_number===m.version_number)?.technical_definition?.specification?.supply_rails_v?.length||1)>1&&count>longSockets)reasons.push('Needs long sockets for three-supply chips.');
+    if(!Number.isInteger(count)||count%(socket.installation_multiple||1))reasons.push('Cannot reach this capacity with whole modules.');
     if(count>(socket.capacity??target.recorded_modules))reasons.push(socket.capacity?'Exceeds socket count.':'Additional sockets are not established.');
     if(limit&&target.capacity_kib>limit)reasons.push('Exceeds declared host RAM limit.');
     if(reasons.length){excluded.push({module_id:m.record_id,reasons});continue;}

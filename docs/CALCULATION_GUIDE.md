@@ -163,7 +163,7 @@ The 16-Kbit curve targets the 150/200 ns access class. A cheaper 250 ns access d
 
 - Chip acquisition cost, with AION manufacturing cost and markup separated.
 - Full module or fixed-memory-subsystem alternatives, including their actual chip quantity, PCB/passives, conversion and assembly loss.
-- Exact-capacity host populations, restricted to dated host-listed modules, matched pairs, declared socket count and RAM limit. If the maximum socket count is unknown, use no more than the recorded fitted population.
+- Exact-capacity host populations from whole modules available at the date, within the declared socket count; modules of three-supply chips only in long sockets. If the maximum socket count is unknown, use no more than the recorded fitted population.
 - Excluded module options and their reasons. One 256 KiB module does not replace two matched 128 KiB modules, and a 64-Kbit chip is not treated as a drop-in 16-Kbit replacement.
 - A lowest central estimate and sensitivity result. Commercial chip costs vary by −25%/+25%; AION manufacturing costs vary by −20%/+25%, with markup following the changed cost. Board/conversion costs stay fixed in this comparison. These are scenario ranges, not statistical confidence intervals or assurance of a supplier order.
 

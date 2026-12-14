@@ -22,19 +22,18 @@ test('market quotes stay nominal, use only the current or earlier observation, a
  assert.equal(model.partQuote('base_part.dram_16kbit','1982-06-14').unit_cost,4.2);
  assert.throws(()=>model.partQuote('base_part.dram_64kbit','1979-12-15'),/No dated market/);
 });
-test('RAM comparisons preserve foundation, dated module availability, total capacity and matched pairs',()=>{
+test('RAM comparisons preserve foundation, dated module availability, total capacity and whole modules',()=>{
  const before=costHash([...index.values()]);const result=buildRamScenarios(index,a);assert.equal(costHash([...index.values()]),before);assert.deepEqual(validateRamScenarios(ram,a,index).errors,[]);
  assert(!result.dates[0].modules.some(m=>m.record_id==='device.ram_256kb_x32'));
- for(const d of result.dates)for(const c of d.configurations)for(const x of c.candidates){const m=d.modules.find(m=>m.record_id===x.module_id);assert.equal(x.module_count%2,0);assert.equal(x.module_count*m.capacity_kib,c.capacity_kib);if(c.socket_limit!==null)assert(x.module_count<=c.socket_limit);}
- const d=result.dates.at(-1);assert.equal(d.configurations.filter(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===256).length,2);const small=d.configurations.find(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===128);
+ for(const d of result.dates)for(const c of d.configurations)for(const x of c.candidates){const m=d.modules.find(m=>m.record_id===x.module_id);assert(Number.isInteger(x.module_count));assert.equal(x.module_count*m.capacity_kib,c.capacity_kib);if(c.socket_limit!==null)assert(x.module_count<=c.socket_limit);}
+ const d=result.dates.at(-1);assert.equal(d.configurations.filter(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===256).length,1);const small=d.configurations.find(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===128);
  assert(small.candidates.every(c=>c.module_id==='device.ram_64kb_x32'));
- const athena=d.configurations.find(c=>c.host_id==='device.base_computer.athena');assert(athena.candidates.every(c=>c.module_id==='device.ram_128kb_x32'));
- assert(athena.excluded.some(e=>e.module_id==='device.ram_256kb_x32'&&e.reasons.some(r=>r.includes('Not listed'))));
+ const athena=d.configurations.find(c=>c.host_id==='device.base_computer.athena');assert(athena.candidates.some(c=>c.module_id==='device.ram_256kb_x32_2um'&&c.module_count===1));
 });
 test('commercial 16K RAM can beat AION late; the exact 2um population never receives the 1.5um route',()=>{
  const early=ram.dates[0].modules.find(m=>m.record_id==='device.subsystem.aurelia.base_memory');assert.equal(early.cheapest_id,'aion16');
  const late=ram.dates.find(d=>d.date==='1983-12-15'),m=late.modules.find(m=>m.record_id==='device.ram_64kb_x32');assert.equal(m.cheapest_id,'commercial16');
- const server=late.configurations.find(c=>c.host_id==='device.base_computer.athena_server');assert(server.candidates.every(c=>c.source_id!=='aion64'));assert.match(server.cheapest_id,/aion64_2um$/);
+ const server=late.configurations.find(c=>c.host_id==='device.base_computer.athena_server');const exact=server.candidates.filter(c=>c.module_id==='device.ram_256kb_x32_2um');assert(exact.length&&exact.every(c=>c.source_id!=='aion64'));assert.equal(exact.reduce((a,b)=>a.cost<=b.cost?a:b).source_id,'aion64_2um');
 });
 test('changing a winner, date or source invalidates saved comparison results',()=>{
  for(const mutate of [r=>r.dates.pop(),r=>r.dates[0].modules[0].cheapest_id='commercial16',r=>r.foundation_sha256='0'.repeat(64)]){const r=structuredClone(ram);mutate(r);assert(validateRamScenarios(r,a,index).errors.length);}
