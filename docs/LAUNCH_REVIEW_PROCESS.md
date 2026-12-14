@@ -8,22 +8,16 @@ Each step ends with the author's decision. Foundation changes are proposals; cal
 
 | Step | What is done | Result |
 | ---: | --- | --- |
-| 1 | **Offering.** List what is announced and sold at the launch. Remove offerings that do not serve the company's purpose; check each launch date and campaign link. | Proposals on products and bundles |
-| 2 | **Design and parts.** Check each device's composition against what could be built at that date. Name real bought-in parts; check that every in-house chip has a process and a design history. | Proposals on devices, parts and technology |
-| 3 | **People, agreements and timeline.** Check that every prerequisite (recruitment, licence, supply, facility) is recorded and falls before the launch. Check real people against their real history. | Proposals on events, processes, actors and agreements |
-| 4 | **Channel and terms.** Check dealer agreements, margins, credit terms, support and training capacity. | Proposals on agreements and assumptions |
-| 5 | **First-pass cost and price.** Regenerate costs and prices; list weak or loss-making offerings. | Calculation run and comments |
-| 6 | **Sourced costs.** Replace allowances with period prices for bought-in parts, re-derive in-house chip costs from wafer cost and yield, and set software prices. | Calculation inputs |
-| 7 | **Sales estimate.** Estimate units from the market, the channel's ability to demonstrate and deliver, and comparable launches. Give a low, middle and high case. | Calculation inputs; author decision on the middle case |
-| 8 | **Capacity and investment.** Size assembly, chip production and bought-in supply for the high case. Derive plant, staff and stock, and when the money is needed. | Proposals on capabilities and facilities |
-| 9 | **Re-cost at the settled volume.** Regenerate cost and price at the agreed volume; apply the pricing rules. | Calculation run |
-| 10 | **Market reaction.** Review how competitors, suppliers, partners and the press respond, and whether recorded responses still fit the new numbers. | Proposals on market responses and external products |
-| 11 | **Finance.** Derive each company's result and cash need. Record Adam's loans, one per company per year, and check his account never runs short. Apply the repayment rule. | Proposals on financial transactions |
-| 12 | **Baseline.** Freeze the result with `node tools/generate-launch-baseline.js <launch>` so later launches can be compared with it. List what was not verified and what is carried forward as discussions. | Baseline file; discussions |
+| 1 | **Open points.** Read every discussion that touches the period up to this launch. Settle it, or state why it is carried to a later launch. | Trimmed discussions; a list of what this review must resolve |
+| 2 | **Offering.** List what is announced and sold at the launch. Remove offerings that do not serve the company's purpose; check each launch date and campaign link. | Proposals on products |
+| 3 | **Design, parts and cost.** Check each device's composition against what could be built at that date and cost it in the same pass: name real bought-in parts with period prices, choose the cheapest part that does the job, and derive in-house chip costs from wafer cost and yield. Cost is minimised here, whatever the later price. After a design change, check every other product that must still work with it. | Proposals on devices, parts and technology; calculation inputs |
+| 4 | **People, agreements, channel and timeline.** Check that every prerequisite (recruitment, licence, supply, facility) is recorded and falls before the launch, and real people against their real history. Check dealer terms, direct sales, support and training capacity. | Proposals on events, processes, actors, agreements and assumptions |
+| 5 | **Price and sales.** Run four price scenarios for the computers of the launch (`node tools/price-scenarios.js`): a low price halfway between break-even and the rule price, the price the pricing rules give, the price of the comparable rival system, and a premium 15% above it. Other offerings follow the pricing rules. For each scenario estimate units, revenue and profit. The author chooses the price; the final cost, price and sales run follows. | Scenario table; author decision; calculation run |
+| 6 | **Capacity and investment.** Size assembly, chip production and bought-in supply for the high case. Derive plant, staff and stock, and when the money is needed. If capacity limits sales, return to step 5. | Proposals on capabilities and facilities |
+| 7 | **Market reaction and campaign.** Review how competitors, suppliers, partners and makers of compatible products respond, and whether recorded responses still fit the new numbers. Review the campaign with it: what happens before, during and after the launch event, compared with the strongest campaigns of the period, built on what the products do in use. | Proposals on market responses, external products and the campaign |
+| 8 | **Finance and baseline.** Derive the result and cash need of each company (Logix, AION Labs, AION Software). Record Adam's loans, one per company per year, and apply the repayment rule. Review Adam's personal year up to the launch (tax, spending, where he lives, public role) and check his account never runs short. Freeze the result with `node tools/generate-launch-baseline.js <launch>`. Record what was not verified and what is carried forward as discussions. | Proposals on financial transactions; baseline file; discussions |
 
-The **campaign** is reviewed with the launch: what happens before, during and after the launch event, compared with the strongest campaigns of the period, and whether its cost is funded in the company's loans and visible in Adam's ledger.
-
-Adam's **personal years** between launches (where he lives, tax, spending, studies, public role) are reviewed after the launch they lead up to.
+The price scenarios show the direction and rough size of the effect of price on sales. The sales model moves Logix's share with value for money against a comparable rival; the strength of that effect is an estimate.
 
 ## Rules settled by earlier launch reviews
 
@@ -34,4 +28,4 @@ Adam's **personal years** between launches (where he lives, tax, spending, studi
 
 ## Reviewed so far
 
-The years 1972 to 1978 and the Aurelia launch of June 1978, including its campaign and Adam's personal years to 1978. The next launch in order is Berenice, December 1979. Everything after Aurelia has not been through this process.
+The years 1972 to 1978 and the Aurelia launch of June 1978, including its campaign and Adam's personal years to 1978; the Berenice launch of December 1979, except Adam's personal year 1979, AION Software's 1979 result, the Academy's teaching capacity and the Poland programme of 1979, which are being closed before the next launch. The next launch in order is Corinna, May 1980. Everything after Berenice has not been through this process.

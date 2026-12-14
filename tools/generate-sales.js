@@ -42,11 +42,12 @@ function mixWeight(p,overrides={}){
  if(/server|autoCAD|professional/i.test(p.product_name))return 0.6;
  return 1;
 }
-export function generateSales(){
+// adjust(productId, estimate) may return a changed price estimate; used by tools/price-scenarios.js.
+export function generateSales(adjust=(id,e)=>e){
  const a=read('sales_assumptions'), costs=read('manufacturing_costs'), pricing=read('product_pricing');
  const index=readCostFoundation(), prices=new Map(pricing.product_pricing.map(x=>[x.product_id,x]));
  const products=costs.manufacturing_costs.map(p=>({...p,estimates:p.estimates.map((e,i)=>({
-   ...prices.get(p.product_id).estimates[i],hosts:hostCount(index,p.product_id,e.composition_version),advancedHosts:hostCount(index,p.product_id,e.composition_version,true)
+   ...adjust(p.product_id,prices.get(p.product_id).estimates[i]),hosts:hostCount(index,p.product_id,e.composition_version),advancedHosts:hostCount(index,p.product_id,e.composition_version,true)
  }))}));
  const forecast={},annual=[];
  const saleEnds=new Map((a.sales_end?.offerings||[]).map(x=>{const e=index.get(x.event_id);if(!e)throw Error('Missing end-of-sale event '+x.event_id);return [x.product_id,Date.parse(e.time.value)];}));
