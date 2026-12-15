@@ -601,7 +601,7 @@
       "category": "discussion",
       "created_at": "2026-12-15T16:00:00Z",
       "title": "Corinna, May 1980 — parts backlog",
-      "reason": "Record-by-record findings on parts first used from 1978 to May 1980. The reviewer closed the findings where no ordering code applies, and the copied board-level requirements and five part numbers are settled (15 December 2026). What remains: AION chips offered to other makers, which need ordering codes at step 6; bought-in parts without a named maker (the 12-inch colour tube, the Mono Pro yoke and video amplifier); and four older power supplies still recorded as allowances.",
+      "reason": "Record-by-record findings on parts first used from 1978 to May 1980. The reviewer closed the findings where no ordering code applies, and the copied board-level requirements and five part numbers are settled (15 December 2026). What remains: AION chips offered to other makers, which need ordering codes at step 6; bought-in parts without a named maker (the 12-inch colour tube, the Mono Pro yoke and video amplifier). The four older power supplies are described in proposal change.older_power_supplies.",
       "elements": [],
       "affected_record_ids": [
         "base_part.device.mono_pro.mono_pro_video_amplifier",
@@ -613,11 +613,7 @@
         "base_part.erav1_6mhz",
         "base_part.flexibus_device_controller",
         "base_part.flexibus_host_controller",
-        "base_part.medium_resolution_rgb_crt",
-        "base_part.device.flexidisk.drive_psu",
-        "base_part.device.flexidisk_ii.drive_psu",
-        "base_part.computer.aurelia.psu",
-        "base_part.computer.aurelia_plus.psu"
+        "base_part.medium_resolution_rgb_crt"
       ],
       "findings": [
         {
@@ -694,22 +690,6 @@
           "record_id": "base_part.medium_resolution_rgb_crt",
           "path": "/manufacturer_part_number",
           "description": "Sourcing identity: supplied sets and assemblies. Check whether an ordering code applies and use a supported identifier only."
-        },
-        {
-          "record_id": "base_part.device.flexidisk.drive_psu",
-          "description": "Supplier readiness: check power-supply ratings, input range, thermal margin, mechanical fit, safety qualification and an available production source."
-        },
-        {
-          "record_id": "base_part.device.flexidisk_ii.drive_psu",
-          "description": "Supplier readiness: check power-supply ratings, input range, thermal margin, mechanical fit, safety qualification and an available production source."
-        },
-        {
-          "record_id": "base_part.computer.aurelia.psu",
-          "description": "Supplier readiness: check power-supply ratings, input range, thermal margin, mechanical fit, safety qualification and an available production source."
-        },
-        {
-          "record_id": "base_part.computer.aurelia_plus.psu",
-          "description": "Supplier readiness: check power-supply ratings, input range, thermal margin, mechanical fit, safety qualification and an available production source."
         }
       ],
       "priority": 3,
@@ -14327,6 +14307,235 @@
                 }
               ]
             }
+          }
+        }
+      ]
+    },
+    {
+      "id": "change.older_power_supplies",
+      "category": "foundation",
+      "created_at": "2026-12-15T19:20:00Z",
+      "title": "Describe the power supplies of Aurelia, Berenice, FlexiDisk and FlexiDisk II",
+      "reason": "The author asked on 15 December 2026 that the four older power supplies follow the Corinna power supply: each states its size and outputs so that it can be costed. The earlier records listed candidate bought-in modules far larger than these units need. The two computers take a small switching supply with the −5 V their memory chips require; the two external drives take a small linear supply.",
+      "elements": [
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.computer.aurelia.psu",
+          "before": {
+            "id": "base_part.computer.aurelia.psu",
+            "name": "PSU",
+            "kind": "power_supply",
+            "description": "PSU",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HC5-6/OVP + HC12-3.4, with a separately qualified -5 V bias supply for the DRAM."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.computer.aurelia.psu",
+            "name": "Switching power supply, three outputs",
+            "kind": "power_supply",
+            "description": "Switching power supply of about 45 W with three outputs: +5 V for logic, +12 V for the disk drive and the memory chips, and −5 V for the memory chips. It brings up −5 V before +12 V and removes it last.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.computer.aurelia_plus.psu",
+          "before": {
+            "id": "base_part.computer.aurelia_plus.psu",
+            "name": "PSU",
+            "kind": "power_supply",
+            "description": "PSU",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HC5-6/OVP + HN12-5.1; qualify every auxiliary rail."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.computer.aurelia_plus.psu",
+            "name": "Switching power supply, three outputs",
+            "kind": "power_supply",
+            "description": "Switching power supply of about 40 W with three outputs: +5 V for logic and main memory, +12 V for the disk drive and the display memory, and −5 V for the display memory. It brings up −5 V before +12 V and removes it last.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.flexidisk.drive_psu",
+          "before": {
+            "id": "base_part.device.flexidisk.drive_psu",
+            "name": "drive PSU",
+            "kind": "power_supply",
+            "description": "drive PSU",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HB5-3/OVP + HC12-3.4."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.flexidisk.drive_psu",
+            "name": "Drive power supply, two outputs",
+            "kind": "power_supply",
+            "description": "Linear power supply of about 18 W with two outputs: +12 V for the drive motor and +5 V for the drive electronics and controller.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.flexidisk_ii.drive_psu",
+          "before": {
+            "id": "base_part.device.flexidisk_ii.drive_psu",
+            "name": "drive PSU",
+            "kind": "power_supply",
+            "description": "drive PSU",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HB5-3/OVP + HC12-3.4."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.flexidisk_ii.drive_psu",
+            "name": "Drive power supply, two outputs",
+            "kind": "power_supply",
+            "description": "Linear power supply of about 18 W with two outputs: +12 V for the drive motor and +5 V for the drive electronics and controller.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
+              }
+            ]
           }
         }
       ]
