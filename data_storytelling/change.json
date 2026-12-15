@@ -52,10 +52,10 @@
         },
         {
           "record_id": "device.base_computer.artemis",
-          "description": "Design, decided: two Tandon TM100-2 double-sided drives replace the Shugart SA450 (authorized 14 December 2026; about USD 215 a drive, an estimate from recalled advertised prices; neither the price nor delivery of the double-sided model by May 1980 is verified); memory modules use AION chips; the board gains the sound device. The bills of materials of the launch are cleaned completely, the main cost drivers (chips, memory, drives, tubes, power supplies, boards) with named parts and period prices and the rest as grouped allowances; the power supply (USD 33) and chassis (USD 39) look too cheap. The two video cards stay as recorded for 1980, on 16 Kbit chips (8 on the Base, 16 on Mono and Color), which counts in the chip capacity work; a 32-bit display memory path is left for a later controller. Compatibility lists on devices and parts dated 1978 to May 1980 name standards instead of individual products."
+          "description": "Design: two Tandon TM100-2 drives, memory on AION chips and the sound device are authorized. On 15 December 2026 the reviewer replaced the placeholder allowances of the Corinna board with estimates (power supply USD 70, chassis 55, board 45, bus logic 28, memory controller 16, connectors 36) and raised the deflection allowances of the colour and Mono Pro monitors (USD 80 and 66); none is verified against a period quotation, and the Tandon price and its delivery by May 1980 are not verified either. The colour monitor is also part of the Berenice colour system, whose cost rose with it. The two video cards stay as recorded for 1980, on 16 Kbit chips. Still to do: the parts backlog of the launch (named parts and period prices for cost drivers, grouped allowances for the rest) and standards in place of product lists on devices and parts dated 1978 to May 1980."
         },
         {
-          "description": "Memory architecture: independent full-width MemSocket32 modules are authorized (14 December 2026). Proposal change.memory_socket_forms records the long and short sockets as data. Still to do: add the −5 V supply for the two long sockets to the Corinna board when its bill of materials is cleaned. A socket cannot point to a standard in the data model; the standard is named in the socket's requirement text."
+          "description": "Memory architecture: independent full-width MemSocket32 modules and the long and short sockets are authorized (14–15 December 2026). The −5 V supply for the long sockets is part of the power supply described in proposal change.corinna_power_supply. A socket cannot point to a standard in the data model; the standard is named in the socket's requirement text."
         },
         {
           "description": "Chip capacity from 1982, the AION Labs staff plan, chips moving to finer processes and the OEM lines are taken up after the offering is settled. Other discussions that belong to this review: the thirty independent products still dated 1980; Adam's 1980 account, tax and running costs; the London office's move to Corinna; the NCC 1980 campaign."
@@ -6501,6 +6501,70 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.corinna_power_supply",
+      "category": "foundation",
+      "created_at": "2026-12-15T18:00:00Z",
+      "title": "Describe the Corinna power supply and its four outputs",
+      "reason": "The power supply was an unnamed allowance. The memory design needs −5 V for the two long sockets, with a set start-up order, and two drives and eight memory sockets need far more power than a small 8-bit computer. The part now states its size and outputs so that it can be costed and qualified.",
+      "elements": [
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.computer.artemis.psu",
+          "before": {
+            "id": "base_part.computer.artemis.psu",
+            "name": "PSU",
+            "kind": "power_supply",
+            "description": "PSU",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: D5-12 with overvoltage protection + HN12-5.1."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.computer.artemis.psu",
+            "name": "Switching power supply, four outputs",
+            "kind": "power_supply",
+            "description": "Switching power supply of about 110 W with four outputs: +5 V for logic, +12 V for disk drives and for memory chips that need it, −5 V for the long memory sockets and −12 V for serial lines. It brings up −5 V before +12 V and removes it last, as three-supply memory chips require.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Freeze the rating of each output for a full machine: two drives, eight memory modules and all slots occupied. Check start-up order, safety approval and cooling."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
