@@ -32,6 +32,7 @@ export function validate(files){
   if(error){result.errors.push(p.id+': '+error);continue;}
   if(p.category!=='discussion')continue;
   if(!checkDiscussion(p)){result.errors.push(p.id+': '+editorialValidator.errorsText(checkDiscussion.errors));continue;}
+  if(p.launch_event_id&&!index.get(p.launch_event_id)?.time)result.errors.push(p.id+': Launch event not found: '+p.launch_event_id);
   for(const id of p.affected_record_ids)if(!index.has(id))result.errors.push(p.id+': unknown discussion record '+id);
   for(const f of p.findings)if(f.record_id&&!p.affected_record_ids.includes(f.record_id))result.errors.push(p.id+': finding record must be listed in affected_record_ids');
  }

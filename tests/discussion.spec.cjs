@@ -10,14 +10,14 @@ test('discussion accepts remarks and withdrawal but cannot authorize or show emp
  await page.goto('/code/changes-confirm.html');await expect(page.locator('body')).toHaveAttribute('data-ready','true');
  await expect(page.getByRole('button',{name:'Authorize',exact:true})).toBeDisabled();await expect(page.getByLabel('Comparison',{exact:true})).toBeHidden();await expect(page.locator('.change-table')).toHaveCount(0);
  await expect(page.locator('#category option')).toHaveCount(3);
- await expect(page.locator('#sort option')).toHaveCount(4);
- await expect(page.locator('#sort')).toHaveValue('date-asc');
+ await expect(page.locator('#sort option')).toHaveCount(6);
+ await expect(page.locator('#sort')).toHaveValue('launch-asc');
  await expect(page.locator('#priority')).toHaveValue('5');
  await page.locator('#priority').selectOption('9');
  await page.getByText('Findings (18)',{exact:true}).click();await expect(page.locator('.discussion-findings')).toContainText('literal "None"');
  await page.getByRole('button',{name:'Add remarks',exact:true}).click();await page.getByLabel('Refinement feedback').fill('Represent unknown software versions explicitly; do not invent releases.');await page.getByRole('button',{name:'Save',exact:true}).click();await expect(page.locator('#warning')).toContainText('Review decisions saved');await expect(page.getByLabel('Refinement feedback')).toHaveAttribute('readonly','');expect(JSON.stringify(records(files))).toBe(before);
  await page.locator('#category').selectOption('discussion');
- await expect(page.locator('#sort option')).toHaveCount(6);
+ await expect(page.locator('#sort option')).toHaveCount(8);
  await page.locator('#sort').selectOption('priority-desc');
  await page.locator('#priority').selectOption('10');
  await page.locator('#save-review').click();
@@ -28,8 +28,8 @@ test('discussion accepts remarks and withdrawal but cannot authorize or show emp
  await page.locator('#category').selectOption('discussion');
  await page.locator('#sort').selectOption('priority-asc');
  await page.locator('#category').selectOption('foundation');
- await expect(page.locator('#sort option')).toHaveCount(4);
- await expect(page.locator('#sort')).toHaveValue('date-asc');
+ await expect(page.locator('#sort option')).toHaveCount(6);
+ await expect(page.locator('#sort')).toHaveValue('launch-asc');
  await expect(page.locator('#priority')).toHaveCount(0);await expect(page.locator('.proposal-nav-item')).toHaveCount(1);await expect(page.getByLabel('Comparison',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Authorize',exact:true})).toBeEnabled();
  await page.getByLabel('Comparison',{exact:true}).selectOption('details');await expect(page.locator('.comparison-column')).toHaveCount(2);
  await page.locator('#category').selectOption('discussion');await expect(page.getByLabel('Comparison',{exact:true})).toBeHidden();await expect(page.getByLabel('Affected record',{exact:true})).toHaveCount(0);await page.getByRole('button',{name:'Remove',exact:true}).click();await page.getByRole('button',{name:'Save',exact:true}).click();await expect(page.locator('#review-count')).toHaveText('1 pending proposal(s)');

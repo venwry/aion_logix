@@ -5,6 +5,7 @@
   "required": ["id", "category", "title", "reason", "elements", "affected_record_ids", "findings", "priority", "created_at"],
   "properties": {
     "priority": {"type": "integer", "minimum": 1, "maximum": 10},
+    "launch_event_id": {"type": "string", "pattern": "^event\\.[a-zA-Z0-9_.-]+$", "description": "The product launch whose review resolves this discussion; its date is read from the event record."},
     "created_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
     "id": {"type": "string", "pattern": "^change\\.[a-z0-9_.-]+$"},
     "category": {"const": "discussion"},

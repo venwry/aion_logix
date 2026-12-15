@@ -16,6 +16,8 @@ try{
  const cleanup=()=>{detailHosts.forEach(disposeDetails);detailHosts=[];};
  const priorities=new Map(),feedbackHashes=new Map();
  const priority=p=>priorities.get(p.id)??p.priority;
+ const launchEvent=p=>p.launch_event_id?data.originals.get(p.launch_event_id):null;
+ const launchDate=p=>launchEvent(p)?.time?.value||null;
  async function refreshHashes(){
   feedbackHashes.clear();
   await Promise.all(proposals.map(async p=>feedbackHashes.set(p.id,
@@ -24,13 +26,13 @@ try{
  await refreshHashes();
  function sortOptions(){
   const sort=$('sort'),previous=sort.value;
-  const fields=[['name','Name'],['date','Creation date']];
-  if($('category').value==='discussion')fields.splice(1,0,['priority','Priority']);
+  const fields=[['launch','Launch date'],['name','Name'],['date','Creation date']];
+  if($('category').value==='discussion')fields.splice(2,0,['priority','Priority']);
   sort.replaceChildren(...fields.flatMap(([key,label])=>[
    new Option(label+' ascending',key+'-asc'),new Option(label+' descending',key+'-desc')
   ]));
   sort.value=previous;
-  if(!sort.value)sort.value='date-asc';
+  if(!sort.value)sort.value='launch-asc';
  }
  sortOptions();
  const review=p=>reviews.findLast(r=>r.change_id===p.id&&r.proposal_sha256===feedbackHashes.get(p.id));
@@ -40,7 +42,7 @@ try{
   $('selected-count').textContent=selected.size+' selected';$('removal-count').textContent=removals.size+' removals';
   const n=Object.keys(drafts.all()).length+priorities.size;$('save-review').disabled=saving||!(n+selected.size+removals.size);$('feedback-count').textContent=n+' uncommitted';renderOrphanDrafts(recovery,drafts,id=>proposals.some(p=>p.id===id),id=>{drafts.remove(id);updateSelection();},saving);
  }
- function matching(){const q=$('search').value.toLowerCase();return sortProposals(proposals.filter(p=>(!$('category').value||p.category===$('category').value)&&(!q||JSON.stringify(p).toLowerCase().includes(q))&&(!$('review-state').value||$('review-state').value===(review(p)?'needs_refinement':'pending'))),$('sort').value,priority);}
+ function matching(){const q=$('search').value.toLowerCase();return sortProposals(proposals.filter(p=>(!$('category').value||p.category===$('category').value)&&(!q||JSON.stringify(p).toLowerCase().includes(q))&&(!$('review-state').value||$('review-state').value===(review(p)?'needs_refinement':'pending'))),$('sort').value,priority,launchDate);}
  function selectProposal(id){
   current=id;activeElement=0;history.replaceState(null,'','#'+encodeURIComponent(id));render();
   const button=$('proposal-nav').querySelector('[aria-current="true"]');button?.focus({preventScroll:true});button?.scrollIntoView({block:'nearest'});
@@ -49,7 +51,8 @@ try{
   const nav=$('proposal-nav');nav.replaceChildren();for(const p of matching()){
    const button=el('button','proposal-nav-item');button.type='button';button.dataset.changeId=p.id;button.setAttribute('aria-current',String(current===p.id));
    button.append(el('strong','',p.title),el('span','',(p.category==='discussion'?p.affected_record_ids.length:p.elements.length)+' affected record(s)'),el('span','',removals.has(p.id)?'Marked for removal':selected.has(p.id)?'Selected for authorization':drafts.get(p.id)?'Unsaved feedback':review(p)?'Needs refinement':stale(p)?'Stale comparison':p.category==='discussion'?'Discussion · remarks needed':'Pending review'));
-   const meta=el('span','',p.created_at.slice(0,10));
+   if(p.category==='discussion')button.append(el('span','launch-date',launchDate(p)?'Launch '+launchDate(p):'No launch'));
+   const meta=el('span','','Created '+p.created_at.slice(0,10));
    if(p.category==='discussion')meta.textContent+=' · Priority '+priority(p)+(priorities.has(p.id)?' (unsaved)':'');
    button.append(meta);
    button.onclick=()=>selectProposal(p.id);nav.append(button);
@@ -80,6 +83,7 @@ try{
   const card=el('article','proposal-card');card.dataset.changeId=p.id;card.append(el('span','type-tag',review(p)?'Needs refinement':p.category==='discussion'?'Discussion':'Pending review'),el('h2','',p.title),el('p','',p.reason));host.append(card);
   const metadata=el('div','proposal-meta');
   metadata.append(el('span','','Created '+p.created_at.replace('T',' ').replace('Z',' UTC')));
+  if(p.category==='discussion')metadata.append(el('span','',launchEvent(p)?'Launch '+launchDate(p)+' · '+titleOf(launchEvent(p)):'No launch'));
   if(p.category==='discussion'){
    const label=el('label','','Priority '),input=el('select');
    input.id='priority';input.disabled=saving||removals.has(p.id);

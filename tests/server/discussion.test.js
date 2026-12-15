@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {hash,records,transact,validate} from '../../server/model.js';
+import {feedbackContent,sortProposals} from '../../code/proposal-review.js';
 function fixture(){
  const files=Object.fromEntries(['data_foundation','data_storytelling'].flatMap(d=>fs.readdirSync(d).filter(f=>f.endsWith('.json')).map(f=>[d+'/'+f,JSON.parse(fs.readFileSync(d+'/'+f))])));
  const record=records(files)[0],discussion={id:'change.discussion_test',category:'discussion',priority:5,created_at:'2026-01-01T00:00:00Z',title:'Unresolved question',reason:'Provide the intended scope.',elements:[],affected_record_ids:[record.id],findings:[{record_id:record.id,path:'/name',description:'The intended scope is unclear.'}]};
@@ -60,4 +61,21 @@ test('pending records require dates and only discussions accept priority',()=>{
  assert.throws(()=>transact(files,{action:'save_review',priorities:[{...entry(discussion),priority:4}]}),/Only pending discussions/);
  delete discussion.priority;
  discussion.category='story';assert(validate(files).errors.some(e=>e.includes('Unsupported')));
+});
+
+test('discussions sort by launch date, undated last, and the launch link is metadata',()=>{
+ const rows=[['a','2',5,'Zulu'],['b',null,9,'None'],['c','1',3,'Low'],['d','1',8,'High']].map(([id,launch,priority,title])=>({id,launch,priority,title,created_at:'2026-01-01T00:00:00Z',category:'discussion'}));
+ const dates={1:'1980-05-19',2:'1981-05-04'},launchDate=p=>dates[p.launch]||null,priority=p=>p.priority;
+ assert.deepEqual(sortProposals(rows,'launch-asc',priority,launchDate).map(p=>p.title),['High','Low','Zulu','None']);
+ assert.deepEqual(sortProposals(rows,'launch-desc',priority,launchDate).map(p=>p.title),['Zulu','High','Low','None']);
+ const d={id:'change.x',category:'discussion',priority:5,created_at:'2026-01-01T00:00:00Z',title:'t',launch_event_id:'event.one'};
+ assert.deepEqual(feedbackContent(d),feedbackContent({...d,launch_event_id:'event.two'}));
+});
+test('a discussion may name only an existing event as its launch',()=>{
+ const {files}=fixture(),event=records(files).find(r=>r.id.startsWith('event.')&&r.time);
+ const d={id:'change.launch_link_check',category:'discussion',priority:5,created_at:'2026-01-01T00:00:00Z',title:'Launch link',reason:'Fixture.',elements:[],affected_record_ids:[],findings:[{description:'Check.'}]};
+ files['data_storytelling/change.json'].change=[{...d,launch_event_id:event.id}];
+ assert(!validate(files).errors.some(e=>e.includes('Launch event')));
+ files['data_storytelling/change.json'].change=[{...d,launch_event_id:'event.does_not_exist'}];
+ assert(validate(files).errors.some(e=>e.includes('Launch event not found')));
 });
