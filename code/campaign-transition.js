@@ -3,7 +3,6 @@
 // launch events are explicitly rewired; new campaigns must own their launches.
 export const legacyCampaignExecutions = Object.freeze({
   "campaign.ncc1979": "process.ncc1979_campaign",
-  "campaign.ncc1980": "process.ncc1980_campaign",
   "campaign.comdex1979": "process.comdex1979_campaign",
   "campaign.comdex1982": "process.comdex1982_campaign",
   "campaign.ncc1982": "process.ncc1982_campaign",
