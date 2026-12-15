@@ -1,9 +1,11 @@
 import {costComposition,roundCost} from './manufacturing-cost-model.js';
 export const pricingFields=[['manufacturing_cost','Manufacturing'],['competition_price','Competition'],['retail_price','Retail'],['profit','Profit']];
-export function channelPolicy(assumptions,record){
+// Dealer margins can change on a date (dealer_margin_changes); the latest change on or before the date applies.
+export function channelPolicy(assumptions,record,date){
  const policy=assumptions?.channel_policy,kind=record?.kind;
  if(!policy||!(kind in policy.dealer_margin_of_retail))throw Error('No channel policy for offering kind '+kind);
- return {margin:policy.dealer_margin_of_retail[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined,profitCap:policy.margin_cap_usd_by_product?.[record.id]};
+ const margins=(policy.dealer_margin_changes||[]).filter(c=>date&&c.from<=date).reduce((m,c)=>({...m,...c.dealer_margin_of_retail}),policy.dealer_margin_of_retail);
+ return {margin:margins[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined,profitCap:policy.margin_cap_usd_by_product?.[record.id]};
 }
 // The dealer margin is a share of retail, so break-even = cost + margin × retail.
 // Retail halfway between break-even and competition therefore solves to (competition + cost) / (2 − margin).
@@ -43,6 +45,6 @@ export function competitionBasket(index,assumptions,productId,date){
  return {competition_price:missing.length?null:roundCost(lines.reduce((s,l)=>s+l.total,0)),status:missing.length?'unpriced':lines.some(l=>l.status==='planning')?'planning':'normalized',lines,missing};
 }
 export function buildProductPricing(index,costs,assumptions){return costs.manufacturing_costs.map(row=>{
- const policy=channelPolicy(assumptions,index.get(row.product_id));let previous=null;
- return {product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const comparison=competitionBasket(index,assumptions,row.product_id,e.date);const amounts=pricingAmounts(e.total,comparison.competition_price,{...policy,ceiling:policy.hold?previous:null});if(amounts.retail_price!==null)previous=amounts.retail_price;return {date:e.date,composition_version:e.composition_version,...amounts,comparison};})};
+ let previous=null;
+ return {product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const policy=channelPolicy(assumptions,index.get(row.product_id),e.date),comparison=competitionBasket(index,assumptions,row.product_id,e.date);const amounts=pricingAmounts(e.total,comparison.competition_price,{...policy,ceiling:policy.hold?previous:null});if(amounts.retail_price!==null)previous=amounts.retail_price;return {date:e.date,composition_version:e.composition_version,...amounts,comparison};})};
 });}

@@ -420,10 +420,16 @@
     }
   },
   "dealer_credit": {
-    "basis": "agreement.retail gives dealers 90 days to pay; suppliers are taken at 30 days. Wholesale value is taken as 74% of retail (25% margin on hardware, 35% on software). The resulting channel capital is part of capital employed.",
+    "basis": "agreement.retail gives dealers 90 days to pay; suppliers are taken at 30 days. Wholesale value is taken as 74% of retail (25% margin on hardware, 35% on software). The resulting channel capital is part of capital employed. From 1 July 1980 the dealer margin is 20% on hardware and software alike, so wholesale value is 80% of retail.",
     "dealer_days": 90,
     "supplier_days": 30,
-    "wholesale_fraction_of_retail": 0.74
+    "wholesale_fraction_of_retail": 0.74,
+    "changes": [
+      {
+        "from": "1980-07-01",
+        "wholesale_fraction_of_retail": 0.8
+      }
+    ]
   },
   "external_host_attach": {
     "basis": "Cards that Logix sells for other makers' computers follow those computers' sales, not Logix's own. Units are a share of the named vendor's new computers in the period, from the card's launch. The Apple II cards go to about one new Apple II in seven and one in twelve; the S-100 cards to one in ten and one in twenty of the computers of other suppliers, of which S-100 systems are a part. Estimates, 13 December 2026; buyers among existing owners are not counted separately.",
@@ -451,12 +457,11 @@
     }
   },
   "direct_sales": {
-    "basis": "Logix's own salesmen at the Academy centres (author decision, 13 December 2026). Seven centres at the launch and one more every second month until 1984; five salesmen a centre at the start, growing to seven; sales managers hired in late 1977 and salesmen from January 1978, which adds USD 1.2 million to the pre-launch expense. Salesmen take institutions and orders of five or more computers. On a direct sale Logix keeps the 25% dealer margin and pays from it a 5% commission, an average 8% volume discount and a 2.5% fee to the installing dealer. For 1978–80 the customer-group model decides what the salesmen sell (contracts a month times computers a contract, in customer_groups) and charges the salesmen needed. From 1981, until those years are reviewed, the older rule still applies: computers_per_salesman_month, with six sales in ten counted as customers the shops would not have reached. Costs and shares are reviewer estimates without period data. The dealer rule is to be renegotiated in 1980.",
+    "basis": "Logix's own salesmen at the Academy centres (author decision, 13 December 2026). Seven centres at the launch and one more every second month through 1979; from January 1980 one more every month until the end of 1984, without an upper limit (author decision, 15 December 2026); five salesmen a centre at the start, growing to seven; sales managers hired in late 1977 and salesmen from January 1978, which adds USD 1.2 million to the pre-launch expense. Salesmen take institutions and orders of five or more computers. On a direct sale Logix keeps the 25% dealer margin and pays from it a 5% commission, an average 8% volume discount and a 2.5% fee to the installing dealer. For 1978–80 the customer-group model decides what the salesmen sell (contracts a month times computers a contract, in customer_groups) and charges the salesmen needed. From 1981, until those years are reviewed, the older rule still applies: computers_per_salesman_month, with six sales in ten counted as customers the shops would not have reached. Costs and shares are reviewer estimates without period data. From 1 July 1980 (author decision, 15 December 2026) the dealer margin is 20%, so a direct sale keeps 20%, and the installing dealer's fee and the rule of five or more computers end. Logix Stores replace the shopping corners at every centre on 20 May 1980; they serve the buyers whom dealers and salesmen cannot serve, with no limit of their own. A store shares the centre's warehouse; its extra cost is a fixed amount per store and one clerk for every 40 computers sold a month. Store costs and the clerk rate are reviewer estimates without period data.",
     "start_date": "1978-06-14",
     "segment_id": "office",
     "centres_at_start": 7,
     "months_per_new_centre": 2,
-    "centres_max": 46,
     "salesmen_per_centre_at_start": 5,
     "salesmen_per_centre_mature": 7,
     "salesmen_per_centre_growth_per_year": 1,
@@ -484,6 +489,25 @@
       "1982": 1.48,
       "1983": 1.53,
       "1984": 1.59
+    },
+    "pace_changes": [
+      {
+        "from": "1980-01-01",
+        "months_per_new_centre": 1
+      }
+    ],
+    "changes": [
+      {
+        "from": "1980-07-01",
+        "retained_dealer_margin": 0.2,
+        "dealer_fee_of_retail": 0
+      }
+    ],
+    "stores": {
+      "start_date": "1980-05-20",
+      "fixed_cost_per_store_usd": 70000,
+      "computers_per_clerk_month": 40,
+      "cost_per_clerk_usd": 20000
     }
   },
   "memory_market_enlargement": {
@@ -806,5 +830,18 @@
         "rival_fit": "entry"
       }
     ]
+  },
+  "computerland_terms": {
+    "basis": "ComputerLand's terms from 1 July 1980 (author decision, 15 December 2026): 20% of retail on its first USD 10 million of Logix goods in a month and 15% above; other dealers keep a flat 20%. ComputerLand's share of dealer sales is a reviewer estimate from its real store count (147 stores in 1980, about 190 in mid-1981) against the story's dealer network; no record states it. The threshold is taken in nominal dollars.",
+    "from": "1980-07-01",
+    "monthly_threshold_usd": 10000000,
+    "margin_reduction_above_threshold": 0.05,
+    "share_of_dealer_sales": {
+      "1980": 0.22,
+      "1981": 0.2,
+      "1982": 0.2,
+      "1983": 0.2,
+      "1984": 0.2
+    }
   }
 }

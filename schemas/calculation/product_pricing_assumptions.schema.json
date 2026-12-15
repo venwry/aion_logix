@@ -191,6 +191,22 @@
           "type": "string",
           "minLength": 1
         },
+        "dealer_margin_changes": {
+          "type": "array",
+          "description": "Dated changes of the dealer margin; each entry replaces the named kinds from its date.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "dealer_margin_of_retail"],
+            "properties": {
+              "from": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+              "dealer_margin_of_retail": {
+                "type": "object",
+                "additionalProperties": {"type": "number", "minimum": 0, "exclusiveMaximum": 1}
+              }
+            }
+          }
+        },
         "dealer_margin_of_retail": {
           "type": "object",
           "additionalProperties": false,
