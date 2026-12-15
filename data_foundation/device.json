@@ -12096,6 +12096,30 @@
               },
               "quantity": 1,
               "element_type": "One shared FDD data harness per base computer"
+            },
+            {
+              "id": "line_17",
+              "target": {
+                "record_id": "base_part.aion_sound_generator"
+              },
+              "quantity": 1,
+              "element_type": "Three-voice sound generator"
+            },
+            {
+              "id": "line_18",
+              "target": {
+                "record_id": "base_part.sampled_sound_converter"
+              },
+              "quantity": 1,
+              "element_type": "Sampled-sound channel"
+            },
+            {
+              "id": "line_19",
+              "target": {
+                "record_id": "base_part.computer.aurelia_plus.loudspeaker_and_amplifier"
+              },
+              "quantity": 1,
+              "element_type": "Loudspeaker and amplifier"
             }
           ],
           "assembly_requirements": [
@@ -12273,6 +12297,11 @@
             "number": 2,
             "chapter_name": "RAM population and software environment",
             "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+          },
+          {
+            "number": 3,
+            "chapter_name": "Sound",
+            "description": "The computer has built-in sound from two sources. {sound_generator_id} gives tones, chords and noise. {sound_converter_id} adds one channel of sampled sound: the DMA controller feeds it eight-bit samples from memory at a rate set by a timer, so speech and recorded effects play without occupying the processor. Both sources are mixed into an amplifier and a small loudspeaker in the chassis. Kinetix offers a beep, tones on the three voices and the noise source, and playback of a sample buffer."
           }
         ],
         "parameters": [
@@ -12294,6 +12323,16 @@
             "key": "memory_standard_id",
             "ref_id": "technology.memsocket32",
             "ref_role": "Standard of the memory module sockets"
+          },
+          {
+            "key": "sound_generator_id",
+            "ref_id": "base_part.aion_sound_generator",
+            "ref_role": "Tone and noise source fitted to this computer"
+          },
+          {
+            "key": "sound_converter_id",
+            "ref_id": "base_part.sampled_sound_converter",
+            "ref_role": "Sampled-sound channel fitted to this computer"
           }
         ]
       }
