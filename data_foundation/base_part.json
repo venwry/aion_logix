@@ -465,7 +465,7 @@
             "bytes_per_page": 40,
             "total_bytes": 160,
             "bits_per_pixel": 4,
-            "location": "Inside reused Aurelia controller",
+            "location": "Inside the reused display controller",
             "policy": "FREE/FILLING/READY/READING banks; output latches and serializer. Never overwrite active bank; underrun preserves sync."
           },
           "character_row_cache": {
@@ -571,9 +571,9 @@
     },
     {
       "id": "base_part.aurelia_monitor_dac",
-      "name": "Aurelia monochrome monitor custom D/A chip",
+      "name": "AION monochrome monitor D/A chip",
       "kind": "integrated_circuit",
-      "description": "Aurelia monochrome monitor custom D/A chip",
+      "description": "Digital-to-analogue chip for monochrome AION Video Link monitors.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.labs",
       "supplier_actor_ids": [
@@ -718,9 +718,9 @@
     },
     {
       "id": "base_part.artemis_dma",
-      "name": "Corinna DMA chip",
+      "name": "AION DMA controller",
       "kind": "integrated_circuit",
-      "description": "Corinna DMA chip",
+      "description": "Direct memory access controller for ERAline-32 hosts.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.labs",
       "supplier_actor_ids": [
@@ -746,9 +746,9 @@
     },
     {
       "id": "base_part.artemis_mmu",
-      "name": "Corinna MMU chip",
+      "name": "AION memory management unit",
       "kind": "integrated_circuit",
-      "description": "Corinna MMU chip",
+      "description": "Memory management unit for ERAline-32 hosts.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.labs",
       "supplier_actor_ids": [
@@ -775,7 +775,7 @@
           {
             "number": 1,
             "chapter_name": "Memory-management role",
-            "description": "The MMU implements {memory_architecture_id} for Corinna system memory."
+            "description": "The MMU implements {memory_architecture_id} for system memory."
           }
         ],
         "parameters": [
@@ -1840,9 +1840,9 @@
     },
     {
       "id": "base_part.artemis_fdd_hdd_controller",
-      "name": "Corinna custom FDD/HDD controller",
+      "name": "AION floppy and hard disk controller",
       "kind": "integrated_circuit",
-      "description": "Corinna custom FDD/HDD controller",
+      "description": "Controller chip for floppy disk drives, with provision for hard disk drives.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.labs",
       "supplier_actor_ids": [
@@ -2324,9 +2324,9 @@
     },
     {
       "id": "base_part.aurelia_system_controller",
-      "name": "AION Aurelia system controller (DMA, banking and refresh)",
+      "name": "AION 8-bit system controller (DMA, banking and refresh)",
       "kind": "integrated_circuit",
-      "description": "AION Aurelia system controller (DMA, banking and refresh)",
+      "description": "System controller for 8-bit hosts: direct memory access, memory banking and refresh.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.labs",
       "supplier_actor_ids": [
@@ -4774,9 +4774,9 @@
     },
     {
       "id": "base_part.device.flexidisk.drive_psu",
-      "name": "drive PSU",
+      "name": "Drive power supply, two outputs",
       "kind": "power_supply",
-      "description": "drive PSU",
+      "description": "Linear power supply of about 18 W with two outputs: +12 V for the drive motor and +5 V for the drive electronics and controller.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -4791,12 +4791,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HB5-3/OVP + HC12-3.4."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+          "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
         }
       ]
     },
@@ -5143,9 +5138,9 @@
     },
     {
       "id": "base_part.device.flexidisk_ii.drive_psu",
-      "name": "drive PSU",
+      "name": "Drive power supply, two outputs",
       "kind": "power_supply",
-      "description": "drive PSU",
+      "description": "Linear power supply of about 18 W with two outputs: +12 V for the drive motor and +5 V for the drive electronics and controller.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -5160,12 +5155,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HB5-3/OVP + HC12-3.4."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+          "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
         }
       ]
     },
@@ -6314,9 +6304,9 @@
     },
     {
       "id": "base_part.computer.aurelia.psu",
-      "name": "PSU",
+      "name": "Switching power supply, three outputs",
       "kind": "power_supply",
-      "description": "PSU",
+      "description": "Switching power supply of about 45 W with three outputs: +5 V for logic, +12 V for the disk drive and the memory chips, and −5 V for the memory chips. It brings up −5 V before +12 V and removes it last.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -6331,12 +6321,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HC5-6/OVP + HC12-3.4, with a separately qualified -5 V bias supply for the DRAM."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+          "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
         }
       ]
     },
@@ -6528,9 +6513,9 @@
     },
     {
       "id": "base_part.computer.aurelia_plus.psu",
-      "name": "PSU",
+      "name": "Switching power supply, three outputs",
       "kind": "power_supply",
-      "description": "PSU",
+      "description": "Switching power supply of about 40 W with three outputs: +5 V for logic and main memory, +12 V for the disk drive and the display memory, and −5 V for the display memory. It brings up −5 V before +12 V and removes it last.",
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -6545,12 +6530,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Logix assembles the complete PSU; retain one BOM element. Candidate Power-One modules: HC5-6/OVP + HN12-5.1; qualify every auxiliary rail."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "Qualification remains unresolved: freeze rail-current and startup budgets, auxiliary rails, protection, mains variants, thermal derating and mechanical fit. These are sourcing proposals, not measured load budgets or released PSU designs."
+          "description": "Freeze the rating of each output for the fully equipped unit. Check start-up order, safety approval and cooling."
         }
       ]
     },

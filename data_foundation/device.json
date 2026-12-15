@@ -1972,9 +1972,9 @@
     },
     {
       "id": "device.artemis_cpm80_module",
-      "name": "Corinna CP/M-80 backward-compatibility expansion module",
+      "name": "CP/M-80 compatibility expansion module",
       "kind": "expansion_card",
-      "description": "Corinna CP/M-80 backward-compatibility expansion module",
+      "description": "PCbus32 expansion module that runs CP/M-80 programs on its own Z80 processor.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -1994,7 +1994,7 @@
             "specification": {
               "cpu_id": "base_part.z80a",
               "local_ram_kb": 64,
-              "expansion_role": "Z80 executes qualified Aurelia/CP/M binaries in a separate guest environment; the new host processor does not execute them natively.",
+              "expansion_role": "Z80 executes qualified CP/M-80 binaries in a separate guest environment; the new host processor does not execute them natively.",
               "bridge_design_id": "technology.cpm80_virtual_peripheral_bridge"
             },
             "compatible_with": [
@@ -2118,7 +2118,7 @@
           {
             "number": 1,
             "chapter_name": "CP/M guest execution",
-            "description": "This expansion module lets {host_base_computer_artemis} run qualified Aurelia/CP/M binaries on a {guest_cpu_id} with {guest_ram_kib} KiB of local RAM. The {peripheral_bridge_id} mediates device access.\n\nThis is a separate guest execution path, not native execution by ERA or recompilation to it. Capability queries must describe the emulated CP/M environment and must not expose ERA facilities that the guest cannot use."
+            "description": "This expansion module lets {host_base_computer_artemis} run qualified CP/M-80 binaries on a {guest_cpu_id} with {guest_ram_kib} KiB of local RAM. The {peripheral_bridge_id} mediates device access.\n\nThis is a separate guest execution path, not native execution by ERA or recompilation to it. Capability queries must describe the emulated CP/M environment and must not expose ERA facilities that the guest cannot use."
           }
         ],
         "parameters": [
@@ -3613,13 +3613,8 @@
                   "name": "Video output",
                   "connection": "video",
                   "capacity": 1,
-                  "compatible_device_ids": [
-                    "device.mono_monitor_1",
-                    "device.color_monitor_1",
-                    "device.mono_monitor_2",
-                    "device.color_monitor_2",
-                    "device.mono_pro",
-                    "device.color_pro_14"
+                  "requirements": [
+                    "Drives any AION Video Link monitor; the modes available depend on the controller and the monitor."
                   ]
                 }
               ]
@@ -3907,13 +3902,8 @@
                   "name": "Video output",
                   "connection": "video",
                   "capacity": 1,
-                  "compatible_device_ids": [
-                    "device.mono_monitor_1",
-                    "device.color_monitor_1",
-                    "device.mono_monitor_2",
-                    "device.color_monitor_2",
-                    "device.mono_pro",
-                    "device.color_pro_14"
+                  "requirements": [
+                    "Drives any AION Video Link monitor; the modes available depend on the controller and the monitor."
                   ]
                 }
               ]
@@ -4583,13 +4573,8 @@
                   "name": "Video output",
                   "connection": "video",
                   "capacity": 1,
-                  "compatible_device_ids": [
-                    "device.mono_monitor_1",
-                    "device.color_monitor_1",
-                    "device.mono_monitor_2",
-                    "device.color_monitor_2",
-                    "device.mono_pro",
-                    "device.color_pro_14"
+                  "requirements": [
+                    "Drives any AION Video Link monitor; the modes available depend on the controller and the monitor."
                   ]
                 }
               ]
@@ -4614,7 +4599,7 @@
           {
             "number": 1,
             "chapter_name": "Display architecture",
-            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families."
+            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot of any Kinetix-compatible computer."
           },
           {
             "number": 2,
@@ -5699,7 +5684,7 @@
                 "bytes_per_page": 40,
                 "total_bytes": 160,
                 "bits_per_pixel": 4,
-                "location": "Inside reused Aurelia controller",
+                "location": "Inside the reused display controller",
                 "policy": "FREE/FILLING/READY/READING banks; output latches and serializer. Never overwrite active bank; underrun preserves sync."
               },
               "character_row_cache": {
@@ -5799,7 +5784,7 @@
             {
               "number": 1,
               "kind": "testing",
-              "description": "Reuse qualified Aurelia video silicon; verify 32-bit host bridge, byte order, byte enables, DMA wait handling, clocks and power. Mono Pro unsupported."
+              "description": "Reuse the qualified 16 KiB display controller and scan-out chip; verify 32-bit host bridge, byte order, byte enables, DMA wait handling, clocks and power. Mono Pro unsupported."
             }
           ],
           "expansion_socket_groups": [
@@ -5812,13 +5797,8 @@
                   "name": "Video output",
                   "connection": "video",
                   "capacity": 1,
-                  "compatible_device_ids": [
-                    "device.mono_monitor_1",
-                    "device.color_monitor_1",
-                    "device.mono_monitor_2",
-                    "device.color_monitor_2",
-                    "device.mono_pro",
-                    "device.color_pro_14"
+                  "requirements": [
+                    "Drives any AION Video Link monitor; the modes available depend on the controller and the monitor."
                   ]
                 }
               ]
@@ -5830,7 +5810,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Reuse qualified Aurelia video silicon; verify 32-bit host bridge, byte order, byte enables, DMA wait handling, clocks and power. Mono Pro unsupported."
+          "description": "Reuse the qualified 16 KiB display controller and scan-out chip; verify 32-bit host bridge, byte order, byte enables, DMA wait handling, clocks and power. Mono Pro unsupported."
         }
       ],
       "technical_specification": {
@@ -5838,7 +5818,7 @@
           {
             "number": 1,
             "chapter_name": "Display architecture",
-            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot in Kinetix-compatible computers, including third-party systems and the Logix Corinna and Danica families. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
+            "description": "The card uses {graphics_controller_id} and implements {video_link_id} through {display_api_id}. Software selects only modes supported by the controller, monitor profile and available buffer/sprite allocation; unsupported downscaling is rejected.\n\nThe card fits the VPCbus32 primary video slot of any Kinetix-compatible computer. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           },
           {
             "number": 2,
@@ -5848,7 +5828,7 @@
           {
             "number": 3,
             "chapter_name": "Scanout pipeline",
-            "description": "The Aurelia-derived pixel pipeline contains {pixel_buffer_pages} banks of {pixel_buffer_page_bytes} bytes, holding {pixel_depth_bits}-bit pixels. Separate ownership states prevent the renderer from overwriting a bank being scanned out: {pixel_bank_states}. Completed banks feed output latches and a serializer; the pipeline is prefetched before active display and preserves sync on underrun.\n\nThe FIFO sits inside the reused Aurelia controller; it is not another framebuffer.\n\nTwo {character_cache_bytes}-byte row caches hold current and next character/attribute rows independently of the pixel FIFO."
+            "description": "The pixel pipeline contains {pixel_buffer_pages} banks of {pixel_buffer_page_bytes} bytes, holding {pixel_depth_bits}-bit pixels. Separate ownership states prevent the renderer from overwriting a bank being scanned out: {pixel_bank_states}. Completed banks feed output latches and a serializer; the pipeline is prefetched before active display and preserves sync on underrun.\n\nThe FIFO sits inside the reused display controller; it is not another framebuffer.\n\nTwo {character_cache_bytes}-byte row caches hold current and next character/attribute rows independently of the pixel FIFO."
           },
           {
             "number": 4,
@@ -10783,12 +10763,8 @@
                   "name": "FlexiBUS ports",
                   "connection": "flexibus",
                   "capacity": 3,
-                  "compatible_device_ids": [
-                    "device.flexibus_keyboard",
-                    "device.flexiprint40",
-                    "device.flexidisk",
-                    "device.flexidisk_ii",
-                    "device.logix_mouse"
+                  "requirements": [
+                    "Takes any FlexiBUS device."
                   ]
                 }
               ]
@@ -10802,11 +10778,8 @@
                   "name": "Video output",
                   "connection": "video",
                   "capacity": 1,
-                  "compatible_device_ids": [
-                    "device.mono_monitor_1",
-                    "device.color_monitor_1",
-                    "device.mono_monitor_2",
-                    "device.color_monitor_2"
+                  "requirements": [
+                    "Drives any AION Video Link monitor; the modes available depend on the controller and the monitor."
                   ]
                 }
               ]
@@ -11573,12 +11546,8 @@
                   "name": "FlexiBUS ports",
                   "connection": "flexibus",
                   "capacity": 3,
-                  "compatible_device_ids": [
-                    "device.flexibus_keyboard",
-                    "device.flexiprint40",
-                    "device.flexidisk",
-                    "device.flexidisk_ii",
-                    "device.logix_mouse"
+                  "requirements": [
+                    "Takes any FlexiBUS device."
                   ]
                 }
               ]
@@ -11592,11 +11561,8 @@
                   "name": "Video output",
                   "connection": "video",
                   "capacity": 1,
-                  "compatible_device_ids": [
-                    "device.mono_monitor_1",
-                    "device.color_monitor_1",
-                    "device.mono_monitor_2",
-                    "device.color_monitor_2"
+                  "requirements": [
+                    "Drives any AION Video Link monitor; the modes available depend on the controller and the monitor."
                   ]
                 }
               ]
@@ -12190,12 +12156,8 @@
                   "name": "General expansion slots",
                   "connection": "expansion_card",
                   "capacity": 4,
-                  "compatible_device_ids": [
-                    "device.artemis_cpm80_module",
-                    "device.artemis_professional_video_128kb",
-                    "device.network_card_artemis",
-                    "device.vivaldi_professional",
-                    "device.vivaldi"
+                  "requirements": [
+                    "Takes PCbus32 cards with Plug and Execute."
                   ]
                 }
               ]
@@ -12209,11 +12171,8 @@
                   "name": "VPCbus32 primary video slot",
                   "connection": "dedicated_video",
                   "capacity": 1,
-                  "compatible_device_ids": [
-                    "device.artemis_video_card",
-                    "device.artemis_video_card_16kb",
-                    "device.artemis_video_card_64kb",
-                    "device.aion_graphics_256kib"
+                  "requirements": [
+                    "Takes any VPCbus32 primary video card."
                   ]
                 }
               ]
@@ -12252,12 +12211,8 @@
                   "name": "FlexiBUS ports",
                   "connection": "flexibus",
                   "capacity": 4,
-                  "compatible_device_ids": [
-                    "device.flexibus_keyboard",
-                    "device.flexiprint40",
-                    "device.flexidisk",
-                    "device.flexidisk_ii",
-                    "device.logix_mouse"
+                  "requirements": [
+                    "Takes any FlexiBUS device."
                   ]
                 }
               ]
