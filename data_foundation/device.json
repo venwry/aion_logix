@@ -9351,7 +9351,12 @@
               "chip_organization": "16K × 1",
               "parity_bits": 0,
               "installation": "One module per socket, with power off. Long socket only.",
-              "electrical_interface": "MemSocket32 long edge: +5 V, +12 V and −5 V."
+              "electrical_interface": "MemSocket32 long edge: +5 V, +12 V and −5 V.",
+              "supply_rails_v": [
+                5,
+                12,
+                -5
+              ]
             }
           },
           "composition_definition": [
@@ -9483,7 +9488,10 @@
               "chip_organization": "64K × 1",
               "parity_bits": 0,
               "installation": "One module per socket, with power off.",
-              "electrical_interface": "MemSocket32 short edge: +5 V only."
+              "electrical_interface": "MemSocket32 short edge: +5 V only.",
+              "supply_rails_v": [
+                5
+              ]
             }
           },
           "composition_definition": [
@@ -9615,7 +9623,10 @@
               "chip_organization": "64K × 1",
               "parity_bits": 0,
               "installation": "One module per socket, with power off.",
-              "electrical_interface": "MemSocket32 short edge: +5 V only."
+              "electrical_interface": "MemSocket32 short edge: +5 V only.",
+              "supply_rails_v": [
+                5
+              ]
             }
           },
           "composition_definition": [
@@ -12125,13 +12136,23 @@
               "name": "RAM modules",
               "sockets": [
                 {
-                  "id": "ram",
-                  "name": "RAM sockets",
+                  "id": "ram_long",
+                  "name": "Long memory sockets",
                   "connection": "memory_module",
-                  "capacity": 8,
+                  "capacity": 2,
                   "population_order": "Any order; sockets may stay empty.",
                   "requirements": [
-                    "Takes MemSocket32 modules. Sockets 1 and 2 are the long form for modules of three-supply chips; sockets 3 to 8 are the short form."
+                    "Long MemSocket32 sockets: take every module, including modules of three-supply chips."
+                  ]
+                },
+                {
+                  "id": "ram",
+                  "name": "Short memory sockets",
+                  "connection": "memory_module",
+                  "capacity": 6,
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Short MemSocket32 sockets: take modules of single-supply chips."
                   ]
                 }
               ]
@@ -12606,13 +12627,23 @@
               "name": "RAM modules",
               "sockets": [
                 {
-                  "id": "ram",
-                  "name": "RAM sockets",
+                  "id": "ram_long",
+                  "name": "Long memory sockets",
                   "connection": "memory_module",
-                  "capacity": 8,
+                  "capacity": 2,
                   "population_order": "Any order; sockets may stay empty.",
                   "requirements": [
-                    "Takes MemSocket32 modules. Sockets 1 and 2 are the long form for modules of three-supply chips; sockets 3 to 8 are the short form."
+                    "Long MemSocket32 sockets: take every module, including modules of three-supply chips."
+                  ]
+                },
+                {
+                  "id": "ram",
+                  "name": "Short memory sockets",
+                  "connection": "memory_module",
+                  "capacity": 6,
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Short MemSocket32 sockets: take modules of single-supply chips."
                   ]
                 }
               ]
