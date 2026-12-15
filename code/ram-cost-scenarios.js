@@ -35,7 +35,7 @@ export function buildRamScenarios(index,assumptions){
  for(const r of index.values())for(const v of r.composition_history||[]){
   const lines=v.composition_definition||[],byLine=new Map(lines.map(l=>[l.id,l]));
   for(const line of lines){
-   if(!objects.includes(line.target.record_id)||!line.connection?.host_line_id||line.connection.socket_id!=='ram')continue;
+   if(!objects.includes(line.target.record_id)||!line.connection?.host_line_id||!['ram','ram_long'].includes(line.connection.socket_id))continue;
    const host=byLine.get(line.connection.host_line_id),capacity=parameterValues(index.get(line.target.record_id).technical_specification?.parameters).get('capacity_kb');
    if(!host||!capacity)continue;
    const hostId=host.target.record_id,hostVersion=host.target.version_number,key=[hostId,hostVersion,capacity*line.quantity,line.target.record_id,line.quantity].join('#');
