@@ -40,7 +40,7 @@
         },
         {
           "record_id": "process.ibm_project_chess",
-          "description": "IBM's track, agreed in outline on 15 December 2026 and not yet proposed: hardware on Intel parts is far advanced by mid-1980 and is kept; IBM secures an operating system before any language; its lawyers rule out CP/M-style calls without any warning from Digital Research, since the project is secret; two operating-system teams run in parallel (IBM's own and Microsoft under contract) and Microsoft's version wins under IBM's exclusive ownership; Peachtree is not exclusive to Apple; double-sided drives; launch in December 1981, priced between Berenice and Corinna. The product is weak whatever the month: no peripheral base, no AION C, and no clones because IBM owns the system. Open: 8088 or 8086, whether anyone writes an AION C compiler for Intel, and which parallel 32-bit tracks IBM starts in 1980 (Motorola 68000, Intel, its own 801 RISC). The sales model still gives IBM 10%, 16% and 21% of the 1982 to 1984 weights, which contradicts a failing product."
+          "description": "IBM's course is proposed in two changes: change.ibm_personal_computer_track (Intel computer, launch 1 December 1981) and change.ibm_motorola_computer (Motorola 68000 computer from August 1980, launch in late 1982). After authorization: set IBM's entry date in the sales model to 1 December 1981 and close the IBM findings of this launch."
         },
         {
           "description": "Offering, decided: Logix concentrates on computers; peripherals accompany a launch or a new capability and partners provide what follows. The line is Corinna Base, Mono and Color, without bundles and without a 512 KB model. Developers are served by the AION C IDE (priced as a commercial product) and the ERAline-32 SDK (AION Software's product, priced near its cost, sold through dealers and direct); the Commercial Developer Licenses are removed (three proposals of 15 December 2026). Still to do at step 5: set the SDK price for both channels and correct the attach rates of the IDE and SDK, which give 13,000 SDKs in 1980. The printing cost per page behind the manual costs is not verified. Software editions still name host computers in their specifications; review that with the standards work. Later versions of the three computers (network card from 1981, hard disk from 1982) belong to their own reviews."
@@ -2817,6 +2817,9 @@
         {
           "record_id": "event.tesler_appointment",
           "description": "Logix exit: trace continuing AION Labs and AION Software duties after the October 1982 Logix handover. Assess semiconductor and graphics development and engineering independence as motives for withdrawal. Distinguish public AION conference and negotiation roles from Logix management, preserve both AION holdings and keep private assistance secret."
+        },
+        {
+          "description": "IBM's Motorola 68000 personal computer is placed in November 1982 by an estimate made at the Corinna review (proposal change.ibm_motorola_computer). Check the month, the computer's specification and price, Logix's answer, whether IBM opens its operating system to other makers, and IBM's weights in the sales model for 1982 to 1984, which are too high for a failing product."
         }
       ],
       "priority": 8,
@@ -5413,6 +5416,362 @@
         "assumption.ibm_project_target_3",
         "assumption.ibm_project_target_4",
         "assumption.ibm_project_rationale"
+      ],
+      "launch_event_id": "event.artemis_launch"
+    },
+    {
+      "id": "change.ibm_motorola_computer",
+      "category": "foundation",
+      "created_at": "2026-12-15T22:00:00Z",
+      "title": "IBM's second personal computer on the Motorola 68000: project, events, reactions and reasons",
+      "reason": "The author decided on 15 December 2026 that IBM, seeing its Intel computer outclassed by Corinna, starts a Motorola 68000 computer in parallel in mid-1980 and launches it in late 1982, with the 801 left in research and no computer on the 80286. Programs move between the two IBM computers through plain C and the p-System. The author asked for a separate project record with steps, events, reactions and its own record of reasons. Chosen by the assistant and easy to change: the months of the four events, and that Microsoft rewrites the operating system in C for the new computer. This change refers to events of change.ibm_personal_computer_track and should be authorized after it.",
+      "elements": [
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_motorola_start",
+          "before": null,
+          "after": {
+            "id": "event.ibm_motorola_start",
+            "title": "IBM starts a second personal computer on the Motorola 68000",
+            "kind": "activity",
+            "description": "In the weeks after its personal-computer project gains independent status, IBM starts a second team on a computer built around the Motorola 68000. The Intel computer continues as the product for 1981; the Motorola computer is IBM's answer to Corinna. The 801 RISC processor stays in research with more money, and no computer on Intel's 80286 is planned.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Corinna shows a 32-bit computer with multitasking that IBM's Intel design cannot match.",
+                "event_id": "event.artemis_launch"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Independent status, money and a deadline from IBM's top management cover a second team.",
+                "event_id": "event.ibm_os_program"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "decision",
+                "description": "IBM's Intel computer is a stopgap for about a year; the Motorola computer is to replace it as IBM's main personal computer."
+              }
+            ],
+            "time": {
+              "value": "1980-08",
+              "precision": "month"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_portability_rule",
+          "before": null,
+          "after": {
+            "id": "event.ibm_portability_rule",
+            "title": "IBM requires portable programs for its personal computers",
+            "kind": "activity",
+            "description": "IBM decides that programs for its personal computers are written in plain C or for the UCSD p-System, so that they move from the Intel computer to the Motorola computer with little work. It asks the same of the publishers it contracts. Many programmers already know C, because AION promotes it and much existing software is written in AION C, although AION C itself is not offered for either IBM computer.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "Two IBM computers with different processors need one body of programs.",
+                "event_id": "event.ibm_motorola_start"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in Publishers write for IBM in plain C.",
+                "subject_ids": [
+                  "market_response.ibm_portable_programs"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1980-10",
+              "precision": "month"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_motorola_system",
+          "before": null,
+          "after": {
+            "id": "event.ibm_motorola_system",
+            "title": "IBM orders its operating system rewritten in C for the Motorola computer",
+            "kind": "activity",
+            "description": "Once Microsoft's version of IBM's operating system is chosen for the Intel computer, IBM orders the same system rewritten in C for the Motorola computer, with the same list of calls. IBM again owns the result exclusively.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.microsoft",
+                "role": "contracted developer"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The chosen system and its list of calls are the starting point.",
+                "event_id": "event.ibm_qualification"
+              }
+            ],
+            "outcomes": [],
+            "time": {
+              "value": "1981-05",
+              "precision": "month"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_motorola_launch",
+          "before": null,
+          "after": {
+            "id": "event.ibm_motorola_launch",
+            "title": "IBM launches its Motorola personal computer",
+            "kind": "activity",
+            "description": "IBM launches a personal computer with the Motorola 68000, its own operating system in the same form as on the Intel computer, and the programs of the Intel computer rebuilt from their C source or run under the p-System. IBM presents it as the successor of its Intel computer. The month is an estimate to be checked when the launches of late 1982 are reviewed.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The operating system rewritten in C.",
+                "event_id": "event.ibm_motorola_system"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Programs written under the portability rule.",
+                "event_id": "event.ibm_portability_rule"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM's two incompatible personal computers.",
+                "subject_ids": [
+                  "market_response.ibm_motorola_launch"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1982-11",
+              "precision": "month"
+            }
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.ibm_motorola_computer",
+          "before": null,
+          "after": {
+            "id": "process.ibm_motorola_computer",
+            "title": "IBM's Motorola personal computer",
+            "kind": "competitive_response",
+            "description": "From August 1980 IBM develops a second personal computer on the Motorola 68000 beside its Intel computer, as its answer to Corinna. Programs are carried over through plain C and the p-System, and the operating system is rewritten in C. The computer is launched in late 1982. The reasons are in assumption.ibm_motorola_rationale.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "project sponsor and developer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.ibm_motorola_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.ibm_motorola_launch",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Corinna sets the level that IBM has to reach.",
+                "event_id": "event.artemis_launch"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "IBM has a 32-bit-class personal computer on sale in late 1982, about two and a half years after Corinna.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "IBM's Intel computer is replaced after about a year. Its programs carry over where they were written in C or for the p-System.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "August 1980: start a second team on a Motorola 68000 computer.",
+                "event_id": "event.ibm_motorola_start"
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "description": "October 1980: require plain C or the p-System for programs on IBM's personal computers.",
+                "event_id": "event.ibm_portability_rule"
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "1981: build prototypes as Motorola's deliveries of the processor grow."
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "description": "May 1981: order the operating system rewritten in C with the same list of calls.",
+                "event_id": "event.ibm_motorola_system"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "1982: rebuild the Intel computer's programs from their C source and test them on the new computer."
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "November 1982: launch.",
+                "event_id": "event.ibm_motorola_launch"
+              }
+            ],
+            "subject_ids": [],
+            "related_process_ids": [
+              "process.ibm_project_chess"
+            ]
+          }
+        },
+        {
+          "record_type": "market_response",
+          "record_id": "market_response.ibm_portable_programs",
+          "before": null,
+          "after": {
+            "id": "market_response.ibm_portable_programs",
+            "title": "Publishers write for IBM in plain C",
+            "kind": "market_response",
+            "respondent_actor_ids": [
+              "actor.microsoft",
+              "actor.peachtree"
+            ],
+            "subject_ids": [
+              "event.ibm_portability_rule"
+            ],
+            "trigger_ids": [],
+            "description": "The publishers under contract to IBM write their programs in plain C, so that one source serves the Intel computer and later the Motorola one. They find programmers easily, because AION has made C the common language of business software. Their C lacks the libraries and tools that AION C has gathered since 1978, so the programs stay simpler than their counterparts on Logix computers."
+          }
+        },
+        {
+          "record_type": "market_response",
+          "record_id": "market_response.ibm_motorola_launch",
+          "before": null,
+          "after": {
+            "id": "market_response.ibm_motorola_launch",
+            "title": "IBM's two incompatible personal computers",
+            "kind": "market_response",
+            "respondent_actor_ids": [
+              "actor.computerland"
+            ],
+            "subject_ids": [
+              "event.ibm_motorola_launch"
+            ],
+            "trigger_ids": [],
+            "description": "Dealers and buyers learn that IBM's Intel computer, on sale for a year, is already replaced by a computer that does not run its programs unchanged. Programs written in C or for the p-System follow after rebuilding; the others do not. Dealers hold two IBM lines with separate stock and training. As long as IBM alone owns the operating system, no other maker can build a compatible computer for either line."
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.ibm_motorola_rationale",
+          "before": null,
+          "after": {
+            "id": "assumption.ibm_motorola_rationale",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.ibm",
+              "process.ibm_motorola_computer"
+            ],
+            "topic": "Why IBM builds a second personal computer on the Motorola 68000",
+            "statements": [
+              "Agreed by the author on 15 December 2026, together with the course of IBM's Intel computer.",
+              "Why a second computer at all: by mid-1980 IBM knows that it is losing a large market and does whatever can save it. The Intel computer cannot match Corinna, so it becomes a stopgap and a second team starts at once, in parallel and not as an alternative.",
+              "Why Motorola: IBM's engineers rated the 68000 the best processor for a personal computer but could not get it in quantity when the first design began in late 1979. By mid-1980 that obstacle is fading. It is the fastest way to a 32-bit-class computer; other makers really shipped 68000 office computers during 1982.",
+              "Why not stay with Intel: a computer on the 80286 would keep the Intel computer's programs but could not come before 1984 and would still be behind Corinna and Danica.",
+              "Why not IBM's own 801 RISC: it also breaks compatibility and needs a single-chip version and all software written new; a product before 1983 or 1984 is unlikely. Choosing Motorola means the 801 is not turned into a personal computer and stays in research.",
+              "Why the break in compatibility is accepted: the Intel computer has little software in 1981, and IBM carries programs over through plain C and the p-System, as Logix carried its own from the Z80 to ERA. AION's promotion of C and the many programs written in AION C make C programmers easy to find.",
+              "AION C never appears on Intel or on IBM's computers; IBM and its publishers use a plain C from another supplier.",
+              "Weak points known when this was agreed: two incompatible IBM computers within a year confuse buyers and dealers; the Motorola computer has no clones either while IBM owns its system, so the reason for the first computer's failure remains; and the launch in November 1982 is an estimate with the operating system again on the critical path."
+            ]
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.ibm_motorola_target",
+          "before": null,
+          "after": {
+            "id": "assumption.ibm_motorola_target",
+            "kind": "target",
+            "scope_ids": [
+              "actor.ibm"
+            ],
+            "topic": "IBM Motorola computer target",
+            "statements": [
+              "Launch in late 1982, a little over two years after the start.",
+              "An estimate; the rewritten operating system sets the date."
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "event.ibm_motorola_start",
+        "event.ibm_portability_rule",
+        "event.ibm_motorola_system",
+        "event.ibm_motorola_launch",
+        "process.ibm_motorola_computer",
+        "market_response.ibm_portable_programs",
+        "market_response.ibm_motorola_launch",
+        "assumption.ibm_motorola_rationale",
+        "assumption.ibm_motorola_target"
       ],
       "launch_event_id": "event.artemis_launch"
     }
