@@ -507,7 +507,9 @@
       "start_date": "1980-05-20",
       "fixed_cost_per_store_usd": 70000,
       "computers_per_clerk_month": 40,
-      "cost_per_clerk_usd": 20000
+      "cost_per_clerk_usd": 20000,
+      "reach_per_centre": 0.01,
+      "preference": 0.4
     }
   },
   "memory_market_enlargement": {
@@ -524,7 +526,10 @@
     "vendor_segment_id": "office",
     "other_segment_id": "entry",
     "vendor_group_id": "small_business",
-    "other_group_id": "home"
+    "other_group_id": "home",
+    "exclude_group_ids": [
+      "home_low_cost"
+    ]
   },
   "attach_rates_by_host": [
     {
@@ -724,11 +729,12 @@
     }
   ],
   "customer_groups": {
-    "basis": "Sales model for 1978-80, set at the Berenice review (14 December 2026); docs/CALCULATION_GUIDE.md explains it. Group sizes are Dataquest's split of 1977-80 sales by user (Farner, MIT 1982, appendix B) applied to the US base. Everything else is a reviewer estimate.",
+    "basis": "Sales model for 1978-80, set at the Berenice review (14 December 2026); docs/CALCULATION_GUIDE.md explains it. Group sizes are Dataquest's split of 1977-80 sales by user (Farner, MIT 1982, appendix B) applied to the US base. Everything else is a reviewer estimate. Extended and changed at the Corinna review (author decisions, 16 December 2026). From 1980 the channel follows demand: dealers have no limit and the number needed is reported at 15 Logix computers a month for a busy shop; Logix employs as many salesmen as the orders need, with institutional contracts of about 25 computers (three in four months per salesman) and school orders of about 12 (two a month); a Logix Store reaches the shop buyers of its city, about 1% of all per centre, and 40% of those choose it. Each group buys its own mix of lines (line_share), and its value for money is that of the lines it buys. Course places are sold per new computer by group (course_places_per_computer) and shared among the four courses in their 1979 proportions. 1981 is added provisionally: the four working groups continue the 1980 story market on an even growth path (about 500,000 computers), home and hobby desktop buyers continue at about 150,000, and the low-cost home computers that appear in 1981 form a separate group in which Logix sells nothing. Deal sizes, store reach and preference, line shares and course rates are estimates.",
     "years": [
       1978,
       1979,
-      1980
+      1980,
+      1981
     ],
     "reference_value": 1.3,
     "share_cap": 0.6,
@@ -778,21 +784,29 @@
         "base_share": {
           "1978": 0.108,
           "1979": 0.148,
-          "1980": 0.24
+          "1980": 0.24,
+          "1981": 0.14
         },
         "logix_effect": {
           "1978": 1.9,
           "1979": 2.0,
-          "1980": 1.35
+          "1980": 1.35,
+          "1981": 1.35
         },
         "fit": {
           "1978": 0.45,
           "1979": 0.45,
-          "1980": 0.45
+          "1980": 0.45,
+          "1981": 0.45
         },
         "value_sensitive": true,
         "direct_share": 0.05,
-        "rival_fit": "office"
+        "rival_fit": "office",
+        "line_share": {
+          "aurelia64": 0.2,
+          "berenice": 0.5,
+          "corinna": 0.3
+        }
       },
       {
         "id": "institutions",
@@ -800,21 +814,33 @@
         "base_share": {
           "1978": 0.046,
           "1979": 0.063,
-          "1980": 0.16
+          "1980": 0.16,
+          "1981": 0.1
         },
         "logix_effect": {
           "1978": 1.9,
           "1979": 2.0,
-          "1980": 1.35
+          "1980": 1.35,
+          "1981": 1.35
         },
         "fit": {
           "1978": 0.45,
           "1979": 0.45,
-          "1980": 0.5
+          "1980": 0.5,
+          "1981": 0.5
         },
         "value_sensitive": true,
         "direct_share": 0.75,
-        "rival_fit": "office"
+        "rival_fit": "office",
+        "line_share": {
+          "aurelia64": 0.05,
+          "berenice": 0.35,
+          "corinna": 0.6
+        },
+        "deal": {
+          "computers_per_contract": 25,
+          "contracts_per_salesman_month": 0.75
+        }
       },
       {
         "id": "education",
@@ -822,21 +848,33 @@
         "base_share": {
           "1978": 0.086,
           "1979": 0.106,
-          "1980": 0.11
+          "1980": 0.11,
+          "1981": 0.055
         },
         "logix_effect": {
           "1978": 1.2,
           "1979": 1.3,
-          "1980": 1.3
+          "1980": 1.3,
+          "1981": 1.3
         },
         "fit": {
           "1978": 0.2,
           "1979": 0.2,
-          "1980": 0.2
+          "1980": 0.2,
+          "1981": 0.2
         },
         "value_sensitive": true,
         "direct_share": 0.75,
-        "rival_fit": "entry"
+        "rival_fit": "entry",
+        "line_share": {
+          "aurelia64": 0.45,
+          "berenice": 0.45,
+          "corinna": 0.1
+        },
+        "deal": {
+          "computers_per_contract": 12,
+          "contracts_per_salesman_month": 2
+        }
       },
       {
         "id": "technical",
@@ -844,21 +882,29 @@
         "base_share": {
           "1978": 0.074,
           "1979": 0.106,
-          "1980": 0.09
+          "1980": 0.09,
+          "1981": 0.045
         },
         "logix_effect": {
           "1978": 1.15,
           "1979": 1.2,
-          "1980": 1.2
+          "1980": 1.2,
+          "1981": 1.2
         },
         "fit": {
           "1978": 0.25,
           "1979": 0.25,
-          "1980": 0.35
+          "1980": 0.35,
+          "1981": 0.35
         },
         "value_sensitive": true,
         "direct_share": 0.3,
-        "rival_fit": "office"
+        "rival_fit": "office",
+        "line_share": {
+          "aurelia64": 0.1,
+          "berenice": 0.3,
+          "corinna": 0.6
+        }
       },
       {
         "id": "home",
@@ -866,23 +912,74 @@
         "base_share": {
           "1978": 0.686,
           "1979": 0.577,
-          "1980": 0.4
+          "1980": 0.4,
+          "1981": 0.131
         },
         "logix_effect": {
           "1978": 1.03,
           "1979": 1.03,
-          "1980": 1.03
+          "1980": 1.03,
+          "1981": 1.03
         },
         "fit": {
           "1978": 0.03,
           "1979": 0.03,
-          "1980": 0.03
+          "1980": 0.03,
+          "1981": 0.03
+        },
+        "value_sensitive": false,
+        "direct_share": 0,
+        "rival_fit": "entry",
+        "line_share": {
+          "aurelia64": 0.7,
+          "berenice": 0.28,
+          "corinna": 0.02
+        }
+      },
+      {
+        "id": "home_low_cost",
+        "base_share": {
+          "1978": 0,
+          "1979": 0,
+          "1980": 0,
+          "1981": 0.529
+        },
+        "logix_effect": {
+          "1981": 1
+        },
+        "fit": {
+          "1981": 0
         },
         "value_sensitive": false,
         "direct_share": 0,
         "rival_fit": "entry"
       }
-    ]
+    ],
+    "demand_driven_from": 1980,
+    "computers_per_busy_dealer_month": 15,
+    "lines": {
+      "aurelia64": [
+        "product.aurelia_plus_entry"
+      ],
+      "berenice": [
+        "product.aurelia_plus_mono",
+        "product.aurelia_plus_color"
+      ]
+    },
+    "default_line": "corinna",
+    "course_places_per_computer": {
+      "institutions": 0.3,
+      "education": 0.25,
+      "small_business": 0.08,
+      "technical": 0.05,
+      "home": 0.02
+    },
+    "course_weights": {
+      "product.academy_course_1": 2139,
+      "product.academy_course_2": 1383,
+      "product.academy_course_3": 1265,
+      "product.academy_course_4": 1382
+    }
   },
   "computerland_terms": {
     "basis": "ComputerLand's terms from 1 July 1980 (author decision, 15 December 2026): 20% of retail on its first USD 10 million of Logix goods in a month and 15% above; other dealers keep a flat 20%. ComputerLand's share of dealer sales is a reviewer estimate from its real store count (147 stores in 1980, about 190 in mid-1981) against the story's dealer network; no record states it. The threshold is taken in nominal dollars.",

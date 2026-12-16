@@ -11,7 +11,7 @@ test('forecast conserves buyers, isolates dated launches and reconciles returns'
    assert.equal(p.segments.reduce((n,s)=>n+s.market,0),p.market);
    for(const s of p.segments)assert.equal(s.vendorUnits.reduce((a,b)=>a+b),s.market);
    p.vendorUnits.forEach((units,i)=>assert.equal(units,p.segments.reduce((n,s)=>n+s.vendorUnits[i],0)));
-   if(p.channel){assert(p.channel.dealerUnits<=p.channel.dealerCapacity);assert(p.channel.salesmen<=p.channel.salesmenPlanned);assert.equal(p.computers,p.channel.dealerUnits+p.directUnits+p.storeUnits);}
+   if(p.channel){if(p.channel.dealerCapacity!=null){assert(p.channel.dealerUnits<=p.channel.dealerCapacity);assert(p.channel.salesmen<=p.channel.salesmenPlanned);}else assert(p.channel.dealersNeeded>0);assert.equal(p.computers,p.channel.dealerUnits+p.directUnits+p.storeUnits);}
    assert.equal(p.market-p.historical,p.added);
    assert.equal(p.computers,p.vendorUnits[0]);
    assert.equal(p.vendorUnits.at(-1),0); // Independent IBM clones cannot license the IBM OS.
