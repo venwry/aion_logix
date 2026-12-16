@@ -285,6 +285,19 @@
           },
           "description": "Offering kinds whose list price never rises above the previous dated price."
         },
+        "competition_position_by_product": {
+          "type": "object",
+          "description": "Author decision per offering: from the date, retail sits this share of the way from break-even to the comparable rival system.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "position"],
+            "properties": {
+              "from": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+              "position": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        },
         "margin_cap_usd_by_product": {
           "type": "object",
           "description": "Largest margin the maker keeps per unit, by offering.",

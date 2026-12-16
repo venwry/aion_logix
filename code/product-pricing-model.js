@@ -5,7 +5,7 @@ export function channelPolicy(assumptions,record,date){
  const policy=assumptions?.channel_policy,kind=record?.kind;
  if(!policy||!(kind in policy.dealer_margin_of_retail))throw Error('No channel policy for offering kind '+kind);
  const margins=(policy.dealer_margin_changes||[]).filter(c=>date&&c.from<=date).reduce((m,c)=>({...m,...c.dealer_margin_of_retail}),policy.dealer_margin_of_retail);
- return {margin:margins[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined,profitCap:policy.margin_cap_usd_by_product?.[record.id]};
+ return {margin:margins[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined,profitCap:policy.margin_cap_usd_by_product?.[record.id],position:(p=>p&&date&&p.from<=date?p.position:undefined)(policy.competition_position_by_product?.[record.id])};
 }
 // The dealer margin is a share of retail, so break-even = cost + margin × retail.
 // Retail halfway between break-even and competition therefore solves to (competition + cost) / (2 − margin).
@@ -19,7 +19,9 @@ export function pricingAmounts(cost,competition,policy={margin:.25,capped:true,c
  const floor=policy.floor===false?0:Math.ceil(cost/(1-policy.margin)*100)/100;
  // Price hold: where a ceiling is given (the previous list price), the price does not rise above it; only the break-even floor can override.
  // A margin cap (author decision per offering) limits what the maker keeps per unit: retail ≤ (cost + cap) / (1 − dealer margin).
- const multiple=policy.capped?Math.min(target,(policy.cap??2)*cost):target,capped=policy.profitCap!=null?Math.min(multiple,(cost+policy.profitCap)/(1-policy.margin)):multiple;
+ // A price position (author decision per offering) places retail a set share of the way from break-even, cost / (1 − dealer margin), to the comparable rival system; it replaces the midpoint and both caps.
+ const positioned=policy.position!=null?cost/(1-policy.margin)+policy.position*(competition-cost/(1-policy.margin)):null;
+ const multiple=policy.capped?Math.min(target,(policy.cap??2)*cost):target,capped=positioned??(policy.profitCap!=null?Math.min(multiple,(cost+policy.profitCap)/(1-policy.margin)):multiple);
  const retail=Math.max(roundCost(policy.ceiling!=null?Math.min(capped,policy.ceiling):capped),floor);
  const fee=roundCost(retail*policy.margin),breakEven=roundCost(cost+fee);
  return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:roundCost(retail-breakEven)};
@@ -45,6 +47,7 @@ export function competitionBasket(index,assumptions,productId,date){
  return {competition_price:missing.length?null:roundCost(lines.reduce((s,l)=>s+l.total,0)),status:missing.length?'unpriced':lines.some(l=>l.status==='planning')?'planning':'normalized',lines,missing};
 }
 export function buildProductPricing(index,costs,assumptions){return costs.manufacturing_costs.map(row=>{
- let previous=null;
- return {product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const policy=channelPolicy(assumptions,index.get(row.product_id),e.date),comparison=competitionBasket(index,assumptions,row.product_id,e.date);const amounts=pricingAmounts(e.total,comparison.competition_price,{...policy,ceiling:policy.hold?previous:null});if(amounts.retail_price!==null)previous=amounts.retail_price;return {date:e.date,composition_version:e.composition_version,...amounts,comparison};})};
+ let previous=null,positioned=false;
+ // The first price set by a position may be above the previous list price; afterwards the price hold applies again.
+ return {product_id:row.product_id,unit:row.unit,estimates:row.estimates.map(e=>{const policy=channelPolicy(assumptions,index.get(row.product_id),e.date),comparison=competitionBasket(index,assumptions,row.product_id,e.date);const amounts=pricingAmounts(e.total,comparison.competition_price,{...policy,ceiling:policy.hold&&(policy.position==null||positioned)?previous:null});if(policy.position!=null)positioned=true;if(amounts.retail_price!==null)previous=amounts.retail_price;return {date:e.date,composition_version:e.composition_version,...amounts,comparison};})};
 });}
