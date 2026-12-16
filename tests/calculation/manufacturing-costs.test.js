@@ -31,7 +31,7 @@ test('month-only gates do not improve the June 15 estimate and shrinks do not si
  assert.equal(eventCostDate(index,'event.dram_control_release'),'1980-06-30');
  assert.equal(model.partQuote('base_part.aion_4164','1980-06-15').route_id,'dram64_launch');
  assert.equal(model.partQuote('base_part.aion_4164','1980-12-15').route_id,'dram64_control');
- assert.equal(model.partQuote('base_part.aion_4164','1981-06-15').route_id,'dram64_repair');
+ assert.equal(model.partQuote('base_part.aion_4164','1981-06-15').route_id,'dram64_repair_125');
  assert.equal(model.partQuote('base_part.aion_4164_2um','1983-12-15').route_id,'dram64_2');
  assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').route_id,'erav1');assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').die_area_mm2,55);
 });
