@@ -16420,6 +16420,59 @@
           "description": "Host implementation with the matching GlyphOS CP/M system cartridge and firmware. Application workspace depends on the fitted configuration."
         }
       ]
+    },
+    {
+      "id": "device.hdd_controller_card_32",
+      "name": "Logix hard-disk controller card",
+      "kind": "expansion_card",
+      "description": "Controller card for one or two 5.25-inch hard disks. Installs in a PCbus32 expansion slot.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [
+        "technology.pcbus32"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.software32"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "packaging": "Removable 32-bit Plug and Execute card occupying one general-purpose expansion slot.",
+            "slot_count": 1
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.storage.hdd_controller_logic_set"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.storage.hdd_controller_card_pcb"
+              },
+              "quantity": 1
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Qualify with the drive, the power supply at start-up current and the hard-disk support of the operating system."
+            }
+          ]
+        }
+      ],
+      "requirements": []
     }
   ]
 }
