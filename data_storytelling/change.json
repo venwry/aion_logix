@@ -543,6 +543,9 @@
           "description": "Working list — steps 4 and 6, findings of 17 December 2026. Hard disk: no supply agreement with Seagate is recorded, and Corinna Mono HD contains the drive, its cables and mounting but no controller, so its cost is understated; Kinetix hard-disk support has no recorded step. Berenice: no development process is recorded between the decision and the launch. Academy: the 1980 course sales (about 25,800 places, about 98,000 seat-days) exceed what two rooms of eight seats in an average of 19 centres can teach (about 73,000 seat-days); the four Academy courses are still named after Aurelia and no course for Kinetix or Corinna exists as an offering. Assembly: about 12,900 computers a month in the second half of 1980 against a capacity of about 16,000. Dealers needed: about 500 late in 1980 against 700 recorded. The summer roadshows, the developer trials of June and the adapter makers of September are worded as cautions and are restated with the market reactions at step 7. Networking development from July 1980 and Team Edition from December 1980 lead to NCC 1981. Proposed on 17 December 2026: the hard-disk controller card with the Seagate contract and Kinetix support, the Berenice development process, a third Academy room, and the renamed courses with a Kinetix course. After authorization: cost inputs for the controller card (about USD 300 for the logic, an estimate) and for the Kinetix course, its price mapping and its share of course places. Proposed on 17 December 2026: the hard-disk controller card with the Seagate contract and Kinetix support, the Berenice development process, a third Academy room, and the renamed courses with a Kinetix course. After authorization: cost inputs for the controller card (about USD 300 for the logic, an estimate) and for the Kinetix course, its price mapping and its share of course places."
         },
         {
+          "description": "Working list — market reactions and campaign, state of 17 December 2026. Decided: hard disks connect through SASI inside the computer and FlexiBUS outside (proposal change.logix_adopts_sasi_for_hard_disks); makers of disk systems, Corvus among them, sell FlexiBUS disks to owners of a Corinna without a hard disk; printer makers adopt the graphics printing language at the show or during 1981. Proposed by the reviewer and not yet decided: makers of CP/M systems move to the 6 MHz processor; makers of database programs for 8-bit computers face the tables of Abacus 3.0; software houses show their first Kinetix programs at the show; nothing new for Apple, DEC, Tandy and IBM; the message 'Six months on: promises kept', aimed at dealers first; whether the outside tester's report on Kinetix is published at the show; who presents."
+        },
+        {
           "description": "Working list — offering: which programs of independent software houses are ready for Corinna by the show, following the film of the Abacus port; and the outside tester's first report on Kinetix."
         },
         {
@@ -1470,6 +1473,9 @@
         },
         {
           "description": "Berenice networking card, asked by the author on 17 December 2026: the network card for the 8-bit computers is specified for a 4 MHz processor (128 processor clocks for each byte at 250 kbit/s). Berenice runs at 6 MHz from November 1980, so the card needs a revision or a second timing entry for Berenice, and the Aurelia64 at 4 MHz stays as it is."
+        },
+        {
+          "description": "Disk controller chip, direction of the author on 17 December 2026: once the 2 µm process is released in 1981, AION Labs makes a low-cost SASI disk controller chip and sells it to every maker on equal terms, so that all use the same standard. Decide its date, its place on the second line and its outside sales line."
         }
       ],
       "priority": 8,
@@ -4598,6 +4604,396 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.logix_adopts_sasi_for_hard_disks",
+      "category": "foundation",
+      "created_at": "2026-12-17T23:45:00Z",
+      "title": "Hard disks: SASI inside the computer, FlexiBUS outside",
+      "reason": "Decided by the author on 17 December 2026: independent makers can sell FlexiBUS hard disks to owners of a Corinna without one; for disks inside the computer Logix promotes a standard and takes the existing one, SASI, helping others to build controller cards so that any conforming disk can be fitted; makers who try to set up their own interfaces are discouraged by standard controllers produced at scale, with a cheap AION Labs controller chip from 1981. The controller card authorized earlier the same day is restated as a SASI host adapter with a bought-in SASI controller board. Real: Shugart Associates defined SASI from 1979 and put it in the public domain, and DTC was one of the two earliest controller houses to build for it; the specification was publicly disclosed in 1981, so Logix's adoption in November 1980 is early. Not verified: that DTC could deliver a board for the 5.25-inch drive in late 1980, and its price.",
+      "elements": [
+        {
+          "record_type": "actor",
+          "record_id": "actor.dtc",
+          "before": null,
+          "after": {
+            "id": "actor.dtc",
+            "kind": "organisation",
+            "name": "Data Technology Corporation",
+            "aliases": [
+              "DTC"
+            ]
+          }
+        },
+        {
+          "record_type": "technology",
+          "record_id": "technology.sasi",
+          "before": null,
+          "after": {
+            "id": "technology.sasi",
+            "name": "Shugart Associates System Interface (SASI)",
+            "kind": "hardware_standard",
+            "description": "A public interface between a computer and a disk controller, by which the computer asks for blocks of data and the controller handles the drive.",
+            "owner_actor_ids": [
+              "actor.shugart"
+            ],
+            "related_technology_ids": [
+              "technology.pcbus32",
+              "technology.plug_and_execute"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Computer to controller",
+                "description": "The computer sends short commands to read and write numbered blocks, to ask a device's size and to learn of errors. The controller alone knows the drive's cylinders, heads and timing. One cable carries {Data width} bits of data with handshake lines, and {Devices} devices share it.\n\nBecause the computer sees only blocks, a drive of any maker and any size can stand behind a conforming controller without a change to the computer's software. Shugart Associates has placed the interface in the public domain.",
+                "parameters": [
+                  {
+                    "key": "Data width",
+                    "value": "8"
+                  },
+                  {
+                    "key": "Devices",
+                    "value": "up to 8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.hdd_controller_card_32",
+          "before": {
+            "id": "device.hdd_controller_card_32",
+            "name": "Logix hard-disk controller card",
+            "kind": "expansion_card",
+            "description": "Controller card for one or two 5.25-inch hard disks. Installs in a PCbus32 expansion slot.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.pcbus32"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "packaging": "Removable 32-bit Plug and Execute card occupying one general-purpose expansion slot.",
+                  "slot_count": 1
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.storage.hdd_controller_logic_set"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.storage.hdd_controller_card_pcb"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Qualify with the drive, the power supply at start-up current and the hard-disk support of the operating system."
+                  }
+                ]
+              }
+            ],
+            "requirements": []
+          },
+          "after": {
+            "id": "device.hdd_controller_card_32",
+            "name": "Logix SASI host adapter card with disk controller",
+            "kind": "expansion_card",
+            "description": "Connects hard disks to a PCbus32 expansion slot through the SASI interface. The card is the host adapter; a bought-in SASI controller board supplied with it drives one or two 5.25-inch hard disks.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.pcbus32",
+              "technology.plug_and_execute",
+              "technology.sasi"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "packaging": "Removable 32-bit Plug and Execute card occupying one general-purpose expansion slot; its ROM carries the SASI driver for the operating system. The controller board is mounted beside the drive.",
+                  "slot_count": 1
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.storage.hdd_controller_logic_set"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.storage.hdd_controller_card_pcb"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Qualify with the drive, the power supply at start-up current and the hard-disk support of the operating system."
+                  }
+                ]
+              }
+            ],
+            "requirements": []
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.storage.hdd_controller_logic_set",
+          "before": {
+            "id": "base_part.storage.hdd_controller_logic_set",
+            "name": "Hard-disk controller logic set",
+            "kind": "supplied_assembly",
+            "description": "Bought-in controller chips and logic for one or two 5.25-inch hard disks with the common drive interface: data separation, serial conversion, error checking and sector buffering.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Bought from an independent maker of disk-controller logic; AION Labs does not make hard-disk controllers. Maker and ordering code are to be named."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.storage.hdd_controller_logic_set",
+            "name": "SASI disk controller board",
+            "kind": "supplied_assembly",
+            "description": "Bought-in controller board with the SASI interface on one side and the common 5.25-inch hard-disk drive interface on the other: data separation, error checking and sector buffering for one or two drives.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.dtc",
+            "supplier_actor_ids": [
+              "actor.dtc"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Data Technology Corporation",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Bought from an independent controller maker; the ordering code is to be named. Any conforming SASI controller can take its place."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.storage.hdd_controller_card_pcb",
+          "before": {
+            "id": "base_part.storage.hdd_controller_card_pcb",
+            "name": "Hard-disk controller card board, bus interface and bracket",
+            "kind": "supplied_assembly",
+            "description": "Card board with the 32-bit expansion-bus interface, Plug and Execute identification ROM, drive connectors and bracket.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "One per card; supplied by Logix."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.storage.hdd_controller_card_pcb",
+            "name": "SASI host adapter board, bus interface and bracket",
+            "kind": "supplied_assembly",
+            "description": "Card board with the 32-bit expansion-bus interface, the SASI connector, the Plug and Execute identification and driver ROM and the bracket.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "One per card; supplied by Logix."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.kinetix_hard_disk_support",
+          "before": {
+            "id": "event.kinetix_hard_disk_support",
+            "title": "Kinetix gains hard-disk support",
+            "kind": "activity",
+            "description": "AION Software releases the revision of Kinetix that keeps files on a hard disk and starts programs from it, through the driver of the Logix hard-disk controller card. The revision is on the system cartridge of every Corinna Mono HD.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "developer"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "controller card and qualification"
+              }
+            ],
+            "subject_ids": [
+              "device.rom_cartridge.aionix",
+              "device.hdd_controller_card_32"
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "time": {
+              "value": "1980-10-20",
+              "precision": "day"
+            }
+          },
+          "after": {
+            "id": "event.kinetix_hard_disk_support",
+            "title": "Kinetix gains hard-disk support",
+            "kind": "activity",
+            "description": "AION Software releases the revision of Kinetix that keeps files on a hard disk and starts programs from it. Kinetix sees the disk as numbered blocks through the SASI host adapter, so it needs no knowledge of the drive. The revision is on the system cartridge of every Corinna Mono HD.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "developer"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "controller card and qualification"
+              }
+            ],
+            "subject_ids": [
+              "device.rom_cartridge.aionix",
+              "device.hdd_controller_card_32"
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "time": {
+              "value": "1980-10-20",
+              "precision": "day"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.logix_adopts_sasi",
+          "before": null,
+          "after": {
+            "id": "event.logix_adopts_sasi",
+            "title": "Logix adopts SASI for hard disks inside its computers",
+            "kind": "activity",
+            "description": "At COMDEX Logix announces how hard disks connect to its computers. A disk inside the computer connects through SASI, the public interface of Shugart Associates: Logix publishes the design of its PCbus32 host adapter free for other makers to copy, so that any conforming controller and drive can be fitted. A disk outside the computer connects through FlexiBUS, to the 8-bit and the 32-bit computers alike. Logix supports the effort to make SASI a formal standard.",
+            "time": {
+              "value": "1980-11-19",
+              "precision": "day"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "adopter and publisher of the host adapter design"
+              },
+              {
+                "actor_id": "actor.shugart",
+                "role": "author of the interface"
+              }
+            ],
+            "subject_ids": [
+              "technology.sasi",
+              "device.hdd_controller_card_32"
+            ],
+            "inputs": [],
+            "outcomes": []
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.logix_hard_disk_policy",
+          "before": null,
+          "after": {
+            "id": "assumption.logix_hard_disk_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.logix",
+              "actor.labs",
+              "technology.sasi"
+            ],
+            "topic": "How hard disks connect to Logix computers",
+            "statements": [
+              "Logix chooses its first hard disk from Seagate, but dealers sell any maker's disk that is attractively offered.",
+              "A hard disk outside the computer connects through FlexiBUS, which serves the 8-bit and the 32-bit computers alike. Makers of complete disk systems can sell them to owners of a Corinna without a hard disk.",
+              "A hard disk inside the computer, for buyers who want a clear desk, connects through SASI. Logix follows an existing public standard here and does not define its own.",
+              "Logix helps other makers to build SASI host adapter cards and controllers for its computers, so that any disk that follows the standard can be fitted.",
+              "Makers who set up interfaces of their own are discouraged by supply, not by rules: standard controllers are made in large numbers and cheaply. From 1981 AION Labs can make a low-cost controller chip on its 2 µm process and sell it to every maker on equal terms.",
+              "An interface of a maker's own is welcome only where it does something the standard cannot."
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "actor.dtc",
+        "technology.sasi",
+        "device.hdd_controller_card_32",
+        "base_part.storage.hdd_controller_logic_set",
+        "base_part.storage.hdd_controller_card_pcb",
+        "event.kinetix_hard_disk_support",
+        "event.logix_adopts_sasi",
+        "assumption.logix_hard_disk_policy"
+      ],
+      "launch_event_id": "event.software32"
     }
   ]
 }
