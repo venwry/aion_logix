@@ -537,6 +537,9 @@
           "description": "Working list — done and authorized on 17 December 2026: the hard-disk bundle removed; Aurelia64 Base, Mono and Color for 1979; Berenice Base, Mono and Color with the 6 MHz processor and the 4 MHz switch; the Zilog supply contract; the cartridge exchange rule; Corinna Mono HD; sale from 20 November in the Logix Stores and 24 November at dealers. In the calculation: costs and price positions of the new computers, experience counted from the earlier launch, and the end-of-sale stock rule (5% of the last half-year's units, sold at USD 100 off). Open at the price step: the price position of Corinna Mono HD (40% gives about USD 5,745 and about 17,300 sold in 1981, more than the one drive maker could deliver in its second year); add-on rates of Abacus 3.0 and Pulse 3.0, which show no sales in 1980; whether the Kinetix edition of Abacus 2.0 ends when Abacus 3.0 arrives; whether owners of Abacus 2.0 get an upgrade price. Still open from before: several records say 'Corinna 128' and 'Corinna 256'."
         },
         {
+          "description": "Working list — software of the launch, decided 17 December 2026: Abacus 3.0 with Pulse built in at USD 120, Pulse 3.0 on its own at USD 40, an upgrade from Abacus 2.0 at USD 40; Abacus 3.0 to 60% and Pulse 3.0 to 20% of Corinna buyers; the Kinetix edition of Abacus 2.0 ends on 20 November 1980; the FlexiBUS graphics printing language with Epson's MX-80 (proposal change.flexibus_graphics_printing_and_abacus3_offering). After authorization: state in the Abacus 3.0 edition that it prints through the graphics printing language; cost and price inputs for the upgrade; a way to estimate upgrades from the owners of Abacus 2.0 (about half within a year is the reviewer's assumption); whether other printer makers adopt the language. The cost of Abacus 3.0's package does not yet include a Pulse manual."
+        },
+        {
           "description": "Working list — offering: which programs of independent software houses are ready for Corinna by the show, following the film of the Abacus port; and the outside tester's first report on Kinetix."
         },
         {
@@ -5427,6 +5430,583 @@
         "technology.abacus_formatted_tables",
         "software_edition.abacus_3",
         "software_edition.pulse_3"
+      ],
+      "launch_event_id": "event.software32"
+    },
+    {
+      "id": "change.flexibus_graphics_printing_and_abacus3_offering",
+      "category": "foundation",
+      "created_at": "2026-12-17T22:05:00Z",
+      "title": "FlexiBUS graphics printing language with Epson's MX-80; Abacus 3.0 includes Pulse; an upgrade from Abacus 2.0",
+      "reason": "Decided by the author on 17 December 2026. Epson has chaired the FlexiBUS Consortium since May 1980, and COMDEX 1980 shows the first fruit of that cooperation: a common language for printing graphics, with Epson's MX-80 and Abacus 3.0 as its first printer and first program. The language is recorded as an optional class inside the FlexiBUS standard, as the 1982 pointing-device class is. Abacus 3.0 includes Pulse as its scripting environment, while Pulse 3.0 is also sold on its own with the same version number. Owners of Abacus 2.0 for Kinetix can buy an upgrade. Prices are calculation inputs, not part of these records: Abacus 3.0 USD 120, Pulse 3.0 USD 40, the upgrade USD 40. Real: the MX-80 was introduced in October 1980 and got full dot graphics as an add-on later; here it has them from November 1980. The content of the language is the assistant's design.",
+      "elements": [
+        {
+          "record_type": "technology",
+          "record_id": "technology.flexibus",
+          "before": {
+            "id": "technology.flexibus",
+            "name": "FlexiBUS peripheral standard",
+            "kind": "hardware_standard",
+            "description": "Shared peripheral transport, discovery and device-class contracts; pointing devices are a later optional class, not another core standard.",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [
+              "technology.logix_tui_standard"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Scope, chronology and compatibility",
+                "description": "FlexiBUS v1 defines the peripheral transport used at the Aurelia launch on 5 June 1978. The January 1975 agreement is a development commitment, not proof of release. Independent compatibility programmes are explicitly published on 5 May 1979; wider publication and new host implementations do not establish a new transport version. The pointing-device class is introduced with the NCC presentation on 7 June 1982 and uses the existing transport. It is not part of the 1978 baseline and does not imply unrestricted hot-plugging. Transport requirements, class extensions and measured implementation qualification remain distinct. GlyphUI owns user-facing keyboard and pointer meanings.",
+                "parameters": []
+              },
+              {
+                "number": 2,
+                "chapter_name": "Core transport — Peripheral connection and identification",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nFlexiBUS provides {Communication}. Devices support identification and can be attached dynamically while the bus is inactive. Before normal operation, the host reads the peripheral ROM metadata: {Peripheral ROM metadata}.",
+                "parameters": [
+                  {
+                    "key": "Communication",
+                    "value": "serial duplex peripheral communication"
+                  },
+                  {
+                    "key": "Peripheral ROM metadata",
+                    "value": "DEVICE ID, DEVICE TYPE, VENDOR, PROTOCOL VERSION, POWER REQUIREMENTS"
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "chapter_name": "Core transport — Published interfaces and compatibility",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nThe technical specification is published for third-party implementation. Manufacturers can build non-exclusive, independently branded devices; adopting Logix software or video is optional. Logix commits to forward peripheral compatibility across future computer generations, using the published contracts, including {Keyboard standard reference} for keyboard behaviour.\n\nPlotter, modem and specialist classes still need designed and qualified profiles and drivers. Discovery metadata alone does not establish that a device works.\n\nDRI leads the software interfaces, Logix contributes hardware specifications, and independent manufacturers participate. At the 1979 publication the programme had yet to settle its governance, charges for optional support or the support period.",
+                "parameters": [
+                  {
+                    "key": "Keyboard standard reference",
+                    "value": "technology.logix_tui_standard"
+                  }
+                ]
+              },
+              {
+                "number": 4,
+                "chapter_name": "Core transport — Electrical link and operating rates",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nEach host port connects to one device through separate differential transmit and receive pairs using asynchronous serial framing. The v1 topology does not support passive multidrop connections or implicit daisy chains.\n\nSupported raw rates are {Supported rate (bps)} bps. A port starts at {Startup rate bps} bps. The cable target is a shielded connection up to 3 m at 500 kbit/s, subject to signal-integrity testing and qualification of period-appropriate line components.\n\nThe electrical drawing must define the power contacts, current limits and keyed connector pinout. Disk and printer devices are self-powered; keyboard power is current-limited.\n\nAttach or detach a device only while its port is quiescent. Ground-first contacts and power sequencing must be specified; the design does not claim unrestricted live hot-plugging.",
+                "parameters": [
+                  {
+                    "key": "Supported rate (bps)",
+                    "value": "125000, 500000"
+                  },
+                  {
+                    "key": "Startup rate bps",
+                    "value": "125000"
+                  }
+                ]
+              },
+              {
+                "number": 5,
+                "chapter_name": "Core transport — Message framing and flow control",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nMessages use 8N1 byte transport, a 0x7E delimiter, and escaping for delimiter and escape bytes. The header contains {Header}, followed by a payload of at most {Max payload bytes} bytes.\n\nCRC-16-CCITT protects the unescaped header and payload. Its polynomial is {CRC polynomial}, its initial value is {CRC initial value}, and its final XOR value is {CRC final XOR}; reflection is disabled. The wire specification must fix byte order before implementation.\n\nInitially, each device can have one outstanding request. Explicit ACK/NAK responses, bounded timeouts and retries, a BUSY indication and response credit provide flow control.",
+                "parameters": [
+                  {
+                    "key": "Header",
+                    "value": "protocol version, message class, flags, request ID, payload length"
+                  },
+                  {
+                    "key": "Max payload bytes",
+                    "value": "256"
+                  },
+                  {
+                    "key": "CRC polynomial",
+                    "value": "0x1021"
+                  },
+                  {
+                    "key": "CRC initial value",
+                    "value": "0xFFFF"
+                  },
+                  {
+                    "key": "CRC final XOR",
+                    "value": "0x0000"
+                  }
+                ]
+              },
+              {
+                "number": 6,
+                "chapter_name": "Core transport — Commands, retries and driver responsibilities",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nThe command set includes {Commands}. Sequence and request identifiers prevent duplicate execution; the device retains its last completed request and response until the session resets. A write retry carries the same identity, and a media change invalidates queued requests.\n\nReset starts a new session epoch. If a non-idempotent operation such as printing has an uncertain outcome, report that uncertainty rather than silently retrying it. Removal, CRC errors, timeouts and unsupported operations are reported through stable OS errors.\n\nDisk devices buffer complete sectors locally, so host throughput need not match the raw disk bit rate. With 8N1 framing, {Fast link rate} permits at most {Fast link ceiling}, and {Slow link rate} permits at most {Slow link ceiling}, before headers, escaping and turnaround. Keyboard polling must not monopolise the CPU during disk transfers.\n\nDevice descriptors and class protocols are architecture-neutral. The host OS supplies Z80 or ERA class drivers. Any optional device-specific ROM driver must identify its ISA and ABI explicitly; a Z80 ROM driver must never be executed as ERA code.",
+                "parameters": [
+                  {
+                    "key": "Commands",
+                    "value": "IDENTIFY and capabilities; RESET and health; Keyboard event read; Printer status and bounded output blocks; Disk geometry/media generation, sector read/write and flush"
+                  },
+                  {
+                    "key": "Fast link rate",
+                    "value": "500 kbit/s"
+                  },
+                  {
+                    "key": "Fast link ceiling",
+                    "value": "50 KB/s"
+                  },
+                  {
+                    "key": "Slow link rate",
+                    "value": "125 kbit/s"
+                  },
+                  {
+                    "key": "Slow link ceiling",
+                    "value": "12.5 KB/s"
+                  }
+                ]
+              },
+              {
+                "number": 7,
+                "chapter_name": "Core transport — Transport qualification",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nQualification must exercise the host and peripheral together. Check FIFO overrun and worst-case CPU service latency, printer backpressure, disk retry after a lost reply, CRC faults, cable removal and power sequencing. These are required tests, not a statement that qualification has already passed.",
+                "parameters": []
+              },
+              {
+                "number": 8,
+                "chapter_name": "1982 pointing-device class — Discovery and event transport",
+                "description": "Optional class introduced at NCC on 7 June 1982. Existing transport framing and rates apply; this does not create FlexiBUS v2.\n\nThe pointing device uses {Transport reference} with versioned class discovery and bounded reports. Motion and button transitions must survive retry without being applied twice.\n\nPointing-device class, {Button count}, relative X/Y, {Roller axes}; versioned capability record. Use negotiated existing FlexiBUS rates, framing, CRC and request/response discipline.\n\nSequenced bounded report: accumulated signed relative X/Y motion, signed vertical/horizontal roller deltas, current button mask and ordered button transitions. ACK/retry must not duplicate motion or clicks.\n\nHost polls with a bounded service budget; device buffers events. Coalesce motion but preserve button transitions; report overflow and resynchronize button state on reset/removal.",
+                "parameters": [
+                  {
+                    "key": "Transport reference",
+                    "value": "technology.flexibus"
+                  },
+                  {
+                    "key": "Button count",
+                    "value": "two buttons"
+                  },
+                  {
+                    "key": "Roller axes",
+                    "value": "two independent signed roller axes"
+                  }
+                ]
+              },
+              {
+                "number": 9,
+                "chapter_name": "1982 pointing-device class — Controls and host compatibility",
+                "description": "Optional class introduced at NCC on 7 June 1982. Existing transport framing and rates apply; this does not create FlexiBUS v2.\n\nButtons and independent rollers have defined actions. Host drivers preserve the common protocol across architectures and retain the bus attachment restrictions.\n\nButton and roller reports carry input data. User-facing selection, focus and scrolling meanings belong to the 1982 pointer extension in technology.logix_tui_standard.\n\nArchitecture-neutral class driver for Z80 GlyphOS CP/M Platform Extensions and ERA Kinetix. Attach while port quiescent; no unsupported hot-plug claim.",
+                "parameters": []
+              }
+            ]
+          },
+          "after": {
+            "id": "technology.flexibus",
+            "name": "FlexiBUS peripheral standard",
+            "kind": "hardware_standard",
+            "description": "Shared peripheral transport, discovery and device-class contracts; pointing devices are a later optional class, not another core standard.",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [
+              "technology.logix_tui_standard"
+            ],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Scope, chronology and compatibility",
+                "description": "FlexiBUS v1 defines the peripheral transport used at the Aurelia launch on 5 June 1978. The January 1975 agreement is a development commitment, not proof of release. Independent compatibility programmes are explicitly published on 5 May 1979; wider publication and new host implementations do not establish a new transport version. The pointing-device class is introduced with the NCC presentation on 7 June 1982 and uses the existing transport. It is not part of the 1978 baseline and does not imply unrestricted hot-plugging. Transport requirements, class extensions and measured implementation qualification remain distinct. GlyphUI owns user-facing keyboard and pointer meanings.",
+                "parameters": []
+              },
+              {
+                "number": 2,
+                "chapter_name": "Core transport — Peripheral connection and identification",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nFlexiBUS provides {Communication}. Devices support identification and can be attached dynamically while the bus is inactive. Before normal operation, the host reads the peripheral ROM metadata: {Peripheral ROM metadata}.",
+                "parameters": [
+                  {
+                    "key": "Communication",
+                    "value": "serial duplex peripheral communication"
+                  },
+                  {
+                    "key": "Peripheral ROM metadata",
+                    "value": "DEVICE ID, DEVICE TYPE, VENDOR, PROTOCOL VERSION, POWER REQUIREMENTS"
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "chapter_name": "Core transport — Published interfaces and compatibility",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nThe technical specification is published for third-party implementation. Manufacturers can build non-exclusive, independently branded devices; adopting Logix software or video is optional. Logix commits to forward peripheral compatibility across future computer generations, using the published contracts, including {Keyboard standard reference} for keyboard behaviour.\n\nPlotter, modem and specialist classes still need designed and qualified profiles and drivers. Discovery metadata alone does not establish that a device works.\n\nDRI leads the software interfaces, Logix contributes hardware specifications, and independent manufacturers participate. At the 1979 publication the programme had yet to settle its governance, charges for optional support or the support period.",
+                "parameters": [
+                  {
+                    "key": "Keyboard standard reference",
+                    "value": "technology.logix_tui_standard"
+                  }
+                ]
+              },
+              {
+                "number": 4,
+                "chapter_name": "Core transport — Electrical link and operating rates",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nEach host port connects to one device through separate differential transmit and receive pairs using asynchronous serial framing. The v1 topology does not support passive multidrop connections or implicit daisy chains.\n\nSupported raw rates are {Supported rate (bps)} bps. A port starts at {Startup rate bps} bps. The cable target is a shielded connection up to 3 m at 500 kbit/s, subject to signal-integrity testing and qualification of period-appropriate line components.\n\nThe electrical drawing must define the power contacts, current limits and keyed connector pinout. Disk and printer devices are self-powered; keyboard power is current-limited.\n\nAttach or detach a device only while its port is quiescent. Ground-first contacts and power sequencing must be specified; the design does not claim unrestricted live hot-plugging.",
+                "parameters": [
+                  {
+                    "key": "Supported rate (bps)",
+                    "value": "125000, 500000"
+                  },
+                  {
+                    "key": "Startup rate bps",
+                    "value": "125000"
+                  }
+                ]
+              },
+              {
+                "number": 5,
+                "chapter_name": "Core transport — Message framing and flow control",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nMessages use 8N1 byte transport, a 0x7E delimiter, and escaping for delimiter and escape bytes. The header contains {Header}, followed by a payload of at most {Max payload bytes} bytes.\n\nCRC-16-CCITT protects the unescaped header and payload. Its polynomial is {CRC polynomial}, its initial value is {CRC initial value}, and its final XOR value is {CRC final XOR}; reflection is disabled. The wire specification must fix byte order before implementation.\n\nInitially, each device can have one outstanding request. Explicit ACK/NAK responses, bounded timeouts and retries, a BUSY indication and response credit provide flow control.",
+                "parameters": [
+                  {
+                    "key": "Header",
+                    "value": "protocol version, message class, flags, request ID, payload length"
+                  },
+                  {
+                    "key": "Max payload bytes",
+                    "value": "256"
+                  },
+                  {
+                    "key": "CRC polynomial",
+                    "value": "0x1021"
+                  },
+                  {
+                    "key": "CRC initial value",
+                    "value": "0xFFFF"
+                  },
+                  {
+                    "key": "CRC final XOR",
+                    "value": "0x0000"
+                  }
+                ]
+              },
+              {
+                "number": 6,
+                "chapter_name": "Core transport — Commands, retries and driver responsibilities",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nThe command set includes {Commands}. Sequence and request identifiers prevent duplicate execution; the device retains its last completed request and response until the session resets. A write retry carries the same identity, and a media change invalidates queued requests.\n\nReset starts a new session epoch. If a non-idempotent operation such as printing has an uncertain outcome, report that uncertainty rather than silently retrying it. Removal, CRC errors, timeouts and unsupported operations are reported through stable OS errors.\n\nDisk devices buffer complete sectors locally, so host throughput need not match the raw disk bit rate. With 8N1 framing, {Fast link rate} permits at most {Fast link ceiling}, and {Slow link rate} permits at most {Slow link ceiling}, before headers, escaping and turnaround. Keyboard polling must not monopolise the CPU during disk transfers.\n\nDevice descriptors and class protocols are architecture-neutral. The host OS supplies Z80 or ERA class drivers. Any optional device-specific ROM driver must identify its ISA and ABI explicitly; a Z80 ROM driver must never be executed as ERA code.",
+                "parameters": [
+                  {
+                    "key": "Commands",
+                    "value": "IDENTIFY and capabilities; RESET and health; Keyboard event read; Printer status and bounded output blocks; Disk geometry/media generation, sector read/write and flush"
+                  },
+                  {
+                    "key": "Fast link rate",
+                    "value": "500 kbit/s"
+                  },
+                  {
+                    "key": "Fast link ceiling",
+                    "value": "50 KB/s"
+                  },
+                  {
+                    "key": "Slow link rate",
+                    "value": "125 kbit/s"
+                  },
+                  {
+                    "key": "Slow link ceiling",
+                    "value": "12.5 KB/s"
+                  }
+                ]
+              },
+              {
+                "number": 7,
+                "chapter_name": "Core transport — Transport qualification",
+                "description": "1978 baseline and later published compatibility programme. Requirements and qualification gates are not assertions of completed tests.\n\nQualification must exercise the host and peripheral together. Check FIFO overrun and worst-case CPU service latency, printer backpressure, disk retry after a lost reply, CRC faults, cable removal and power sequencing. These are required tests, not a statement that qualification has already passed.",
+                "parameters": []
+              },
+              {
+                "number": 8,
+                "chapter_name": "1982 pointing-device class — Discovery and event transport",
+                "description": "Optional class introduced at NCC on 7 June 1982. Existing transport framing and rates apply; this does not create FlexiBUS v2.\n\nThe pointing device uses {Transport reference} with versioned class discovery and bounded reports. Motion and button transitions must survive retry without being applied twice.\n\nPointing-device class, {Button count}, relative X/Y, {Roller axes}; versioned capability record. Use negotiated existing FlexiBUS rates, framing, CRC and request/response discipline.\n\nSequenced bounded report: accumulated signed relative X/Y motion, signed vertical/horizontal roller deltas, current button mask and ordered button transitions. ACK/retry must not duplicate motion or clicks.\n\nHost polls with a bounded service budget; device buffers events. Coalesce motion but preserve button transitions; report overflow and resynchronize button state on reset/removal.",
+                "parameters": [
+                  {
+                    "key": "Transport reference",
+                    "value": "technology.flexibus"
+                  },
+                  {
+                    "key": "Button count",
+                    "value": "two buttons"
+                  },
+                  {
+                    "key": "Roller axes",
+                    "value": "two independent signed roller axes"
+                  }
+                ]
+              },
+              {
+                "number": 9,
+                "chapter_name": "1982 pointing-device class — Controls and host compatibility",
+                "description": "Optional class introduced at NCC on 7 June 1982. Existing transport framing and rates apply; this does not create FlexiBUS v2.\n\nButtons and independent rollers have defined actions. Host drivers preserve the common protocol across architectures and retain the bus attachment restrictions.\n\nButton and roller reports carry input data. User-facing selection, focus and scrolling meanings belong to the 1982 pointer extension in technology.logix_tui_standard.\n\nArchitecture-neutral class driver for Z80 GlyphOS CP/M Platform Extensions and ERA Kinetix. Attach while port quiescent; no unsupported hot-plug claim.",
+                "parameters": []
+              },
+              {
+                "number": 10,
+                "chapter_name": "1980 graphics printing language — Printer description and dot rows",
+                "description": "Optional class published by the FlexiBUS Consortium at COMDEX on 19 November 1980. Existing transport framing and rates apply; this does not create FlexiBUS v2.\n\nA printer of this class describes itself to the host: the width of its print line in dots, its horizontal densities in dots per inch, the number of dots it prints in one pass and its vertical step. The host needs no table of printer models.\n\nA picture is sent as rows of dots. The host selects a density, sends one pass of {Dots per pass} dot rows as data bytes, and tells the printer how far to advance the paper. Runs of equal bytes may be sent as a count and a value to shorten the transfer.\n\nThe printer buffers a bounded amount, reports when it can accept more and reports paper-out and faults; accepted data is distinguished from finished printing.",
+                "parameters": [
+                  {
+                    "key": "Dots per pass",
+                    "value": "up to 8"
+                  }
+                ]
+              },
+              {
+                "number": 11,
+                "chapter_name": "1980 graphics printing language — Text, graphics and host compatibility",
+                "description": "Optional class published by the FlexiBUS Consortium at COMDEX on 19 November 1980.\n\nText and graphics may follow each other on one page; the printer's own character sets and its text commands remain as its maker defines them.\n\nOne class driver on the host serves every printer of the class, on the Z80 and on the ERA computers alike. A program draws a page once, at the density the printer reports, and prints it on any conforming printer.\n\nA printer without dot graphics stays in the existing printer class and prints text only.",
+                "parameters": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "external_product",
+          "record_id": "external_product.epson_mx80_flexibus",
+          "before": null,
+          "after": {
+            "id": "external_product.epson_mx80_flexibus",
+            "name": "Epson MX-80 with FlexiBUS and dot graphics",
+            "description": "",
+            "kind": "peripheral",
+            "provider_actor_ids": [
+              "actor.epson"
+            ],
+            "release": "1980-11",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Vendor offering and release",
+                "description": "{vendor} owns, manufactures, brands, sells and supports the finished product: its new 80-column impact printer with a nine-wire head, sold from {release_month} with a factory FlexiBUS interface and dot graphics. Epson chairs the FlexiBUS Consortium and took part in defining the graphics printing language; this printer is its first implementation.",
+                "parameters": [
+                  {
+                    "key": "vendor",
+                    "value": "actor.epson"
+                  },
+                  {
+                    "key": "release_month",
+                    "value": "November 1980"
+                  }
+                ]
+              },
+              {
+                "number": 2,
+                "chapter_name": "Implementation",
+                "description": "The printer prints text at up to 80 columns and pictures as rows of dots at two horizontal densities. It describes its line width, densities and vertical step to the host as the graphics printing language requires. Other versions of the printer keep their parallel interface and their maker's own commands.",
+                "parameters": []
+              },
+              {
+                "number": 3,
+                "chapter_name": "Transport and host integration",
+                "description": "The vendor implements FlexiBUS discovery, differential serial transport, framing, bounded requests and retries and flow control, using AION-supplied interface components. One device connects to each host port. The printer has its own power supply. The host's class driver for the graphics printing language serves it; no printer-specific driver is needed for graphics.",
+                "parameters": []
+              },
+              {
+                "number": 4,
+                "chapter_name": "Device contract",
+                "description": "The printer implements the existing printer class for text and the 1980 graphics printing language for pictures. It reports available status and distinguishes accepted data from finished printing.",
+                "parameters": []
+              }
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.flexibus",
+                "relationship": "implements",
+                "date": "1980-11",
+                "assumption_description": "Assessment at the release month of this vendor-owned and vendor-sold FlexiBUS offering.",
+                "comparison_description": "Implements the FlexiBUS transport, the printer device contract and the 1980 graphics printing language.",
+                "outcomes_description": "Shows the graphics printing language working on a low-priced printer on the day the language is published.",
+                "parameters": []
+              }
+            ],
+            "impacted_products": [
+              {
+                "product_id": "product.abacus_3",
+                "relationship": "supports",
+                "date": "1980-11",
+                "assumption_description": "Assessment at the release month of this vendor-owned and vendor-sold FlexiBUS offering.",
+                "comparison_description": "Prints the charts and reports of the program through the graphics printing language.",
+                "outcomes_description": "A buyer of the program can print its charts on an independent maker's printer without a special driver.",
+                "parameters": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.flexibus_graphics_printing_published",
+          "before": null,
+          "after": {
+            "id": "event.flexibus_graphics_printing_published",
+            "title": "FlexiBUS Consortium publishes the graphics printing language",
+            "kind": "activity",
+            "description": "Six months after its founding the FlexiBUS Consortium, chaired by Epson's delegate, publishes its first common work at COMDEX: a language by which any program prints pictures on any conforming printer. Epson shows it on its new MX-80 printer with a FlexiBUS interface, and AION Software prints the charts of Abacus 3.0 through it. The manual is free to copy, as for the other FlexiBUS publications.",
+            "time": {
+              "value": "1980-11-19",
+              "precision": "day"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_flexibus",
+                "role": "publisher"
+              },
+              {
+                "actor_id": "actor.epson",
+                "role": "chair and first printer maker"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "first program publisher"
+              }
+            ],
+            "subject_ids": [
+              "technology.flexibus",
+              "external_product.epson_mx80_flexibus",
+              "product.abacus_3"
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The consortium founded in May 1980.",
+                "event_id": "event.consortium_flexibus_founded"
+              }
+            ],
+            "outcomes": []
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.abacus_3",
+          "before": {
+            "id": "product.abacus_3",
+            "name": "Abacus 3.0 (Kinetix edition)",
+            "kind": "software",
+            "description": "Abacus 3.0 (Kinetix edition)",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "specification": [],
+            "offering_category": "software",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "software_edition.abacus_3",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "technical_identity": {
+              "record_id": "software_edition.abacus_3"
+            },
+            "launch_campaign_id": "campaign.comdex1980",
+            "launch_event_id": "event.software32"
+          },
+          "after": {
+            "id": "product.abacus_3",
+            "name": "Abacus 3.0 (Kinetix edition)",
+            "kind": "software",
+            "description": "Abacus 3.0 for Kinetix, with Pulse 3.0 built in as its scripting environment.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "specification": [],
+            "offering_category": "software",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "software_edition.abacus_3",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "technical_identity": {
+              "record_id": "software_edition.abacus_3"
+            },
+            "launch_campaign_id": "campaign.comdex1980",
+            "launch_event_id": "event.software32"
+          }
+        },
+        {
+          "record_type": "product",
+          "record_id": "product.abacus_3_upgrade",
+          "before": null,
+          "after": {
+            "id": "product.abacus_3_upgrade",
+            "name": "Abacus 3.0 upgrade from Abacus 2.0 (Kinetix edition)",
+            "kind": "software",
+            "description": "The complete Abacus 3.0 for owners of the Kinetix edition of Abacus 2.0, at a reduced price against the old program diskette.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "specification": [],
+            "offering_category": "software",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "software_edition.abacus_3",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "technical_identity": {
+              "record_id": "software_edition.abacus_3"
+            },
+            "launch_campaign_id": "campaign.comdex1980",
+            "launch_event_id": "event.software32"
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "technology.flexibus",
+        "external_product.epson_mx80_flexibus",
+        "event.flexibus_graphics_printing_published",
+        "product.abacus_3",
+        "product.abacus_3_upgrade"
       ],
       "launch_event_id": "event.software32"
     }
