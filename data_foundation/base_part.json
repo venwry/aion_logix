@@ -55,9 +55,10 @@
       "supply_form": "individual_part",
       "manufacturer_actor_id": "actor.zilog",
       "supplier_actor_ids": [
-        "actor.zilog"
+        "actor.zilog",
+        "actor.mostek"
       ],
-      "manufacturer_part_number": null,
+      "manufacturer_part_number": "Z80B-CPU",
       "manufacturer_name": "Zilog",
       "technology_ids": [],
       "technical_definition": {
@@ -70,27 +71,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "distinguish speed-bin procurement from a new CPU design."
-        },
-        {
-          "number": 2,
-          "kind": "testing",
-          "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
-        },
-        {
-          "number": 3,
-          "kind": "testing",
-          "description": "Power per rail, startup/thermal limits and region-specific power configuration"
-        },
-        {
-          "number": 4,
-          "kind": "testing",
-          "description": "Firmware image capacity/revision, programming and verification"
-        },
-        {
-          "number": 5,
-          "kind": "testing",
-          "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+          "description": "The 6 MHz grade of the Z80 processor, bought under the supply contract with Zilog; Mostek's licensed part is the qualified alternate."
         }
       ],
       "technical_specification": {
@@ -15136,6 +15117,72 @@
           "number": 1,
           "kind": "testing",
           "description": "Freeze the sample format, the supported sample rates and the output level into the amplifier; check for audible clock noise and for clicks at the start and end of playback."
+        }
+      ]
+    },
+    {
+      "id": "base_part.computer.berenice.boot_rom_chips",
+      "name": "Boot ROM chips, fast-access grade",
+      "kind": "material",
+      "description": "Boot ROM chips, fast-access grade",
+      "supply_form": "individual_part",
+      "manufacturer_actor_id": "actor.labs",
+      "supplier_actor_ids": [
+        "actor.labs"
+      ],
+      "manufacturer_part_number": null,
+      "manufacturer_name": "AION Labs",
+      "technology_ids": [],
+      "technical_definition": {},
+      "specification": [],
+      "requirements": [
+        {
+          "number": 1,
+          "kind": "testing",
+          "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
+        },
+        {
+          "number": 2,
+          "kind": "testing",
+          "description": "The access time suits a 6 MHz processor without waits; the same chips also work at 4 MHz."
+        }
+      ]
+    },
+    {
+      "id": "base_part.computer.berenice.clock_reset_interrupts_and_bus_buffers",
+      "name": "Clock source with 6 and 4 MHz selection, reset, interrupt and bus buffers",
+      "kind": "supplied_assembly",
+      "description": "Clock source with 6 and 4 MHz selection, reset, interrupt and bus buffers",
+      "supply_form": "supplied_set",
+      "manufacturer_actor_id": "actor.logix",
+      "supplier_actor_ids": [
+        "actor.logix"
+      ],
+      "manufacturer_part_number": null,
+      "manufacturer_name": "Logix",
+      "technology_ids": [],
+      "technical_definition": {},
+      "specification": [],
+      "requirements": [
+        {
+          "number": 1,
+          "kind": "testing",
+          "description": "Bank registers and selected decode/control logic integrated into AION system controller; retain necessary electrical buffers."
+        },
+        {
+          "number": 2,
+          "kind": "testing",
+          "description": "Logix supplies this complete assembly or kit; constituent suppliers remain subject to qualification. Keep this BOM element combined."
+        },
+        {
+          "number": 3,
+          "kind": "testing",
+          "description": "Quantity is one complete device-specific supplied set; internal constituent count and production qualification remain separate."
+        },
+        {
+          "number": 4,
+          "kind": "testing",
+          "description": "One crystal feeds the processor at 6 MHz or, with the rear switch set, at 4 MHz. The floppy controller, the data separator and the sound generator receive their own fixed frequencies divided from the same crystal, so disk formats and musical pitch do not change with the switch."
         }
       ]
     }
