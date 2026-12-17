@@ -1475,7 +1475,7 @@
           "description": "Berenice networking card, asked by the author on 17 December 2026: the network card for the 8-bit computers is specified for a 4 MHz processor (128 processor clocks for each byte at 250 kbit/s). Berenice runs at 6 MHz from November 1980, so the card needs a revision or a second timing entry for Berenice, and the Aurelia64 at 4 MHz stays as it is."
         },
         {
-          "description": "Disk controller chip, direction of the author on 17 December 2026: not at the start, but at some point in 1981 AION Labs takes up a low-cost SASI disk controller chip of its own, made on the 2 µm process and sold to every maker on equal terms, to spread the standard through cheap controllers. Until then Logix buys controller boards. Decide at this review when in 1981 the project starts, when the first chips come, its place on the second line, its price and its outside sales."
+          "description": "Disk controller chip, direction of the author on 17 December 2026: AION Labs designs its own SASI controller chip from mid-1980 on the 2 µm process, with first chips and a controller card at COMDEX 1981. At this review: check that first silicon in mid-1981 fits the release of the 2 µm process and the second line's load, and that the designers are available beside the other 1981 work."
         }
       ],
       "priority": 8,
@@ -2105,6 +2105,9 @@
         {
           "record_id": "event.sgs_controller_gate",
           "description": "SGS transfer: reconcile the scope of the SGS licence and per-controller test results with actual sourcing share. Preserve fallback supply for unqualified parts."
+        },
+        {
+          "description": "Disk controller chip at COMDEX 1981: AION Labs shows its SASI controller chip and Logix a controller card built on it. Decide the chip's part record, cost, price to other makers and outside sales, when Corinna's hard-disk models change to it, and how the makers of controller boards respond."
         }
       ],
       "priority": 8,
@@ -4610,7 +4613,7 @@
       "category": "foundation",
       "created_at": "2026-12-17T23:45:00Z",
       "title": "Hard disks: SASI inside the computer, FlexiBUS outside",
-      "reason": "Decided by the author on 17 December 2026: independent makers can sell FlexiBUS hard disks to owners of a Corinna without one; for disks inside the computer Logix promotes a standard and takes the existing one, SASI, helping others to build controller cards so that any conforming disk can be fitted; makers who try to set up their own interfaces are discouraged by standard controllers produced at scale, with a cheap AION Labs controller chip from 1981. The controller card authorized earlier the same day is restated as a SASI host adapter with a bought-in SASI controller board. Real: Shugart Associates defined SASI from 1979 and put it in the public domain, and DTC was one of the two earliest controller houses to build for it; the specification was publicly disclosed in 1981, so Logix's adoption in November 1980 is early. Not verified: that DTC could deliver a board for the 5.25-inch drive in late 1980, and its price.",
+      "reason": "Decided by the author on 17 December 2026: independent makers can sell FlexiBUS hard disks to owners of a Corinna without one; for disks inside the computer Logix promotes a standard and takes the existing one, SASI, helping others to build controller cards so that any conforming disk can be fitted; makers who try to set up their own interfaces are discouraged by standard controllers produced at scale, with a cheap AION Labs controller chip: its design starts in the middle of 1980 and the first chips and a controller are shown at COMDEX 1981 (author's direction of the same day; the assistant chose July 1980 and the steps between). The controller card authorized earlier the same day is restated as a SASI host adapter with a bought-in SASI controller board. Real: Shugart Associates defined SASI from 1979 and put it in the public domain, and DTC was one of the two earliest controller houses to build for it; the specification was publicly disclosed in 1981, so Logix's adoption in November 1980 is early. Not verified: that DTC could deliver a board for the 5.25-inch drive in late 1980, and its price.",
       "elements": [
         {
           "record_type": "actor",
@@ -4977,9 +4980,86 @@
               "A hard disk outside the computer connects through FlexiBUS, which serves the 8-bit and the 32-bit computers alike. Makers of complete disk systems can sell them to owners of a Corinna without a hard disk.",
               "A hard disk inside the computer, for buyers who want a clear desk, connects through SASI. Logix follows an existing public standard here and does not define its own.",
               "Logix helps other makers to build SASI host adapter cards and controllers for its computers, so that any disk that follows the standard can be fitted.",
-              "Makers who set up interfaces of their own are discouraged by supply, not by rules: standard controllers are made in large numbers and cheaply. From 1981 AION Labs can make a low-cost controller chip on its 2 µm process and sell it to every maker on equal terms.",
+              "Makers who set up interfaces of their own are discouraged by supply, not by rules: standard controllers are made in large numbers and cheaply. AION Labs designs a low-cost SASI controller chip of its own from the middle of 1980, on its 2 µm process, and sells it to every maker on equal terms; until the chip exists Logix buys controller boards.",
               "An interface of a maker's own is welcome only where it does something the standard cannot."
             ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.aion_sasi_controller_chip",
+          "before": null,
+          "after": {
+            "id": "process.aion_sasi_controller_chip",
+            "title": "AION Labs SASI disk controller chip",
+            "kind": "development",
+            "category": "Product dev & launch",
+            "description": "From July 1980 AION Labs designs a single low-cost chip that does the work of a SASI disk controller board, on its 2 µm process. The first chips and a controller card built on them are shown at COMDEX in November 1981. The chip is meant for every maker, to spread the standard through cheap controllers.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "chip design and manufacture"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "first controller card built on the chip"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-07",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1981-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "A controller in 1980 is a board of many chips; a single chip makes a standard controller cheap enough that no maker needs an interface of its own."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "July 1980: start the design, when Logix commits to a hard disk in Corinna."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Second half of 1980 to mid-1981: design the reading and writing of the disk signal, error checking, sector buffering and the SASI interface to the 2 µm rules."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Mid-1981: first silicon, once the 2 µm process is released for products."
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Autumn 1981: working chips; Logix builds a controller card on them."
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "November 1981: show the chip and the card at COMDEX."
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "A single-chip SASI disk controller offered to every maker on equal terms.",
+                "subject_ids": [
+                  "technology.sasi"
+                ]
+              }
+            ],
+            "subject_ids": []
           }
         }
       ],
@@ -4991,7 +5071,8 @@
         "base_part.storage.hdd_controller_card_pcb",
         "event.kinetix_hard_disk_support",
         "event.logix_adopts_sasi",
-        "assumption.logix_hard_disk_policy"
+        "assumption.logix_hard_disk_policy",
+        "process.aion_sasi_controller_chip"
       ],
       "launch_event_id": "event.software32"
     }
