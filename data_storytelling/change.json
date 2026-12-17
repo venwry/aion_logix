@@ -54,7 +54,7 @@
           "description": "Step 8, state of 17 December 2026. Proposed: Adam's 1980 account (change.adam_account_1980). To decide: the 1980 loan to Logix. Before corporate tax Logix needs about USD 20 million from Adam in 1980 (capital employed grows by 99.4 million, earnings by 80.2 million, plus the aircraft); the recorded loan is 39.07 million; with corporate tax of about USD 41 million on the 1980 profit the need would be about 61 million. AION Labs' recorded loan of 30 million matches the second-line equipment; its loss of 3.7 million is covered by cash earned in 1978 and 1979. AION Software earns about 4.8 million in 1980 and owes Adam 4.0 million; a repayment is to be decided. Then: the Corinna baseline and closing the Corinna discussions."
         },
         {
-          "description": "Adam's liquid assets, rule stated by the author on 17 December 2026: the trading portfolio should never fall below USD 400 million. With gains spread evenly over each year it falls to about 367 million in June 1980, 177 million in June 1981 and stays below 400 million until spring 1982, because of the payments to Japan's creditors (300 million in April 1980, 380 million in January 1981), the tax payments each June and the loans to Logix and AION Labs. Ways under discussion: bank credit for Logix in place of Adam's loan, bank or bond finance for AION Labs' second line, a loan to Adam against his portfolio, splitting the final payment to Japan, or larger trading gains."
+          "description": "Adam's liquid assets, rule of 17 December 2026: the trading portfolio never falls below USD 400 million; check it month by month at every finance step. Proposed for it: the settlement with Japan's creditors in three yearly parts (change.japan_settlement_three_payments). The author also allows Adam to borrow USD 150 million for one year; with the three parts it is not needed and is kept in reserve. Still open: the 1980 loan to Logix (recorded 39.07 million; need about 20 million before corporate tax, about 61 million with it) and whether Logix and AION Labs use bank credit."
         }
       ],
       "priority": 9,
@@ -5108,6 +5108,459 @@
         "financial_transaction.private_facility_1980_h2",
         "financial_transaction.london_corinna_trial_1980",
         "financial_transaction.aion_software_repayment_1980"
+      ],
+      "launch_event_id": "event.artemis_launch"
+    },
+    {
+      "id": "change.japan_settlement_three_payments",
+      "category": "foundation",
+      "created_at": "2026-12-17T19:30:00Z",
+      "title": "Settlement with Japan's creditors paid in three yearly parts",
+      "reason": "The author ruled on 17 December 2026 that Adam's trading portfolio never falls below USD 400 million, and decided to divide the payment to Japan's creditors into three tranches in 1980, 1981 and 1982. The recorded payments of USD 300 million in April 1980 and 380 million in January 1981 took the portfolio to about 367 million in June 1980 and under 200 million in 1981. The assistant chose the amounts and months: 230 million in April 1980, 225 million in April 1981 and 225 million in April 1982, the same total of 680 million with no added interest. With these the lowest points are about 437 million (June 1980), 472 million (June 1981) and 535 million (June 1982), with the loans to Logix and AION Labs as recorded. Full discharge moves from January 1981 to April 1982.",
+      "elements": [
+        {
+          "record_type": "event",
+          "record_id": "event.pl_japan_offer",
+          "before": {
+            "id": "event.pl_japan_offer",
+            "title": "Adam offers to discharge all Polish obligations to Japanese creditors",
+            "kind": "milestone",
+            "description": "Adam undertakes to fund the entire settlement personally. Polish borrowers and Japanese creditors reconcile guarantees, bank participations and accrued charges. No creditor claim passes to Adam.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "time": {
+              "value": "1980-01",
+              "precision": "month"
+            },
+            "inputs": [],
+            "outcomes": []
+          },
+          "after": {
+            "id": "event.pl_japan_offer",
+            "title": "Adam offers to discharge all Polish obligations to Japanese creditors",
+            "kind": "milestone",
+            "description": "Adam undertakes to fund the entire settlement personally. Polish borrowers and Japanese creditors reconcile guarantees, bank participations and accrued charges. No creditor claim passes to Adam. The creditors accept payment in three yearly parts, in April 1980, 1981 and 1982.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "time": {
+              "value": "1980-01",
+              "precision": "month"
+            },
+            "inputs": [],
+            "outcomes": []
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.pl_japan_first",
+          "before": {
+            "id": "event.pl_japan_first",
+            "title": "First payment to Japanese creditors",
+            "kind": "milestone",
+            "description": "Adam pays USD 300 million toward the reconciled obligations on Poland’s behalf, without recourse to the borrowers.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "time": {
+              "value": "1980-04",
+              "precision": "month"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "transaction_id": "financial_transaction.pl_japan_first",
+                "description": "First payment to Japanese creditors"
+              }
+            ]
+          },
+          "after": {
+            "id": "event.pl_japan_first",
+            "title": "First payment to Japanese creditors",
+            "kind": "milestone",
+            "description": "Adam pays USD 230 million, the first of three yearly payments, toward the reconciled obligations on Poland’s behalf, without recourse to the borrowers.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "time": {
+              "value": "1980-04",
+              "precision": "month"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "transaction_id": "financial_transaction.pl_japan_first",
+                "description": "First payment to Japanese creditors"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.pl_japan_second",
+          "before": null,
+          "after": {
+            "id": "event.pl_japan_second",
+            "title": "Second payment to Japanese creditors",
+            "kind": "milestone",
+            "description": "Adam pays USD 225 million, the second of three yearly payments, on Poland’s behalf.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "time": {
+              "value": "1981-04",
+              "precision": "month"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "transaction_id": "financial_transaction.pl_japan_second",
+                "description": "Second payment to Japanese creditors"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.pl_japan_final",
+          "before": {
+            "id": "event.pl_japan_final",
+            "title": "Polish debt to Japanese creditors discharged in full",
+            "kind": "milestone",
+            "description": "Adam pays the remaining USD 380 million. Creditors confirm full discharge of the reconciled Polish debt, including agreed interest and charges. Adam retains no reimbursement claim.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "time": {
+              "value": "1981-01",
+              "precision": "month"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "transaction_id": "financial_transaction.pl_japan_final",
+                "description": "Polish debt to Japanese creditors discharged in full"
+              }
+            ]
+          },
+          "after": {
+            "id": "event.pl_japan_final",
+            "title": "Polish debt to Japanese creditors discharged in full",
+            "kind": "milestone",
+            "description": "Adam pays the last USD 225 million. Creditors confirm full discharge of the reconciled Polish debt, including agreed interest and charges. Adam retains no reimbursement claim.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "time": {
+              "value": "1982-04",
+              "precision": "month"
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "financial_transaction",
+                "transaction_id": "financial_transaction.pl_japan_final",
+                "description": "Polish debt to Japanese creditors discharged in full"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.pl_japan_first",
+          "before": {
+            "id": "financial_transaction.pl_japan_first",
+            "title": "First payment to Japanese creditors",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.pl_japan_first",
+              "precision": "event"
+            },
+            "description": "Adam pays USD 300 million toward the reconciled obligations on Poland’s behalf, without recourse to the borrowers.",
+            "parameters": [],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 30000000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 30000000000
+              }
+            ],
+            "source_ids": [
+              "event.pl_japan_first"
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.pl_japan_first",
+            "title": "First payment to Japanese creditors",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.pl_japan_first",
+              "precision": "event"
+            },
+            "description": "Adam pays USD 230 million, the first of three yearly payments, toward the reconciled obligations on Poland’s behalf, without recourse to the borrowers.",
+            "parameters": [],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 23000000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 23000000000
+              }
+            ],
+            "source_ids": [
+              "event.pl_japan_first"
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.pl_japan_second",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.pl_japan_second",
+            "title": "Second payment to Japanese creditors",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.pl_japan_second",
+              "precision": "event"
+            },
+            "description": "Adam pays USD 225 million, the second of three yearly payments, on Poland’s behalf.",
+            "parameters": [],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 22500000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 22500000000
+              }
+            ],
+            "source_ids": [
+              "event.pl_japan_second"
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.pl_japan_final",
+          "before": {
+            "id": "financial_transaction.pl_japan_final",
+            "title": "Polish debt to Japanese creditors discharged in full",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.pl_japan_final",
+              "precision": "event"
+            },
+            "description": "Adam pays the remaining USD 380 million. Creditors confirm full discharge of the reconciled Polish debt, including agreed interest and charges. Adam retains no reimbursement claim.",
+            "parameters": [],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 38000000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 38000000000
+              }
+            ],
+            "source_ids": [
+              "event.pl_japan_final"
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.pl_japan_final",
+            "title": "Polish debt to Japanese creditors discharged in full",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "event.pl_japan_final",
+              "precision": "event"
+            },
+            "description": "Adam pays the last USD 225 million. Creditors confirm full discharge of the reconciled Polish debt, including agreed interest and charges. Adam retains no reimbursement claim.",
+            "parameters": [],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 22500000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 22500000000
+              }
+            ],
+            "source_ids": [
+              "event.pl_japan_final"
+            ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.pl_japan",
+          "before": {
+            "id": "process.pl_japan",
+            "title": "Adam develops financial and scientific relations with Japan",
+            "kind": "programme",
+            "category": "Transformation in Poland",
+            "description": "Adam works with Polish borrowers and Japanese creditors on full discharge of the Polish obligations. In parallel he sponsors an industrial research relationship connecting Aurelia engineering with training for Polish scholars.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-01",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1981-01",
+                "precision": "month"
+              }
+            },
+            "inputs": [],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "event_id": "event.pl_japan_offer",
+                "description": "Adam offers to discharge all Polish obligations to Japanese creditors"
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "event_id": "event.pl_japan_first",
+                "description": "First payment to Japanese creditors"
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "event_id": "event.pl_japan_research",
+                "description": "Joint Aurelia peripheral reliability study begins"
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "event_id": "event.pl_japan_final",
+                "description": "Polish debt to Japanese creditors discharged in full"
+              }
+            ],
+            "outcomes": []
+          },
+          "after": {
+            "id": "process.pl_japan",
+            "title": "Adam develops financial and scientific relations with Japan",
+            "kind": "programme",
+            "category": "Transformation in Poland",
+            "description": "Adam works with Polish borrowers and Japanese creditors on full discharge of the Polish obligations. In parallel he sponsors an industrial research relationship connecting Aurelia engineering with training for Polish scholars.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "private sponsor"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-01",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1982-04",
+                "precision": "month"
+              }
+            },
+            "inputs": [],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "event_id": "event.pl_japan_offer",
+                "description": "Adam offers to discharge all Polish obligations to Japanese creditors"
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "event_id": "event.pl_japan_first",
+                "description": "First payment to Japanese creditors"
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "event_id": "event.pl_japan_research",
+                "description": "Joint Aurelia peripheral reliability study begins"
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "event_id": "event.pl_japan_second",
+                "description": "Second payment to Japanese creditors"
+              },
+              {
+                "number": 5,
+                "type": "milestone",
+                "event_id": "event.pl_japan_final",
+                "description": "Polish debt to Japanese creditors discharged in full"
+              }
+            ],
+            "outcomes": []
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "event.pl_japan_offer",
+        "event.pl_japan_first",
+        "event.pl_japan_second",
+        "event.pl_japan_final",
+        "financial_transaction.pl_japan_first",
+        "financial_transaction.pl_japan_second",
+        "financial_transaction.pl_japan_final",
+        "process.pl_japan"
       ],
       "launch_event_id": "event.artemis_launch"
     }
