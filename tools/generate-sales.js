@@ -59,6 +59,8 @@ export function generateSales(adjust=(id,e)=>e){
  }))}));
  const forecast={},annual=[];
  const saleEnds=new Map((a.sales_end?.offerings||[]).map(x=>{const e=index.get(x.event_id);if(!e)throw Error('Missing end-of-sale event '+x.event_id);return [x.product_id,Date.parse(e.time.value)];}));
+ // Stock left at the end of sale: a share of the last half-year's units, all sold in that half-year at a clearance discount.
+ const clearance=new Map((a.sales_end?.offerings||[]).filter(x=>x.stock_share).map(x=>[x.product_id,x]));
  for(const [scenario,s] of Object.entries(a.scenarios)){
   let capital=a.prelaunch_capital_usd*s.fixed_spending,earnings=-a.prelaunch_expense_usd*s.fixed_spending;
   const periods=[],yearSales=new Map(),backlog=new Map();
@@ -74,8 +76,10 @@ export function generateSales(adjust=(id,e)=>e){
     const stop=saleEnds.get(p.product_id),availability=activeFraction(p.launch_date,start,end)*(stop&&stop<end?(stop-start)/(end-start):1);
     const value=Math.min(1.6,Math.max(0.65,quote.competition_price/Math.max(1,quote.retail_price)));
     const offer={...p,...quote};
+    const clear=stop&&stop<end?clearance.get(p.product_id):null,stock=clear?clear.stock_share:0;
     // Relative prices, affordability, launch exposure and ageing drive within-brand mix.
     offer.weight=mixWeight(offer,a.system_mix_weights?.weights)*availability*value/(1+0.35*ageYears)/Math.sqrt(Math.max(1,quote.retail_price));
+    if(clear){const part=stock/(1+stock)*(clear.clearance_discount_usd||0),fee=offer.retail_price?offer.computerland_fee/offer.retail_price:0;offer.retail_price-=part;offer.computerland_fee-=part*fee;offer.profit-=part*(1-fee);}
     if(p.product_id.includes('athena')&&age<90)offer.weight*=0.35;
     return offer;
    });
@@ -221,6 +225,13 @@ export function generateSales(adjust=(id,e)=>e){
      memoryUnits=extra;
     }
    }
+   // Clearance stock: the ended computer sells its remaining stock in this half-year; those buyers are taken from the computers that replace it in the same line.
+   for(const p of offers){const clear=clearance.get(p.product_id),stop=saleEnds.get(p.product_id);if(!clear||!(stop&&stop<end)||p.kind!=='computer')continue;
+    const extra=Math.round((sales.get(p.product_id)||0)*clear.stock_share);if(!extra)continue;
+    const line=Object.values(cg?.lines||{}).find(ids=>ids.includes(p.product_id))||[];
+    const next=offers.filter(q=>q.product_id!==p.product_id&&line.includes(q.product_id)&&Date.parse(q.launch_date)>=start&&(sales.get(q.product_id)||0)>0),pool=next.reduce((n,q)=>n+sales.get(q.product_id),0);
+    const moved=Math.min(extra,pool);let left=moved;next.forEach((q,j)=>{const take=j===next.length-1?left:Math.min(left,Math.round(moved*sales.get(q.product_id)/pool));sales.set(q.product_id,sales.get(q.product_id)-take);left-=take;});
+    sales.set(p.product_id,(sales.get(p.product_id)||0)+moved);}
    // Offerings sold to buyers of named computers: units follow those computers, which then leave the general pool for that kind.
    const bh=[a.attach_rates_by_host||[]].flat().find(x=>date>=x.from&&date<=x.until),hostRates=bh?bh.rates:{};
    const hostUnits=name=>{if(!bh.hosts[name])throw Error('Unknown host group '+name);return bh.hosts[name].reduce((n,id)=>n+(sales.get(id)||0),0);};
