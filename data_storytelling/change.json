@@ -49,6 +49,9 @@
         },
         {
           "description": "Chip factory, decided 16 December 2026 and proposed in change.aion_labs_process_roadmap: straight to 2.0 µm in mid-1981 and 1.5 µm in December 1982, rotating lines, outside 16 Kbit memory cut to 8 million chips in 1980 and ended, about 1 million 64 Kbit chips outside in 1981. Still to do in this review: market reactions to Corinna and the IEEE request; Adam's 1980 account and loans; the baseline."
+        },
+        {
+          "description": "Step 8, state of 17 December 2026. Proposed: Adam's 1980 account (change.adam_account_1980). To decide: the 1980 loan to Logix. Before corporate tax Logix needs about USD 20 million from Adam in 1980 (capital employed grows by 99.4 million, earnings by 80.2 million, plus the aircraft); the recorded loan is 39.07 million; with corporate tax of about USD 41 million on the 1980 profit the need would be about 61 million. AION Labs' recorded loan of 30 million matches the second-line equipment; its loss of 3.7 million is covered by cash earned in 1978 and 1979. AION Software earns about 4.8 million in 1980 and owes Adam 4.0 million; a repayment is to be decided. Then: the Corinna baseline and closing the Corinna discussions."
         }
       ],
       "priority": 9,
@@ -4639,6 +4642,434 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.adam_account_1980",
+      "category": "foundation",
+      "created_at": "2026-12-17T19:05:00Z",
+      "title": "Adam's account for 1980: gain before tax, tax, running costs and the London trial",
+      "reason": "Step 8 of the Corinna review. The rule set at the Berenice review is applied to 1980: the recorded yearly gain of USD 300 million is Adam's gain after tax, so the ledger shows USD 428.57 million before tax, with 30% tax owed at the year end and paid in June 1981. Living costs, the analysis office and the private facility continue from 1979, about 13% higher for the inflation of 1980 (USD 22,500, 60,000 and 40,500 a half-year; estimates). The London trial with two Corinnas, decided on 16 December 2026, is entered at about USD 16,000 (estimate from the late-1980 list prices with a fifth added for shipping, duty and conversion). The loans of 1980 are not changed here.",
+      "elements": [
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.trading_gain_1980",
+          "before": {
+            "id": "financial_transaction.trading_gain_1980",
+            "title": "Net trading gain, 1980",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980",
+              "precision": "year"
+            },
+            "source_ids": [
+              "process.international_market_investment",
+              "assumption.finance"
+            ],
+            "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+            "parameters": [
+              {
+                "key": "markets",
+                "value": "New York, London, Frankfurt and Hong Kong"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 30000000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 30000000000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.trading_gain_1980",
+            "title": "Trading gain, 1980",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980",
+              "precision": "year"
+            },
+            "source_ids": [
+              "process.international_market_investment",
+              "assumption.finance"
+            ],
+            "description": "Adam earns the combined gain across {markets}, after trading expenses and before personal tax.",
+            "parameters": [
+              {
+                "key": "markets",
+                "value": "New York, London, Frankfurt and Hong Kong"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 42857142857
+              }
+            ],
+            "credit": [
+              {
+                "account": "income.trading_gain",
+                "usd_cents": 42857142857
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_provision_1980",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.tax_provision_1980",
+            "title": "Tax owed on 1980 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.international_market_investment"
+            ],
+            "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+            "parameters": [
+              {
+                "key": "rate",
+                "value": "30%"
+              },
+              {
+                "key": "gains",
+                "value": "USD 428,571,428.57"
+              },
+              {
+                "key": "net",
+                "value": "USD 300,000,000.00"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.taxes",
+                "usd_cents": 12857142857
+              }
+            ],
+            "credit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 12857142857
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.tax_payment_1980",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.tax_payment_1980",
+            "title": "Payment of tax on 1980 trading gains",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1981-06",
+              "precision": "month"
+            },
+            "source_ids": [
+              "process.international_market_investment",
+              "financial_transaction.tax_provision_1980"
+            ],
+            "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+            "parameters": [
+              {
+                "key": "year",
+                "value": "1980"
+              }
+            ],
+            "debit": [
+              {
+                "account": "liability.payable",
+                "usd_cents": 12857142857
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 12857142857
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.living_1980_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.living_1980_h1",
+            "title": "Living expenses and ordinary travel, 1980 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam pays for {scope} during the half-year.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "housing at his three homes, meals, clothing and ordinary travel"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 2250000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 2250000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.analysis_office_1980_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1980_h1",
+            "title": "Analysis-office operations, 1980 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 6000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 6000000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.private_facility_1980_h1",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.private_facility_1980_h1",
+            "title": "Private facility operations, 1980 H1",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-06-30",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.facility",
+              "assumption.secret_facility"
+            ],
+            "description": "Adam pays the facility’s {scope}.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "rent, utilities, security, consumables and maintenance"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 4050000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 4050000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.living_1980_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.living_1980_h2",
+            "title": "Living expenses and ordinary travel, 1980 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment"
+            ],
+            "description": "Adam pays for {scope} during the half-year.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "housing at his three homes, meals, clothing and ordinary travel"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 2250000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 2250000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.analysis_office_1980_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.analysis_office_1980_h2",
+            "title": "Analysis-office operations, 1980 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam funds {scope} for his private analysis office.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 6000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 6000000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.private_facility_1980_h2",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.private_facility_1980_h2",
+            "title": "Private facility operations, 1980 H2",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "event.facility",
+              "assumption.secret_facility"
+            ],
+            "description": "Adam pays the facility’s {scope}.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "rent, utilities, security, consumables and maintenance"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 4050000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 4050000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.london_corinna_trial_1980",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.london_corinna_trial_1980",
+            "title": "Two Corinnas for the London analysis office",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980-12-31",
+              "precision": "day"
+            },
+            "source_ids": [
+              "process.stock_market_investment",
+              "event.office"
+            ],
+            "description": "Adam buys {scope} in the United States and has them carried to his London analysis office for a trial beside the minicomputer.",
+            "parameters": [
+              {
+                "key": "scope",
+                "value": "two Corinna Color computers with added memory, programs, a printer, shipping, duty and mains conversion"
+              }
+            ],
+            "debit": [
+              {
+                "account": "expense.personal",
+                "usd_cents": 1600000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 1600000
+              }
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "financial_transaction.trading_gain_1980",
+        "financial_transaction.tax_provision_1980",
+        "financial_transaction.tax_payment_1980",
+        "financial_transaction.living_1980_h1",
+        "financial_transaction.analysis_office_1980_h1",
+        "financial_transaction.private_facility_1980_h1",
+        "financial_transaction.living_1980_h2",
+        "financial_transaction.analysis_office_1980_h2",
+        "financial_transaction.private_facility_1980_h2",
+        "financial_transaction.london_corinna_trial_1980"
+      ],
+      "launch_event_id": "event.artemis_launch"
     }
   ]
 }
