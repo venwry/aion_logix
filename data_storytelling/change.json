@@ -528,18 +528,13 @@
         "device.base_computer.aurelia_plus",
         "event.software32",
         "campaign.comdex1980",
-        "process.comdex1980_campaign",
-        "product.artemis_budget_128_hdd",
         "product.abacus_3",
         "product.pulse_3",
         "process.native_abacus_pulse_development"
       ],
       "findings": [
         {
-          "description": "Working list, step 1 (17 December 2026) — offering: Abacus 3.0 and Pulse 3.0 are presented on 19 November 1980 while their development is recorded to 21 December 1980; decide whether they are on sale at the show or announced for later."
-        },
-        {
-          "description": "Working list — offering: the 'Corinna 128 — Budget Hard-Disk Office' bundle conflicts with three decisions of the Corinna review (no bundles, the line is Corinna Base, Mono and Color, a hard disk from 1982) and is named by the old scheme. Its 5 MB disk cost about USD 1,500 in 1980, nearly the cost of a whole Corinna Base. Decide: remove, keep as a hard-disk option, or keep."
+          "description": "Working list — offering, decided 17 December 2026 and proposed in change.comdex1980_offering: the hard-disk bundle is removed; Abacus 3.0 and Pulse 3.0 are on sale in the Logix Stores on 20 November 1980 and at dealers on 24 November. After authorization: remove the bundle's cost input and the campaign's entry in the transition map, and set the add-on rates of Abacus 3.0 and Pulse 3.0 at step 5. Still open: Abacus 3.0's large tables on a computer with floppy disks only, since Logix's own hard disk comes in 1982; several records still say 'Corinna 128' and 'Corinna 256' for the Base and the larger models."
         },
         {
           "description": "Working list — offering: which programs of independent software houses are ready for Corinna by the show, following the film of the Abacus port; and the outside tester's first report on Kinetix."
@@ -4598,6 +4593,974 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.comdex1980_offering",
+      "category": "foundation",
+      "created_at": "2026-12-17T19:50:00Z",
+      "title": "COMDEX 1980 offering: hard-disk bundle removed, Abacus 3.0 and Pulse 3.0 on sale from 20 November",
+      "reason": "Decided by the author on 17 December 2026. The Budget Hard-Disk Office bundle is removed: Logix sells no bundles, the Corinna line is Base, Mono and Color, and add-ons are calculated as at the earlier launches. Abacus 3.0 and Pulse 3.0 are on sale in the Logix Stores on 20 November 1980 and at ComputerLand on Monday 24 November, so their development ends before the show; the assistant set the release for duplication on 31 October 1980. The launch event is restated as an event without product features, which stay in the product and technology records. The campaign's execution process repeats the campaign and is removed; the campaign's presentation step now points to the launch event, as was done for NCC 1980. The campaign's message and audience are reviewed at step 7.",
+      "elements": [
+        {
+          "record_type": "product",
+          "record_id": "product.artemis_budget_128_hdd",
+          "before": {
+            "id": "product.artemis_budget_128_hdd",
+            "name": "Corinna 128 — Budget Hard-Disk Office",
+            "kind": "bundle",
+            "description": "Corinna Budget Hard-Disk Office package, introduced at COMDEX 1980, with the defined computer, display, input devices, system and Business Tools cartridges, hard disk and one year of Regular Support. Abacus 3 is offered independently and is not included. Network hardware and compatible network software are also separate offerings; any later network installation requires a qualified configuration.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "specification": [],
+            "offering_category": "computer_software_bundle",
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "COMDEX 1980 fixed package; Abacus 3 is offered independently.",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.base_computer.artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "main_product"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "device.ram_64kb_x32",
+                      "version_number": 1
+                    },
+                    "quantity": 2,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "ram_long"
+                    }
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "device.artemis_video_card_16kb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "video_card"
+                    }
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "device.flexibus_keyboard",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "flexibus"
+                    }
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "device.color_monitor_2",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_4",
+                      "socket_id": "video_out"
+                    }
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "device.rom_cartridge.aionix",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "system_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "device.rom_cartridge.business_tools_artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "application_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "product.service_regular_support"
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "device.storage.hdd_5mb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Final product integration and shipment checks; constituent device manufacture, testing and delivery items belong to their device versions."
+                  }
+                ]
+              },
+              {
+                "version_number": 2,
+                "description": "The fixed package continues after the networking launch; network upgrades and Abacus 3 remain separate offerings.",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "event",
+                  "event_id": "event.ncc82_graphics_mouse"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.base_computer.artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "main_product"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "device.ram_64kb_x32",
+                      "version_number": 1
+                    },
+                    "quantity": 2,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "ram_long"
+                    }
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "device.artemis_video_card_16kb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "video_card"
+                    }
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "device.flexibus_keyboard",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "flexibus"
+                    }
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "device.color_monitor_2",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_4",
+                      "socket_id": "video_out"
+                    }
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "device.rom_cartridge.aionix",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "system_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "device.rom_cartridge.business_tools_artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "application_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "product.service_regular_support"
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  },
+                  {
+                    "id": "line_11",
+                    "target": {
+                      "record_id": "device.storage.hdd_5mb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Final product integration and shipment checks; constituent device manufacture, testing and delivery items belong to their device versions."
+                  }
+                ]
+              },
+              {
+                "version_number": 3,
+                "description": "NCC 1982 storage configuration: one floppy and one MiniScribe 4010 HDD per Corinna computer",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.ncc82_graphics_mouse"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "device.base_computer.artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "main_product"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "device.ram_64kb_x32",
+                      "version_number": 1
+                    },
+                    "quantity": 2,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "ram_long"
+                    }
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "device.artemis_video_card_16kb",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "video_card"
+                    }
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "device.flexibus_keyboard",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "flexibus"
+                    }
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "device.color_monitor_2",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_4",
+                      "socket_id": "video_out"
+                    }
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "device.rom_cartridge.aionix",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "system_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "device.rom_cartridge.business_tools_artemis",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "application_cartridge"
+                    }
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "product.service_regular_support"
+                    },
+                    "quantity": 1,
+                    "element_type": "attached_product"
+                  },
+                  {
+                    "id": "line_11",
+                    "target": {
+                      "record_id": "device.storage.miniscribe_4010",
+                      "version_number": 1
+                    },
+                    "quantity": 1,
+                    "element_type": "connected_device",
+                    "connection": {
+                      "host_line_id": "line_1",
+                      "socket_id": "internal_drive"
+                    }
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Final product integration and shipment checks; constituent device manufacture, testing and delivery items belong to their device versions."
+                  }
+                ]
+              }
+            ],
+            "launch_campaign_id": "campaign.comdex1980",
+            "launch_event_id": "event.software32"
+          },
+          "after": null
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.software32",
+          "before": {
+            "id": "event.software32",
+            "title": "AION shifts major software development to 32-bit Corinna",
+            "kind": "launch",
+            "description": "Presents Corinna-exclusive Abacus 3.0 and Pulse 3.0; makes Corinna the main target for major development. Abacus adds schema-defined formatted tables alongside worksheets, bounded columnar storage, calculated columns and lookups, a read-only SQL subset, graphical reports, embedded Pulse and CSV/host-exported VSAM logical-record imports. COMDEX follow-up to the Corinna campaign: publish native software demonstrations and compatibility progress while preserving Aurelia/Berenice maintenance and independent manufacturers’ compatibility programme. Demonstrate imported sales records joined with customer/product data, margin calculations, grouped graphical reporting and repeatable Pulse automation. Qualify RAM, disk use, correctness, recovery and timings; do not advertise guaranteed compression ratios or unlimited datasets. Introduce Corinna 128 — Budget Hard-Disk Office at this COMDEX event, with one floppy drive and the Seagate ST506 5 MB disk subsystem. Abacus 3 is a separately selectable application; networking is a later option. Controller, power and complete-system qualification remain required.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "publisher"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "hardware_presenter"
+              }
+            ],
+            "subject_ids": [
+              "technology.abacus_formatted_tables",
+              "technology.abacus_embedded_pulse"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Aurelia receives maintenance and simplified refreshes."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "Abacus 3.0 addresses 1980 business workflows. Broader nested-data/query capabilities and direct competition with integrated spreadsheet packages of other makers belong to a later Abacus version; its number and release date remain unspecified."
+              }
+            ],
+            "time": {
+              "value": "1980-11-19",
+              "precision": "day"
+            }
+          },
+          "after": {
+            "id": "event.software32",
+            "title": "Abacus 3.0 and Pulse 3.0 for Corinna presented at COMDEX",
+            "kind": "launch",
+            "description": "At COMDEX in Las Vegas AION Software and Logix present Abacus 3.0 and Pulse 3.0, written for Kinetix and sold for Corinna only, and name Corinna the main target of new development. Both programs are on sale in the Logix Stores the next day, 20 November 1980, and at ComputerLand and the other dealers from Monday 24 November. The programs for Aurelia and Berenice stay on sale and are maintained.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "publisher"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "hardware_presenter"
+              }
+            ],
+            "subject_ids": [
+              "technology.abacus_formatted_tables",
+              "technology.abacus_embedded_pulse"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Aurelia receives maintenance and simplified refreshes."
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "Abacus 3.0 addresses 1980 business workflows. Broader nested-data/query capabilities and direct competition with integrated spreadsheet packages of other makers belong to a later Abacus version; its number and release date remain unspecified."
+              }
+            ],
+            "time": {
+              "value": "1980-11-19",
+              "precision": "day"
+            }
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.native_abacus_pulse_development",
+          "before": {
+            "id": "process.native_abacus_pulse_development",
+            "title": "32-bit Native Abacus/Pulse development",
+            "kind": "development",
+            "description": "Develop and qualify native Abacus 3.0 and Pulse 3.0 for 32-bit Corinna from 14 February to 21 December 1980. Present the resulting applications through the COMDEX 1980 campaign while maintaining the existing Aurelia/Berenice software line.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "native application engineering and qualification"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "Corinna platform and launch coordination"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-02-14",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1980-12-21",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The earlier Kinetix architecture and portability work establishes the operating-system direction for native Corinna software.",
+                "event_id": "event.aionix_preliminary"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Existing Abacus and Pulse implementations provide the application lineage and behaviour to preserve in the native editions.",
+                "subject_ids": [
+                  "software_edition.abacus_2",
+                  "software_edition.pulse_1"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "requirement",
+                "description": "Implement against the Kinetix interfaces and Corinna resource constraints; target integration and qualification occur as suitable builds and hardware become available during the development period. This does not require released hardware at the start of exploratory work.",
+                "subject_ids": [
+                  "software_edition.aionix",
+                  "device.base_computer.artemis"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Implement native Abacus 3.0 and Pulse 3.0 for Corinna, including formatted tables, bounded columnar storage, calculated columns and lookups, read-only SQL queries, graphical reporting, embedded Pulse and supported logical-record imports."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Qualify RAM and disk use, arithmetic and query correctness, recovery and execution times using repeatable business workflows; do not promise unlimited datasets or guaranteed compression."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Present the native products and demonstrated business workflows through the COMDEX 1980 campaign, retaining the existing launch milestone.",
+                "process_id": "process.comdex1980_campaign"
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Complete the development period with documented supported configurations and reviewed demonstration feedback while preserving maintenance and simplified refreshes for Aurelia/Berenice."
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "Coordinate the marketing campaign: AION shifts major software development to 32-bit Corinna.",
+                "campaign_id": "campaign.comdex1980"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "Native Abacus 3.0 and Pulse 3.0 form the Corinna-focused application generation presented at COMDEX, with documented resource limits and qualified business workflows.",
+                "subject_ids": [
+                  "product.abacus_3",
+                  "product.pulse_3"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "deliverable",
+                "description": "The native application generation implements formatted tables and embedded Pulse integration in Abacus, covering bounded columnar storage, calculated columns and lookups, read-only SQL queries and graphical reporting within documented resource limits.",
+                "subject_ids": [
+                  "technology.abacus_formatted_tables",
+                  "technology.abacus_embedded_pulse"
+                ]
+              }
+            ],
+            "category": "Product dev & launch"
+          },
+          "after": {
+            "id": "process.native_abacus_pulse_development",
+            "title": "32-bit Native Abacus/Pulse development",
+            "kind": "development",
+            "description": "Develop and qualify native Abacus 3.0 and Pulse 3.0 for 32-bit Corinna from 14 February to 31 October 1980, when both are released for duplication. The programs are presented at COMDEX on 19 November 1980 and go on sale the next day; the Aurelia and Berenice software line is maintained throughout.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "native application engineering and qualification"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "Corinna platform and launch coordination"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-02-14",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1980-10-31",
+                "precision": "day"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The earlier Kinetix architecture and portability work establishes the operating-system direction for native Corinna software.",
+                "event_id": "event.aionix_preliminary"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Existing Abacus and Pulse implementations provide the application lineage and behaviour to preserve in the native editions.",
+                "subject_ids": [
+                  "software_edition.abacus_2",
+                  "software_edition.pulse_1"
+                ]
+              },
+              {
+                "number": 3,
+                "type": "requirement",
+                "description": "Implement against the Kinetix interfaces and Corinna resource constraints; target integration and qualification occur as suitable builds and hardware become available during the development period. This does not require released hardware at the start of exploratory work.",
+                "subject_ids": [
+                  "software_edition.aionix",
+                  "device.base_computer.artemis"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Implement native Abacus 3.0 and Pulse 3.0 for Corinna, including formatted tables, bounded columnar storage, calculated columns and lookups, read-only SQL queries, graphical reporting, embedded Pulse and supported logical-record imports."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Qualify RAM and disk use, arithmetic and query correctness, recovery and execution times using repeatable business workflows; do not promise unlimited datasets or guaranteed compression."
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Release both programs for duplication on 31 October 1980, so that packages reach the Logix Stores for 20 November and the dealers for 24 November."
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Hand over the documented supported configurations; maintenance and simplified refreshes continue for Aurelia and Berenice."
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "Coordinate the marketing campaign: AION shifts major software development to 32-bit Corinna.",
+                "campaign_id": "campaign.comdex1980"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "deliverable",
+                "description": "Native Abacus 3.0 and Pulse 3.0 form the Corinna-focused application generation presented at COMDEX, with documented resource limits and qualified business workflows.",
+                "subject_ids": [
+                  "product.abacus_3",
+                  "product.pulse_3"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "deliverable",
+                "description": "The native application generation implements formatted tables and embedded Pulse integration in Abacus, covering bounded columnar storage, calculated columns and lookups, read-only SQL queries and graphical reporting within documented resource limits.",
+                "subject_ids": [
+                  "technology.abacus_formatted_tables",
+                  "technology.abacus_embedded_pulse"
+                ]
+              }
+            ],
+            "category": "Product dev & launch"
+          }
+        },
+        {
+          "record_type": "campaign",
+          "record_id": "campaign.comdex1980",
+          "before": {
+            "id": "campaign.comdex1980",
+            "title": "AION shifts major software development to 32-bit Corinna",
+            "objective": "Promote the forthcoming Abacus 3 and Pulse 3 offerings on Corinna through pre-show advertising and qualified business-workflow demonstrations at COMDEX on 19 November 1980, and introduce the Budget Hard-Disk Office package at the same event.",
+            "lead_actor_ids": [
+              "actor.logix"
+            ],
+            "period": {
+              "start": {
+                "value": "1980-10-19",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1980-11-19",
+                "precision": "day"
+              }
+            },
+            "marketing_steps": [
+              {
+                "id": "advance-advertising",
+                "number": 1,
+                "type": "advertising",
+                "description": "Invite customers and dealers to the November presentation.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Beginning 19 October 1980, use trade-press advertising and dealer/customer invitations to promote the COMDEX presentation of native Abacus 3 and Pulse 3. Keep announcement and released availability distinct.",
+                    "parameters": []
+                  }
+                ]
+              },
+              {
+                "id": "rehearsal",
+                "number": 2,
+                "type": "preparation",
+                "description": "Rehearse qualified Corinna business workflows.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Prepare business examples using formatted tables, graphical reporting and repeatable Pulse automation on Corinna. State tested RAM, disk, correctness and recovery limits, report compatibility progress and retain Aurelia/Berenice maintenance messaging.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Use {subject} in the prepared Corinna business examples.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "technology.abacus_formatted_tables"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 3,
+                    "description": "Demonstrate repeatable automation using {subject}, stating tested recovery and correctness limits.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "technology.abacus_embedded_pulse"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "premiere",
+                "number": 3,
+                "type": "presentation",
+                "description": "Introduce native applications and Budget Hard-Disk Office at COMDEX.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Introduce Corinna Budget Hard-Disk Office at COMDEX on 19 November 1980 with its 5 MB hard disk. Abacus 3 is separately selectable at launch. Demonstrations must use qualified configurations; networking remains a later option.",
+                    "parameters": []
+                  }
+                ]
+              }
+            ]
+          },
+          "after": {
+            "id": "campaign.comdex1980",
+            "title": "AION shifts major software development to 32-bit Corinna",
+            "objective": "Present Abacus 3.0 and Pulse 3.0 on Corinna through pre-show advertising and business-workflow demonstrations at COMDEX on 19 November 1980, and put both on sale in the Logix Stores on 20 November and at dealers on 24 November.",
+            "lead_actor_ids": [
+              "actor.logix"
+            ],
+            "period": {
+              "start": {
+                "value": "1980-10-19",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1980-11-19",
+                "precision": "day"
+              }
+            },
+            "marketing_steps": [
+              {
+                "id": "advance-advertising",
+                "number": 1,
+                "type": "advertising",
+                "description": "Invite customers and dealers to the November presentation.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Beginning 19 October 1980, use trade-press advertising and dealer/customer invitations to promote the COMDEX presentation of native Abacus 3 and Pulse 3. Keep announcement and released availability distinct.",
+                    "parameters": []
+                  }
+                ]
+              },
+              {
+                "id": "rehearsal",
+                "number": 2,
+                "type": "preparation",
+                "description": "Rehearse qualified Corinna business workflows.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Prepare business examples using formatted tables, graphical reporting and repeatable Pulse automation on Corinna. State tested RAM, disk, correctness and recovery limits, report compatibility progress and retain Aurelia/Berenice maintenance messaging.",
+                    "parameters": []
+                  },
+                  {
+                    "number": 2,
+                    "description": "Use {subject} in the prepared Corinna business examples.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "technology.abacus_formatted_tables"
+                      }
+                    ]
+                  },
+                  {
+                    "number": 3,
+                    "description": "Demonstrate repeatable automation using {subject}, stating tested recovery and correctness limits.",
+                    "parameters": [
+                      {
+                        "key": "subject",
+                        "ref_id": "technology.abacus_embedded_pulse"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "premiere",
+                "number": 3,
+                "type": "presentation",
+                "description": "Present the native applications at COMDEX on 19 November 1980.",
+                "marketing_presentation": [
+                  {
+                    "number": 1,
+                    "description": "Present Abacus 3.0 and Pulse 3.0 on Corinna at COMDEX on 19 November 1980 and say where they can be bought: in the Logix Stores from the next morning and at dealers from Monday 24 November.",
+                    "parameters": []
+                  }
+                ],
+                "reference_id": "event.software32"
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.comdex1980_campaign",
+          "before": {
+            "id": "process.comdex1980_campaign",
+            "title": "AION shifts major software development to 32-bit Corinna — execution",
+            "kind": "campaign_execution",
+            "description": "From 19 October 1980, advertise the forthcoming Abacus 3 and Pulse 3 presentation on Corinna and invite customers, dealers and press to COMDEX. Prepare demonstrations and clear qualification limits before the 19 November presentation. Retain Aurelia/Berenice maintenance messaging and distinguish pre-show promotion from released software availability. Introduce Corinna Budget Hard-Disk Office at the 19 November COMDEX presentation.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "marketing_lead"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-10-19",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1980-11-19",
+                "precision": "day"
+              }
+            },
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Corinna Budget Hard-Disk Office is introduced at COMDEX on 19 November 1980 alongside the native Corinna applications; Abacus 3 is separately selectable with the package."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "From 19 October, place trade-press advertising and distribute dealer and customer invitations focused on the forthcoming Abacus 3 and Pulse 3 offerings and their COMDEX business-workflow demonstrations. Announce the November presentation without claiming that unfinished builds are already released."
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Prepare press and dealer material and rehearse qualified Corinna workflows: formatted tables, graphical reports and repeatable Pulse automation. Publish measured resource and compatibility limits and preserve the existing Aurelia/Berenice maintenance message."
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "description": "On 19 November 1980, present released Abacus 3 and Pulse 3 on Corinna, introduce Budget Hard-Disk Office, demonstrate native application workflows and report compatibility progress.",
+                "event_id": "event.software32"
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Introduce Corinna 128 — Budget Hard-Disk Office at COMDEX as a hard-disk office configuration alongside the native Abacus/Pulse presentation. Keep Abacus 3 optional and networking outside the initial package."
+              }
+            ]
+          },
+          "after": null
+        }
+      ],
+      "affected_record_ids": [
+        "product.artemis_budget_128_hdd",
+        "event.software32",
+        "process.native_abacus_pulse_development",
+        "campaign.comdex1980",
+        "process.comdex1980_campaign"
+      ],
+      "launch_event_id": "event.software32"
     }
   ]
 }
