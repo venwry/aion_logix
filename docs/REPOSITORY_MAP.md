@@ -72,7 +72,7 @@ Data only; see the [calculation guide](CALCULATION_GUIDE.md). Files ending in `_
 | `oem_sales.json` | Generated OEM sales per line and the yearly AION Labs statement. | No |
 | `launch_baseline_assumptions.json` | Inputs for frozen launch results. | No |
 | `launch_baseline_aurelia_1978.json` | Frozen result of the Aurelia launch review. | No |
-| `launch_baseline_berenice_1979.json` | Frozen result of the Berenice launch review. | No |
+| `launch_baseline_berenice_1979.json` | Frozen result of the Aurelia64 launch review. | No |
 
 ## `schemas/`
 

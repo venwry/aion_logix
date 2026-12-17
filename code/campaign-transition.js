@@ -7,7 +7,6 @@ export const legacyCampaignExecutions = Object.freeze({
   "campaign.comdex1982": "process.comdex1982_campaign",
   "campaign.ncc1982": "process.ncc1982_campaign",
   "campaign.comdex1981": "process.comdex1981_campaign",
-  "campaign.comdex1980": "process.comdex1980_campaign",
   "campaign.ncc1981": "process.ncc1981_campaign",
   "campaign.ncc1983": "process.ncc1983_campaign",
   "campaign.clone_january1982": "process.clone_january1982_campaign",
