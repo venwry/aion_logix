@@ -21,6 +21,7 @@ The price scenarios show the direction and rough size of the effect of price on 
 
 ## Rules settled by earlier launch reviews
 
+- Adam's trading portfolio never falls below USD 400 million; every finance step checks it month by month. If a month would fall below, he may borrow USD 150 million for one year.
 - Later money from Adam is an interest-free loan. A company repays what exceeds its needs for the next half-year. No dividends while a company has no public shareholders.
 - Logix peripherals are a start-up line. Logix does not sell keyboards or monitors separately, and its own printers end in May 1980.
 - Pricing, margin and experience rules are listed in the [calculation guide](CALCULATION_GUIDE.md#rules-in-force).
@@ -28,4 +29,4 @@ The price scenarios show the direction and rough size of the effect of price on 
 
 ## Reviewed so far
 
-The years 1972 to 1978 and the Aurelia launch of June 1978, including its campaign and Adam's personal years to 1978; the Berenice launch of December 1979, including its campaign, Adam's personal year 1979, AION Software's result and the Poland programme of 1979. The next launch in order is Corinna, May 1980. Everything after Berenice has not been through this process.
+The years 1972 to 1978 and the Aurelia launch of June 1978, including its campaign and Adam's personal years to 1978; the Berenice launch of December 1979, including its campaign, Adam's personal year 1979, AION Software's result and the Poland programme of 1979. The Corinna launch of May 1980, including its campaign, the market reactions, Adam's 1980 account to the launch and the three companies' positions; the loan to Logix and corporate tax for 1980 are settled at the next review. The next launch in order is COMDEX 1980. Everything after Corinna has not been through this process.
