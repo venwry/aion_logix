@@ -313,7 +313,7 @@
     },
     {
       "id": "financial_transaction.trading_gain_1980",
-      "title": "Net trading gain, 1980",
+      "title": "Trading gain, 1980",
       "owner_id": "actor.adam",
       "time": {
         "value": "1980",
@@ -323,7 +323,7 @@
         "process.international_market_investment",
         "assumption.finance"
       ],
-      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and before personal tax.",
       "parameters": [
         {
           "key": "markets",
@@ -333,13 +333,13 @@
       "debit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 30000000000
+          "usd_cents": 42857142857
         }
       ],
       "credit": [
         {
           "account": "income.trading_gain",
-          "usd_cents": 30000000000
+          "usd_cents": 42857142857
         }
       ]
     },
@@ -2965,18 +2965,18 @@
         "value": "event.pl_japan_first",
         "precision": "event"
       },
-      "description": "Adam pays USD 300 million toward the reconciled obligations on Poland’s behalf, without recourse to the borrowers.",
+      "description": "Adam pays USD 230 million, the first of three yearly payments, toward the reconciled obligations on Poland’s behalf, without recourse to the borrowers.",
       "parameters": [],
       "debit": [
         {
           "account": "expense.personal",
-          "usd_cents": 30000000000
+          "usd_cents": 23000000000
         }
       ],
       "credit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 30000000000
+          "usd_cents": 23000000000
         }
       ],
       "source_ids": [
@@ -2991,18 +2991,18 @@
         "value": "event.pl_japan_final",
         "precision": "event"
       },
-      "description": "Adam pays the remaining USD 380 million. Creditors confirm full discharge of the reconciled Polish debt, including agreed interest and charges. Adam retains no reimbursement claim.",
+      "description": "Adam pays the last USD 225 million. Creditors confirm full discharge of the reconciled Polish debt, including agreed interest and charges. Adam retains no reimbursement claim.",
       "parameters": [],
       "debit": [
         {
           "account": "expense.personal",
-          "usd_cents": 38000000000
+          "usd_cents": 22500000000
         }
       ],
       "credit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 38000000000
+          "usd_cents": 22500000000
         }
       ],
       "source_ids": [
@@ -5134,6 +5134,356 @@
           "account": "asset.trading_portfolio",
           "usd_cents": 3600000
         }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1980",
+      "title": "Tax owed on 1980 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.international_market_investment"
+      ],
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 428,571,428.57"
+        },
+        {
+          "key": "net",
+          "value": "USD 300,000,000.00"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 12857142857
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 12857142857
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1980",
+      "title": "Payment of tax on 1980 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "financial_transaction.tax_provision_1980"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1980"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 12857142857
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 12857142857
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.living_1980_h1",
+      "title": "Living expenses and ordinary travel, 1980 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "Adam pays for {scope} during the half-year.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "housing at his three homes, meals, clothing and ordinary travel"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 2250000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 2250000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.analysis_office_1980_h1",
+      "title": "Analysis-office operations, 1980 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam funds {scope} for his private analysis office.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 6000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 6000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.private_facility_1980_h1",
+      "title": "Private facility operations, 1980 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "event.facility",
+        "assumption.secret_facility"
+      ],
+      "description": "Adam pays the facility’s {scope}.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "rent, utilities, security, consumables and maintenance"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 4050000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 4050000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.living_1980_h2",
+      "title": "Living expenses and ordinary travel, 1980 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "Adam pays for {scope} during the half-year.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "housing at his three homes, meals, clothing and ordinary travel"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 2250000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 2250000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.analysis_office_1980_h2",
+      "title": "Analysis-office operations, 1980 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam funds {scope} for his private analysis office.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 6000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 6000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.private_facility_1980_h2",
+      "title": "Private facility operations, 1980 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "event.facility",
+        "assumption.secret_facility"
+      ],
+      "description": "Adam pays the facility’s {scope}.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "rent, utilities, security, consumables and maintenance"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 4050000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 4050000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.london_corinna_trial_1980",
+      "title": "Two Corinnas for the London analysis office",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam buys {scope} in the United States and has them carried to his London analysis office for a trial beside the minicomputer.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "two Corinna Color computers with added memory, programs, a printer, shipping, duty and mains conversion"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 1600000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 1600000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_software_repayment_1980",
+      "title": "AION Software repays part of its loans, 1980",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1980-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "financial_transaction.aion_software_loan_1979"
+      ],
+      "description": "AION Software repays {share} of what Adam lent it, out of the year's earnings and beyond what it needs for the next half-year.",
+      "parameters": [
+        {
+          "key": "share",
+          "value": "half"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 200000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.loan_to.aion_software",
+          "usd_cents": 200000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.pl_japan_second",
+      "title": "Second payment to Japanese creditors",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.pl_japan_second",
+        "precision": "event"
+      },
+      "description": "Adam pays USD 225 million, the second of three yearly payments, on Poland’s behalf.",
+      "parameters": [],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 22500000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 22500000000
+        }
+      ],
+      "source_ids": [
+        "event.pl_japan_second"
       ]
     }
   ]
