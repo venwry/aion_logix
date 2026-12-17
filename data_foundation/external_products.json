@@ -11017,6 +11017,73 @@
           "parameters": []
         }
       ]
+    },
+    {
+      "id": "external_product.epson_mx80_flexibus",
+      "name": "Epson MX-80 with FlexiBUS and dot graphics",
+      "description": "",
+      "kind": "peripheral",
+      "provider_actor_ids": [
+        "actor.epson"
+      ],
+      "release": "1980-11",
+      "specification": [
+        {
+          "number": 1,
+          "chapter_name": "Vendor offering and release",
+          "description": "{vendor} owns, manufactures, brands, sells and supports the finished product: its new 80-column impact printer with a nine-wire head, sold from {release_month} with a factory FlexiBUS interface and dot graphics. Epson chairs the FlexiBUS Consortium and took part in defining the graphics printing language; this printer is its first implementation.",
+          "parameters": [
+            {
+              "key": "vendor",
+              "value": "actor.epson"
+            },
+            {
+              "key": "release_month",
+              "value": "November 1980"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "chapter_name": "Implementation",
+          "description": "The printer prints text at up to 80 columns and pictures as rows of dots at two horizontal densities. It describes its line width, densities and vertical step to the host as the graphics printing language requires. Other versions of the printer keep their parallel interface and their maker's own commands.",
+          "parameters": []
+        },
+        {
+          "number": 3,
+          "chapter_name": "Transport and host integration",
+          "description": "The vendor implements FlexiBUS discovery, differential serial transport, framing, bounded requests and retries and flow control, using AION-supplied interface components. One device connects to each host port. The printer has its own power supply. The host's class driver for the graphics printing language serves it; no printer-specific driver is needed for graphics.",
+          "parameters": []
+        },
+        {
+          "number": 4,
+          "chapter_name": "Device contract",
+          "description": "The printer implements the existing printer class for text and the 1980 graphics printing language for pictures. It reports available status and distinguishes accepted data from finished printing.",
+          "parameters": []
+        }
+      ],
+      "impacted_standards": [
+        {
+          "standard_id": "technology.flexibus",
+          "relationship": "implements",
+          "date": "1980-11",
+          "assumption_description": "Assessment at the release month of this vendor-owned and vendor-sold FlexiBUS offering.",
+          "comparison_description": "Implements the FlexiBUS transport, the printer device contract and the 1980 graphics printing language.",
+          "outcomes_description": "Shows the graphics printing language working on a low-priced printer on the day the language is published.",
+          "parameters": []
+        }
+      ],
+      "impacted_products": [
+        {
+          "product_id": "product.abacus_3",
+          "relationship": "supports",
+          "date": "1980-11",
+          "assumption_description": "Assessment at the release month of this vendor-owned and vendor-sold FlexiBUS offering.",
+          "comparison_description": "Prints the charts and reports of the program through the graphics printing language.",
+          "outcomes_description": "A buyer of the program can print its charts on an independent maker's printer without a special driver.",
+          "parameters": []
+        }
+      ]
     }
   ]
 }

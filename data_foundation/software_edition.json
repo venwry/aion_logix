@@ -654,7 +654,8 @@
               "native 32-bit spreadsheet, structured-data analysis and reporting for Corinna",
               "multiple tabs and cross-tab references; ordinary sparse worksheets coexist with schema-defined formatted-table tabs",
               "typed columns, virtual calculated columns, unique-key lookups and read-only SQL queries",
-              "disk-backed columnar formatted-table storage with column pruning, conservative statistics-based block skipping and dataset-dependent encoding",
+              "formatted tables with a strict schema, stored on disk by column in binary form, with value lists for repeated values",
+              "tables sorted by any combination of columns and filtered by any conditions",
               "graphical bar, line, pie and XY scatter charts in existing report layouts, with graphics preview and printing",
               "embedded Pulse scripts through the Abacus document API",
               "CSV and host-exported VSAM logical-record import into formatted tables"
@@ -698,7 +699,7 @@
               "launch": "Flat typed formatted tables, bounded columnar processing, virtual columns, unique-key lookups, a documented read-only SQL subset, graphical reports, embedded Pulse and mapped imports.",
               "later_milestones": [
                 "Bounded nested arrays, maps and structs with explicit expansion/indexing and aggregation semantics; format extension points reserved in 3.0.",
-                "Broader query capabilities and competitive response to Lotus 1-2-3 in a later Abacus version."
+                "Broader query capabilities in a later Abacus version."
               ],
               "resource_policy": "Qualify real Corinna 128/256 KiB configurations and later Corinna PRO separately. Record application/OS memory, storage, dataset size and timings; larger jobs may require expansion or disk-backed execution. No new minimum RAM or maximum row count is asserted.",
               "acceptance_workflow": "Import sales records, join customer/product information, calculate margins, group by region, print a graphical report, save/reopen, then repeat using a Pulse script.",
@@ -768,7 +769,7 @@
           {
             "number": 1,
             "chapter_name": "Worksheets, structured tables and reports",
-            "description": "Abacus 3 is the native 32-bit Corinna spreadsheet and analysis line. Sparse worksheets and schema-defined formatted-table tabs coexist with multiple tabs, cross-tab references, typed columns, virtual calculated columns, unique-key lookups and a documented read-only SQL subset. Disk-backed columnar storage uses column pruning, conservative statistics-based skipping and dataset-dependent encoding rather than promised compression or throughput.\n\nReports extend earlier spreadsheet-field layouts with one-off/repeating sections and graphical {chart_types} charts. Capability-aware preview includes titles, axes and legends while retaining standard GlyphUI editing and monochrome patterns. Supported printer drivers paginate output; refresh stale query/formula results before printing."
+            "description": "Abacus 3 is the native 32-bit Corinna spreadsheet and analysis line. Sparse worksheets and schema-defined formatted-table tabs coexist with multiple tabs, cross-tab references, typed columns, virtual calculated columns, unique-key lookups and a documented read-only SQL subset. A formatted table has a strict schema and typed columns, so its data is kept in binary form, column by column, with value lists for repeated values to save space. A table can be sorted by any combination of columns and filtered by any conditions.\n\nReports extend earlier spreadsheet-field layouts with one-off/repeating sections and graphical {chart_types} charts. Capability-aware preview includes titles, axes and legends while retaining standard GlyphUI editing and monochrome patterns. Supported printer drivers paginate output; refresh stale query/formula results before printing."
           },
           {
             "number": 2,
@@ -778,7 +779,7 @@
           {
             "number": 3,
             "chapter_name": "Release scope and acceptance",
-            "description": "The initial release uses flat formatted tables. Bounded nested arrays/maps/structs with explicit aggregation/expansion and broader Lotus 1-2-3 response features are later work. It does not promise background recalculation, unlimited documents/memory, a full transactional SQL database, arbitrary VSAM image access or unrestricted nested data.\n\nQualify actual Corinna 128/256 KiB and later PRO configurations separately. Measure memory, storage, timing, I/O and compression on named datasets; larger jobs may need expansion or disk-backed processing. Exercise sales import, customer/product joins, margins, regional grouping, printed charts, save/reopen and the equivalent Pulse script. Check conversions, rounding, nulls, duplicate keys, join cardinality, cancellation, grouped undo, visibility, dependency invalidation, recovery and unsupported-version rejection. No unmeasured minimum RAM or maximum row count is asserted."
+            "description": "The initial release uses flat formatted tables. Bounded nested arrays/maps/structs with explicit aggregation/expansion and broader query features are later work. It does not promise background recalculation, unlimited documents/memory, a full transactional SQL database, arbitrary VSAM image access or unrestricted nested data.\n\nQualify Corinna Base, the 256 KB models and later PRO configurations separately. Measure memory, storage, timing, I/O and compression on named datasets; larger jobs may need expansion or disk-backed processing. Exercise sales import, customer/product joins, margins, regional grouping, printed charts, save/reopen and the equivalent Pulse script. Check conversions, rounding, nulls, duplicate keys, join cardinality, cancellation, grouped undo, visibility, dependency invalidation, recovery and unsupported-version rejection. No unmeasured minimum RAM or maximum row count is asserted."
           },
           {
             "number": 4,
@@ -995,8 +996,8 @@
           "technical_definition": {
             "platform_policy": "Corinna-exclusive / 32-bit primary development line",
             "features": [
-              "native 32-bit product",
-              "designed to fully use the potential of the 32-bit platform",
+              "data frames: a whole table held as one variable, with operations applied to the table as a whole",
+              "scripts run inside an open Abacus 3.0 document or on their own, started from the system",
               "embedded scripting runtime for Abacus 3.0 through its document API; standalone notebook and offline file editing remain available"
             ],
             "portability_contract": {
@@ -1077,7 +1078,7 @@
           {
             "number": 1,
             "chapter_name": "Notebook and scripting role",
-            "description": "Pulse 3 is the native 32-bit Corinna development line, supporting standalone notebooks and offline editing as well as an embedded scripting runtime for Abacus 3."
+            "description": "Pulse 3.0 is written for Kinetix. It introduces data frames: a script holds an entire table as one variable and sorts, filters, joins and summarises it as a whole. A script runs inside an open Abacus 3.0 document or on its own, started from the system like any other program. The notebook and the editing of closed Abacus files remain."
           },
           {
             "number": 2,

@@ -143,6 +143,23 @@
           "chapter_name": "1982 pointing-device class — Controls and host compatibility",
           "description": "Optional class introduced at NCC on 7 June 1982. Existing transport framing and rates apply; this does not create FlexiBUS v2.\n\nButtons and independent rollers have defined actions. Host drivers preserve the common protocol across architectures and retain the bus attachment restrictions.\n\nButton and roller reports carry input data. User-facing selection, focus and scrolling meanings belong to the 1982 pointer extension in technology.logix_tui_standard.\n\nArchitecture-neutral class driver for Z80 GlyphOS CP/M Platform Extensions and ERA Kinetix. Attach while port quiescent; no unsupported hot-plug claim.",
           "parameters": []
+        },
+        {
+          "number": 10,
+          "chapter_name": "1980 graphics printing language — Printer description and dot rows",
+          "description": "Optional class published by the FlexiBUS Consortium at COMDEX on 19 November 1980. Existing transport framing and rates apply; this does not create FlexiBUS v2.\n\nA printer of this class describes itself to the host: the width of its print line in dots, its horizontal densities in dots per inch, the number of dots it prints in one pass and its vertical step. The host needs no table of printer models.\n\nA picture is sent as rows of dots. The host selects a density, sends one pass of {Dots per pass} dot rows as data bytes, and tells the printer how far to advance the paper. Runs of equal bytes may be sent as a count and a value to shorten the transfer.\n\nThe printer buffers a bounded amount, reports when it can accept more and reports paper-out and faults; accepted data is distinguished from finished printing.",
+          "parameters": [
+            {
+              "key": "Dots per pass",
+              "value": "up to 8"
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "chapter_name": "1980 graphics printing language — Text, graphics and host compatibility",
+          "description": "Optional class published by the FlexiBUS Consortium at COMDEX on 19 November 1980.\n\nText and graphics may follow each other on one page; the printer's own character sets and its text commands remain as its maker defines them.\n\nOne class driver on the host serves every printer of the class, on the Z80 and on the ERA computers alike. A program draws a page once, at the density the printer reports, and prints it on any conforming printer.\n\nA printer without dot graphics stays in the existing printer class and prints text only.",
+          "parameters": []
         }
       ]
     },
@@ -1954,7 +1971,7 @@
         {
           "number": 1,
           "chapter_name": "Typed tables alongside worksheets",
-          "description": "Formatted tables coexist with sparse worksheet tabs. Stable row and column identities preserve meaning through sorting and filtering; the format is an independent Abacus design.\n\nFormatted-table tabs coexist with freeform sparse worksheet tabs. Independently implemented Abacus format.\n\nSpecify rounding, collation, overflow, null/error semantics and checked conversions; preserve leading-zero identifiers as text.\n\nStable column ID, name, declared data type and nullability; stable row IDs survive sorting/filtering.\n\nLaunch tables support the following column types: {Schema launch types}.",
+          "description": "A freeform worksheet keeps only its filled cells, in the sparse form of the earlier versions. A formatted table is different: it has a strict schema. Every column has a name and a declared type, and every value in it is of that type. Because the type is known, the values are kept in binary form and not as text.\n\nA table can be sorted by any combination of its columns and filtered by any conditions. Rows and columns keep a stable identity through sorting and filtering.\n\nRounding, overflow, empty values and conversions between types follow stated rules; identifiers with leading zeros stay text.\n\nLaunch tables support the following column types: {Schema launch types}.",
           "parameters": [
             {
               "key": "Schema launch types",
@@ -1964,12 +1981,12 @@
         },
         {
           "number": 9,
-          "chapter_name": "Column storage and bounded execution",
-          "description": "Storage is divided into row groups, column chunks and pages. Queries read required columns and skip blocks only when conservative metadata proves that no row can match.\n\nSmallest compression/encoding unit; byte-bounded buffers and dictionaries. Group/page sizes require measurement on target RAM and disks.\n\nVersioned schema, chunk/page locations and supported min/max/null-count statistics. Bound metadata memory and permit incremental access.\n\nSkip only when valid conservative statistics prove no match; handle nulls, sort order and pending edits. Predicate pushdown evaluates filters early and is distinct from statistics-based skipping.\n\nDictionary, RLE, bit packing and suitable numeric encodings with uncompressed fallback. Compression is dataset-dependent; no guaranteed 75–90% reduction or heavy codec requirement.\n\nStream and batch scans; bound dictionaries, query state and join memory. Use temporary disk storage or report resource limits; do not require whole tables or row groups resident.\n\nUse a bounded edit buffer/change log with stable row IDs; merge pending changes into reads. Rewrite affected storage on save/compaction, update or invalidate statistics and preserve a consistent visible snapshot.\n\nValidate replacement data and footer before recoverable replacement; retain prior valid version until success. Do not publish incomplete metadata or silently skip corrupt blocks.\n\nRead output columns plus all predicate, join and formula dependencies.\n\nThe storage hierarchy is ordered from coarse to fine as {Hierarchy}.",
+          "chapter_name": "Column storage",
+          "description": "A table is stored column by column. A column whose values repeat keeps a list of its distinct values and stores short references into that list, which saves space; other columns use compact numeric forms. How much space is saved depends on the data.\n\nA query, a sort or a filter reads only the columns it needs. A large table is worked through in parts from disk, so the whole table need not fit in memory.\n\nEdits are collected and written back when the document is saved; the previous version of the file is kept until the new one is complete.\n\nThe storage is ordered from coarse to fine as {Hierarchy}.",
           "parameters": [
             {
               "key": "Hierarchy",
-              "value": "row groups, column chunks, pages"
+              "value": "table, column, block of values"
             }
           ]
         },
