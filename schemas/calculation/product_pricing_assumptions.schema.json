@@ -325,6 +325,28 @@
             "type": "number",
             "exclusiveMinimum": 0
           }
+        },
+        "retail_price_by_product": {
+          "type": "object",
+          "description": "Author decision per offering: from the date, the list price is this amount; only the break-even floor can raise it.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "price"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "price": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
         }
       }
     }
