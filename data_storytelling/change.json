@@ -49,12 +49,6 @@
         },
         {
           "description": "Chip factory, decided 16 December 2026 and proposed in change.aion_labs_process_roadmap: straight to 2.0 µm in mid-1981 and 1.5 µm in December 1982, rotating lines, outside 16 Kbit memory cut to 8 million chips in 1980 and ended, about 1 million 64 Kbit chips outside in 1981. Still to do in this review: staff, cost and tax basis as planning estimates; Adam's 1980 account and loans; the NCC 1980 campaign and market reactions; the baseline."
-        },
-        {
-          "description": "Unix and Kinetix, open since 17 December 2026: the author withdrew the one payment of USD 2 million. To decide: no licence with a documented clean-room rule and an invitation to Bell to examine Kinetix, or the regular source licence for a separate test machine. Found on the web: Bell examined the independent Coherent system of 1980, found it written cleanly and did not sue; its lawyers were alerted because former Bell staff worked on it. campaign.ncc1980 keeps the wording 'with the capabilities of Unix' until this is decided. Third way raised by the author on 17 December 2026: no Unix at AION Software at all; an outside Unix licensee runs AION's test programs on its licensed system and returns only the results. Candidate found on the web: Interactive Systems Corporation of Santa Monica, the first Unix vendor outside AT&T, founded 1977."
-        },
-        {
-          "description": "IBM's basic operating system, open since 17 December 2026: the UCSD p-System cost over USD 500 a copy and cannot be the standard system of a computer priced below Corinna Base. To decide: what small system Microsoft writes for IBM (file system from its Standalone Disk BASIC, own or Unix-style calls, about USD 40), the p-System as a paid option, and the changes to process.ibm_project_chess and assumption.ibm_project_rationale. Direction of the author on 17 December 2026: two systems, a small one for the Intel computer and a bigger, better one for the Motorola computer, joined by a compatibility contract based on a C compiler. Assistant's timetable to confirm: one list of calls and the C rule in October 1980; small system runs February 1981, frozen September 1981; rewrite in C from May 1981, runs November 1981, to developers March 1982, frozen August 1982. Real measures: the comparable rewrite of 1982-83 took six people almost ten months; the first C compiler for IBM's computer appeared in June 1982 and needed 96 KB."
         }
       ],
       "priority": 9,
@@ -1243,6 +1237,9 @@
         },
         {
           "description": "If the Z80B Berenice moves its memory from 16 Kbit to 64 Kbit chips (8 chips in place of 32), 16 Kbit production can end with 1981, as planned in the rotation of AION Labs' lines."
+        },
+        {
+          "description": "If the independent testing of Kinetix is authorized: decide when the tester's first report on Kinetix against the UNIX Seventh Edition is published, and what it finds."
         }
       ],
       "priority": 8,
@@ -2785,6 +2782,9 @@
         },
         {
           "description": "IBM's Motorola 68000 personal computer is placed in November 1982 by an estimate made at the Corinna review (proposal change.ibm_motorola_computer). Check the month, the computer's specification and price, Logix's answer, whether IBM opens its operating system to other makers, and IBM's weights in the sales model for 1982 to 1984, which are too high for a failing product."
+        },
+        {
+          "description": "If IBM's two systems and C contract are authorized: IBM's Motorola computer arrives with rebuilt programs and a promise to developers. Review IBM's market weights for 1982 to 1984 and whether the launch slips from November 1982 into early 1983."
         }
       ],
       "priority": 8,
@@ -4667,11 +4667,1184 @@
       "launch_event_id": "event.artemis_launch"
     },
     {
+      "id": "change.kinetix_independent_testing",
+      "category": "foundation",
+      "created_at": "2026-12-17T16:50:00Z",
+      "title": "Kinetix: no Unix licence, independent compatibility tests and a standing invitation to Bell",
+      "reason": "Decided by the author on 17 December 2026 after two other forms were dropped: no payment to Bell and no licence; an outside firm with its own licence tests compatibility, so that no team at AION Software has anything in common with Unix; Bell is invited to examine Kinetix. The assistant chose the tester, Interactive Systems Corporation (real: the first Unix vendor outside AT&T, founded 1977), the date of the contract, 17 March 1980, and the wording.",
+      "elements": [
+        {
+          "record_type": "actor",
+          "record_id": "actor.interactive_systems",
+          "before": null,
+          "after": {
+            "id": "actor.interactive_systems",
+            "kind": "organisation",
+            "name": "Interactive Systems Corporation",
+            "aliases": [
+              "ISC"
+            ]
+          }
+        },
+        {
+          "record_type": "actor",
+          "record_id": "actor.bell_labs",
+          "before": null,
+          "after": {
+            "id": "actor.bell_labs",
+            "kind": "organisation",
+            "name": "Bell Laboratories",
+            "aliases": [
+              "Western Electric",
+              "Bell Labs"
+            ]
+          }
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.kinetix_compatibility_testing",
+          "before": null,
+          "after": {
+            "id": "agreement.kinetix_compatibility_testing",
+            "title": "Independent compatibility testing of Kinetix",
+            "kind": "cooperation",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.aion",
+                "role": "Maker of Kinetix, ordering the tests"
+              },
+              {
+                "actor_id": "actor.interactive_systems",
+                "role": "Independent tester holding its own UNIX licence"
+              }
+            ],
+            "description": "AION Software has no UNIX system and wants none. It engages Interactive Systems Corporation, a firm with its own licence, to run AION's test programs on the UNIX Seventh Edition and to report how Kinetix differs.",
+            "clauses": [
+              {
+                "id": "clause.kinetix_testing_scope",
+                "kind": "responsibility",
+                "statement": "AION Software writes test programs in C from the published manuals. The tester runs them on its licensed system and returns the results. AION Software runs the same programs on Kinetix and compares.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.kinetix_testing_no_material",
+                "kind": "qualification",
+                "statement": "The tester passes to AION Software nothing but results of the test programs: no code, listing or unpublished document of Bell Laboratories. The tester receives test programs only, not Kinetix and no description of the computer.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.kinetix_testing_report",
+                "kind": "rights",
+                "statement": "The tester writes a report of the differences found. AION Software may publish it, and publishes it whole.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.kinetix_testing_agreement",
+          "before": null,
+          "after": {
+            "id": "event.kinetix_testing_agreement",
+            "title": "AION Software orders independent compatibility tests of Kinetix",
+            "kind": "agreement_milestone",
+            "description": "During the preparation of the Corinna launch AION Software engages Interactive Systems Corporation to test Kinetix against the UNIX Seventh Edition from outside. The tests run beside the launch and after it; they are not a condition of it.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "customer"
+              },
+              {
+                "actor_id": "actor.interactive_systems",
+                "role": "tester"
+              }
+            ],
+            "subject_ids": [
+              "product.software_aionix"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "decision",
+                "description": "No UNIX system, source or tape enters AION Software."
+              }
+            ],
+            "time": {
+              "value": "1980-03-17",
+              "precision": "day"
+            },
+            "agreement_id": "agreement.kinetix_compatibility_testing"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.kinetix_bell_invitation",
+          "before": null,
+          "after": {
+            "id": "event.kinetix_bell_invitation",
+            "title": "AION Software invites Bell Laboratories to examine Kinetix",
+            "kind": "activity",
+            "description": "On the day of the Corinna launch AION Software writes to Bell Laboratories. It states that Kinetix follows the published interface of the UNIX Seventh Edition, is written entirely by AION Software and Digital Research, and is being tested by an independent licensee. It invites Bell Laboratories to examine Kinetix at any time. The invitation stands.",
+            "participant": [
+              {
+                "actor_id": "actor.aion",
+                "role": "sender"
+              },
+              {
+                "actor_id": "actor.bell_labs",
+                "role": "invited"
+              }
+            ],
+            "subject_ids": [
+              "product.software_aionix"
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "time": {
+              "value": "1980-05-19",
+              "precision": "day"
+            }
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.kinetix_unix_independence",
+          "before": null,
+          "after": {
+            "id": "assumption.kinetix_unix_independence",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.aion",
+              "product.software_aionix"
+            ],
+            "topic": "Kinetix and UNIX: own code, no licence, tested from outside",
+            "statements": [
+              "Agreed by the author on 17 December 2026.",
+              "The rule: Kinetix is written from the published manuals only. AION Software holds no UNIX licence and keeps no UNIX system. Nobody who has read the source of UNIX works on the parts of Kinetix that follow it.",
+              "Why no payment to Bell: a large voluntary payment reads as an admission and invites further claims. A regular source licence is worse, because it brings Bell's code into the building under secrecy terms. Both were considered and dropped.",
+              "Why an outside tester: compatibility has to be measured against the real system, and real programs depend on behaviour the manuals omit. An independent licensee measures it without AION Software touching UNIX, and its report can be published.",
+              "Why the invitation: AION and Logix want to be known for fair play. Bell's own researchers really examined an independent compatible system in 1980, found it cleanly written, and Bell did not sue.",
+              "Timing: the tests run beside the launch preparations. Bell is unlikely to act within days of the launch, so the report need not be finished on 19 May 1980.",
+              "Weak points: answers from the tester take days; the tester could later be bought or pressed, so a second one may be needed; an honest report lists gaps and Logix publishes it anyway.",
+              "The risk that remains: low while Bell is barred from the computer business, higher after 1984 when it sells computers itself. The defence is the proof that nothing was copied.",
+              "Logix describes Kinetix as built to the published UNIX interface. It does not call it UNIX and claims no licence."
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "actor.interactive_systems",
+        "actor.bell_labs",
+        "agreement.kinetix_compatibility_testing",
+        "event.kinetix_testing_agreement",
+        "event.kinetix_bell_invitation",
+        "assumption.kinetix_unix_independence"
+      ],
+      "launch_event_id": "event.artemis_launch"
+    },
+    {
+      "id": "change.ibm_two_systems_c_contract",
+      "category": "foundation",
+      "created_at": "2026-12-17T16:55:00Z",
+      "title": "IBM: a small system for the Intel computer, a bigger one for Motorola, joined by a C contract",
+      "reason": "Raised by the author on 17 December 2026: the UCSD p-System is far too dear to be the standard system of a computer priced below Corinna Base, and IBM needs two systems, a stopgap for Intel and a bigger, better target for Motorola, with a compatibility contract based on a C compiler. The author accepted the assistant's timetable and scope. The assistant chose to keep November 1982 for the Motorola launch, with the likely slip recorded, and to sell the small system separately at a low price as in reality.",
+      "elements": [
+        {
+          "record_type": "process",
+          "record_id": "process.ibm_project_chess",
+          "before": {
+            "id": "process.ibm_project_chess",
+            "title": "IBM Project Chess and competitive response to Logix",
+            "kind": "competitive_response",
+            "description": "IBM's personal-computer project, from the confidential market study of 5 July 1979 to the launch on 1 December 1981. IBM designs the hardware from bought-in Intel parts, finds no operating system to buy, runs two operating-system teams in parallel and launches with Microsoft's version under its own exclusive ownership. The reasons for each step are in assumption.ibm_project_rationale.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "market investigation, PC project sponsor and software qualification lead"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.ibm_investigate",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.ibm_alternative_launch",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The Aurelia launch establishes the competing business-computing platform and workflows IBM subsequently benchmarks.",
+                "event_id": "event.aurelia_launch"
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "Assess competing applications, interfaces, distribution, training, service and independent OS suppliers before committing the project’s delivery approach."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "10 December 1979: authorise the project in Boca Raton as an ordinary division project.",
+                "event_id": "event.ibm_project"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "December 1979 to April 1980: design the computer from bought-in parts around an Intel processor. A working prototype exists by April 1980."
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "description": "15 February 1980: review software sources. No operating system can be bought. IBM decides to secure one before any language and, in spring 1980, licenses the UCSD p-System as a stopgap.",
+                "event_id": "event.ibm_os_review"
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "19 May 1980: assess Corinna. IBM keeps its nearly finished hardware and decides to compete on name, service and price."
+              },
+              {
+                "number": 5,
+                "type": "milestone",
+                "description": "15 July 1980: top management gives the project independent status, more money and a deadline. IBM funds two operating-system teams in parallel, its own and Microsoft under contract, to one list of calls written by IBM that copies nothing from CP/M. Outside suppliers remain for the processor, drives, printer, languages and applications.",
+                "event_id": "event.ibm_os_program"
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "August 1980 to early 1981: move the design to the full 16-bit Intel 8086 and add memory, two double-sided drives and an 80-column display. Publishers receive the list of calls in autumn 1980 and prototypes from early 1981. BASIC and a plain C compiler are ordered from outside suppliers."
+              },
+              {
+                "number": 7,
+                "type": "milestone",
+                "description": "15 April 1981: choose Microsoft's version of the operating system, which ran on the prototype first. IBM's own team moves to testing, utilities and links to IBM mainframes. IBM owns the system exclusively.",
+                "event_id": "event.ibm_qualification"
+              },
+              {
+                "number": 8,
+                "type": "action",
+                "description": "1981: sign ComputerLand and other dealers and prepare IBM's own salesmen for large accounts."
+              },
+              {
+                "number": 9,
+                "type": "milestone",
+                "description": "Consider the protected-x86 feasibility context recorded by DRI after 80286 availability. Segmentation, tools, hardware and validation remain unresolved; this does not establish IBM adoption of Kinetix or an immediate 286 release.",
+                "event_id": "event.x86_protection_review"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "IBM launches its personal computer on 1 December 1981 with its own operating system, written by Microsoft and owned by IBM, and a narrow set of newly written applications. No other maker can license the system, so no IBM-compatible computers appear.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              }
+            ],
+            "subject_ids": [],
+            "category": "Competition"
+          },
+          "after": {
+            "id": "process.ibm_project_chess",
+            "title": "IBM Project Chess and competitive response to Logix",
+            "kind": "competitive_response",
+            "description": "IBM's personal-computer project, from the confidential market study of 5 July 1979 to the launch on 1 December 1981. IBM designs the hardware from bought-in Intel parts, finds no operating system to buy, has a small one written by two teams in parallel and launches with Microsoft's version under its own exclusive ownership. The reasons for each step are in assumption.ibm_project_rationale.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "market investigation, PC project sponsor and software qualification lead"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.ibm_investigate",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.ibm_alternative_launch",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The Aurelia launch establishes the competing business-computing platform and workflows IBM subsequently benchmarks.",
+                "event_id": "event.aurelia_launch"
+              },
+              {
+                "number": 2,
+                "type": "requirement",
+                "description": "Assess competing applications, interfaces, distribution, training, service and independent OS suppliers before committing the project’s delivery approach."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "10 December 1979: authorise the project in Boca Raton as an ordinary division project.",
+                "event_id": "event.ibm_project"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "December 1979 to April 1980: design the computer from bought-in parts around an Intel processor. A working prototype exists by April 1980."
+              },
+              {
+                "number": 3,
+                "type": "milestone",
+                "description": "15 February 1980: review software sources. No operating system can be bought. IBM decides to secure one before any language. In spring 1980 it licenses the UCSD p-System for its own programmers and as an option for buyers; it is too dear to be the standard system of a computer priced below Corinna.",
+                "event_id": "event.ibm_os_review"
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "19 May 1980: assess Corinna. IBM keeps its nearly finished hardware and decides to compete on name, service and price."
+              },
+              {
+                "number": 5,
+                "type": "milestone",
+                "description": "15 July 1980: top management gives the project independent status, more money and a deadline. IBM funds two teams in parallel, its own and Microsoft under contract, to write a small operating system: one program at a time, files on floppy disks, to one list of calls written by IBM that copies nothing from CP/M. Microsoft builds on the file handling of its Standalone Disk BASIC. Outside suppliers remain for the processor, drives, printer, languages and applications.",
+                "event_id": "event.ibm_os_program"
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "August 1980 to early 1981: move the design to the full 16-bit Intel 8086 and add memory, two double-sided drives and an 80-column display. In October 1980 the list of calls is revised into one list for the Intel and the Motorola computer, with numbered files in the style of Unix. Publishers receive it in autumn 1980. BASIC and one family of plain C compilers for both processors are ordered from outside suppliers; for the Intel computer the compiler at first runs on a minicomputer."
+              },
+              {
+                "number": 7,
+                "type": "action",
+                "description": "February 1981: Microsoft's version runs on the prototype. Publishers receive prototypes, the system and the C compiler."
+              },
+              {
+                "number": 8,
+                "type": "milestone",
+                "description": "15 April 1981: choose Microsoft's version of the operating system, which ran on the prototype first. IBM's own team moves to testing, utilities and links to IBM mainframes. IBM owns the system exclusively.",
+                "event_id": "event.ibm_qualification"
+              },
+              {
+                "number": 9,
+                "type": "action",
+                "description": "September 1981: freeze the operating system for production."
+              },
+              {
+                "number": 10,
+                "type": "action",
+                "description": "1981: sign ComputerLand and other dealers and prepare IBM's own salesmen for large accounts."
+              },
+              {
+                "number": 11,
+                "type": "milestone",
+                "description": "Consider the protected-x86 feasibility context recorded by DRI after 80286 availability. Segmentation, tools, hardware and validation remain unresolved; this does not establish IBM adoption of Kinetix or an immediate 286 release.",
+                "event_id": "event.x86_protection_review"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "IBM launches its personal computer on 1 December 1981 with its own small operating system, written by Microsoft, owned by IBM and sold separately at a low price, and a narrow set of newly written applications. The p-System is a dear option. No other maker can license the system, so no IBM-compatible computers appear.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              }
+            ],
+            "subject_ids": [],
+            "category": "Competition"
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.ibm_motorola_computer",
+          "before": {
+            "id": "process.ibm_motorola_computer",
+            "title": "IBM's Motorola personal computer",
+            "kind": "competitive_response",
+            "description": "From August 1980 IBM develops a second personal computer on the Motorola 68000 beside its Intel computer, as its answer to Corinna. Programs are carried over through plain C and the p-System, and the operating system is rewritten in C. The computer is launched in late 1982. The reasons are in assumption.ibm_motorola_rationale.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "project sponsor and developer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.ibm_motorola_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.ibm_motorola_launch",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Corinna sets the level that IBM has to reach.",
+                "event_id": "event.artemis_launch"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "IBM has a 32-bit-class personal computer on sale in late 1982, about two and a half years after Corinna.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "IBM's Intel computer is replaced after about a year. Its programs carry over where they were written in C or for the p-System.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "August 1980: start a second team on a Motorola 68000 computer.",
+                "event_id": "event.ibm_motorola_start"
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "description": "October 1980: require plain C or the p-System for programs on IBM's personal computers.",
+                "event_id": "event.ibm_portability_rule"
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "1981: build prototypes as Motorola's deliveries of the processor grow."
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "description": "May 1981: order the operating system rewritten in C with the same list of calls.",
+                "event_id": "event.ibm_motorola_system"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "1982: rebuild the Intel computer's programs from their C source and test them on the new computer."
+              },
+              {
+                "number": 6,
+                "type": "milestone",
+                "description": "November 1982: launch.",
+                "event_id": "event.ibm_motorola_launch"
+              }
+            ],
+            "subject_ids": [],
+            "related_process_ids": [
+              "process.ibm_project_chess"
+            ]
+          },
+          "after": {
+            "id": "process.ibm_motorola_computer",
+            "title": "IBM's Motorola personal computer",
+            "kind": "competitive_response",
+            "description": "From August 1980 IBM develops a second personal computer on the Motorola 68000 beside its Intel computer, as its answer to Corinna. Its operating system is a bigger version of the Intel computer's, written in C to the same list of calls. IBM promises developers that programs written in its C to those calls can be rebuilt for the new computer. The computer is launched in late 1982. The reasons are in assumption.ibm_motorola_rationale.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "project sponsor and developer"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "event.ibm_motorola_start",
+                "precision": "event"
+              },
+              "end": {
+                "value": "event.ibm_motorola_launch",
+                "precision": "event"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "Corinna sets the level that IBM has to reach.",
+                "event_id": "event.artemis_launch"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "IBM has a 32-bit-class personal computer on sale in late 1982, about two and a half years after Corinna.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              },
+              {
+                "number": 2,
+                "type": "result",
+                "description": "IBM's Intel computer is replaced after about a year. Its programs carry over where they were written in C to the documented calls or for the p-System; programs with more than 64 KB of data run on the new computer only.",
+                "subject_ids": [
+                  "actor.ibm"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "milestone",
+                "description": "August 1980: start a second team on a Motorola 68000 computer.",
+                "event_id": "event.ibm_motorola_start"
+              },
+              {
+                "number": 2,
+                "type": "milestone",
+                "description": "October 1980: set one list of calls for both computers and require plain C or the p-System for their programs. IBM promises developers that a program written in its C to the documented calls can be rebuilt for the next computer.",
+                "event_id": "event.ibm_portability_rule"
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "1981: build prototypes as Motorola's deliveries of the processor grow."
+              },
+              {
+                "number": 4,
+                "type": "milestone",
+                "description": "May 1981: order the operating system rewritten in C with the same list of calls and more: directories, hard disks, device drivers, large memory and printing in the background. It still runs one program at a time and does not try to match Kinetix.",
+                "event_id": "event.ibm_motorola_system"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "November 1981: the rewritten system first runs on a prototype."
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "March to August 1982: publishers receive the system and rebuild the Intel computer's programs from their C source. The system is frozen for production in August 1982."
+              },
+              {
+                "number": 7,
+                "type": "milestone",
+                "description": "November 1982: launch.",
+                "event_id": "event.ibm_motorola_launch"
+              }
+            ],
+            "subject_ids": [],
+            "related_process_ids": [
+              "process.ibm_project_chess"
+            ]
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.ibm_project_rationale",
+          "before": {
+            "id": "assumption.ibm_project_rationale",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.ibm",
+              "process.ibm_project_chess"
+            ],
+            "topic": "Why IBM's personal-computer project takes this course",
+            "statements": [
+              "Agreed by the author on 15 December 2026 after a step-by-step simulation. Real history is the guide wherever the story does not change it.",
+              "Early start: IBM studies the market in July 1979 and starts in December 1979, about eight months before its real project, because Aurelia has put business computers into offices since June 1978 and those offices are IBM's customers.",
+              "Intel hardware: the Boca Raton laboratory knows Intel parts from its earlier small system, and in late 1979 the Motorola 68000, which IBM's engineers rated best, is not yet in production. A prototype in three to four months is comfortable; the real team built one in a month.",
+              "Operating system before languages: a business computer with disk drives needs its system first and can live without BASIC.",
+              "Nothing to buy: Digital Research is tied to AION and has no version for Intel's 16-bit processors; Paterson works for Logix, so the system that Microsoft really bought is never written. The UCSD p-System exists, copies nothing from CP/M and is licensed as a stopgap.",
+              "Hardware kept after Corinna: by May 1980 the hardware is nearly finished and the software has hardly begun. A restart would cost more than a year, and Intel offers nothing stronger before 1982. IBM keeps outside suppliers where they already work.",
+              "No CP/M-style calls: Digital Research is rich from the CP/M Alliance, from Logix and from AION Software, and 30% of it is Adam's. IBM's lawyers rule out any copy on their own; the project is secret, so no warning comes. The consequence is that 8-bit CP/M programs cannot be converted and every application is written new.",
+              "Two teams: IBM sees the market slipping away and often runs competing projects, cutting the weaker. One list of calls lets application writers start before the winner is known. An IBM-only system was judged about as likely but slower.",
+              "Microsoft's version wins: a team of three or four without IBM's procedures is faster; in reality the system first ran on IBM's prototype in February 1981. Microsoft adds speed and languages, not operating-system experience, and the price of the contract is IBM's exclusive ownership.",
+              "8086 and double-sided drives: IBM must be clearly faster than Berenice and cheaper than Corinna. The 8088 is only modestly faster than a 4 MHz Z80. The wider board costs little, and neither change touches the critical path, which is software.",
+              "December 1981: the operating system alone could have allowed a thin launch in autumn 1981, as in reality (August 1981); an original design and newly written applications add a few months. A launch in March 1982 was the earlier scenario and was dropped, since the month changes little.",
+              "Why the product fails whatever the month: it has no base of peripherals, while Logix has built one since Aurelia; it has no AION C, which is never offered for Intel processors, only a plain C; and it has no clones, because IBM owns the system. The last point alone decides it: other makers take the market with ERAline-32 computers instead.",
+              "Peachtree's arrangement with Apple is not exclusive, because Apple without a strong spreadsheet cannot dictate terms; Peachtree therefore also writes for IBM.",
+              "ComputerLand welcomes IBM, as in reality, and the more so since Logix cut its dealer margin in 1980."
+            ]
+          },
+          "after": {
+            "id": "assumption.ibm_project_rationale",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.ibm",
+              "process.ibm_project_chess"
+            ],
+            "topic": "Why IBM's personal-computer project takes this course",
+            "statements": [
+              "Agreed by the author on 15 December 2026 after a step-by-step simulation. Real history is the guide wherever the story does not change it.",
+              "Early start: IBM studies the market in July 1979 and starts in December 1979, about eight months before its real project, because Aurelia has put business computers into offices since June 1978 and those offices are IBM's customers.",
+              "Intel hardware: the Boca Raton laboratory knows Intel parts from its earlier small system, and in late 1979 the Motorola 68000, which IBM's engineers rated best, is not yet in production. A prototype in three to four months is comfortable; the real team built one in a month.",
+              "Operating system before languages: a business computer with disk drives needs its system first and can live without BASIC.",
+              "Nothing to buy: Digital Research is tied to AION and has no version for Intel's 16-bit processors; Paterson works for Logix, so the system that Microsoft really bought is never written. The UCSD p-System exists and copies nothing from CP/M, but in reality it cost more than ten times as much as IBM's standard system. It serves IBM's own programmers and remains an option; it cannot be the standard system of a computer priced below Corinna.",
+              "A small system is enough and quick: the real one was written by one man in about four months, to about 4,000 lines, around file handling that Microsoft had owned since 1977. In this history Microsoft wraps the same file handling of its Standalone Disk BASIC with a program loader and a command line. Seven months to the first run and fourteen to the freeze are comfortable. Reviewed with the author on 17 December 2026.",
+              "Calls in the style of Unix: CP/M-style calls are barred, Microsoft holds a Unix licence, and C is the common language of the market. Numbered files with open, read, write and seek are what Microsoft really added to its system in 1983. Simple C programs can therefore be rebuilt for IBM with a plain C compiler.",
+              "Hardware kept after Corinna: by May 1980 the hardware is nearly finished and the software has hardly begun. A restart would cost more than a year, and Intel offers nothing stronger before 1982. IBM keeps outside suppliers where they already work.",
+              "No CP/M-style calls: Digital Research is rich from the CP/M Alliance, from Logix and from AION Software, and 30% of it is Adam's. IBM's lawyers rule out any copy on their own; the project is secret, so no warning comes. The consequence is that 8-bit CP/M programs cannot be converted and every application is written new.",
+              "Two teams: IBM sees the market slipping away and often runs competing projects, cutting the weaker. One list of calls lets application writers start before the winner is known. An IBM-only system was judged about as likely but slower.",
+              "Microsoft's version wins: a team of three or four without IBM's procedures is faster; in reality the system first ran on IBM's prototype in February 1981. Microsoft adds speed and languages, not operating-system experience, and the price of the contract is IBM's exclusive ownership.",
+              "8086 and double-sided drives: IBM must be clearly faster than Berenice and cheaper than Corinna. The 8088 is only modestly faster than a 4 MHz Z80. The wider board costs little, and neither change touches the critical path, which is software.",
+              "December 1981: the operating system alone could have allowed a thin launch in autumn 1981, as in reality (August 1981); an original design and newly written applications add a few months. A launch in March 1982 was the earlier scenario and was dropped, since the month changes little.",
+              "Why the product fails whatever the month: it has no base of peripherals, while Logix has built one since Aurelia; it has no AION C, which is never offered for Intel processors, only a plain C; and it has no clones, because IBM owns the system. The last point alone decides it: other makers take the market with ERAline-32 computers instead.",
+              "Peachtree's arrangement with Apple is not exclusive, because Apple without a strong spreadsheet cannot dictate terms; Peachtree therefore also writes for IBM.",
+              "ComputerLand welcomes IBM, as in reality, and the more so since Logix cut its dealer margin in 1980."
+            ]
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.ibm_motorola_rationale",
+          "before": {
+            "id": "assumption.ibm_motorola_rationale",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.ibm",
+              "process.ibm_motorola_computer"
+            ],
+            "topic": "Why IBM builds a second personal computer on the Motorola 68000",
+            "statements": [
+              "Agreed by the author on 15 December 2026, together with the course of IBM's Intel computer.",
+              "Why a second computer at all: by mid-1980 IBM knows that it is losing a large market and does whatever can save it. The Intel computer cannot match Corinna, so it becomes a stopgap and a second team starts at once, in parallel and not as an alternative.",
+              "Why Motorola: IBM's engineers rated the 68000 the best processor for a personal computer but could not get it in quantity when the first design began in late 1979. By mid-1980 that obstacle is fading. It is the fastest way to a 32-bit-class computer; other makers really shipped 68000 office computers during 1982.",
+              "Why not stay with Intel: a computer on the 80286 would keep the Intel computer's programs but could not come before 1984 and would still be behind Corinna and Danica.",
+              "Why not IBM's own 801 RISC: it also breaks compatibility and needs a single-chip version and all software written new; a product before 1983 or 1984 is unlikely. Choosing Motorola means the 801 is not turned into a personal computer and stays in research.",
+              "Why the break in compatibility is accepted: the Intel computer has little software in 1981, and IBM carries programs over through plain C and the p-System, as Logix carried its own from the Z80 to ERA. AION's promotion of C and the many programs written in AION C make C programmers easy to find.",
+              "AION C never appears on Intel or on IBM's computers; IBM and its publishers use a plain C from another supplier.",
+              "Weak points known when this was agreed: two incompatible IBM computers within a year confuse buyers and dealers; the Motorola computer has no clones either while IBM owns its system, so the reason for the first computer's failure remains; and the launch in November 1982 is an estimate with the operating system again on the critical path."
+            ]
+          },
+          "after": {
+            "id": "assumption.ibm_motorola_rationale",
+            "kind": "world_premise",
+            "scope_ids": [
+              "actor.ibm",
+              "process.ibm_motorola_computer"
+            ],
+            "topic": "Why IBM builds a second personal computer on the Motorola 68000",
+            "statements": [
+              "Agreed by the author on 15 December 2026, together with the course of IBM's Intel computer.",
+              "Why a second computer at all: by mid-1980 IBM knows that it is losing a large market and does whatever can save it. The Intel computer cannot match Corinna, so it becomes a stopgap and a second team starts at once, in parallel and not as an alternative.",
+              "Why Motorola: IBM's engineers rated the 68000 the best processor for a personal computer but could not get it in quantity when the first design began in late 1979. By mid-1980 that obstacle is fading. It is the fastest way to a 32-bit-class computer; other makers really shipped 68000 office computers during 1982.",
+              "Why not stay with Intel: a computer on the 80286 would keep the Intel computer's programs but could not come before 1984 and would still be behind Corinna and Danica.",
+              "Why not IBM's own 801 RISC: it also breaks compatibility and needs a single-chip version and all software written new; a product before 1983 or 1984 is unlikely. Choosing Motorola means the 801 is not turned into a personal computer and stays in research.",
+              "Why the break in compatibility is accepted: the Intel computer has little software in 1981, and IBM carries programs over through plain C and the p-System, as Logix carried its own from the Z80 to ERA. AION's promotion of C and the many programs written in AION C make C programmers easy to find.",
+              "AION C never appears on Intel or on IBM's computers; IBM and its publishers use a plain C from another supplier.",
+              "Two systems, one contract, agreed by the author on 17 December 2026: the Intel computer gets a small system, the Motorola computer a bigger and better version of it, and a C compiler for both joins them, as AION C joined Aurelia and Corinna. Microsoft really planned to grow its small system towards a single-user Unix on the 68000.",
+              "Whether the time is enough: the rewrite is ordered in May 1981, first runs in November 1981, reaches publishers in March 1982 and is frozen in August 1982. The comparable real rewrite took six people almost ten months; fifteen months pay for doing it in C on a new processor. Matching Kinetix would not fit: Microsoft's real Unix for the 68000 reached buyers only in 1983.",
+              "Weak points known when this was agreed: two incompatible IBM computers within a year confuse buyers and dealers; the Motorola computer has no clones either while IBM owns its system, so the reason for the first computer's failure remains; the first real C compiler for IBM's computer came only in June 1982 and needed 96 KB, so in 1981 developers compile on a minicomputer; programs kept to plain C are slow and large on the Intel computer; and Microsoft writes BASIC, two systems, a compiler and its own Unix at once, so a slip of about a quarter past November 1982 is likely.",
+              "Consequence: the Motorola computer arrives with rebuilt programs and a real promise to developers, and is a more serious rival to Danica than a computer without them."
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_os_review",
+          "before": {
+            "id": "event.ibm_os_review",
+            "title": "IBM software sourcing review exposes schedule gap",
+            "kind": "activity",
+            "description": "IBM finds no operating system to buy for its Intel computer. CP/M-86 does not exist; Digital Research gives priority to GlyphOS CP/M, Kinetix and its work for AION, and Adam owns 30% of it. Paterson works for Logix and never writes the system that Microsoft could have bought. IBM decides to secure an operating system before any language. In spring 1980 it licenses the UCSD p-System as a stopgap and asks Microsoft whether it can write a disk operating system.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.microsoft",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [
+              "event.ibm_project"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM software sourcing review exposes schedule gap.",
+                "subject_ids": [
+                  "market_response.ibm_os_review"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1980-02-15",
+              "precision": "day"
+            }
+          },
+          "after": {
+            "id": "event.ibm_os_review",
+            "title": "IBM software sourcing review exposes schedule gap",
+            "kind": "activity",
+            "description": "IBM finds no operating system to buy for its Intel computer. CP/M-86 does not exist; Digital Research gives priority to GlyphOS CP/M, Kinetix and its work for AION, and Adam owns 30% of it. Paterson works for Logix and never writes the system that Microsoft could have bought. IBM decides to secure an operating system before any language. In spring 1980 it licenses the UCSD p-System for its own programmers and as an option for buyers; it is too dear to be the standard system. It asks Microsoft whether it can write a disk operating system.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.dri",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.microsoft",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [
+              "event.ibm_project"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM software sourcing review exposes schedule gap.",
+                "subject_ids": [
+                  "market_response.ibm_os_review"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1980-02-15",
+              "precision": "day"
+            }
+          }
+        },
+        {
+          "record_type": "market_response",
+          "record_id": "market_response.ibm_os_review",
+          "before": {
+            "id": "market_response.ibm_os_review",
+            "title": "IBM software sourcing review exposes schedule gap",
+            "kind": "market_response",
+            "respondent_actor_ids": [
+              "actor.ibm",
+              "actor.dri",
+              "actor.microsoft"
+            ],
+            "subject_ids": [
+              "event.ibm_project"
+            ],
+            "trigger_ids": [],
+            "description": "IBM finds no operating system to buy: CP/M-86 does not exist, Digital Research is tied to AION and Paterson works for Logix. IBM licenses the UCSD p-System as a stopgap and turns to Microsoft and to its own programmers."
+          },
+          "after": {
+            "id": "market_response.ibm_os_review",
+            "title": "IBM software sourcing review exposes schedule gap",
+            "kind": "market_response",
+            "respondent_actor_ids": [
+              "actor.ibm",
+              "actor.dri",
+              "actor.microsoft"
+            ],
+            "subject_ids": [
+              "event.ibm_project"
+            ],
+            "trigger_ids": [],
+            "description": "IBM finds no operating system to buy: CP/M-86 does not exist, Digital Research is tied to AION and Paterson works for Logix. IBM licenses the UCSD p-System as a tool and a dear option, and turns to Microsoft and to its own programmers."
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_os_program",
+          "before": {
+            "id": "event.ibm_os_program",
+            "title": "IBM funds two operating-system teams",
+            "kind": "activity",
+            "description": "After Corinna, IBM's top management gives the personal-computer project independent status, more money and a deadline. IBM funds two operating-system teams in parallel: its own programmers, and Microsoft under contract. Both work to one list of calls written by IBM, which IBM's lawyers keep free of anything copied from CP/M; Digital Research does not know of the project and sends no warning. IBM owns the result either way, and the supplier has no right to sell it to other makers. Outside suppliers remain for the processor, drives, printer, languages and applications.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.microsoft",
+                "role": "contracted developer of one of the two versions"
+              }
+            ],
+            "subject_ids": [
+              "event.ibm_os_review"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM funds an alternative OS delivery programme.",
+                "subject_ids": [
+                  "market_response.ibm_os_program"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1980-07-15",
+              "precision": "day"
+            }
+          },
+          "after": {
+            "id": "event.ibm_os_program",
+            "title": "IBM funds two operating-system teams",
+            "kind": "activity",
+            "description": "After Corinna, IBM's top management gives the personal-computer project independent status, more money and a deadline. IBM funds two operating-system teams in parallel: its own programmers, and Microsoft under contract. The system is small: one program at a time, with files on floppy disks. Both work to one list of calls written by IBM, which IBM's lawyers keep free of anything copied from CP/M; Digital Research does not know of the project and sends no warning. IBM owns the result either way, and the supplier has no right to sell it to other makers. Outside suppliers remain for the processor, drives, printer, languages and applications.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.microsoft",
+                "role": "contracted developer of one of the two versions"
+              }
+            ],
+            "subject_ids": [
+              "event.ibm_os_review"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM funds an alternative OS delivery programme.",
+                "subject_ids": [
+                  "market_response.ibm_os_program"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1980-07-15",
+              "precision": "day"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_portability_rule",
+          "before": {
+            "id": "event.ibm_portability_rule",
+            "title": "IBM requires portable programs for its personal computers",
+            "kind": "activity",
+            "description": "IBM decides that programs for its personal computers are written in plain C or for the UCSD p-System, so that they move from the Intel computer to the Motorola computer with little work. It asks the same of the publishers it contracts. Many programmers already know C, because AION promotes it and much existing software is written in AION C, although AION C itself is not offered for either IBM computer.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "Two IBM computers with different processors need one body of programs.",
+                "event_id": "event.ibm_motorola_start"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in Publishers write for IBM in plain C.",
+                "subject_ids": [
+                  "market_response.ibm_portable_programs"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1980-10",
+              "precision": "month"
+            }
+          },
+          "after": {
+            "id": "event.ibm_portability_rule",
+            "title": "IBM requires portable programs for its personal computers",
+            "kind": "activity",
+            "description": "IBM decides that programs for its personal computers are written in plain C or for the UCSD p-System, so that they move from the Intel computer to the Motorola computer with little work. One list of calls, with numbered files in the style of Unix, serves both computers. IBM promises developers that a program written in its C to the documented calls can be rebuilt for the next computer, and asks the same discipline of the publishers it contracts. Many programmers already know C, because AION promotes it and much existing software is written in AION C, although AION C itself is not offered for either IBM computer.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "requirement",
+                "description": "Two IBM computers with different processors need one body of programs.",
+                "event_id": "event.ibm_motorola_start"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in Publishers write for IBM in plain C.",
+                "subject_ids": [
+                  "market_response.ibm_portable_programs"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1980-10",
+              "precision": "month"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_motorola_system",
+          "before": {
+            "id": "event.ibm_motorola_system",
+            "title": "IBM orders its operating system rewritten in C for the Motorola computer",
+            "kind": "activity",
+            "description": "Once Microsoft's version of IBM's operating system is chosen for the Intel computer, IBM orders the same system rewritten in C for the Motorola computer, with the same list of calls. IBM again owns the result exclusively.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.microsoft",
+                "role": "contracted developer"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The chosen system and its list of calls are the starting point.",
+                "event_id": "event.ibm_qualification"
+              }
+            ],
+            "outcomes": [],
+            "time": {
+              "value": "1981-05",
+              "precision": "month"
+            }
+          },
+          "after": {
+            "id": "event.ibm_motorola_system",
+            "title": "IBM orders its operating system rewritten in C for the Motorola computer",
+            "kind": "activity",
+            "description": "Once Microsoft's version of IBM's operating system is chosen for the Intel computer, IBM orders the same system rewritten in C for the Motorola computer, with the same list of calls and more: directories, hard disks, device drivers, large memory and printing in the background. It still runs one program at a time. IBM again owns the result exclusively.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              },
+              {
+                "actor_id": "actor.microsoft",
+                "role": "contracted developer"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The chosen system and its list of calls are the starting point.",
+                "event_id": "event.ibm_qualification"
+              }
+            ],
+            "outcomes": [],
+            "time": {
+              "value": "1981-05",
+              "precision": "month"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_alternative_launch",
+          "before": {
+            "id": "event.ibm_alternative_launch",
+            "title": "IBM launches its personal computer",
+            "kind": "activity",
+            "description": "IBM launches a business computer with the Intel 8086, 64 KB or more, two double-sided drives and an 80-column display, priced above Berenice and below Corinna. It runs IBM's own operating system, written by Microsoft, with BASIC, a plain C compiler, the p-System, a spreadsheet, a word processor and accounting programs from Peachtree, all newly written for it. Name, service and dealer reach win buyers. The computer has few peripherals of its own, no AION C and no compatible computers from other makers.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM launches its personal computer.",
+                "subject_ids": [
+                  "market_response.ibm_alternative_launch"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1981-12-01",
+              "precision": "day"
+            }
+          },
+          "after": {
+            "id": "event.ibm_alternative_launch",
+            "title": "IBM launches its personal computer",
+            "kind": "activity",
+            "description": "IBM launches a business computer with the Intel 8086, 64 KB or more, two double-sided drives and an 80-column display, priced above Berenice and below Corinna. It runs IBM's own small operating system, written by Microsoft and sold separately at a low price, with BASIC, a plain C compiler, the p-System as a dear option, a spreadsheet, a word processor and accounting programs from Peachtree, all newly written for it. Name, service and dealer reach win buyers. The computer has few peripherals of its own, no AION C and no compatible computers from other makers.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM launches its personal computer.",
+                "subject_ids": [
+                  "market_response.ibm_alternative_launch"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1981-12-01",
+              "precision": "day"
+            }
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.ibm_motorola_launch",
+          "before": {
+            "id": "event.ibm_motorola_launch",
+            "title": "IBM launches its Motorola personal computer",
+            "kind": "activity",
+            "description": "IBM launches a personal computer with the Motorola 68000, its own operating system in the same form as on the Intel computer, and the programs of the Intel computer rebuilt from their C source or run under the p-System. IBM presents it as the successor of its Intel computer. The month is an estimate to be checked when the launches of late 1982 are reviewed.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The operating system rewritten in C.",
+                "event_id": "event.ibm_motorola_system"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Programs written under the portability rule.",
+                "event_id": "event.ibm_portability_rule"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM's two incompatible personal computers.",
+                "subject_ids": [
+                  "market_response.ibm_motorola_launch"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1982-11",
+              "precision": "month"
+            }
+          },
+          "after": {
+            "id": "event.ibm_motorola_launch",
+            "title": "IBM launches its Motorola personal computer",
+            "kind": "activity",
+            "description": "IBM launches a personal computer with the Motorola 68000, a bigger version of its own operating system, written in C to the same calls as on the Intel computer, and the programs of the Intel computer rebuilt from their C source or run under the p-System. IBM presents it as the successor of its Intel computer. The month is an estimate to be checked when the launches of late 1982 are reviewed.",
+            "participant": [
+              {
+                "actor_id": "actor.ibm",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The operating system rewritten in C.",
+                "event_id": "event.ibm_motorola_system"
+              },
+              {
+                "number": 2,
+                "type": "resource",
+                "description": "Programs written under the portability rule.",
+                "event_id": "event.ibm_portability_rule"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in IBM's two incompatible personal computers.",
+                "subject_ids": [
+                  "market_response.ibm_motorola_launch"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1982-11",
+              "precision": "month"
+            }
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "process.ibm_project_chess",
+        "process.ibm_motorola_computer",
+        "assumption.ibm_project_rationale",
+        "assumption.ibm_motorola_rationale",
+        "event.ibm_os_review",
+        "market_response.ibm_os_review",
+        "event.ibm_os_program",
+        "event.ibm_portability_rule",
+        "event.ibm_motorola_system",
+        "event.ibm_alternative_launch",
+        "event.ibm_motorola_launch"
+      ],
+      "launch_event_id": "event.artemis_launch"
+    },
+    {
       "id": "change.ncc1980_campaign_rebuilt",
       "category": "foundation",
       "created_at": "2026-12-16T20:15:00Z",
       "title": "NCC 1980 campaign rebuilt: a new ERA, connected to the past",
-      "reason": "The recorded campaign had no message or audience, read as a list of cautions and ignored the decisions of this review. The author set the message on 16 December 2026: a new ERA of personal computers, connected to the past; an architecture that stays modern for ten to twenty years; a professional operating system with the capabilities of Unix behind the interface known from Aurelia; a compatibility contract for developers who write in C, proved by the AION C IDE and Abacus 2.0; and an affordable card for unchanged CP/M programs. He also set the television film with the returning character and two use cases, mid-size enterprises with thousand-record worksheets and universities replacing minicomputer places; the assistant added four more kinds of buyer. The 60-minute programme shows software first and reveals the processor late. Sale dates, stores and courses follow the decisions of the review. The cautions of the old readiness step are kept as plain instructions in the preparation.",
+      "reason": "The recorded campaign had no message or audience, read as a list of cautions and ignored the decisions of this review. The author set the message on 16 December 2026: a new ERA of personal computers, connected to the past; an architecture that stays modern for ten to twenty years; a professional operating system built to the published UNIX interface behind the interface known from Aurelia; a compatibility contract for developers who write in C, proved by the AION C IDE and Abacus 2.0; and an affordable card for unchanged CP/M programs. He also set the television film with the returning character and two use cases, mid-size enterprises with thousand-record worksheets and universities replacing minicomputer places; the assistant added four more kinds of buyer. The 60-minute programme shows software first and reveals the processor late. Sale dates, stores and courses follow the decisions of the review. The cautions of the old readiness step are kept as plain instructions in the preparation.",
       "elements": [
         {
           "record_type": "campaign",
@@ -4943,7 +6116,7 @@
             "message": [
               "A new ERA of personal computers, connected to the past.",
               "A new architecture that will stay modern for ten to twenty years.",
-              "A professional operating system with the capabilities of Unix, worked through the interface you know from Aurelia.",
+              "A professional operating system built to the published UNIX interface, worked through the interface you know from Aurelia.",
               "Write in C and your program is covered by our compatibility contract. The AION C IDE for Kinetix and Abacus 2.0 prove it.",
               "Need your CP/M programs unchanged? There is an affordable compatibility card."
             ],
@@ -4985,7 +6158,7 @@
                   },
                   {
                     "number": 3,
-                    "description": "Say that Kinetix has the capabilities of Unix. Do not say that it is Unix or that it is licensed from the owner of Unix.",
+                    "description": "Say that Kinetix is AION's own system, written to the published interface of the UNIX Seventh Edition and tested against it by an independent firm. Do not call it UNIX and claim no licence.",
                     "parameters": []
                   },
                   {
@@ -5043,7 +6216,7 @@
                   },
                   {
                     "number": 4,
-                    "description": "Allow {duration_minutes} minutes for {system}: a large worksheet recalculates and a report prints while a letter is edited. Explain in one sentence that this is what a professional operating system with the capabilities of Unix gives, behind the interface they already know.",
+                    "description": "Allow {duration_minutes} minutes for {system}: a large worksheet recalculates and a report prints while a letter is edited. Explain in one sentence that this is a professional operating system built to the published UNIX interface, behind the interface they already know.",
                     "parameters": [
                       {
                         "key": "duration_minutes",
