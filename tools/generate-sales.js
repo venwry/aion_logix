@@ -63,7 +63,7 @@ export function generateSales(adjust=(id,e)=>e){
  const clearance=new Map((a.sales_end?.offerings||[]).filter(x=>x.stock_share).map(x=>[x.product_id,x]));
  for(const [scenario,s] of Object.entries(a.scenarios)){
   let capital=a.prelaunch_capital_usd*s.fixed_spending,earnings=-a.prelaunch_expense_usd*s.fixed_spending;
-  const periods=[],yearSales=new Map(),backlog=new Map();
+  const periods=[],yearSales=new Map(),backlog=new Map(),owned=new Map();
   for(const [i,year] of a.years.entries())for(const half of [0,1]){
    const start=Date.UTC(year,half*6,1),end=Date.UTC(year,(half+1)*6,1);
    const date=year+(half?'-12-15':'-06-15');
@@ -256,6 +256,12 @@ export function generateSales(adjust=(id,e)=>e){
     const courses=offers.filter(p=>p.product_id in cg.course_weights),split=allocate(Math.round(places),courses.map(p=>cg.course_weights[p.product_id]*activeFraction(p.launch_date,start,end)));
     courses.forEach((p,j)=>sales.set(p.product_id,split[j]));
    }
+   // Upgrades: a share of the owners of an earlier offering buy the upgrade within a set time after its launch.
+   for(const u of a.upgrades?.offerings||[]){const p=offers.find(x=>x.product_id===u.product_id);if(!p)continue;
+    const launch=Date.parse(p.launch_date),until=launch+u.months*30.44*day,from=Math.max(start,launch),to=Math.min(end,until);
+    const base=(owned.get(u.from_product_id)||0)+(sales.get(u.from_product_id)||0);
+    sales.set(p.product_id,to>from?Math.round(base*u.share*(to-from)/(until-launch)):0);}
+   for(const [id,n] of sales)owned.set(id,(owned.get(id)||0)+n);
    let revenue=0,contribution=0,credits=0,supplyCost=0;
    for(const p of offers){
     const units=sales.get(p.product_id)??0;
