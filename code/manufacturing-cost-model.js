@@ -90,7 +90,7 @@ export function createCostEstimator(index,assumptions){
   const breakdown=Object.fromEntries(costCategories.map(k=>[k,0])),lines=[],flags=new Set(),versions=[],routes=new Set();
   // Experience after launch: conversion labour and bought-in parts of an offering get cheaper with its age.
   // Dated market observations and AION chips already carry their own price path and are left alone.
-  const age=assembly||!assumptions.experience?0:years(date,eventCostDate(index,product.launch_event_id)),step=(table)=>table.filter(x=>x.age_years<=age+1e-9).at(-1)?.factor??1;
+  const age=assembly||!assumptions.experience?0:years(date,eventCostDate(index,assumptions.experience.start_event_by_product?.[product.id]||product.launch_event_id)),step=(table)=>table.filter(x=>x.age_years<=age+1e-9).at(-1)?.factor??1;
   const labourFactor=assumptions.experience?step(assumptions.experience.labour_factor_by_age):1,partFactor=assumptions.experience?step(assumptions.experience.purchased_part_factor_by_age):1;
   function charge(category,cost,record_id,quantity,basis,extra={}){
    const f=['assembly_test','factory_overhead'].includes(category)?labourFactor:category==='purchased_parts'&&!extra.market_observation?partFactor:1;

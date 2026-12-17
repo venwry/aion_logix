@@ -36,7 +36,7 @@
     "instructor_hour": 22
   },
   "experience": {
-    "basis": "Experience after launch, by the offering’s age at the cost date. Conversion labour (assembly, test and the overhead charged on it) falls 10% for each doubling of cumulative output, sized on Aurelia: 11,000 systems as the starting block, 22,000 built by December 1978, about 49,000 by June 1979 and about 86,000 by December 1979, with a floor of 70% of launch hours. Bought-in parts cost 5% less from the second year through quantity breaks. Dated market price series and AION chips are excluded because they carry their own price path. The rates are estimates (10 December 2026) and are applied to every offering, although low-volume offerings will learn more slowly.",
+    "basis": "Experience after launch, by the offering’s age at the cost date. Conversion labour (assembly, test and the overhead charged on it) falls 10% for each doubling of cumulative output, sized on Aurelia: 11,000 systems as the starting block, 22,000 built by December 1978, about 49,000 by June 1979 and about 86,000 by December 1979, with a floor of 70% of launch hours. Bought-in parts cost 5% less from the second year through quantity breaks. Dated market price series and AION chips are excluded because they carry their own price path. The rates are estimates (10 December 2026) and are applied to every offering, although low-volume offerings will learn more slowly. Where an offering continues the build of an earlier one, its experience is counted from the earlier launch: the Berenice computers from the Aurelia64 launch, Corinna Mono HD from the Corinna launch.",
     "labour_factor_by_age": [
       {
         "age_years": 0,
@@ -68,7 +68,13 @@
         "age_years": 1,
         "factor": 0.95
       }
-    ]
+    ],
+    "start_event_by_product": {
+      "product.berenice_base": "event.plus_launch",
+      "product.berenice_mono": "event.plus_launch",
+      "product.berenice_color": "event.plus_launch",
+      "product.artemis_256_mono_hd": "event.artemis_launch"
+    }
   },
   "range": {
     "low_factor": 0.7,
@@ -490,10 +496,10 @@
     {
       "record_id": "base_part.z80b",
       "method": "purchased",
-      "unit_cost": 23,
-      "base_date": "1979-12-15",
+      "unit_cost": 15.5,
+      "base_date": "1980-11-15",
       "annual_real_change": -0.1,
-      "basis": "Explicit OEM procurement allowance for this component; no supplier quotation is claimed.",
+      "basis": "Volume price under the supply contract with Zilog of May 1980: about a quarter above the 4 MHz processor's allowance at the same date. No quotation found; estimate.",
       "confidence": "low"
     },
     {
@@ -4795,6 +4801,24 @@
       "annual_real_change": -0.05,
       "basis": "Data latch, eight-bit converter of the MC1408 type and output filter with operational amplifier. Estimate of about USD 4.50 in June 1980 (converter about 2.50, latch 0.90, amplifier and passive parts 1.10); the chip prices are recalled, not verified. Entered in the model's reference dollars.",
       "confidence": "low"
+    },
+    {
+      "record_id": "base_part.computer.berenice.boot_rom_chips",
+      "method": "aion_allowance",
+      "unit_cost": 4.4,
+      "base_date": "1978-06-15",
+      "annual_real_change": -0.08,
+      "basis": "AION ROM manufacturing allowance before the separate markup, a tenth above the 4 MHz computer's boot ROM for the faster grade. Estimate.",
+      "confidence": "low"
+    },
+    {
+      "record_id": "base_part.computer.berenice.clock_reset_interrupts_and_bus_buffers",
+      "method": "purchased",
+      "unit_cost": 15,
+      "base_date": "1978-06-15",
+      "annual_real_change": -0.04,
+      "basis": "Supplied-assembly allowance: the 4 MHz computer's USD 14 plus about one dollar for the second divider and the speed switch. Estimate.",
+      "confidence": "low"
     }
   ],
   "operations": [
@@ -6537,6 +6561,66 @@
       "licensing_cost": 0,
       "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
       "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged. Reassessed for AION C 2.0: same physical fulfilment process; media quantity follows the approved two-disk BOM. Compiler development is non-recurring and excluded."
+    },
+    {
+      "record_id": "device.base_computer.berenice",
+      "assembly_hours": 1.05,
+      "test_hours": 0.7,
+      "overhead_fraction": 0.2,
+      "loss_fraction": 0.015,
+      "licensing_cost": 0,
+      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
+      "basis": "Same board assembly and final verification as the 4 MHz computer. Estimate."
+    },
+    {
+      "record_id": "device.subsystem.berenice.base_memory",
+      "assembly_hours": 0.06,
+      "test_hours": 0.08,
+      "overhead_fraction": 0.2,
+      "loss_fraction": 0.015,
+      "licensing_cost": 0,
+      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
+      "basis": "Eight memory chips in one bank, as in the 4 MHz computer; selecting the faster chips is not charged separately. Estimate."
+    },
+    {
+      "record_id": "product.berenice_base",
+      "assembly_hours": 0.15,
+      "test_hours": 0.15,
+      "overhead_fraction": 0.2,
+      "loss_fraction": 0,
+      "licensing_cost": 0,
+      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
+      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged."
+    },
+    {
+      "record_id": "product.berenice_mono",
+      "assembly_hours": 0.15,
+      "test_hours": 0.15,
+      "overhead_fraction": 0.2,
+      "loss_fraction": 0,
+      "licensing_cost": 0,
+      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
+      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged."
+    },
+    {
+      "record_id": "product.berenice_color",
+      "assembly_hours": 0.15,
+      "test_hours": 0.15,
+      "overhead_fraction": 0.2,
+      "loss_fraction": 0,
+      "licensing_cost": 0,
+      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
+      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged."
+    },
+    {
+      "record_id": "product.artemis_256_mono_hd",
+      "assembly_hours": 0.15,
+      "test_hours": 0.15,
+      "overhead_fraction": 0.2,
+      "loss_fraction": 0,
+      "licensing_cost": 0,
+      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
+      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged."
     }
   ],
   "not_yet_modelled": [

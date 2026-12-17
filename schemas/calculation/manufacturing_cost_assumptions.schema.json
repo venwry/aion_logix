@@ -562,22 +562,38 @@
     "aion_chip_import_duty": {
       "type": "object",
       "properties": {
-        "basis": {"type": "string", "minLength": 1},
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
         "rates": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
             "properties": {
-              "from": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
-              "rate": {"type": "number", "minimum": 0, "maximum": 1}
+              "from": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
             },
-            "required": ["from", "rate"],
+            "required": [
+              "from",
+              "rate"
+            ],
             "additionalProperties": false
           }
         }
       },
-      "required": ["basis", "rates"],
+      "required": [
+        "basis",
+        "rates"
+      ],
       "additionalProperties": false
     },
     "sources": {
@@ -782,6 +798,14 @@
                 "maximum": 1
               }
             }
+          }
+        },
+        "start_event_by_product": {
+          "type": "object",
+          "description": "Launch event from which an offering's experience is counted, where it continues the build of an earlier offering.",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^event\\."
           }
         }
       }
