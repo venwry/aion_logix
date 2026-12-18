@@ -2170,7 +2170,8 @@
           "technical_definition": {
             "compatible_with": [
               "device.base_computer.aurelia",
-              "device.base_computer.aurelia_plus"
+              "device.base_computer.aurelia_plus",
+              "device.base_computer.berenice"
             ],
             "specification": {
               "link_layer_id": "technology.logix_lan100_link",
@@ -2200,6 +2201,19 @@
                   "qualified_max_rate_kbps": 250,
                   "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
                   "computer_id": "device.base_computer.aurelia_plus"
+                },
+                {
+                  "technology_ids": [
+                    "technology.logix_tcpip_lan",
+                    "technology.logix_lan100_link"
+                  ],
+                  "supported_rates_kbps": [
+                    100,
+                    250
+                  ],
+                  "qualified_max_rate_kbps": 250,
+                  "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                  "computer_id": "device.base_computer.berenice"
                 }
               ],
               "startup_rate_kbps": 100,
@@ -2214,7 +2228,7 @@
                 "local_packet_ram_target_bytes": 4096,
                 "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
                 "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
-                "host_service": "No per-byte interrupt requirement. Aurelia and Berenice at 250 kbit/s have 128 CPU clocks per raw byte at 4 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
+                "host_service": "No per-byte interrupt requirement. At 250 kbit/s a 4 MHz computer has 128 processor clocks for each byte and a 6 MHz Berenice has 192. The 8-bit computers stay at 250 kbit/s; the faster processor gives Berenice more margin, not a higher rate."
               }
             },
             "host_qualification": {
