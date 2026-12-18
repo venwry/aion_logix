@@ -34,6 +34,7 @@ The story is set into real history. A real event stands as it happened unless a 
 - **Few, distinct records.** Avoid many similar schematic records.
 - **Plain language.** Records and reports are written for a reader, not for a parser.
 - **Objects stand on their own.** A part, device, standard or other shared object is named and described by what it is, never by a computer or product it may work with. Its specification describes its own design completely and takes the details of its parts from their records. Compatibility refers to a standard where one exists rather than to a list of products, which is never complete. This extends the standards guide's rule that portable requirements use the platform name.
+- **Ordering codes.** Manuals, documentation and packaging carry no ordering code.
 - **No invented rules.** A limit or restriction in a record must follow from the design or be a decision of the author. Do not write a rule the author has not confirmed. A figure that only reflects what could be built at the time, such as the most memory that fitted the sockets with the chips then available, is stated as that and not as a limit.
 
 ## Proposals
