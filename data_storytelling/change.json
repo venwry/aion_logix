@@ -260,7 +260,7 @@
           "description": "London office computers: the two-Corinna trial is booked for the second half of 1980 at about USD 16,000; the full move from the minicomputer is planned at the NCC 1981 review."
         },
         {
-          "description": "Loan to Logix, 1980 — figures of 18 December 2026, middle sales case: capital employed at the end of 1980 is about USD 168.0 million and cumulative earnings before tax 90.4 million; tax at 51% on the cumulative profit is about 46.1 million (about 5.0 million for 1979 and 41.1 million for 1980). Adam has put in USD 63.8 million to the end of 1979, so the 1980 loan must be about USD 60 million with tax (about 14 million without); 39.07 million is recorded. For 1981, provisional: capital employed 331.8 million and cumulative earnings 274.9 million give a further loan of about 73 million, because dealers' 90 days of credit and three months of stock grow faster than profit after tax. With the 1980 loan at 60 million and the 1981 gain shown before tax, Adam's lowest month in 1981 is about 414 million (June). Waiting for the author's decision between lending, shorter dealer credit from 1981 and other financing."
+          "description": "Loan to Logix: the 1980 loan is proposed at USD 59.9 million with corporate tax (change.logix_loan_1980_with_tax) and dealers pay after 45 days from 1981 (change.dealer_credit_45_days_1981). The Logix forecast now calculates tax, earnings after tax and what Adam must have put in. Middle case: 123.7 million at the end of 1980, 97.3 million in mid-1981 and 89.9 million at the end of 1981, so Logix repays about 34 million in 1981; book it at the NCC 1981 review with the last USD 2 million of AION Software. The 1982 figure (about 280 million) comes from the older sales method and is not reliable."
         }
       ],
       "priority": 8,
@@ -2114,6 +2114,9 @@
         },
         {
           "description": "Disk controller chip at COMDEX 1981: AION Labs shows its SASI controller chip and Logix a controller card built on it. Decide the chip's part record, cost, price to other makers and outside sales, when Corinna's hard-disk models change to it, and how the makers of controller boards respond."
+        },
+        {
+          "description": "Poland, December 1981: scholars of the London institute are abroad when martial law is declared. Decide what happens to them, to new entrants and to the institute's work, within Adam's neutrality."
         }
       ],
       "priority": 8,
@@ -4613,6 +4616,246 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.logix_loan_1980_with_tax",
+      "category": "foundation",
+      "created_at": "2026-12-18T21:10:00Z",
+      "title": "Loan to Logix in 1980: USD 59.9 million",
+      "reason": "Agreed by the author on 18 December 2026 ('yes if necessary'). With corporate tax at 51% on the cumulative profit (about USD 46.1 million to the end of 1980) the capital employed at the end of 1980, USD 168.0 million, less earnings kept after tax, 44.3 million, is 123.7 million; Adam has put in 63.8 million to the end of 1979, which leaves 59.9 million for 1980 in place of the recorded 39.07 million. Middle sales case; tax is treated as paid in the year.",
+      "elements": [
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.logix_loan_1980",
+          "before": {
+            "id": "financial_transaction.logix_loan_1980",
+            "title": "Loan to Logix, 1980",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980",
+              "precision": "year"
+            },
+            "source_ids": [
+              "agreement.logix_labs_founding",
+              "process.aurelia_hardware_development"
+            ],
+            "description": "Adam lends portfolio capital to Logix, free of interest, for {purpose}. The amount includes the year’s Gulfstream II lease at {rate} on the schedule of two return trips a month between London and San Jose.",
+            "parameters": [
+              {
+                "key": "purpose",
+                "value": "stock and dealer credit for sales that nearly double in the year, and the plant and stock for the Corinna launch"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,070,000 per year"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.logix",
+                "usd_cents": 3907000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 3907000000
+              }
+            ]
+          },
+          "after": {
+            "id": "financial_transaction.logix_loan_1980",
+            "title": "Loan to Logix, 1980",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1980",
+              "precision": "year"
+            },
+            "source_ids": [
+              "agreement.logix_labs_founding",
+              "process.aurelia_hardware_development"
+            ],
+            "description": "Adam lends portfolio capital to Logix, free of interest, for {purpose}. The amount includes the year’s Gulfstream II lease at {rate} on the schedule of two return trips a month between London and San Jose.",
+            "parameters": [
+              {
+                "key": "purpose",
+                "value": "stock and dealer credit for sales that nearly double in the year, the plant and stock for the Corinna launch, and the first corporate tax on Logix's profit"
+              },
+              {
+                "key": "rate",
+                "value": "USD 1,070,000 per year"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.logix",
+                "usd_cents": 5990000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 5990000000
+              }
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "financial_transaction.logix_loan_1980"
+      ],
+      "launch_event_id": "event.software32"
+    },
+    {
+      "id": "change.dealer_credit_45_days_1981",
+      "category": "foundation",
+      "created_at": "2026-12-18T21:10:00Z",
+      "title": "Dealers pay after 45 days from 1981",
+      "reason": "Decided by the author on 18 December 2026: shorter dealer credit from 1981, 45 days. Chosen by the assistant: the date of 1 January 1981, that it applies to goods received from that date, and that it is recorded as a clause of the 1980 terms with ComputerLand, which the other dealers follow. Effect in the middle sales case: Logix needs no new loan in 1981 and can repay about USD 34 million.",
+      "elements": [
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.retail_1980",
+          "before": {
+            "id": "agreement.retail_1980",
+            "title": "ComputerLand retail agreement, 1980 terms",
+            "kind": "distribution",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "Negotiator of the new Logix dealer terms"
+              },
+              {
+                "actor_id": "actor.computerland",
+                "role": "Retail distributor receiving the agreed margin"
+              }
+            ],
+            "description": "At the review that the 1978 agreement set for two years after the launch, Logix and ComputerLand agree new terms. The dealer margin falls, Logix sells directly without limit and the Academy shopping corners become Logix Stores. The credit, replenishment, returns, logistics and voucher clauses of the 1978 agreement continue unchanged.",
+            "clauses": [
+              {
+                "id": "clause.retail_1980_margin",
+                "kind": "other",
+                "statement": "From 1 July 1980 ComputerLand receives a retailer gross margin of 20% of retail sales value before sales tax, on Logix hardware and packaged software alike. This replaces the 25% on hardware and 35% on software of the 1978 schedule.",
+                "value": 20,
+                "unit": "percent of retail value"
+              },
+              {
+                "id": "clause.retail_1980_threshold",
+                "kind": "other",
+                "statement": "On the retail value that all ComputerLand locations together sell above USD 10 million in a calendar month, the margin is 15% instead of 20%. The amount is counted on Logix hardware and packaged software and is not adjusted for inflation.",
+                "value": 10,
+                "unit": "USD million of retail value a month"
+              },
+              {
+                "id": "clause.retail_1980_direct_sales",
+                "kind": "rights",
+                "statement": "From 1 July 1980 Logix sells directly without limit. Its salesmen take orders of any size; the referral of single purchases to the nearest shop and the fee for a shop that installs a direct order end.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.retail_1980_logix_stores",
+                "kind": "rights",
+                "statement": "The shopping corners at Academy facilities become Logix Stores: full shops under the Logix name with their own stock, staff and display. They open on 20 May 1980, and Logix may open one at every Academy facility. A store shares the warehouse of its facility.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.retail_1980",
+            "title": "ComputerLand retail agreement, 1980 terms",
+            "kind": "distribution",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.adam",
+                "role": "Negotiator of the new Logix dealer terms"
+              },
+              {
+                "actor_id": "actor.computerland",
+                "role": "Retail distributor receiving the agreed margin"
+              }
+            ],
+            "description": "At the review that the 1978 agreement set for two years after the launch, Logix and ComputerLand agree new terms. The dealer margin falls, Logix sells directly without limit and the Academy shopping corners become Logix Stores. The replenishment, returns, logistics and voucher clauses of the 1978 agreement continue unchanged; the time allowed for payment is shortened from 1981.",
+            "clauses": [
+              {
+                "id": "clause.retail_1980_margin",
+                "kind": "other",
+                "statement": "From 1 July 1980 ComputerLand receives a retailer gross margin of 20% of retail sales value before sales tax, on Logix hardware and packaged software alike. This replaces the 25% on hardware and 35% on software of the 1978 schedule.",
+                "value": 20,
+                "unit": "percent of retail value"
+              },
+              {
+                "id": "clause.retail_1980_threshold",
+                "kind": "other",
+                "statement": "On the retail value that all ComputerLand locations together sell above USD 10 million in a calendar month, the margin is 15% instead of 20%. The amount is counted on Logix hardware and packaged software and is not adjusted for inflation.",
+                "value": 10,
+                "unit": "USD million of retail value a month"
+              },
+              {
+                "id": "clause.retail_1980_direct_sales",
+                "kind": "rights",
+                "statement": "From 1 July 1980 Logix sells directly without limit. Its salesmen take orders of any size; the referral of single purchases to the nearest shop and the fee for a shop that installs a direct order end.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.retail_1980_logix_stores",
+                "kind": "rights",
+                "statement": "The shopping corners at Academy facilities become Logix Stores: full shops under the Logix name with their own stock, staff and display. They open on 20 May 1980, and Logix may open one at every Academy facility. A store shares the warehouse of its facility.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.retail_1980_credit_1981",
+                "kind": "term",
+                "statement": "For goods received from 1 January 1981 payment is due 45 days after the shop receives them, in place of 90 days. Credit stays free of interest, without advance payment or deposit, and the right to return unsold stock at full value is unchanged. Shops hold three to four weeks of stock, so 45 days still lets a shop pay from completed sales. Logix's sales double each year, and at 90 days the credit to dealers grows faster than Logix's profit after tax.",
+                "value": 45,
+                "unit": "days"
+              }
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "agreement.retail_1980"
+      ],
+      "launch_event_id": "event.software32"
+    },
+    {
+      "id": "change.adam_neutrality",
+      "category": "foundation",
+      "created_at": "2026-12-18T21:10:00Z",
+      "title": "Adam stays neutral in Polish affairs",
+      "reason": "Stated by the author on 18 December 2026, in answer to whether Adam does anything after August 1980: no, intentionally; he stays neutral, focused on finance, technology and management, avoids politics and comparisons of economic systems, takes no side and balances good relations with the Polish government against any accusation of sympathising with communism. The wording 'until 1989' is the assistant's, taken from assumption.adam_purpose, where he enters politics in 1989.",
+      "elements": [
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.adam_neutrality",
+          "before": null,
+          "after": {
+            "id": "assumption.adam_neutrality",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.adam"
+            ],
+            "topic": "Adam's neutrality in Polish affairs",
+            "statements": [
+              "Adam stays out of politics until 1989. In Poland and about Poland he speaks only of finance, technology and better management.",
+              "He avoids every hot topic and does not compare the market economy with the centrally planned one.",
+              "He wants to help the country and its people without dividing them into good and bad, and takes no side.",
+              "He keeps a delicate balance: good relations with the Polish government, which he needs for his aims, and no ground for an accusation that he sympathises with communism.",
+              "When strikes spread in Poland in August 1980 he makes no statement and changes nothing: the scholarships, the institute and the payments on Poland's debt continue as planned."
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "assumption.adam_neutrality"
+      ],
+      "launch_event_id": "event.software32"
     }
   ]
 }

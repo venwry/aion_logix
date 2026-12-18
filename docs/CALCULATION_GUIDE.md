@@ -13,7 +13,8 @@ Costs, prices, sales, company values and Adam's ledger are calculated, not store
 - **AION chips to other makers:** commodity memory at the market price, and only while that price is above cost; chips unique to AION Labs on equal terms with Logix, at a margin set per line and year.
 - **Experience after launch:** labour falls to 90%, 80%, 73% and 70% of launch hours at half a year, one, one and a half and two years; bought-in parts cost 5% less from the second year.
 - **Sales estimate:** one estimate per offering with a low and a high case; money figures use the middle.
-- **Dealer credit:** dealers pay in 90 days, suppliers are paid in 30; the difference is working capital.
+- **Dealer credit:** dealers pay in 90 days (45 days from 1981), suppliers are paid in 30; the difference is working capital.
+- **Tax and owner's funding:** corporate tax at 51% is taken on Logix's cumulative profit. Each half-year shows tax, earnings after tax and the owner's funding: capital employed less earnings kept after tax, which is what Adam must have put in as shares and loans by then.
 - **Owner loans:** Adam's later money is an interest-free loan, one per company per year. The capital page of his ledger shows each company as the value of his shares plus his loans to it.
 - **Not yet modelled:** offerings listed under `not_yet_modelled` in `manufacturing_cost_assumptions.json` are left out of cost, price and sales until their launch is reviewed.
 

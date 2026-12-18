@@ -296,11 +296,13 @@ export function generateSales(adjust=(id,e)=>e){
    // Dealers pay after the agreed credit period; suppliers are paid sooner. The difference is capital tied up in the channel.
    const credit=dated(a.dealer_credit,start),channelCapital=credit?Math.max(0,revenue*credit.wholesale_fraction_of_retail*credit.dealer_days-supplyCost*credit.supplier_days)/182:0;
    const investedCapital=capital+inventoryCapital+channelCapital;
+   // Corporate tax on the cumulative profit, once earlier losses are used up; what the owner must have put in is the capital employed less earnings kept after tax.
+   const taxPaid=Math.max(0,earnings)*(a.corporate_tax?.rate||0),ownerFunding=investedCapital-(earnings-taxPaid);
    const partnerSales=a.european_channel.map(channel=>year<1982?0:Math.round(6*channel.outlets[year-1982]*channel.systems_per_outlet_month[year-1982]*s.logix_demand));
    const marketAll=market+newUnits+memoryUnits;
    periods.push({segments,partnerSales,year,half:half+1,historical:base,market:marketAll,added:marketAll-base,computers:vendorUnits[0],vendorUnits,directUnits,directNewUnits:newUnits,storeUnits,computerlandAboveThreshold:Math.round(computerlandOver),memoryUnits,...(grouped?{channel:grouped.channel}:{}),directCost:Math.round(directFixed),
     revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expenseAll),credits:Math.round(credits),
-    earnings:Math.round(earnings),inventoryCapital:Math.round(inventoryCapital),capital:Math.round(investedCapital),roi:earnings/investedCapital});
+    earnings:Math.round(earnings),tax:Math.round(taxPaid),earningsAfterTax:Math.round(earnings-taxPaid),ownerFunding:Math.round(ownerFunding),inventoryCapital:Math.round(inventoryCapital),capital:Math.round(investedCapital),roi:earnings/investedCapital});
   }
   forecast[scenario]=periods;annual.push(...yearSales.values());
  }
