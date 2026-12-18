@@ -16423,14 +16423,16 @@
     },
     {
       "id": "device.hdd_controller_card_32",
-      "name": "Logix hard-disk controller card",
+      "name": "Logix SASI host adapter card with disk controller",
       "kind": "expansion_card",
-      "description": "Controller card for one or two 5.25-inch hard disks. Installs in a PCbus32 expansion slot.",
+      "description": "Connects hard disks to a PCbus32 expansion slot through the SASI interface. The card is the host adapter; a bought-in SASI controller board supplied with it drives one or two 5.25-inch hard disks.",
       "provider_actor_ids": [
         "actor.logix"
       ],
       "technology_ids": [
-        "technology.pcbus32"
+        "technology.pcbus32",
+        "technology.plug_and_execute",
+        "technology.sasi"
       ],
       "composition_history": [
         {
@@ -16444,7 +16446,7 @@
             "kind": "simulation_end"
           },
           "technical_definition": {
-            "packaging": "Removable 32-bit Plug and Execute card occupying one general-purpose expansion slot.",
+            "packaging": "Removable 32-bit Plug and Execute card occupying one general-purpose expansion slot; its ROM carries the SASI driver for the operating system. The controller board is mounted beside the drive.",
             "slot_count": 1
           },
           "composition_definition": [
