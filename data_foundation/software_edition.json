@@ -1129,17 +1129,19 @@
     },
     {
       "id": "software_edition.aionix",
-      "name": "Kinetix (ERA edition)",
-      "version": "1.0",
+      "name": "Kinetix 1.2 (ERA edition)",
+      "version": "1.2",
       "edition": "ERA",
       "family_name": "Kinetix",
-      "description": "Kinetix (ERA edition) This Kinetix edition supplies the operating-system component on supported ERAline-32 configurations.",
+      "description": "Kinetix 1 for ERAline-32 computers. Release 1.0 comes with Corinna in May 1980; 1.1 of October 1980 adds hard disks; 1.2 of May 1981 adds networking: TCP/IP and the use of a server's shared files and printers. Each release supersedes the one before: every new computer has the current one and an owner exchanges the system cartridge for it.",
       "provider_actor_ids": [],
       "technology_ids": [
         "technology.aion_c_portability_framework",
         "technology.logix_tui_standard",
         "technology.flexibus",
-        "technology.mosaic_ui"
+        "technology.mosaic_ui",
+        "technology.logix_tcpip_lan",
+        "technology.logix_lan100_link"
       ],
       "composition_history": [
         {
@@ -1253,11 +1255,11 @@
     },
     {
       "id": "software_edition.aionix_server",
-      "name": "Kinetix (Server edition)",
-      "version": "1.0",
+      "name": "Kinetix Server 1.2",
+      "version": "1.2",
       "edition": "Server",
       "family_name": "Kinetix",
-      "description": "Separate Kinetix edition for networked Corinna and Corinna PRO systems. Includes the base operating system, TCP/IP and server-service interfaces. SSG server applications are separately licensed offerings. This Kinetix edition supplies the operating-system component on supported ERAline-32 configurations.",
+      "description": "Kinetix for Corinna Server. It contains Kinetix 1.2 and the server services: file sharing and printer sharing for the computers on the network, and the administrator's login. Other server programs, such as the message service, are separate offerings.",
       "provider_actor_ids": [
         "actor.aion"
       ],
@@ -1285,7 +1287,8 @@
             "features": [
               "TCP/IP networking support for Logix LAN",
               "Base Kinetix process, file, device and GlyphUI services",
-              "Network service lifecycle and server administration interfaces"
+              "Network service lifecycle and server administration interfaces",
+              "File sharing and printer sharing for the computers on the network"
             ],
             "network_link_policy": {
               "link_layer_id": "technology.logix_lan100_link",
@@ -1294,9 +1297,6 @@
             "execution_target": "era_aionix",
             "role": "operating_system",
             "platform_support": [
-              {
-                "computer_id": "device.base_computer.artemis"
-              },
               {
                 "computer_id": "device.base_computer.artemis_pro"
               }
@@ -2260,11 +2260,11 @@
     },
     {
       "id": "software_edition.cpm_aurelia_networking",
-      "name": "GlyphOS CP/M (Aurelia networking edition)",
-      "version": "networking",
-      "edition": "Aurelia networking",
+      "name": "GlyphOS CP/M 2.0",
+      "version": "2.0",
+      "edition": "networking",
       "family_name": "GlyphOS CP/M",
-      "description": "GlyphOS CP/M (Aurelia networking edition)",
+      "description": "GlyphOS CP/M 2.0 is the regular version of CP/M for the 8-bit computers from May 1981, and it contains networking. Digital Research and AION Software write it together, and Digital Research may license it to any other maker.",
       "provider_actor_ids": [],
       "technology_ids": [
         "technology.logix_tcpip_lan",
@@ -2285,7 +2285,8 @@
           },
           "technical_definition": {
             "adds": [
-              "TCP/IP stack",
+              "limited TCP/IP: the standard protocol with one or two connections at a time, opened by this computer, and single-packet messages exchanged directly with other computers",
+              "shared files and printers of a server shown as ordinary CP/M drives and printers",
               "LogixLAN negotiated-rate adapter driver",
               "network configuration tools",
               "SSG client networking API"
@@ -2303,6 +2304,9 @@
               },
               {
                 "computer_id": "device.base_computer.aurelia_plus"
+              },
+              {
+                "computer_id": "device.base_computer.berenice"
               }
             ],
             "minimum_resources": {
@@ -5993,6 +5997,154 @@
         ],
         "parameters": []
       }
+    },
+    {
+      "id": "software_edition.messenger_service.server",
+      "name": "Messenger Service 1.0 (server)",
+      "version": "1.0",
+      "edition": "Kinetix Server",
+      "family_name": "Messenger Service",
+      "description": "Messenger Service 1.0 (server)",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "technology_ids": [
+        "technology.logix_tcpip_lan",
+        "technology.logix_tui_standard",
+        "technology.aion_c_portability_framework"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.network_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [],
+          "technical_definition": {
+            "features": [
+              "keeps a mailbox for every user of the network",
+              "passes a message at once to a user who is at a computer and keeps it for one who is not",
+              "lists of users and groups kept by the administrator"
+            ],
+            "execution_target": "era_aionix",
+            "role": "application",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.artemis_pro"
+              }
+            ],
+            "dependency_ids": [
+              "software_edition.aionix_server"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "software_edition.messenger_service.era_client",
+      "name": "Messenger Service 1.0 (Kinetix client)",
+      "version": "1.0",
+      "edition": "Kinetix",
+      "family_name": "Messenger Service",
+      "description": "Messenger Service 1.0 (Kinetix client)",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "technology_ids": [
+        "technology.logix_tcpip_lan",
+        "technology.logix_tui_standard",
+        "technology.aion_c_portability_framework"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.network_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [],
+          "technical_definition": {
+            "features": [
+              "write, send, read, answer and file messages",
+              "a notice on the screen when a message arrives, while another program is in use"
+            ],
+            "execution_target": "era_aionix",
+            "role": "application",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.artemis"
+              },
+              {
+                "computer_id": "device.base_computer.artemis_pro"
+              }
+            ],
+            "dependency_ids": [
+              "software_edition.aionix"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "software_edition.messenger_service.z80_client",
+      "name": "Messenger Service 1.0 (CP/M client)",
+      "version": "1.0",
+      "edition": "GlyphOS CP/M",
+      "family_name": "Messenger Service",
+      "description": "Messenger Service 1.0 (CP/M client)",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "technology_ids": [
+        "technology.logix_tcpip_lan",
+        "technology.logix_tui_standard",
+        "technology.aion_c_portability_framework"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.network_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [],
+          "technical_definition": {
+            "features": [
+              "write, send, read, answer and file messages",
+              "a notice on the screen when a message arrives"
+            ],
+            "execution_target": "z80_cpm",
+            "role": "application",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.aurelia"
+              },
+              {
+                "computer_id": "device.base_computer.aurelia_plus"
+              },
+              {
+                "computer_id": "device.base_computer.berenice"
+              }
+            ],
+            "dependency_ids": [
+              "software_edition.cpm_aurelia_networking"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
