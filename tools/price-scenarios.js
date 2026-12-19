@@ -1,9 +1,11 @@
 // Four price scenarios for the computers of a launch: units, revenue and profit under each.
-// Usage: node tools/price-scenarios.js <launch date YYYY-MM-DD> <first year> <last year> <product id> [<product id> ...]
+// Usage: node tools/price-scenarios.js <launch date YYYY-MM-DD> <first year> <last year> <product id> [<product id> ...] [--positions=0.2,0.4,0.6,0.8]
 // Nothing is written: the table is printed for the author's price decision.
 import fs from 'node:fs';
 import {generateSales} from './generate-sales.js';
-const [date,first,last,...ids]=process.argv.slice(2);
+// With --positions=0.2,0.4,0.6,0.8 the scenarios are price positions instead: each price sits that share of the way from break-even to the rival system (P1, P2, ...).
+const args=process.argv.slice(2),positions=args.find(a=>a.startsWith('--positions='))?.slice(12).split(',').map(Number);
+const [date,first,last,...ids]=args.filter(a=>!a.startsWith('--'));
 if(!date||!ids.length)throw Error('Usage: node tools/price-scenarios.js <launch date> <first year> <last year> <product id> ...');
 const pricing=JSON.parse(fs.readFileSync('data_calculation/product_pricing.json')).product_pricing;
 const costs=JSON.parse(fs.readFileSync('data_calculation/manufacturing_costs.json')).manufacturing_costs;
@@ -16,6 +18,7 @@ const scenarios=[
  ['Rule','the price the pricing rules give',e=>e.retail_price],
  ['Rival','the price of the comparable rival system',e=>e.competition_price],
  ['Premium','15% above the rival system',e=>e.competition_price*1.15]];
+if(positions)scenarios.splice(0,scenarios.length,...positions.map((x,i)=>['P'+(i+1),Math.round(x*100)+'% of the way from break-even to the rival system',e=>breakEven(e)+x*(e.competition_price-breakEven(e))]));
 const years=[];for(let y=Number(first);y<=Number(last);y++)years.push(y);
 const money=n=>(n/1e6).toFixed(1),count=n=>Math.round(n).toLocaleString('en-US');
 const rows=[];
