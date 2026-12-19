@@ -658,7 +658,7 @@
           "description": "Hard-disk demand and supply, reviewer's simulation of 19 December 2026: after the offering changes the sales model has about 24,800 Corinna Mono HD and 9,800 Corinna Server in 1981, about 35,000 hard disks before add-ons; Seagate alone reported about 13,000 drives in its year to June 1981, so a second supplier is proposed (change.tandon_second_source_hard_disks). The model itself hardly reacts to the drive's cost: a drive 20% cheaper lowers Corinna Mono HD's price by only about USD 110, because the price is set between break-even and the rival's price, and the split between models does not follow price. With the model's own elasticity of 3.0 and the saving passed on in full, a drive 20, 40 or 60% cheaper would lower the price by about 6, 12 or 18% and raise sales by about 19, 40 or 62%, to about 30,000, 35,000 or 40,000. To settle at the price step: how much of a cheaper drive Logix passes on, and whether 9,800 servers in the first eight months is too many, since the server's share is a fixed weight and not tied to how many customers build networks."
         },
         {
-          "description": "Processor speed, reviewer's figures of 19 December 2026: Corinna Server has the 8 MHz grade of the ERA processor and the Corinna models the 6 MHz grade; it is one chip sorted by speed, with 80% of good chips reaching 6 MHz and 55% reaching 8 MHz in the cost model. The 8 MHz chip costs about USD 7 to 8 more in 1981 money. The servers need about a tenth of the chips, so most chips that could run at 8 MHz are fitted as 6 MHz today; up to about two thirds of all Corinnas could have 8 MHz without more wafers, while all of them would need about 45% more processor wafers on a line that is already short. On the board the faster clock needs memory and boot ROM fast enough or a wait cycle, and a requalification; the support chips and expansion cards already run at 8 MHz in the server. The records give no speed grade for the memory chips. From mid-1982 the processor on 2.0 µm should make the faster grade the normal one. Waiting for the author's decision: 8 MHz for the server only, for the upper Corinna models in 1981, or for the whole line in 1982. Also decided on 19 December 2026: about 25,000 Corinna Mono HD in 1981; prices keep to the chosen positions and follow the falling cost, to be reviewed at the price step; the server's volume is tied to network adoption at the sales step."
+          "description": "Processor speed: decided on 19 December 2026 and proposed in change.processor_and_memory_speed (server only in 1981, whole line in mid-1982, memory of 150 ns at 8 MHz). Not modelled: a higher cost for 150 ns memory chips and the stock of fast processors kept for 1982."
         }
       ],
       "priority": 8,
@@ -1792,6 +1792,9 @@
         },
         {
           "description": "Design and mask handover in 1982 (assumption.aion_design_independence, if authorized): order of the first electron-beam writer in the first half of the year, working budget USD 2.5 to 3 million with clean room, inspection and a mask team of about ten, to be funded from Adam's loans or partner sales; the compiler and the first chip designed wholly in-house; the in-house 1.5 µm test chip; first printed opinions. Parked here by the author: circuit simulation and hand layout for memory."
+        },
+        {
+          "description": "Corinna at 8 MHz in 1982 (assumption.corinna_processor_speed, if authorized): when the ERA processor moves to 2.0 µm in mid-1982 every Corinna model gets the 8 MHz grade with 150 ns memory; set the date, the model versions, the requalified board and the cost."
         }
       ],
       "priority": 8,
@@ -4044,6 +4047,1562 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.processor_and_memory_speed",
+      "category": "foundation",
+      "created_at": "2026-12-19T14:45:00Z",
+      "title": "8 MHz for Corinna Server in 1981, for the whole line in 1982; memory speed grades",
+      "reason": "Decided by the author on 19 December 2026: the 8 MHz processor stays with the server in 1981 and the whole Corinna line gets it in mid-1982; the memory speed needed at 8 MHz is worked out and recorded. Worked out by the assistant: with a memory cycle of four clock periods (667 ns at 6 MHz, 500 ns at 8 MHz) a 200 ns chip serves 6 MHz and a 150 ns chip is needed at 8 MHz, which is also what comparable computers of the period with processors near 8 MHz used; this is an estimate, since the records give no bus timing. The shares of chips reaching each speed are those of the cost model. The cost model does not yet price the 150 ns grade higher.",
+      "elements": [
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.corinna_processor_speed",
+          "before": null,
+          "after": {
+            "id": "assumption.corinna_processor_speed",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.logix",
+              "actor.labs"
+            ],
+            "topic": "Processor speed of the 32-bit computers",
+            "statements": [
+              "The ERA processor is one chip, sorted after manufacture by the clock rate it reaches: about four good chips in five reach 6 MHz and a little more than half reach 8 MHz.",
+              "In 1981 Corinna Server has the 8 MHz grade, because it works for many users at once, and the Corinna models keep the 6 MHz grade. Servers need about a tenth of the processors, so the fast chips suffice without more wafers; 8 MHz in every Corinna would need nearly half as many processor wafers again on a line that is short.",
+              "When the processor is made on the 2.0 µm process from the middle of 1982, the faster grade becomes the normal one, and the whole Corinna line moves to it.",
+              "Memory follows the clock: a 6 MHz computer accepts memory chips of 200 ns access time, an 8 MHz computer needs 150 ns. On the board the faster clock needs nothing else but a boot ROM that is fast enough; the support chips and expansion cards are made for 8 MHz from the start."
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.aion_4164",
+          "before": {
+            "id": "base_part.aion_4164",
+            "name": "AION 64 Kbit DRAM (4164-equivalent)",
+            "kind": "integrated_circuit",
+            "description": "AION 64 Kbit DRAM (4164-equivalent)",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_kbit": 64,
+                "organization_words": 65536,
+                "data_width_bits": 1,
+                "package": null,
+                "supply_rails_v": null,
+                "organization": "64K × 1",
+                "manufacturing_planning": {
+                  "die_area_mm2": 26,
+                  "wafer_mm": 100,
+                  "revision_policy": "The 2 um release follows on the second line in mid-1981 and the 1.5 um release in early 1983; each is applied when it is cheaper.",
+                  "recipe_variants": [
+                    {
+                      "id": "dram64_3um_control",
+                      "node_um": "3.0",
+                      "die_area_mm2": 26,
+                      "defect_density_cm2": 2,
+                      "processed_wafer_usd": 235,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_control"
+                    },
+                    {
+                      "id": "dram64_3um_repair",
+                      "node_um": "3.0",
+                      "die_area_mm2": 27.5,
+                      "defect_density_cm2": 1.7,
+                      "processed_wafer_usd": 255,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_repair"
+                    }
+                  ]
+                },
+                "electrical_contract": "64K x 1; released pinout/rails/timing/refresh remain gates. Common module interface only after retention, speed and all-bank qualification; no capacity or bus-width change."
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Purchased DRAM maturity is not evidence of AION production yield."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Memory organization",
+                  "description": "This dynamic RAM provides {capacity_kbit} Kibit organized as {organization_words} words with a {data_width_bits}-bit data interface.  Package, supply rails, pinout, timing, retention and refresh remain release gates. A common module interface requires all-bank qualification; this definition does not change capacity or bus width."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Fabrication alternatives",
+                  "description": "Two 3 µm routes are compared on {wafer_mm} mm wafers. The baseline {control_recipe_id} uses a {control_die_mm2} mm² die, defect density {control_defects_cm2} cm⁻² and processed-wafer estimate {control_wafer_cost_usd} USD; {repair_recipe_id} uses {repair_die_mm2} mm², {repair_defects_cm2} cm⁻² and {repair_wafer_cost_usd} USD. These are manufacturing estimates.\n\nThe 2 µm release follows on the second line in mid-1981 and the 1.5 µm release in early 1983; each is applied when it reduces cost."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kbit",
+                  "value": 64
+                },
+                {
+                  "key": "organization_words",
+                  "value": 65536
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 1
+                },
+                {
+                  "key": "wafer_mm",
+                  "value": 100
+                },
+                {
+                  "key": "control_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_control",
+                  "ref_role": "Control fabrication recipe"
+                },
+                {
+                  "key": "control_die_mm2",
+                  "value": 26
+                },
+                {
+                  "key": "control_defects_cm2",
+                  "value": 2
+                },
+                {
+                  "key": "control_wafer_cost_usd",
+                  "value": 235
+                },
+                {
+                  "key": "repair_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_repair",
+                  "ref_role": "Repair-enabled fabrication recipe"
+                },
+                {
+                  "key": "repair_die_mm2",
+                  "value": 27.5
+                },
+                {
+                  "key": "repair_defects_cm2",
+                  "value": 1.7
+                },
+                {
+                  "key": "repair_wafer_cost_usd",
+                  "value": 255
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.aion_4164",
+            "name": "AION 64 Kbit DRAM (4164-equivalent)",
+            "kind": "integrated_circuit",
+            "description": "AION 64 Kbit dynamic memory, 64K × 1, on +5 V only. It is sorted into two speed grades by access time: 200 ns and 150 ns.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_kbit": 64,
+                "organization_words": 65536,
+                "data_width_bits": 1,
+                "package": null,
+                "supply_rails_v": null,
+                "organization": "64K × 1",
+                "manufacturing_planning": {
+                  "die_area_mm2": 26,
+                  "wafer_mm": 100,
+                  "revision_policy": "The 2 um release follows on the second line in mid-1981 and the 1.5 um release in early 1983; each is applied when it is cheaper.",
+                  "recipe_variants": [
+                    {
+                      "id": "dram64_3um_control",
+                      "node_um": "3.0",
+                      "die_area_mm2": 26,
+                      "defect_density_cm2": 2,
+                      "processed_wafer_usd": 235,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_control"
+                    },
+                    {
+                      "id": "dram64_3um_repair",
+                      "node_um": "3.0",
+                      "die_area_mm2": 27.5,
+                      "defect_density_cm2": 1.7,
+                      "processed_wafer_usd": 255,
+                      "manufacturing_capability_id": "manufacturing_capability.dram64_3um_repair"
+                    }
+                  ]
+                },
+                "electrical_contract": "64K × 1 on +5 V only. Access time 200 ns or 150 ns by sorting; the 2.0 µm version of mid-1981 reaches 150 ns in nearly every chip. No capacity or bus-width change between versions."
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Purchased DRAM maturity is not evidence of AION production yield."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Memory organization",
+                  "description": "This dynamic RAM provides {capacity_kbit} Kibit organized as {organization_words} words with a {data_width_bits}-bit data interface.  Package, supply rails, pinout, timing, retention and refresh remain release gates. A common module interface requires all-bank qualification; this definition does not change capacity or bus width."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Fabrication alternatives",
+                  "description": "Two 3 µm routes are compared on {wafer_mm} mm wafers. The baseline {control_recipe_id} uses a {control_die_mm2} mm² die, defect density {control_defects_cm2} cm⁻² and processed-wafer estimate {control_wafer_cost_usd} USD; {repair_recipe_id} uses {repair_die_mm2} mm², {repair_defects_cm2} cm⁻² and {repair_wafer_cost_usd} USD. These are manufacturing estimates.\n\nThe 2 µm release follows on the second line in mid-1981 and the 1.5 µm release in early 1983; each is applied when it reduces cost."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kbit",
+                  "value": 64
+                },
+                {
+                  "key": "organization_words",
+                  "value": 65536
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 1
+                },
+                {
+                  "key": "wafer_mm",
+                  "value": 100
+                },
+                {
+                  "key": "control_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_control",
+                  "ref_role": "Control fabrication recipe"
+                },
+                {
+                  "key": "control_die_mm2",
+                  "value": 26
+                },
+                {
+                  "key": "control_defects_cm2",
+                  "value": 2
+                },
+                {
+                  "key": "control_wafer_cost_usd",
+                  "value": 235
+                },
+                {
+                  "key": "repair_recipe_id",
+                  "ref_id": "manufacturing_capability.dram64_3um_repair",
+                  "ref_role": "Repair-enabled fabrication recipe"
+                },
+                {
+                  "key": "repair_die_mm2",
+                  "value": 27.5
+                },
+                {
+                  "key": "repair_defects_cm2",
+                  "value": 1.7
+                },
+                {
+                  "key": "repair_wafer_cost_usd",
+                  "value": 255
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.ram_256kb_x32",
+          "before": {
+            "id": "device.ram_256kb_x32",
+            "name": "Logix 256 KiB memory module",
+            "kind": "memory_module",
+            "description": "Removable 32-bit memory module of 256 KiB. It works alone in any MemSocket32 socket.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.memsocket32"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Independent full-width module",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.artemis_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "capacity_kb": 256,
+                    "data_width_bits": 32,
+                    "chips": 32,
+                    "chip_type_id": "base_part.aion_4164",
+                    "chip_organization": "64K × 1",
+                    "parity_bits": 0,
+                    "installation": "One module per socket, with power off.",
+                    "electrical_interface": "MemSocket32 short edge: +5 V only.",
+                    "supply_rails_v": [
+                      5
+                    ]
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.aion_4164"
+                    },
+                    "quantity": 32,
+                    "element_type": "32 data chips, one per data line"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.module_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.module_connector_contacts"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.decoupling_and_bulk_capacitors"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.data_buffers_and_byte_enable_logic"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.capacity_identification_straps"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Test every chip position, the four byte write enables and the capacity straps on the assembled module at the declared timing."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Organisation",
+                  "description": "The module is a complete {data_width_bits}-bit memory of {capacity_kb} KiB. Its {chips} {chip_type_id} chips, each organised as {chip_organization}, share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, permit byte and half-word writes. Buffers on the module isolate its address, control and data lines from the socket, and strap pins report its capacity to the controller. No parity is fitted."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Supply, socket and operation",
+                  "description": "The chips need +5 V only, so the module has the short {standard_id} edge and fits both socket forms. The module works alone: the controller selects it by its socket and it needs no partner. The controller supplies the refresh cycles the chips require. Install or remove it with power off."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kb",
+                  "value": 256
+                },
+                {
+                  "key": "chips",
+                  "value": 32
+                },
+                {
+                  "key": "chip_type_id",
+                  "ref_id": "base_part.aion_4164",
+                  "ref_role": "Memory chip fitted to this module"
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_organization",
+                  "value": "64K × 1"
+                },
+                {
+                  "key": "standard_id",
+                  "ref_id": "technology.memsocket32",
+                  "ref_role": "Standard of the module and its socket"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.ram_256kb_x32",
+            "name": "Logix 256 KiB memory module",
+            "kind": "memory_module",
+            "description": "Removable 32-bit memory module of 256 KiB. It works alone in any MemSocket32 socket. A module is marked with the access time of its chips: 200 ns for a 6 MHz computer, 150 ns for an 8 MHz computer; a 150 ns module works in both.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.memsocket32"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Independent full-width module",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.artemis_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "capacity_kb": 256,
+                    "data_width_bits": 32,
+                    "chips": 32,
+                    "chip_type_id": "base_part.aion_4164",
+                    "chip_organization": "64K × 1",
+                    "parity_bits": 0,
+                    "installation": "One module per socket, with power off.",
+                    "electrical_interface": "MemSocket32 short edge: +5 V only.",
+                    "supply_rails_v": [
+                      5
+                    ]
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.aion_4164"
+                    },
+                    "quantity": 32,
+                    "element_type": "32 data chips, one per data line"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.module_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.module_connector_contacts"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.decoupling_and_bulk_capacitors"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.data_buffers_and_byte_enable_logic"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.artemis_ram_module_128kb.capacity_identification_straps"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Test every chip position, the four byte write enables and the capacity straps on the assembled module at the declared timing."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Organisation",
+                  "description": "The module is a complete {data_width_bits}-bit memory of {capacity_kb} KiB. Its {chips} {chip_type_id} chips, each organised as {chip_organization}, share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, permit byte and half-word writes. Buffers on the module isolate its address, control and data lines from the socket, and strap pins report its capacity to the controller. No parity is fitted."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Supply, socket and operation",
+                  "description": "The chips need +5 V only, so the module has the short {standard_id} edge and fits both socket forms. The module works alone: the controller selects it by its socket and it needs no partner. The controller supplies the refresh cycles the chips require. Install or remove it with power off."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_kb",
+                  "value": 256
+                },
+                {
+                  "key": "chips",
+                  "value": 32
+                },
+                {
+                  "key": "chip_type_id",
+                  "ref_id": "base_part.aion_4164",
+                  "ref_role": "Memory chip fitted to this module"
+                },
+                {
+                  "key": "data_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_organization",
+                  "value": "64K × 1"
+                },
+                {
+                  "key": "standard_id",
+                  "ref_id": "technology.memsocket32",
+                  "ref_role": "Standard of the module and its socket"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "technology",
+          "record_id": "technology.memsocket32",
+          "before": {
+            "id": "technology.memsocket32",
+            "name": "MemSocket32",
+            "kind": "hardware_standard",
+            "description": "Interface for removable 32-bit memory modules. Each module is a complete memory and works alone in its socket.",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Module",
+                "description": "A module carries a whole 32-bit word. Thirty-two one-bit dynamic memory chips share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, allow byte and half-word writes. The module carries its own buffers and decoupling, and strap pins that report its capacity. No module depends on another: there is no pairing and no matching.",
+                "parameters": []
+              },
+              {
+                "number": 2,
+                "chapter_name": "Socket forms and supply",
+                "description": "There are two socket forms. The short socket supplies +5 V and serves modules whose chips need a single supply. The long socket has a further contact section with +12 V and −5 V for modules whose chips need three supplies. A module of three-supply chips has the matching longer edge and fits only a long socket; a module of single-supply chips has the short edge and fits both forms. A long module cannot enter a short socket, so a module cannot be damaged by being put in the wrong place. A host with long sockets brings up −5 V before +12 V.",
+                "parameters": []
+              },
+              {
+                "number": 3,
+                "chapter_name": "Addressing, refresh and timing",
+                "description": "The controller selects one socket for each access; the selected module supplies all 32 bits and the others stay off the bus. Each socket has a fixed address window declared by the host. Sockets may be filled in any order and may stay empty: system software finds the installed memory at start-up and does not need one unbroken block. The controller reads the capacity straps and presents seven multiplexed address bits to a module of 16 Kbit chips and eight to a module of 64 Kbit chips. One eight-bit refresh counter serves both. The controller runs at the slower of the fitted timing grades or inserts a wait for the selected socket.",
+                "parameters": []
+              },
+              {
+                "number": 4,
+                "chapter_name": "Capacity and acceptance",
+                "description": "The standard sets no memory limit. What a host can hold follows from its address space, its sockets and the modules that exist. An implementer declares the socket count and forms, the address windows, the connector revision, access and cycle times, refresh and loading. Test each module in the actual host at the declared timing. Interchange between host generations requires matching electrical specifications and qualification.",
+                "parameters": []
+              }
+            ]
+          },
+          "after": {
+            "id": "technology.memsocket32",
+            "name": "MemSocket32",
+            "kind": "hardware_standard",
+            "description": "Interface for removable 32-bit memory modules. Each module is a complete memory and works alone in its socket.",
+            "owner_actor_ids": [
+              "actor.labs"
+            ],
+            "related_technology_ids": [],
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Module",
+                "description": "A module carries a whole 32-bit word. Thirty-two one-bit dynamic memory chips share the multiplexed address lines and the row and column strobes, and each chip drives one data line. Four write enables, one for each byte, allow byte and half-word writes. The module carries its own buffers and decoupling, and strap pins that report its capacity. No module depends on another: there is no pairing and no matching.",
+                "parameters": []
+              },
+              {
+                "number": 2,
+                "chapter_name": "Socket forms and supply",
+                "description": "There are two socket forms. The short socket supplies +5 V and serves modules whose chips need a single supply. The long socket has a further contact section with +12 V and −5 V for modules whose chips need three supplies. A module of three-supply chips has the matching longer edge and fits only a long socket; a module of single-supply chips has the short edge and fits both forms. A long module cannot enter a short socket, so a module cannot be damaged by being put in the wrong place. A host with long sockets brings up −5 V before +12 V.",
+                "parameters": []
+              },
+              {
+                "number": 3,
+                "chapter_name": "Addressing, refresh and timing",
+                "description": "The controller selects one socket for each access; the selected module supplies all 32 bits and the others stay off the bus. Each socket has a fixed address window declared by the host. Sockets may be filled in any order and may stay empty: system software finds the installed memory at start-up and does not need one unbroken block. The controller reads the capacity straps and presents seven multiplexed address bits to a module of 16 Kbit chips and eight to a module of 64 Kbit chips. One eight-bit refresh counter serves both. The controller runs at the slower of the fitted timing grades or inserts a wait for the selected socket.",
+                "parameters": []
+              },
+              {
+                "number": 4,
+                "chapter_name": "Capacity and acceptance",
+                "description": "The standard sets no memory limit. What a host can hold follows from its address space, its sockets and the modules that exist. An implementer declares the socket count and forms, the address windows, the connector revision, access and cycle times, refresh and loading. Test each module in the actual host at the declared timing. Interchange between host generations requires matching electrical specifications and qualification.",
+                "parameters": []
+              },
+              {
+                "number": 5,
+                "chapter_name": "Speed",
+                "description": "A module states the access time of its memory chips. A computer states the slowest module it accepts: {slow_ns} ns at a processor clock of 6 MHz and {fast_ns} ns at 8 MHz. A faster module may always be fitted.",
+                "parameters": [
+                  {
+                    "key": "slow_ns",
+                    "value": "200"
+                  },
+                  {
+                    "key": "fast_ns",
+                    "value": "150"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.base_computer.artemis_pro",
+          "before": {
+            "id": "device.base_computer.artemis_pro",
+            "name": "Logix Corinna Server — base computer",
+            "kind": "base_computer",
+            "description": "Networking server of the ERAline-32 family in a tower case, with six PCbus32 expansion slots and four drive bays. It uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for memory modules. In 1981 it serves three uses: shared files, shared printers and the message service.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.era1_isa",
+              "technology.artemis_memory_model",
+              "technology.flexibus",
+              "technology.plug_and_execute",
+              "technology.xip_rom_platform",
+              "technology.logix_digital_video",
+              "technology.aionix_os_model",
+              "technology.aion_c_portability_framework",
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.nmos_3um",
+              "technology.eraline_32",
+              "technology.pcbus32",
+              "technology.vpcbus32",
+              "technology.memsocket32"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "processor": {
+                    "part_id": "base_part.erav1_8mhz"
+                  },
+                  "form_factor": "tower",
+                  "io_and_expansion": {
+                    "expansion_slots": {
+                      "width_bits": 32,
+                      "plug_and_execute": true
+                    },
+                    "rom_eeprom_cartridge_slots": {
+                      "rear": "operating system",
+                      "front": "office/application cartridge"
+                    },
+                    "dedicated_video_slot": {
+                      "replaceable": true,
+                      "hot_swap": false,
+                      "general_purpose_slots_consumed": 0,
+                      "interface": "Keyed dedicated connector; buffered host data/address, wait/ready, DMA access and independent card clocks; electrical pinout pending."
+                    }
+                  },
+                  "configuration_requirements": {
+                    "scope": "complete_system",
+                    "rules": [
+                      "RAM must satisfy the selected configuration.",
+                      "Installed cartridges must match software platform and socket role.",
+                      "A monitor connects to an installed video provider, not to an empty video-card socket."
+                    ],
+                    "external_application_cartridges_supported": true
+                  },
+                  "memory_constraints": {
+                    "max_ram_kib": null,
+                    "mixed_module_types_allowed": true
+                  },
+                  "integration_requirements": {
+                    "sourcing_policy": "Qualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending."
+                  },
+                  "role": "network server",
+                  "technical_profile": {
+                    "memory": {
+                      "population_policy": "Independent 32-bit MemSocket32 modules, one per socket, in any order; sockets may stay empty.",
+                      "upgrade_policy": "Add or exchange single modules; capacities may be mixed where the socket forms allow.",
+                      "reliability_policy": "No parity or ECC is fitted; any future parity design requires a separate qualified BOM.",
+                      "parity_bits": 0,
+                      "sourcing_policy": "Qualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending."
+                    },
+                    "software_compatibility": {
+                      "native_target": "era_aionix",
+                      "api_id": "technology.aion_c_portability_framework",
+                      "adaptive_text": "Applications query usable columns/rows instead of selecting behavior from model name."
+                    },
+                    "networking": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "server_role": true,
+                      "implementation": "One removable NIC occupying one of the six general-purpose expansion slots; not additional integrated circuitry.",
+                      "supported_rates_kbps": [
+                        100,
+                        250,
+                        500,
+                        1000
+                      ],
+                      "qualified_max_rate_kbps": 1000,
+                      "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                      "computer_id": "device.base_computer.artemis_pro"
+                    }
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.erav1_8mhz"
+                    },
+                    "quantity": 1,
+                    "element_type": "CPU"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.artemis_dma"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.artemis_mmu"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.artemis_fdd_hdd_controller"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.flexibus_host_controller"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.paired_bank_dram_controller_refresh_and_data_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.mainboard_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.enclosure_and_chassis"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.boot_rom_chips"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_11",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.clock_reset_interrupts_mapper_and_bus_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_12",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.connectors_passives_fasteners_and_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_13",
+                    "target": {
+                      "record_id": "base_part.device.base_computer.artemis_pro.documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_14",
+                    "target": {
+                      "record_id": "base_part.device.base_computer.artemis_pro.mains_cable"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_15",
+                    "target": {
+                      "record_id": "base_part.device.base_computer.artemis_pro.packout"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_16",
+                    "target": {
+                      "record_id": "base_part.device.storage.computer.artemis_pro.525_inch_double_density_floppy_mechanism.controller_cable"
+                    },
+                    "quantity": 1,
+                    "element_type": "One shared FDD data harness per base computer"
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Remove 128 Kbit dependency"
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "use four/eight high-density modules and two/four banks. Specify 8 MHz die/speed-bin and MMU timing, power and cooling at full population, exact HDD model and interface/format, network integration boundary, optional parity policy, RTC/battery need, and boot/service-console policy. Original server-only bundles exclude keyboard/monitor and still require validated headless operation or an optional console. New Mono Pro console bundles explicitly include both."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+                  },
+                  {
+                    "number": 4,
+                    "kind": "testing",
+                    "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+                  },
+                  {
+                    "number": 5,
+                    "kind": "testing",
+                    "description": "Firmware image capacity/revision, programming and verification"
+                  },
+                  {
+                    "number": 6,
+                    "kind": "testing",
+                    "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+                  },
+                  {
+                    "number": 7,
+                    "kind": "testing",
+                    "description": "One replaceable video card is included in every chassis, on a dedicated connector, in addition to four general-purpose slots. Qualify 32 KiB DRAM, 1 KiB sprite SRAM and Mono Pro timings together."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "memory",
+                    "name": "RAM modules",
+                    "sockets": [
+                      {
+                        "id": "ram_long",
+                        "name": "Long memory sockets",
+                        "connection": "memory_module",
+                        "capacity": 2,
+                        "population_order": "Any order; sockets may stay empty.",
+                        "requirements": [
+                          "Long MemSocket32 sockets: take every module, including modules of three-supply chips."
+                        ]
+                      },
+                      {
+                        "id": "ram",
+                        "name": "Short memory sockets",
+                        "connection": "memory_module",
+                        "capacity": 6,
+                        "population_order": "Any order; sockets may stay empty.",
+                        "requirements": [
+                          "Short MemSocket32 sockets: take modules of single-supply chips."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "expansion",
+                    "name": "Expansion cards",
+                    "sockets": [
+                      {
+                        "id": "expansion",
+                        "name": "General expansion slots",
+                        "connection": "expansion_card",
+                        "capacity": 6,
+                        "compatible_device_ids": [
+                          "device.artemis_professional_video_128kb",
+                          "device.network_card_artemis",
+                          "device.vivaldi_professional",
+                          "device.vivaldi",
+                          "device.hdd_controller_card_32"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "graphics",
+                    "name": "Video card",
+                    "sockets": [
+                      {
+                        "id": "video_card",
+                        "name": "VPCbus32 primary video slot",
+                        "connection": "dedicated_video",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.artemis_video_card",
+                          "device.artemis_video_card_64kb",
+                          "device.artemis_video_card_16kb",
+                          "device.aion_graphics_256kib"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cartridges",
+                    "name": "ROM cartridges",
+                    "sockets": [
+                      {
+                        "id": "system_cartridge",
+                        "name": "System cartridge slot",
+                        "connection": "rom_cartridge",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.rom_cartridge.aionix",
+                          "device.rom_cartridge.aionix_server"
+                        ]
+                      },
+                      {
+                        "id": "application_cartridge",
+                        "name": "Application cartridge slot",
+                        "connection": "rom_cartridge",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.rom_cartridge.business_tools_artemis"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "external",
+                    "name": "External connections",
+                    "sockets": [
+                      {
+                        "id": "flexibus",
+                        "name": "FlexiBUS ports",
+                        "connection": "flexibus",
+                        "capacity": 4,
+                        "compatible_device_ids": [
+                          "device.flexibus_keyboard",
+                          "device.flexiprint40",
+                          "device.flexidisk",
+                          "device.flexidisk_ii",
+                          "device.logix_mouse"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "internal_drive",
+                    "name": "Internal storage",
+                    "sockets": [
+                      {
+                        "id": "internal_drive",
+                        "name": "Internal drive bays",
+                        "connection": "internal_storage",
+                        "capacity": 4,
+                        "compatible_device_ids": [
+                          "device.storage.computer.artemis_pro.525_inch_double_density_floppy_mechanism",
+                          "device.storage.hdd_5mb",
+                          "device.storage.miniscribe_4010",
+                          "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism"
+                        ],
+                        "requirements": [
+                          "Recorded fitted-drive count; additional spare bays are not established."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System architecture",
+                  "description": "Logix Corinna PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "RAM population and software environment",
+                  "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nQualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Network service",
+                  "description": "One removable NIC occupies one of the four general-purpose slots, providing server operation over {network_stack_id} and {network_link_id}. Firmware permits {supported_network_rates_kbps} kbit/s, with the highest listed rate as its ceiling. The actual common rate also depends on every admitted station and qualified link."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "processor_id",
+                  "ref_id": "base_part.erav1_8mhz",
+                  "ref_role": "Processor fitted to this computer"
+                },
+                {
+                  "key": "expansion_bus_bits",
+                  "value": 32
+                },
+                {
+                  "key": "application_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Portable application interface on this host"
+                },
+                {
+                  "key": "network_stack_id",
+                  "ref_id": "technology.logix_tcpip_lan",
+                  "ref_role": "Network stack used by the server"
+                },
+                {
+                  "key": "network_link_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Shared-rate link and negotiation protocol"
+                },
+                {
+                  "key": "supported_network_rates_kbps",
+                  "value": "100, 250, 500, 1000"
+                },
+                {
+                  "key": "memory_standard_id",
+                  "ref_id": "technology.memsocket32",
+                  "ref_role": "Standard of the memory module sockets"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.base_computer.artemis_pro",
+            "name": "Logix Corinna Server — base computer",
+            "kind": "base_computer",
+            "description": "Networking server of the ERAline-32 family in a tower case, with six PCbus32 expansion slots and four drive bays. It uses PCbus32 for general expansion, VPCbus32 for its primary controller and MemSocket32 for memory modules. In 1981 it serves three uses: shared files, shared printers and the message service.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.era1_isa",
+              "technology.artemis_memory_model",
+              "technology.flexibus",
+              "technology.plug_and_execute",
+              "technology.xip_rom_platform",
+              "technology.logix_digital_video",
+              "technology.aionix_os_model",
+              "technology.aion_c_portability_framework",
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.nmos_3um",
+              "technology.eraline_32",
+              "technology.pcbus32",
+              "technology.vpcbus32",
+              "technology.memsocket32"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "processor": {
+                    "part_id": "base_part.erav1_8mhz"
+                  },
+                  "form_factor": "tower",
+                  "io_and_expansion": {
+                    "expansion_slots": {
+                      "width_bits": 32,
+                      "plug_and_execute": true
+                    },
+                    "rom_eeprom_cartridge_slots": {
+                      "rear": "operating system",
+                      "front": "office/application cartridge"
+                    },
+                    "dedicated_video_slot": {
+                      "replaceable": true,
+                      "hot_swap": false,
+                      "general_purpose_slots_consumed": 0,
+                      "interface": "Keyed dedicated connector; buffered host data/address, wait/ready, DMA access and independent card clocks; electrical pinout pending."
+                    }
+                  },
+                  "configuration_requirements": {
+                    "scope": "complete_system",
+                    "rules": [
+                      "RAM must satisfy the selected configuration.",
+                      "Installed cartridges must match software platform and socket role.",
+                      "A monitor connects to an installed video provider, not to an empty video-card socket."
+                    ],
+                    "external_application_cartridges_supported": true
+                  },
+                  "memory_constraints": {
+                    "max_ram_kib": null,
+                    "mixed_module_types_allowed": true
+                  },
+                  "integration_requirements": {
+                    "sourcing_policy": "Qualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending."
+                  },
+                  "role": "network server",
+                  "technical_profile": {
+                    "memory": {
+                      "population_policy": "Independent 32-bit MemSocket32 modules, one per socket, in any order; sockets may stay empty.",
+                      "upgrade_policy": "Add or exchange single modules; capacities may be mixed where the socket forms allow.",
+                      "reliability_policy": "No parity or ECC is fitted; any future parity design requires a separate qualified BOM.",
+                      "parity_bits": 0,
+                      "sourcing_policy": "256 KiB modules with 150 ns chips, as the 8 MHz processor requires: two modules for 512 KiB, more as the buyer orders."
+                    },
+                    "software_compatibility": {
+                      "native_target": "era_aionix",
+                      "api_id": "technology.aion_c_portability_framework",
+                      "adaptive_text": "Applications query usable columns/rows instead of selecting behavior from model name."
+                    },
+                    "networking": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "server_role": true,
+                      "implementation": "One removable NIC occupying one of the six general-purpose expansion slots; not additional integrated circuitry.",
+                      "supported_rates_kbps": [
+                        100,
+                        250,
+                        500,
+                        1000
+                      ],
+                      "qualified_max_rate_kbps": 1000,
+                      "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                      "computer_id": "device.base_computer.artemis_pro"
+                    }
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.erav1_8mhz"
+                    },
+                    "quantity": 1,
+                    "element_type": "CPU"
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.artemis_dma"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.artemis_mmu"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.artemis_fdd_hdd_controller"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.flexibus_host_controller"
+                    },
+                    "quantity": 1,
+                    "element_type": "One controller per owning device"
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.paired_bank_dram_controller_refresh_and_data_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.mainboard_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.enclosure_and_chassis"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.boot_rom_chips"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_11",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.clock_reset_interrupts_mapper_and_bus_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_12",
+                    "target": {
+                      "record_id": "base_part.computer.artemis_pro.connectors_passives_fasteners_and_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_13",
+                    "target": {
+                      "record_id": "base_part.device.base_computer.artemis_pro.documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_14",
+                    "target": {
+                      "record_id": "base_part.device.base_computer.artemis_pro.mains_cable"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_15",
+                    "target": {
+                      "record_id": "base_part.device.base_computer.artemis_pro.packout"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_16",
+                    "target": {
+                      "record_id": "base_part.device.storage.computer.artemis_pro.525_inch_double_density_floppy_mechanism.controller_cable"
+                    },
+                    "quantity": 1,
+                    "element_type": "One shared FDD data harness per base computer"
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Remove 128 Kbit dependency"
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "use four/eight high-density modules and two/four banks. Specify 8 MHz die/speed-bin and MMU timing, power and cooling at full population, exact HDD model and interface/format, network integration boundary, optional parity policy, RTC/battery need, and boot/service-console policy. Original server-only bundles exclude keyboard/monitor and still require validated headless operation or an optional console. New Mono Pro console bundles explicitly include both."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+                  },
+                  {
+                    "number": 4,
+                    "kind": "testing",
+                    "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+                  },
+                  {
+                    "number": 5,
+                    "kind": "testing",
+                    "description": "Firmware image capacity/revision, programming and verification"
+                  },
+                  {
+                    "number": 6,
+                    "kind": "testing",
+                    "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+                  },
+                  {
+                    "number": 7,
+                    "kind": "testing",
+                    "description": "One replaceable video card is included in every chassis, on a dedicated connector, in addition to four general-purpose slots. Qualify 32 KiB DRAM, 1 KiB sprite SRAM and Mono Pro timings together."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "memory",
+                    "name": "RAM modules",
+                    "sockets": [
+                      {
+                        "id": "ram_long",
+                        "name": "Long memory sockets",
+                        "connection": "memory_module",
+                        "capacity": 2,
+                        "population_order": "Any order; sockets may stay empty.",
+                        "requirements": [
+                          "Long MemSocket32 sockets: take every module, including modules of three-supply chips."
+                        ]
+                      },
+                      {
+                        "id": "ram",
+                        "name": "Short memory sockets",
+                        "connection": "memory_module",
+                        "capacity": 6,
+                        "population_order": "Any order; sockets may stay empty.",
+                        "requirements": [
+                          "Short MemSocket32 sockets: take modules of single-supply chips."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "expansion",
+                    "name": "Expansion cards",
+                    "sockets": [
+                      {
+                        "id": "expansion",
+                        "name": "General expansion slots",
+                        "connection": "expansion_card",
+                        "capacity": 6,
+                        "compatible_device_ids": [
+                          "device.artemis_professional_video_128kb",
+                          "device.network_card_artemis",
+                          "device.vivaldi_professional",
+                          "device.vivaldi",
+                          "device.hdd_controller_card_32"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "graphics",
+                    "name": "Video card",
+                    "sockets": [
+                      {
+                        "id": "video_card",
+                        "name": "VPCbus32 primary video slot",
+                        "connection": "dedicated_video",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.artemis_video_card",
+                          "device.artemis_video_card_64kb",
+                          "device.artemis_video_card_16kb",
+                          "device.aion_graphics_256kib"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cartridges",
+                    "name": "ROM cartridges",
+                    "sockets": [
+                      {
+                        "id": "system_cartridge",
+                        "name": "System cartridge slot",
+                        "connection": "rom_cartridge",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.rom_cartridge.aionix",
+                          "device.rom_cartridge.aionix_server"
+                        ]
+                      },
+                      {
+                        "id": "application_cartridge",
+                        "name": "Application cartridge slot",
+                        "connection": "rom_cartridge",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.rom_cartridge.business_tools_artemis"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "external",
+                    "name": "External connections",
+                    "sockets": [
+                      {
+                        "id": "flexibus",
+                        "name": "FlexiBUS ports",
+                        "connection": "flexibus",
+                        "capacity": 4,
+                        "compatible_device_ids": [
+                          "device.flexibus_keyboard",
+                          "device.flexiprint40",
+                          "device.flexidisk",
+                          "device.flexidisk_ii",
+                          "device.logix_mouse"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "internal_drive",
+                    "name": "Internal storage",
+                    "sockets": [
+                      {
+                        "id": "internal_drive",
+                        "name": "Internal drive bays",
+                        "connection": "internal_storage",
+                        "capacity": 4,
+                        "compatible_device_ids": [
+                          "device.storage.computer.artemis_pro.525_inch_double_density_floppy_mechanism",
+                          "device.storage.hdd_5mb",
+                          "device.storage.miniscribe_4010",
+                          "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism"
+                        ],
+                        "requirements": [
+                          "Recorded fitted-drive count; additional spare bays are not established."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System architecture",
+                  "description": "Logix Corinna PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "RAM population and software environment",
+                  "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nQualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Network service",
+                  "description": "One removable NIC occupies one of the four general-purpose slots, providing server operation over {network_stack_id} and {network_link_id}. Firmware permits {supported_network_rates_kbps} kbit/s, with the highest listed rate as its ceiling. The actual common rate also depends on every admitted station and qualified link."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "processor_id",
+                  "ref_id": "base_part.erav1_8mhz",
+                  "ref_role": "Processor fitted to this computer"
+                },
+                {
+                  "key": "expansion_bus_bits",
+                  "value": 32
+                },
+                {
+                  "key": "application_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Portable application interface on this host"
+                },
+                {
+                  "key": "network_stack_id",
+                  "ref_id": "technology.logix_tcpip_lan",
+                  "ref_role": "Network stack used by the server"
+                },
+                {
+                  "key": "network_link_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Shared-rate link and negotiation protocol"
+                },
+                {
+                  "key": "supported_network_rates_kbps",
+                  "value": "100, 250, 500, 1000"
+                },
+                {
+                  "key": "memory_standard_id",
+                  "ref_id": "technology.memsocket32",
+                  "ref_role": "Standard of the memory module sockets"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "assumption.corinna_processor_speed",
+        "base_part.aion_4164",
+        "device.ram_256kb_x32",
+        "technology.memsocket32",
+        "device.base_computer.artemis_pro"
+      ],
+      "launch_event_id": "event.network_launch"
     }
   ]
 }
