@@ -10,8 +10,7 @@ const sourceDefinitions=[
 ];
 const objects=[
  'device.subsystem.aurelia.base_memory','device.subsystem.aurelia_plus.base_memory',
- 'device.ram_64kb_x32','device.ram_256kb_x32','device.ram_256kb_x32_2um',
- 'device.artemis_ram_module_prototype','device.artemis_ram_module_64kb'
+ 'device.ram_64kb_x32','device.ram_256kb_x32','device.ram_256kb_x32_2um'
 ];
 const safetyNote='Conditional electrical candidates, not production approvals. Preserve capacity, data width, matched pairs and host-listed modules. Confirm full access/cycle timing, rails, refresh, loading, pinout and grade; do not equate advertised access time with memory cycle time. No 16K-to-64K chip drop-in or new module design is assumed.';
 const start=(record,index)=>{
