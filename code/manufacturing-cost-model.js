@@ -47,7 +47,11 @@ export function chipQuote(profile,date,index,assumptions){
   // Wafer size can change during a process's life: a dated learning state, then the route, then the technology record decide it.
   const diameter=dated?.wafer_diameter_mm??route.wafer_diameter_mm??technology?.fabrication?.wafer_diameter_mm;if(!diameter)throw Error('Missing wafer diameter '+capability.technology_id);
   const params=parameterValues(index.get(profile.record_id)?.technical_specification?.parameters);
-  const area=profile.die_area_by_route?.[routeId]??route.die_area_mm2??(profile.die_area_parameter?params.get(profile.die_area_parameter):profile.die_area_mm2);
+  // A set of identical chips (a ROM set) names its die area and chip count per route in its specification parameters.
+  const named=(m)=>m?.[routeId]!==undefined?params.get(m[routeId]):undefined;
+  const area=profile.die_area_by_route?.[routeId]??named(profile.die_area_parameter_by_route)??route.die_area_mm2??(profile.die_area_parameter?params.get(profile.die_area_parameter):profile.die_area_mm2);
+  // The chip count of a route may change on a date: a list of {date, parameter} then names the parameter in force.
+  const countKey=profile.chip_count_parameter_by_route?.[routeId],count=(Array.isArray(countKey)?params.get(latest(countKey,date)?.parameter):named(profile.chip_count_parameter_by_route))??profile.chip_count??1;if(!(count>0)||countKey!==undefined&&!params.has(Array.isArray(countKey)?latest(countKey,date)?.parameter:countKey))throw Error('Missing chip count '+profile.record_id);
   if(!(area>0))throw Error('Missing die-area estimate '+profile.record_id);
   const state=latest(route.learning,date);if(!state)throw Error('No learning state '+route.id+' on '+date);
   const electrical=state.electrical_yield??Math.min(.95,Math.exp(-state.defects_cm2*area/100)*(1+(route.repair_recovery||0)*state.defects_cm2*area/100));
@@ -56,8 +60,8 @@ export function chipQuote(profile,date,index,assumptions){
   // Wafer cost already includes fab labour, utilities, maintenance and depreciation.
   // Package/test is spent on each accepted die entering assembly, including final rejects.
   const packageTestCost=state.package_test_cost??profile.package_test_cost;
-  const unitCost=(waferCost/(gross*state.wafer_completion*dieYield)+packageTestCost)/state.package_yield;
-  candidates.push({unit_cost:unitCost*(1+assumptions.aion_chip_markup_rate),fabrication_cost:unitCost,aion_markup:unitCost*assumptions.aion_chip_markup_rate,route_id:route.id,capability_id:route.capability_id,release_event_id:route.release_event_id,wafer_diameter_mm:diameter,die_area_mm2:area,gross_die:gross,wafer_completion:state.wafer_completion,electrical_yield:electrical,grade_fraction:grade,package_yield:state.package_yield,processed_wafer_cost:waferCost,package_test_cost:packageTestCost});
+  const chipCost=(waferCost/(gross*state.wafer_completion*dieYield)+packageTestCost)/state.package_yield,unitCost=chipCost*count;
+  candidates.push({unit_cost:unitCost*(1+assumptions.aion_chip_markup_rate),fabrication_cost:unitCost,aion_markup:unitCost*assumptions.aion_chip_markup_rate,route_id:route.id,capability_id:route.capability_id,release_event_id:route.release_event_id,wafer_diameter_mm:diameter,die_area_mm2:area,gross_die:gross,wafer_completion:state.wafer_completion,electrical_yield:electrical,grade_fraction:grade,package_yield:state.package_yield,processed_wafer_cost:waferCost,package_test_cost:packageTestCost,...(count>1?{chip_count:count,chip_fabrication_cost:chipCost}:{})});
  }
  if(!candidates.length)throw Error('No dated fabrication route available for '+profile.record_id+' on '+date);
  return candidates.sort((a,b)=>a.unit_cost-b.unit_cost)[0];
