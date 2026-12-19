@@ -235,6 +235,11 @@ export function generateSales(adjust=(id,e)=>e){
    // Offerings sold to buyers of named computers: units follow those computers, which then leave the general pool for that kind.
    const bh=[a.attach_rates_by_host||[]].flat().find(x=>date>=x.from&&date<=x.until),hostRates=bh?bh.rates:{};
    const hostUnits=name=>{if(!bh.hosts[name])throw Error('Unknown host group '+name);return bh.hosts[name].reduce((n,id)=>n+(sales.get(id)||0),0);};
+   // A computer that only makes sense with others (a network server) follows the computers it serves; the buyers the weights gave it beyond that take the other computers named.
+   for(const [id,rule] of Object.entries(bh?.computers_following_hosts||{})){const p=offers.find(x=>x.product_id===id);if(!p)continue;
+    const open=activeFraction(p.launch_date,start,end),rest=bh.hosts[rule.rest_to].filter(q=>(sales.get(q)||0)>0);
+    for(let n=0;n<20;n++){const have=sales.get(id)||0,want=Math.round(rule.rates.reduce((t,r)=>t+hostUnits(r.host)*r.rate,0)*open),diff=have-want;if(!diff||!rest.length)break;
+     const pool=rest.reduce((t,q)=>t+sales.get(q),0);let left=diff;rest.forEach((q,j)=>{const give=j===rest.length-1?left:Math.round(diff*sales.get(q)/pool);sales.set(q,sales.get(q)+give);left-=give;});sales.set(id,want);}}
    for(const [kind,rate] of Object.entries(a.addon_packages_per_new_computer)){
     // Offerings with an explicit attach rate take that share of new computers; the rest of the pool is shared by weight.
     const fixed=date<=(a.attach_rates_per_new_computer?.until||'')?a.attach_rates_per_new_computer.rates:{};

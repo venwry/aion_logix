@@ -791,18 +791,89 @@
       }
     },
     {
-      "basis": "Abacus 3.0 and Pulse 3.0 per new Corinna in 1981, carried from the rates set for November 1980 (author decisions, 17 December 2026): Abacus 3.0 to 60% of buyers; Pulse 3.0 on its own to 20%, since Abacus 3.0 already includes it. Every other add-on of 1981 still follows the general weighting until the NCC 1981 review; Corinna models introduced in 1981 are to be added to the host list then.",
+      "basis": "Add-ons per new computer in 1981, set at the NCC 1981 review (author decisions of 19 December 2026; the rates are estimates). Software and the earlier add-ons keep their 1980 rates: on the 8-bit computers Abacus 2.0 to 60% of buyers, Pulse 40%, Business Tools 35%, the C IDE 8%, the developer package 6%, the Apple-target C IDE 3%, a second drive to 35% of Berenice Base buyers and 3% of the two-drive models; on Corinna Abacus 3.0 60%, Pulse 3.0 20%, Business Tools 35%, the C IDE 10%, the SDK 5%, the CP/M-80 module 15%, a separate 32 KiB video card 3% and the 16 KiB card 1% until its sale ends. The 256 KB memory module falls from 25% to 15% of Corinna buyers because Corinna Base now has 256 KB; half the servers take one. Networks: 15% of new Corinna computers and 6% of new 8-bit computers are connected, each with a network card and 1.1 cables; hubs give about 1.2 ports per connected computer (4-port 0.07, 8-port 0.08, 16-port 0.02 per connected computer); every server takes one cable. Corinna Server is bought only for a network: one server for every five connected computers, and the buyers the general weighting would give it beyond that take Corinna Base, Color and Mono HD. Messenger Service goes to 60% of servers. An internal hard disk with its controller card goes to 4% of buyers of Corinna models without a hard disk, and a second disk to 15% of servers. The GlyphOS CP/M 2.0 cartridge sold without a card is set at 4% of new 8-bit computers as a stand-in for owners of earlier computers, who are not modelled. AION Development Team, whose launch is not yet reviewed, is set at 15% of servers as a placeholder. Owners of earlier computers who add a network card are not counted. Services still follow the general weighting.",
       "from": "1981-06-15",
       "until": "1981-12-15",
       "hosts": {
+        "eight_bit": [
+          "product.berenice_base",
+          "product.berenice_mono",
+          "product.berenice_color"
+        ],
+        "one_drive": [
+          "product.berenice_base"
+        ],
+        "two_drive": [
+          "product.berenice_mono",
+          "product.berenice_color"
+        ],
         "corinna": [
           "product.artemis_128_mono",
           "product.artemis_256_mono_pro",
           "product.artemis_256_color",
           "product.artemis_256_mono_hd"
+        ],
+        "corinna_current": [
+          "product.artemis_128_mono",
+          "product.artemis_256_color",
+          "product.artemis_256_mono_hd"
+        ],
+        "corinna_no_disk": [
+          "product.artemis_128_mono",
+          "product.artemis_256_mono_pro",
+          "product.artemis_256_color"
+        ],
+        "server": [
+          "product.artemis_pro_512_server"
         ]
       },
       "rates": {
+        "product.abacus_2": [
+          {
+            "host": "eight_bit",
+            "rate": 0.6
+          }
+        ],
+        "product.pulse_1": [
+          {
+            "host": "eight_bit",
+            "rate": 0.4
+          }
+        ],
+        "product.business_tools_aurelia": [
+          {
+            "host": "eight_bit",
+            "rate": 0.35
+          }
+        ],
+        "product.simple_c_z80": [
+          {
+            "host": "eight_bit",
+            "rate": 0.08
+          }
+        ],
+        "product.aurelia_sdk": [
+          {
+            "host": "eight_bit",
+            "rate": 0.06
+          }
+        ],
+        "product.aion_c_2_cpm": [
+          {
+            "host": "eight_bit",
+            "rate": 0.03
+          }
+        ],
+        "product.device_flexidisk_ii": [
+          {
+            "host": "one_drive",
+            "rate": 0.35
+          },
+          {
+            "host": "two_drive",
+            "rate": 0.03
+          }
+        ],
         "product.abacus_3": [
           {
             "host": "corinna",
@@ -814,7 +885,158 @@
             "host": "corinna",
             "rate": 0.2
           }
+        ],
+        "product.business_tools_artemis": [
+          {
+            "host": "corinna",
+            "rate": 0.35
+          }
+        ],
+        "product.aion_c_ide": [
+          {
+            "host": "corinna",
+            "rate": 0.1
+          }
+        ],
+        "product.artemis_sdk": [
+          {
+            "host": "corinna",
+            "rate": 0.05
+          }
+        ],
+        "product.device_artemis_cpm80_module": [
+          {
+            "host": "corinna",
+            "rate": 0.15
+          }
+        ],
+        "product.ram_256kb_bank": [
+          {
+            "host": "corinna",
+            "rate": 0.15
+          },
+          {
+            "host": "server",
+            "rate": 0.5
+          }
+        ],
+        "product.device_artemis_video_card": [
+          {
+            "host": "corinna",
+            "rate": 0.03
+          }
+        ],
+        "product.device_artemis_video_card_16kb": [
+          {
+            "host": "corinna",
+            "rate": 0.01
+          }
+        ],
+        "product.device_network_card_artemis": [
+          {
+            "host": "corinna",
+            "rate": 0.15
+          }
+        ],
+        "product.device_network_card_aurelia": [
+          {
+            "host": "eight_bit",
+            "rate": 0.06
+          }
+        ],
+        "product.retail.connect_office": [
+          {
+            "host": "corinna",
+            "rate": 0.165
+          },
+          {
+            "host": "eight_bit",
+            "rate": 0.066
+          },
+          {
+            "host": "server",
+            "rate": 1
+          }
+        ],
+        "product.device_network_hub_4_port": [
+          {
+            "host": "corinna",
+            "rate": 0.0105
+          },
+          {
+            "host": "eight_bit",
+            "rate": 0.0042
+          }
+        ],
+        "product.device_network_hub_8_port": [
+          {
+            "host": "corinna",
+            "rate": 0.012
+          },
+          {
+            "host": "eight_bit",
+            "rate": 0.0048
+          }
+        ],
+        "product.device_network_hub_16_port": [
+          {
+            "host": "corinna",
+            "rate": 0.003
+          },
+          {
+            "host": "eight_bit",
+            "rate": 0.0012
+          }
+        ],
+        "product.messenger_service": [
+          {
+            "host": "server",
+            "rate": 0.6
+          }
+        ],
+        "product.aion_development_team": [
+          {
+            "host": "server",
+            "rate": 0.15
+          }
+        ],
+        "product.internal_hard_disk_5mb": [
+          {
+            "host": "corinna_no_disk",
+            "rate": 0.04
+          },
+          {
+            "host": "server",
+            "rate": 0.15
+          }
+        ],
+        "product.sasi_disk_controller_card_32": [
+          {
+            "host": "corinna_no_disk",
+            "rate": 0.04
+          }
+        ],
+        "product.software_cpm_aurelia_networking": [
+          {
+            "host": "eight_bit",
+            "rate": 0.04
+          }
         ]
+      },
+      "computers_following_hosts": {
+        "product.artemis_pro_512_server": {
+          "rates": [
+            {
+              "host": "corinna",
+              "rate": 0.03
+            },
+            {
+              "host": "eight_bit",
+              "rate": 0.012
+            }
+          ],
+          "rest_to": "corinna_current"
+        }
       }
     }
   ],
