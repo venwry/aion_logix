@@ -5771,7 +5771,7 @@
       "id": "base_part.software.cpm_aurelia.rom_eprom_eeprom_or_media_selection",
       "name": "CP/M Aurelia — programmed ROM storage set",
       "kind": "supplied_assembly",
-      "description": "One complete, image-specific set of packaged ROM devices for the CP/M Aurelia cartridge. The carrier PCB, connector, enclosure and software delivery items are supplied separately.",
+      "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -5782,60 +5782,77 @@
       "technology_ids": [],
       "technical_definition": {},
       "specification": [],
-      "requirements": [
-        {
-          "number": 1,
-          "kind": "testing",
-          "description": "Keep this BOM element as one complete supplied storage set. Release its internal ROM-device population and image-specific drawing; quantity one means one set, not one chip."
-        }
-      ],
+      "requirements": [],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Supply boundary and ownership",
-            "description": "Logix supplies one combined storage set containing the packaged ROM devices programmed or masked for {software_image}. AION Labs is the intended manufacturer of production mask-ROM chips under {rom_recipe}; Logix remains the set supplier and integration authority. Exclude the separately supplied carrier PCB, connector, sockets, decoding/buffering, enclosure, label, hardware packout, software licence and documentation. No writable RAM is included."
+            "chapter_name": "Purpose",
+            "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
           },
           {
             "number": 2,
-            "chapter_name": "Image allocation and device population",
-            "description": "The installed storage capacity, used image bytes, identification/checksum allocation and reserved space must be fixed from the accepted linked image. No ROM capacity or chip count is established by the host RAM requirement. Store the integrated CP/M, platform extensions and shared GlyphUI release; motherboard boot/monitor ROM and the Business Tools application cartridge are outside this set."
+            "chapter_name": "Capacity and chips",
+            "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
           },
           {
             "number": 3,
-            "chapter_name": "Storage technology and production route",
-            "description": "Stable production images use mask ROM. Purchased EPROMs may serve development and small correction batches. EEPROM is not the default. Keep the mask-ROM baseline and EPROM alternative separate in the production drawing and costing. Replacement cartridges provide the update path; no in-system erase/program capability is implied."
+            "chapter_name": "Manufacture",
+            "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
           },
           {
             "number": 4,
-            "chapter_name": "Electrical organisation and physical package",
-            "description": "The storage interface is {interface_width_bits} bits wide, using the Aurelia bank-selection mechanism. Direct execution does not imply zero-wait operation. Specify the exact packaged-device pinout, temperature grade, marking and mounting requirements. Socket or solder details, board area, decoupling and connector protection belong to the carrier assembly and must fit its released envelope."
+            "chapter_name": "Electrical and package",
+            "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
           },
           {
             "number": 5,
-            "chapter_name": "Image installation, test and revision control",
-            "description": "A software revision requires assessed new masks or reprogramming, replacement stock and obsolete-stock handling."
-          },
-          {
-            "number": 6,
-            "chapter_name": "Manufacturing-cost input boundary",
-            "description": "For internal mask-ROM production, establish density-specific die area, usable dies per wafer, wafer route, probe/test flow and package before calculating cost. Cost estimates must state wafer/probe and assembly/final-test yield assumptions, mask/setup allocation, lot size, handling and test labour, scrap and rework. For purchased EPROMs use the device quote plus programming operations. Keep prices, changing yields, production volumes and amortisation assumptions in calculation evidence; do not add carrier, enclosure or software costs again."
+            "chapter_name": "Updates",
+            "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
           }
         ],
         "parameters": [
           {
             "key": "software_image",
             "ref_id": "software_edition.cpm_aurelia",
-            "ref_role": "Software edition whose accepted release image is stored in this set"
+            "ref_role": "Software held in the set"
           },
           {
             "key": "rom_recipe",
             "ref_id": "manufacturing_capability.aion_mask_rom_3um",
-            "ref_role": "AION production recipe proposed for density- and image-specific mask-ROM qualification"
+            "ref_role": "AION Labs recipe under which the chips are made"
           },
           {
             "key": "interface_width_bits",
             "value": 8
+          },
+          {
+            "key": "chip_count",
+            "value": 3
+          },
+          {
+            "key": "chip_capacity_kb",
+            "value": 8
+          },
+          {
+            "key": "capacity_kb",
+            "value": 24
+          },
+          {
+            "key": "process_um",
+            "value": 3
+          },
+          {
+            "key": "die_area_mm2",
+            "value": 14
+          },
+          {
+            "key": "access_ns",
+            "value": 450
+          },
+          {
+            "key": "package_pins",
+            "value": 24
           }
         ]
       }
@@ -5890,7 +5907,7 @@
       "id": "base_part.software.business_tools_aurelia.rom_eprom_eeprom_or_media_selection",
       "name": "Business Tools Aurelia — programmed ROM storage set",
       "kind": "supplied_assembly",
-      "description": "One complete, image-specific set of packaged ROM devices for the Business Tools Aurelia cartridge. The carrier PCB, connector, enclosure and software delivery items are supplied separately.",
+      "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -5901,64 +5918,77 @@
       "technology_ids": [],
       "technical_definition": {},
       "specification": [],
-      "requirements": [
-        {
-          "number": 1,
-          "kind": "testing",
-          "description": "Keep this BOM element as one complete supplied storage set. Release its internal ROM-device population and image-specific drawing; quantity one means one set, not one chip."
-        }
-      ],
+      "requirements": [],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Supply boundary and ownership",
-            "description": "Logix supplies one combined storage set containing the packaged ROM devices programmed or masked for {software_image}. AION Labs is the intended manufacturer of production mask-ROM chips under {rom_recipe}; Logix remains the set supplier and integration authority. Exclude the separately supplied carrier PCB, connector, sockets, decoding/buffering, enclosure, label, hardware packout, software licence and documentation. No writable RAM is included."
+            "chapter_name": "Purpose",
+            "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
           },
           {
             "number": 2,
-            "chapter_name": "Image allocation and device population",
-            "description": "Installed cartridge capacity is {rom_capacity_bytes} bytes. Shared GlyphUI code belongs to the CP/M system cartridge and is not duplicated here. Either two 8 KiB ×8 devices or four 4 KiB ×8 devices are fitted."
+            "chapter_name": "Capacity and chips",
+            "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
           },
           {
             "number": 3,
-            "chapter_name": "Storage technology and production route",
-            "description": "Stable production images use mask ROM. Purchased EPROMs may serve development and small correction batches. EEPROM is not the default. Keep the mask-ROM baseline and EPROM alternative separate in the production drawing and costing. Replacement cartridges provide the update path; no in-system erase/program capability is implied."
+            "chapter_name": "Manufacture",
+            "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
           },
           {
             "number": 4,
-            "chapter_name": "Electrical organisation and physical package",
-            "description": "The storage interface is {interface_width_bits} bits wide, using the Aurelia bank-selection mechanism. Direct execution does not imply zero-wait operation. Specify the exact packaged-device pinout, temperature grade, marking and mounting requirements. Socket or solder details, board area, decoupling and connector protection belong to the carrier assembly and must fit its released envelope."
+            "chapter_name": "Electrical and package",
+            "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
           },
           {
             "number": 5,
-            "chapter_name": "Image installation, test and revision control",
-            "description": "A software revision requires assessed new masks or reprogramming, replacement stock and obsolete-stock handling."
-          },
-          {
-            "number": 6,
-            "chapter_name": "Manufacturing-cost input boundary",
-            "description": "For internal mask-ROM production, establish density-specific die area, usable dies per wafer, wafer route, probe/test flow and package before calculating cost. Cost estimates must state wafer/probe and assembly/final-test yield assumptions, mask/setup allocation, lot size, handling and test labour, scrap and rework. For purchased EPROMs use the device quote plus programming operations. Keep prices, changing yields, production volumes and amortisation assumptions in calculation evidence; do not add carrier, enclosure or software costs again."
+            "chapter_name": "Updates",
+            "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
           }
         ],
         "parameters": [
           {
             "key": "software_image",
             "ref_id": "software_edition.business_tools_aurelia",
-            "ref_role": "Software edition whose accepted release image is stored in this set"
+            "ref_role": "Software held in the set"
           },
           {
             "key": "rom_recipe",
             "ref_id": "manufacturing_capability.aion_mask_rom_3um",
-            "ref_role": "AION production recipe proposed for density- and image-specific mask-ROM qualification"
+            "ref_role": "AION Labs recipe under which the chips are made"
           },
           {
             "key": "interface_width_bits",
             "value": 8
           },
           {
-            "key": "rom_capacity_bytes",
-            "value": 16384
+            "key": "chip_count",
+            "value": 2
+          },
+          {
+            "key": "chip_capacity_kb",
+            "value": 8
+          },
+          {
+            "key": "capacity_kb",
+            "value": 16
+          },
+          {
+            "key": "process_um",
+            "value": 3
+          },
+          {
+            "key": "die_area_mm2",
+            "value": 14
+          },
+          {
+            "key": "access_ns",
+            "value": 450
+          },
+          {
+            "key": "package_pins",
+            "value": 24
           }
         ]
       }
@@ -6013,7 +6043,7 @@
       "id": "base_part.software.aionix.rom_eprom_eeprom_or_media_selection",
       "name": "Kinetix Corinna — programmed ROM storage set",
       "kind": "supplied_assembly",
-      "description": "One complete, image-specific set of packaged ROM devices for the Kinetix Corinna cartridge. The carrier PCB, connector, enclosure and software delivery items are supplied separately.",
+      "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -6024,60 +6054,106 @@
       "technology_ids": [],
       "technical_definition": {},
       "specification": [],
-      "requirements": [
-        {
-          "number": 1,
-          "kind": "testing",
-          "description": "Keep this BOM element as one complete supplied storage set. Release its internal ROM-device population and image-specific drawing; quantity one means one set, not one chip."
-        }
-      ],
+      "requirements": [],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Supply boundary and ownership",
-            "description": "Logix supplies one combined storage set containing the packaged ROM devices programmed or masked for {software_image}. AION Labs is the intended manufacturer of production mask-ROM chips under {rom_recipe}; Logix remains the set supplier and integration authority. Exclude the separately supplied carrier PCB, connector, sockets, decoding/buffering, enclosure, label, hardware packout, software licence and documentation. No writable RAM is included."
+            "chapter_name": "Purpose",
+            "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
           },
           {
             "number": 2,
-            "chapter_name": "Image allocation and device population",
-            "description": "The installed storage capacity, used image bytes, identification/checksum allocation and reserved space must be fixed from the accepted linked image. No ROM capacity or chip count is established by the host RAM requirement. Keep writable runtime state in host RAM; this set contains read-only code, constants and image identification."
+            "chapter_name": "Capacity and chips",
+            "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time. It is therefore larger than the software it holds. Until May 1981 the set was {chip_count_first} chips, {capacity_first_kb} KB in all."
           },
           {
             "number": 3,
-            "chapter_name": "Storage technology and production route",
-            "description": "Stable production images use mask ROM. Purchased EPROMs may serve development and small correction batches. EEPROM is not the default. Keep the mask-ROM baseline and EPROM alternative separate in the production drawing and costing. Replacement cartridges provide the update path; no in-system erase/program capability is implied."
+            "chapter_name": "Manufacture",
+            "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². From July 1982 the set is {chip_count_2um} chips of {chip_capacity_2um_kb} KB each, {capacity_2um_kb} KB in all, made on the 2 µm process ({rom_recipe_2um}) with a die of about {die_area_2um_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
           },
           {
             "number": 4,
-            "chapter_name": "Electrical organisation and physical package",
-            "description": "The preferred costing baseline is a {interface_width_bits}-bit XIP interface assembled from four parallel 8-bit ROM lanes. Device density and number of banks remain to be selected. A narrower ROM population requires separately specified width adaptation, fetch sequencing and wait states; its extra hardware belongs to the carrier, not an uncounted storage allowance. Direct execution does not imply zero-wait operation. Specify the exact packaged-device pinout, temperature grade, marking and mounting requirements. Socket or solder details, board area, decoupling and connector protection belong to the carrier assembly and must fit its released envelope."
+            "chapter_name": "Electrical and package",
+            "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
           },
           {
             "number": 5,
-            "chapter_name": "Image installation, test and revision control",
-            "description": "A software revision requires assessed new masks or reprogramming, replacement stock and obsolete-stock handling."
-          },
-          {
-            "number": 6,
-            "chapter_name": "Manufacturing-cost input boundary",
-            "description": "For internal mask-ROM production, establish density-specific die area, usable dies per wafer, wafer route, probe/test flow and package before calculating cost. Cost estimates must state wafer/probe and assembly/final-test yield assumptions, mask/setup allocation, lot size, handling and test labour, scrap and rework. For purchased EPROMs use the device quote plus programming operations. Keep prices, changing yields, production volumes and amortisation assumptions in calculation evidence; do not add carrier, enclosure or software costs again."
+            "chapter_name": "Updates",
+            "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
           }
         ],
         "parameters": [
           {
             "key": "software_image",
             "ref_id": "software_edition.aionix",
-            "ref_role": "Software edition whose accepted release image is stored in this set"
+            "ref_role": "Software held in the set"
           },
           {
             "key": "rom_recipe",
             "ref_id": "manufacturing_capability.aion_mask_rom_3um",
-            "ref_role": "AION production recipe proposed for density- and image-specific mask-ROM qualification"
+            "ref_role": "AION Labs recipe under which the chips are made"
           },
           {
             "key": "interface_width_bits",
             "value": 32
+          },
+          {
+            "key": "chip_count",
+            "value": 12
+          },
+          {
+            "key": "chip_capacity_kb",
+            "value": 16
+          },
+          {
+            "key": "capacity_kb",
+            "value": 192
+          },
+          {
+            "key": "process_um",
+            "value": 3
+          },
+          {
+            "key": "die_area_mm2",
+            "value": 25
+          },
+          {
+            "key": "access_ns",
+            "value": 250
+          },
+          {
+            "key": "package_pins",
+            "value": 28
+          },
+          {
+            "key": "chip_count_first",
+            "value": 8
+          },
+          {
+            "key": "capacity_first_kb",
+            "value": 128
+          },
+          {
+            "key": "chip_count_2um",
+            "value": 8
+          },
+          {
+            "key": "chip_capacity_2um_kb",
+            "value": 32
+          },
+          {
+            "key": "capacity_2um_kb",
+            "value": 256
+          },
+          {
+            "key": "rom_recipe_2um",
+            "ref_id": "manufacturing_capability.aion_nmos_2um_logic",
+            "ref_role": "AION Labs process on which the 32 KB chips are made"
+          },
+          {
+            "key": "die_area_2um_mm2",
+            "value": 22
           }
         ]
       }
@@ -6132,7 +6208,7 @@
       "id": "base_part.software.business_tools_artemis.rom_eprom_eeprom_or_media_selection",
       "name": "Business Tools Corinna — programmed ROM storage set",
       "kind": "supplied_assembly",
-      "description": "One complete, image-specific set of packaged ROM devices for the Business Tools Corinna cartridge. The carrier PCB, connector, enclosure and software delivery items are supplied separately.",
+      "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -6143,60 +6219,77 @@
       "technology_ids": [],
       "technical_definition": {},
       "specification": [],
-      "requirements": [
-        {
-          "number": 1,
-          "kind": "testing",
-          "description": "Keep this BOM element as one complete supplied storage set. Release its internal ROM-device population and image-specific drawing; quantity one means one set, not one chip."
-        }
-      ],
+      "requirements": [],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Supply boundary and ownership",
-            "description": "Logix supplies one combined storage set containing the packaged ROM devices programmed or masked for {software_image}. AION Labs is the intended manufacturer of production mask-ROM chips under {rom_recipe}; Logix remains the set supplier and integration authority. Exclude the separately supplied carrier PCB, connector, sockets, decoding/buffering, enclosure, label, hardware packout, software licence and documentation. No writable RAM is included."
+            "chapter_name": "Purpose",
+            "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
           },
           {
             "number": 2,
-            "chapter_name": "Image allocation and device population",
-            "description": "The installed storage capacity, used image bytes, identification/checksum allocation and reserved space must be fixed from the accepted linked image. No ROM capacity or chip count is established by the host RAM requirement. Keep writable runtime state in host RAM; this set contains read-only code, constants and image identification."
+            "chapter_name": "Capacity and chips",
+            "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
           },
           {
             "number": 3,
-            "chapter_name": "Storage technology and production route",
-            "description": "Stable production images use mask ROM. Purchased EPROMs may serve development and small correction batches. EEPROM is not the default. Keep the mask-ROM baseline and EPROM alternative separate in the production drawing and costing. Replacement cartridges provide the update path; no in-system erase/program capability is implied."
+            "chapter_name": "Manufacture",
+            "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
           },
           {
             "number": 4,
-            "chapter_name": "Electrical organisation and physical package",
-            "description": "The preferred costing baseline is a {interface_width_bits}-bit XIP interface assembled from four parallel 8-bit ROM lanes. Device density and number of banks remain to be selected. A narrower ROM population requires separately specified width adaptation, fetch sequencing and wait states; its extra hardware belongs to the carrier, not an uncounted storage allowance. Direct execution does not imply zero-wait operation. Specify the exact packaged-device pinout, temperature grade, marking and mounting requirements. Socket or solder details, board area, decoupling and connector protection belong to the carrier assembly and must fit its released envelope."
+            "chapter_name": "Electrical and package",
+            "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
           },
           {
             "number": 5,
-            "chapter_name": "Image installation, test and revision control",
-            "description": "A software revision requires assessed new masks or reprogramming, replacement stock and obsolete-stock handling."
-          },
-          {
-            "number": 6,
-            "chapter_name": "Manufacturing-cost input boundary",
-            "description": "For internal mask-ROM production, establish density-specific die area, usable dies per wafer, wafer route, probe/test flow and package before calculating cost. Cost estimates must state wafer/probe and assembly/final-test yield assumptions, mask/setup allocation, lot size, handling and test labour, scrap and rework. For purchased EPROMs use the device quote plus programming operations. Keep prices, changing yields, production volumes and amortisation assumptions in calculation evidence; do not add carrier, enclosure or software costs again."
+            "chapter_name": "Updates",
+            "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
           }
         ],
         "parameters": [
           {
             "key": "software_image",
             "ref_id": "software_edition.business_tools_artemis",
-            "ref_role": "Software edition whose accepted release image is stored in this set"
+            "ref_role": "Software held in the set"
           },
           {
             "key": "rom_recipe",
             "ref_id": "manufacturing_capability.aion_mask_rom_3um",
-            "ref_role": "AION production recipe proposed for density- and image-specific mask-ROM qualification"
+            "ref_role": "AION Labs recipe under which the chips are made"
           },
           {
             "key": "interface_width_bits",
             "value": 32
+          },
+          {
+            "key": "chip_count",
+            "value": 4
+          },
+          {
+            "key": "chip_capacity_kb",
+            "value": 16
+          },
+          {
+            "key": "capacity_kb",
+            "value": 64
+          },
+          {
+            "key": "process_um",
+            "value": 3
+          },
+          {
+            "key": "die_area_mm2",
+            "value": 25
+          },
+          {
+            "key": "access_ns",
+            "value": 250
+          },
+          {
+            "key": "package_pins",
+            "value": 28
           }
         ]
       }
@@ -6251,7 +6344,7 @@
       "id": "base_part.software.aionix_server.rom_eprom_eeprom_or_media_selection",
       "name": "Kinetix Server — programmed ROM storage set",
       "kind": "supplied_assembly",
-      "description": "One complete, image-specific set of packaged ROM devices for the Kinetix Server cartridge. The carrier PCB, connector, enclosure and software delivery items are supplied separately.",
+      "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -6262,60 +6355,98 @@
       "technology_ids": [],
       "technical_definition": {},
       "specification": [],
-      "requirements": [
-        {
-          "number": 1,
-          "kind": "testing",
-          "description": "Keep this BOM element as one complete supplied storage set. Release its internal ROM-device population and image-specific drawing; quantity one means one set, not one chip."
-        }
-      ],
+      "requirements": [],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Supply boundary and ownership",
-            "description": "Logix supplies one combined storage set containing the packaged ROM devices programmed or masked for {software_image}. AION Labs is the intended manufacturer of production mask-ROM chips under {rom_recipe}; Logix remains the set supplier and integration authority. Exclude the separately supplied carrier PCB, connector, sockets, decoding/buffering, enclosure, label, hardware packout, software licence and documentation. No writable RAM is included."
+            "chapter_name": "Purpose",
+            "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
           },
           {
             "number": 2,
-            "chapter_name": "Image allocation and device population",
-            "description": "The installed storage capacity, used image bytes, identification/checksum allocation and reserved space must be fixed from the accepted linked image. No ROM capacity or chip count is established by the host RAM requirement. This stores the complete Kinetix system and networking image, not a networking-only delta. Do not also count a separate base Kinetix storage set for this cartridge."
+            "chapter_name": "Capacity and chips",
+            "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
           },
           {
             "number": 3,
-            "chapter_name": "Storage technology and production route",
-            "description": "Stable production images use mask ROM. Purchased EPROMs may serve development and small correction batches. EEPROM is not the default. Keep the mask-ROM baseline and EPROM alternative separate in the production drawing and costing. Replacement cartridges provide the update path; no in-system erase/program capability is implied."
+            "chapter_name": "Manufacture",
+            "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². From July 1982 the set is {chip_count_2um} chips of {chip_capacity_2um_kb} KB each, {capacity_2um_kb} KB in all, made on the 2 µm process ({rom_recipe_2um}) with a die of about {die_area_2um_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
           },
           {
             "number": 4,
-            "chapter_name": "Electrical organisation and physical package",
-            "description": "The preferred costing baseline is a {interface_width_bits}-bit XIP interface assembled from four parallel 8-bit ROM lanes. Device density and number of banks remain to be selected. A narrower ROM population requires separately specified width adaptation, fetch sequencing and wait states; its extra hardware belongs to the carrier, not an uncounted storage allowance. Direct execution does not imply zero-wait operation. Specify the exact packaged-device pinout, temperature grade, marking and mounting requirements. Socket or solder details, board area, decoupling and connector protection belong to the carrier assembly and must fit its released envelope."
+            "chapter_name": "Electrical and package",
+            "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
           },
           {
             "number": 5,
-            "chapter_name": "Image installation, test and revision control",
-            "description": "A software revision requires assessed new masks or reprogramming, replacement stock and obsolete-stock handling."
-          },
-          {
-            "number": 6,
-            "chapter_name": "Manufacturing-cost input boundary",
-            "description": "For internal mask-ROM production, establish density-specific die area, usable dies per wafer, wafer route, probe/test flow and package before calculating cost. Cost estimates must state wafer/probe and assembly/final-test yield assumptions, mask/setup allocation, lot size, handling and test labour, scrap and rework. For purchased EPROMs use the device quote plus programming operations. Keep prices, changing yields, production volumes and amortisation assumptions in calculation evidence; do not add carrier, enclosure or software costs again."
+            "chapter_name": "Updates",
+            "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
           }
         ],
         "parameters": [
           {
             "key": "software_image",
             "ref_id": "software_edition.aionix_server",
-            "ref_role": "Software edition whose accepted release image is stored in this set"
+            "ref_role": "Software held in the set"
           },
           {
             "key": "rom_recipe",
             "ref_id": "manufacturing_capability.aion_mask_rom_3um",
-            "ref_role": "AION production recipe proposed for density- and image-specific mask-ROM qualification"
+            "ref_role": "AION Labs recipe under which the chips are made"
           },
           {
             "key": "interface_width_bits",
             "value": 32
+          },
+          {
+            "key": "chip_count",
+            "value": 12
+          },
+          {
+            "key": "chip_capacity_kb",
+            "value": 16
+          },
+          {
+            "key": "capacity_kb",
+            "value": 192
+          },
+          {
+            "key": "process_um",
+            "value": 3
+          },
+          {
+            "key": "die_area_mm2",
+            "value": 25
+          },
+          {
+            "key": "access_ns",
+            "value": 250
+          },
+          {
+            "key": "package_pins",
+            "value": 28
+          },
+          {
+            "key": "chip_count_2um",
+            "value": 8
+          },
+          {
+            "key": "chip_capacity_2um_kb",
+            "value": 32
+          },
+          {
+            "key": "capacity_2um_kb",
+            "value": 256
+          },
+          {
+            "key": "rom_recipe_2um",
+            "ref_id": "manufacturing_capability.aion_nmos_2um_logic",
+            "ref_role": "AION Labs process on which the 32 KB chips are made"
+          },
+          {
+            "key": "die_area_2um_mm2",
+            "value": 22
           }
         ]
       }
@@ -6370,7 +6501,7 @@
       "id": "base_part.software.cpm_aurelia_networking.rom_eprom_eeprom_or_media_selection",
       "name": "Networking CP/M Aurelia — programmed ROM storage set",
       "kind": "supplied_assembly",
-      "description": "One complete, image-specific set of packaged ROM devices for the Networking CP/M Aurelia cartridge. The carrier PCB, connector, enclosure and software delivery items are supplied separately.",
+      "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -6381,60 +6512,77 @@
       "technology_ids": [],
       "technical_definition": {},
       "specification": [],
-      "requirements": [
-        {
-          "number": 1,
-          "kind": "testing",
-          "description": "Keep this BOM element as one complete supplied storage set. Release its internal ROM-device population and image-specific drawing; quantity one means one set, not one chip."
-        }
-      ],
+      "requirements": [],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Supply boundary and ownership",
-            "description": "Logix supplies one combined storage set containing the packaged ROM devices programmed or masked for {software_image}. AION Labs is the intended manufacturer of production mask-ROM chips under {rom_recipe}; Logix remains the set supplier and integration authority. Exclude the separately supplied carrier PCB, connector, sockets, decoding/buffering, enclosure, label, hardware packout, software licence and documentation. No writable RAM is included."
+            "chapter_name": "Purpose",
+            "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
           },
           {
             "number": 2,
-            "chapter_name": "Image allocation and device population",
-            "description": "The installed storage capacity, used image bytes, identification/checksum allocation and reserved space must be fixed from the accepted linked image. No ROM capacity or chip count is established by the host RAM requirement. Before sizing, explicitly resolve whether the installed networking system image incorporates the base CP/M release or relies on a separate resident image. The software dependency alone does not establish a second physical cartridge; do not assume either image boundary or an extra ROM set."
+            "chapter_name": "Capacity and chips",
+            "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
           },
           {
             "number": 3,
-            "chapter_name": "Storage technology and production route",
-            "description": "Stable production images use mask ROM. Purchased EPROMs may serve development and small correction batches. EEPROM is not the default. Keep the mask-ROM baseline and EPROM alternative separate in the production drawing and costing. Replacement cartridges provide the update path; no in-system erase/program capability is implied."
+            "chapter_name": "Manufacture",
+            "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
           },
           {
             "number": 4,
-            "chapter_name": "Electrical organisation and physical package",
-            "description": "The storage interface is {interface_width_bits} bits wide, using the Aurelia bank-selection mechanism. Direct execution does not imply zero-wait operation. Specify the exact packaged-device pinout, temperature grade, marking and mounting requirements. Socket or solder details, board area, decoupling and connector protection belong to the carrier assembly and must fit its released envelope."
+            "chapter_name": "Electrical and package",
+            "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
           },
           {
             "number": 5,
-            "chapter_name": "Image installation, test and revision control",
-            "description": "A software revision requires assessed new masks or reprogramming, replacement stock and obsolete-stock handling."
-          },
-          {
-            "number": 6,
-            "chapter_name": "Manufacturing-cost input boundary",
-            "description": "For internal mask-ROM production, establish density-specific die area, usable dies per wafer, wafer route, probe/test flow and package before calculating cost. Cost estimates must state wafer/probe and assembly/final-test yield assumptions, mask/setup allocation, lot size, handling and test labour, scrap and rework. For purchased EPROMs use the device quote plus programming operations. Keep prices, changing yields, production volumes and amortisation assumptions in calculation evidence; do not add carrier, enclosure or software costs again."
+            "chapter_name": "Updates",
+            "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
           }
         ],
         "parameters": [
           {
             "key": "software_image",
             "ref_id": "software_edition.cpm_aurelia_networking",
-            "ref_role": "Software edition whose accepted release image is stored in this set"
+            "ref_role": "Software held in the set"
           },
           {
             "key": "rom_recipe",
             "ref_id": "manufacturing_capability.aion_mask_rom_3um",
-            "ref_role": "AION production recipe proposed for density- and image-specific mask-ROM qualification"
+            "ref_role": "AION Labs recipe under which the chips are made"
           },
           {
             "key": "interface_width_bits",
             "value": 8
+          },
+          {
+            "key": "chip_count",
+            "value": 5
+          },
+          {
+            "key": "chip_capacity_kb",
+            "value": 8
+          },
+          {
+            "key": "capacity_kb",
+            "value": 40
+          },
+          {
+            "key": "process_um",
+            "value": 3
+          },
+          {
+            "key": "die_area_mm2",
+            "value": 14
+          },
+          {
+            "key": "access_ns",
+            "value": 450
+          },
+          {
+            "key": "package_pins",
+            "value": 24
           }
         ]
       }
