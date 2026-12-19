@@ -26,7 +26,8 @@ test('RAM comparisons preserve foundation, dated module availability, total capa
  const before=costHash([...index.values()]);const result=buildRamScenarios(index,a);assert.equal(costHash([...index.values()]),before);assert.deepEqual(validateRamScenarios(ram,a,index).errors,[]);
  assert(!result.dates[0].modules.some(m=>m.record_id==='device.ram_256kb_x32'));
  for(const d of result.dates)for(const c of d.configurations)for(const x of c.candidates){const m=d.modules.find(m=>m.record_id===x.module_id);assert(Number.isInteger(x.module_count));assert.equal(x.module_count*m.capacity_kib,c.capacity_kib);if(c.socket_limit!==null)assert(x.module_count<=c.socket_limit);}
- const d=result.dates.at(-1);assert.equal(d.configurations.filter(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===256).length,1);const small=d.configurations.find(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===128);
+ const d=result.dates.at(-1);// Corinna has two board versions from May 1981 (6 MHz and 8 MHz), each with its 256 KiB configuration.
+ assert.equal(d.configurations.filter(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===256).length,2);const small=d.configurations.find(c=>c.host_id==='device.base_computer.artemis'&&c.capacity_kib===128);
  assert(small.candidates.every(c=>c.module_id==='device.ram_64kb_x32'));
  const athena=d.configurations.find(c=>c.host_id==='device.base_computer.athena');assert(athena.candidates.some(c=>c.module_id==='device.ram_256kb_x32_2um'&&c.module_count===1));
 });
