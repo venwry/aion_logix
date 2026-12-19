@@ -157,6 +157,9 @@
         },
         {
           "description": "1981 add-on rates and network adoption (sales inputs): every rate is an estimate. Not modelled: owners of earlier computers who add a network card or the CP/M 2.0 cartridge; services still follow the general weighting; AION Development Team is a placeholder at 15% of servers until its launch is reviewed."
+        },
+        {
+          "description": "Capacity for 1981: not verified whether Tandon could deliver 30,000 hard disks in the second half of 1981, what Seagate built in calendar 1981, the output of the floppy drive makers in 1981 (Logix needs about 440,000 to 485,000 drives), the size of the first San Jose building, and the cost of the second (taken at USD 4 million). The staff kept on the third shift of the first chip line is not planned in detail."
         }
       ],
       "priority": 6,
@@ -635,9 +638,6 @@
           "description": "Move to 2.0 µm: authorized on 19 December 2026. Left for the 1982 and 1983 reviews: the small 32-bit controllers and the 4 Kbit static memory redone for 1.5 µm, and the final 3 µm run of the 8-bit chips."
         },
         {
-          "description": "Hard-disk demand and supply, reviewer's simulation of 19 December 2026: after the offering changes the sales model has about 24,800 Corinna Mono HD and 9,800 Corinna Server in 1981, about 35,000 hard disks before add-ons; Seagate alone reported about 13,000 drives in its year to June 1981, so a second supplier is proposed (change.tandon_second_source_hard_disks). The model itself hardly reacts to the drive's cost: a drive 20% cheaper lowers Corinna Mono HD's price by only about USD 110, because the price is set between break-even and the rival's price, and the split between models does not follow price. With the model's own elasticity of 3.0 and the saving passed on in full, a drive 20, 40 or 60% cheaper would lower the price by about 6, 12 or 18% and raise sales by about 19, 40 or 62%, to about 30,000, 35,000 or 40,000. To settle at the price step: how much of a cheaper drive Logix passes on, and whether 9,800 servers in the first eight months is too many, since the server's share is a fixed weight and not tied to how many customers build networks."
-        },
-        {
           "description": "Processor speed: authorized on 19 December 2026 (server, Corinna Color and Mono HD at 8 MHz from May 1981; Base and Mono in mid-1982). Not modelled: a higher cost for 150 ns memory chips."
         },
         {
@@ -647,10 +647,7 @@
           "description": "ROM chips outside the six cartridge sets are still costed by a flat allowance: the boot ROMs of the computers, the firmware ROMs of the network and expansion cards, and the Danica system ROM. Decide whether they get the same description and wafer costing."
         },
         {
-          "description": "Step 6 finding, 19 December 2026: with the ROM chip sets counted, the first Cambridge line needs about 48,700 wafers in 1981 (53,200 in the high sales case) against the 44,000 starts of its two-shift run-down; the Kinetix ROM set alone takes about 9,400 wafers. The second line is about half loaded. Hard disks: about 37,400 in 1981 (40,700 in the high case) against Seagate's reported 13,000 in its year to June 1981 and the 25,000 agreed with Tandon. Floppy drives: about 440,000 (485,000). Assembly: about 27,400 computers a month in the second half of 1981 in the high case against 16,000 a month in late 1980."
-        },
-        {
-          "description": "Working list, state of 19 December 2026: steps 1 to 5 are done. Computer prices: every computer at 40% of the way from break-even to the rival system, Berenice Color at 60%, Corinna Base at its COMDEX 1980 price; Messenger Service USD 150. Add-ons of 1981 follow a table of rates per new computer; Corinna Server follows the networks (one for every five connected computers; 15% of new Corinna and 6% of new 8-bit computers are connected). Next: step 6 (capacity and investment), step 7 (market reactions and campaign), step 8 (finance and baseline)."
+          "description": "Working list, state of 19 December 2026: steps 1 to 5 are done. Step 6 (capacity and investment): four proposals wait for authorization: change.first_line_three_shifts_1981, change.hard_disk_supply_1981, change.floppy_drive_contracts_1981 and change.logix_second_assembly_building_1981. The calculation inputs already hold three shifts on the first line in 1981 (66,000 starts) and USD 4 million more Logix investment in 1981 for the second building. Next: step 7 (market reactions and campaign), step 8 (finance and baseline)."
         }
       ],
       "priority": 8,
@@ -3022,6 +3019,337 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.first_line_three_shifts_1981",
+      "category": "foundation",
+      "created_at": "2026-12-19T20:35:00Z",
+      "title": "AION Labs: the first line keeps three shifts through 1981",
+      "reason": "With the ROM chip sets counted from the wafer, the first Cambridge line needs about 48,700 wafers in 1981 and about 53,200 in the high sales case, against the 44,000 starts of the two-shift run-down; the Kinetix ROM set alone takes about 9,400. The author decided on 19 December 2026 to keep three shifts through 1981 (66,000 starts) and to start the run-down in 1982. The closing date of mid-1983 is kept; two shifts in 1982 and one in 1983 are the reviewer's reading of the later steps.",
+      "elements": [
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.aion_labs_process_policy",
+          "before": {
+            "id": "assumption.aion_labs_process_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs"
+            ],
+            "topic": "AION Labs: pace of new processes, rotation of production lines and reinvestment",
+            "statements": [
+              "AION Labs moves from 3 µm straight to 2.0 µm, in production in mid-1981, then to 1.5 µm in December 1982, a 1.2 µm CMOS process in 1985 and 1.0 µm in 1987. No intermediate 2.75 µm step is taken: each chip is redrawn and requalified once.",
+              "A new production line opens on rules already proven, so that it starts with one new thing at a time.",
+              "Production lines rotate. When a new line carries a chip, the old line stops making it; an old line is run down shift by shift and closed, not kept full with products for outside sale. The 3 µm line drops to two shifts in 1981 and one in 1982 and closes by mid-1983 after a final run of the chips for the 8-bit computers; its clean room is refitted for the next line.",
+              "The chips move to a finer process in the order of what the move saves. The 64 Kbit memory goes to 2.0 µm in July 1981, the graphics chips in early 1982 and the ERA processor in mid-1982; a large chip gains most, because it is made smaller and far fewer are spoiled. The small controllers of the 32-bit computers are not moved to 2.0 µm, where each would save less than a dollar: they are redone once for 1.5 µm, so that the lines change from 3 µm with 2.0 µm to 2.0 µm with 1.5 µm. A chip redrawn for 2.0 µm takes about 55% of its earlier area.",
+              "AION Labs sells memory outside only in modest amounts, to makers in the Logix ecosystem first: 16 Kbit memory ends with 1980, and 64 Kbit memory stays under about a tenth of the world market. It does not fill spare capacity by starting a price war.",
+              "AION Labs buys its steppers from preferred suppliers who deliver each new model six to nine months before general sale, in return for volume orders and acceptance testing: GCA through 1982, Nikon as a second supplier from 1982, and ASML considered from 1984.",
+              "Once Adam's loans are repaid, AION Labs pays no dividend and puts nearly all its profit into new processes, new lines and chip design.",
+              "The dates are planning targets. In the density of the whole chip they are level with or ahead of the leading makers of the period, so each step carries real risk."
+            ]
+          },
+          "after": {
+            "id": "assumption.aion_labs_process_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs"
+            ],
+            "topic": "AION Labs: pace of new processes, rotation of production lines and reinvestment",
+            "statements": [
+              "AION Labs moves from 3 µm straight to 2.0 µm, in production in mid-1981, then to 1.5 µm in December 1982, a 1.2 µm CMOS process in 1985 and 1.0 µm in 1987. No intermediate 2.75 µm step is taken: each chip is redrawn and requalified once.",
+              "A new production line opens on rules already proven, so that it starts with one new thing at a time.",
+              "Production lines rotate. When a new line carries a chip, the old line stops making it; an old line is run down shift by shift and closed, not kept full with products for outside sale. The 3 µm line keeps three shifts through 1981, when the ROM chips of the system cartridges fill it; it drops to two shifts in 1982 and one in 1983 and closes by mid-1983 after a final run of the chips for the 8-bit computers; its clean room is refitted for the next line.",
+              "The chips move to a finer process in the order of what the move saves. The 64 Kbit memory goes to 2.0 µm in July 1981, the graphics chips in early 1982 and the ERA processor in mid-1982; a large chip gains most, because it is made smaller and far fewer are spoiled. The small controllers of the 32-bit computers are not moved to 2.0 µm, where each would save less than a dollar: they are redone once for 1.5 µm, so that the lines change from 3 µm with 2.0 µm to 2.0 µm with 1.5 µm. A chip redrawn for 2.0 µm takes about 55% of its earlier area.",
+              "AION Labs sells memory outside only in modest amounts, to makers in the Logix ecosystem first: 16 Kbit memory ends with 1980, and 64 Kbit memory stays under about a tenth of the world market. It does not fill spare capacity by starting a price war.",
+              "AION Labs buys its steppers from preferred suppliers who deliver each new model six to nine months before general sale, in return for volume orders and acceptance testing: GCA through 1982, Nikon as a second supplier from 1982, and ASML considered from 1984.",
+              "Once Adam's loans are repaid, AION Labs pays no dividend and puts nearly all its profit into new processes, new lines and chip design.",
+              "The dates are planning targets. In the density of the whole chip they are level with or ahead of the leading makers of the period, so each step carries real risk."
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "assumption.aion_labs_process_policy"
+      ],
+      "launch_event_id": "event.network_launch"
+    },
+    {
+      "id": "change.hard_disk_supply_1981",
+      "category": "foundation",
+      "created_at": "2026-12-19T20:36:00Z",
+      "title": "Hard disks for 1981: 30,000 from Tandon and a two-month stock",
+      "reason": "The sales estimate needs about 37,400 hard disks in 1981 and about 40,700 in the high case, most of them in the second half, while Seagate reported about 13,000 drives in its year to June 1981. The author decided on 19 December 2026 to raise Tandon's volume to 30,000 and to hold a two-month stock built before the launch. The split of two fifths and three fifths between the suppliers no longer holds and is removed. The stock is inside the three months of inventory the sales model already finances. Not verified: whether Tandon could deliver 30,000 hard disks in the second half of 1981.",
+      "elements": [
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.tandon_hdd_supply",
+          "before": {
+            "id": "agreement.tandon_hdd_supply",
+            "title": "Tandon supplies 5 MB hard disks to Logix",
+            "kind": "supply",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.logix",
+                "role": "Buyer"
+              },
+              {
+                "actor_id": "actor.tandon",
+                "role": "Supplier"
+              }
+            ],
+            "description": "Logix needs more hard disks in 1981 than one young maker can deliver: Corinna Mono HD, Corinna Server and the internal hard disk sold as an add-on. It takes a second supplier beside Seagate.",
+            "clauses": [
+              {
+                "id": "clause.tandon_hdd_quantities",
+                "kind": "term",
+                "statement": "Tandon delivers its 5 MB drive with the same interface to Logix from June 1981, in quantities agreed quarter by quarter. Logix plans about two fifths of its hard disks from Tandon and three fifths from Seagate, and each supplier can cover part of the other's share for a time.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.tandon_hdd_qualification",
+                "kind": "qualification",
+                "statement": "Logix qualifies the Tandon drive with its SASI controller card and Kinetix before the first delivery, so that either drive can be fitted in any model.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.tandon_hdd_supply",
+            "title": "Tandon supplies 5 MB hard disks to Logix",
+            "kind": "supply",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.logix",
+                "role": "Buyer"
+              },
+              {
+                "actor_id": "actor.tandon",
+                "role": "Supplier"
+              }
+            ],
+            "description": "Logix needs more hard disks in 1981 than one young maker can deliver: Corinna Mono HD, Corinna Server and the internal hard disk sold as an add-on. It takes a second supplier beside Seagate.",
+            "clauses": [
+              {
+                "id": "clause.tandon_hdd_quantities",
+                "kind": "term",
+                "statement": "Tandon delivers its 5 MB drive with the same interface to Logix from June 1981: at least 30,000 drives in 1981, called off quarter by quarter. Each supplier can cover part of the other's share for a time.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.tandon_hdd_qualification",
+                "kind": "qualification",
+                "statement": "Logix qualifies the Tandon drive with its SASI controller card and Kinetix before the first delivery, so that either drive can be fitted in any model.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.logix_hard_disk_policy",
+          "before": {
+            "id": "assumption.logix_hard_disk_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.logix",
+              "actor.labs",
+              "technology.sasi"
+            ],
+            "topic": "How hard disks connect to Logix computers",
+            "statements": [
+              "Logix chooses its first hard disk from Seagate, but dealers sell any maker's disk that is attractively offered.",
+              "A hard disk outside the computer connects through FlexiBUS, which serves the 8-bit and the 32-bit computers alike. Makers of complete disk systems can sell them to owners of a Corinna without a hard disk.",
+              "A hard disk inside the computer, for buyers who want a clear desk, connects through SASI. Logix follows an existing public standard here and does not define its own.",
+              "Logix helps other makers to build SASI host adapter cards and controllers for its computers, so that any disk that follows the standard can be fitted.",
+              "Makers who set up interfaces of their own are discouraged by supply, not by rules: standard controllers are made in large numbers and cheaply. AION Labs designs a low-cost SASI controller chip of its own from the middle of 1980, on its 2 µm process, and sells it to every maker on equal terms; until the chip exists Logix buys controller boards.",
+              "An interface of a maker's own is welcome only where it does something the standard cannot."
+            ]
+          },
+          "after": {
+            "id": "assumption.logix_hard_disk_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.logix",
+              "actor.labs",
+              "technology.sasi"
+            ],
+            "topic": "How hard disks connect to Logix computers",
+            "statements": [
+              "Logix chooses its first hard disk from Seagate, but dealers sell any maker's disk that is attractively offered.",
+              "A hard disk outside the computer connects through FlexiBUS, which serves the 8-bit and the 32-bit computers alike. Makers of complete disk systems can sell them to owners of a Corinna without a hard disk.",
+              "A hard disk inside the computer, for buyers who want a clear desk, connects through SASI. Logix follows an existing public standard here and does not define its own.",
+              "Logix helps other makers to build SASI host adapter cards and controllers for its computers, so that any disk that follows the standard can be fitted.",
+              "Makers who set up interfaces of their own are discouraged by supply, not by rules: standard controllers are made in large numbers and cheaply. AION Labs designs a low-cost SASI controller chip of its own from the middle of 1980, on its 2 µm process, and sells it to every maker on equal terms; until the chip exists Logix buys controller boards.",
+              "An interface of a maker's own is welcome only where it does something the standard cannot.",
+              "Logix keeps about two months' need of hard disks in stock and builds that stock before a launch, because the makers are young and their output is small."
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "agreement.tandon_hdd_supply",
+        "assumption.logix_hard_disk_policy"
+      ],
+      "launch_event_id": "event.network_launch"
+    },
+    {
+      "id": "change.floppy_drive_contracts_1981",
+      "category": "foundation",
+      "created_at": "2026-12-19T20:37:00Z",
+      "title": "Floppy drive contracts for 1981",
+      "reason": "The sales estimate needs about 440,000 floppy drives in 1981 and about 485,000 in the high case, a large share of what the makers of 5.25-inch drives built that year. The author decided on 19 December 2026 that Logix secures them by contracts signed at the start of 1981, a floppy drive being a simple product. The contract is recorded once, with the three makers that already supply Logix's drives; the date of 12 January 1981, the figure of 500,000 and the tolerance of a tenth are the reviewer's. Not verified: the makers' output in 1981.",
+      "elements": [
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.floppy_drive_supply_1981",
+          "before": null,
+          "after": {
+            "id": "agreement.floppy_drive_supply_1981",
+            "title": "Floppy drive supply contracts for 1981",
+            "kind": "supply",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.logix",
+                "role": "Buyer"
+              },
+              {
+                "actor_id": "actor.tandon",
+                "role": "Supplier"
+              },
+              {
+                "actor_id": "actor.shugart",
+                "role": "Supplier"
+              },
+              {
+                "actor_id": "actor.mpi",
+                "role": "Supplier"
+              }
+            ],
+            "description": "Logix needs about half a million 5.25-inch floppy drives in 1981. It signs a yearly contract with each of its three drive makers at the start of the year, so that the drives are reserved before the makers sell their output elsewhere.",
+            "clauses": [
+              {
+                "id": "clause.floppy_1981_quantities",
+                "kind": "term",
+                "statement": "The three makers together reserve about 500,000 drives for Logix in 1981, each for the drive types it already supplies; Logix calls them off quarter by quarter and may take up to a tenth more or less.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.floppy_1981_alternates",
+                "kind": "qualification",
+                "statement": "Where two makers build a drive to the same interface and format, Logix may move orders between them.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.floppy_drive_supply_1981_signed",
+          "before": null,
+          "after": {
+            "id": "event.floppy_drive_supply_1981_signed",
+            "title": "Logix signs its floppy drive contracts for 1981",
+            "kind": "agreement_milestone",
+            "description": "Logix reserves the floppy drives of the year with Tandon, Shugart and MPI.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "buyer"
+              },
+              {
+                "actor_id": "actor.tandon",
+                "role": "supplier"
+              },
+              {
+                "actor_id": "actor.shugart",
+                "role": "supplier"
+              },
+              {
+                "actor_id": "actor.mpi",
+                "role": "supplier"
+              }
+            ],
+            "subject_ids": [
+              "base_part.computer.artemis.525_inch_double_density_floppy_mechanism",
+              "base_part.computer.artemis_pro.525_inch_double_density_floppy_mechanism",
+              "base_part.computer.aurelia_plus.525_inch_40_track_floppy_mechanism"
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "time": {
+              "value": "1981-01-12",
+              "precision": "day"
+            },
+            "agreement_id": "agreement.floppy_drive_supply_1981"
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "agreement.floppy_drive_supply_1981",
+        "event.floppy_drive_supply_1981_signed"
+      ],
+      "launch_event_id": "event.network_launch"
+    },
+    {
+      "id": "change.logix_second_assembly_building_1981",
+      "category": "foundation",
+      "created_at": "2026-12-19T20:38:00Z",
+      "title": "Logix: a second assembly building in San Jose in 1981",
+      "reason": "In the high sales case Logix assembles about 27,400 computers a month in the second half of 1981, against about 16,000 a month in late 1980. The author decided on 19 December 2026 to add a second building. Start of assembly on 1 July 1981, the division of work between the buildings and the cost (about USD 4 million for fitting out, added to Logix's 1981 investment in the sales inputs) are the reviewer's estimates.",
+      "elements": [
+        {
+          "record_type": "location",
+          "record_id": "location.logix_san_jose_plant_2",
+          "before": null,
+          "after": {
+            "id": "location.logix_san_jose_plant_2",
+            "name": "Logix San Jose second assembly building",
+            "kind": "facility",
+            "parent_location_id": "location.san_jose",
+            "description": "Second leased Logix building in San Jose, for final assembly, test and packing of computers. Board assembly stays in the first building."
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.logix_second_plant_production_start",
+          "before": null,
+          "after": {
+            "id": "event.logix_second_plant_production_start",
+            "title": "Logix starts assembly in a second San Jose building",
+            "kind": "milestone",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "manufacturer"
+              }
+            ],
+            "description": "The first building cannot hold the output of the second half of 1981, close to twice that of late 1980. Logix leases a second building nearby in early 1981 and starts final assembly, test and packing there.",
+            "time": {
+              "value": "1981-07-01",
+              "precision": "day"
+            },
+            "inputs": [],
+            "outcomes": [],
+            "location_ids": [
+              "location.logix_san_jose_plant_2"
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "location.logix_san_jose_plant_2",
+        "event.logix_second_plant_production_start"
+      ],
+      "launch_event_id": "event.network_launch"
     }
   ]
 }
