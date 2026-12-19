@@ -7329,11 +7329,11 @@
       "title": "AION Labs SASI disk controller chip",
       "kind": "development",
       "category": "Product dev & launch",
-      "description": "From July 1980 AION Labs designs a single low-cost chip that does the work of a SASI disk controller board and also controls floppy drives, so that one chip serves every drive inside a computer, on its 2 µm process. The first chips and a controller card built on them are shown at COMDEX in November 1981. The chip is meant for every maker, to spread the standard through cheap controllers.",
+      "description": "From July 1980 AION Labs specifies a single low-cost chip, designed for it like its other chips by the outside supplier, that does the work of a SASI disk controller board and also controls floppy drives, so that one chip serves every drive inside a computer, on its 2 µm process. The first chips and a controller card built on them are shown at COMDEX in November 1981. The chip is meant for every maker, to spread the standard through cheap controllers.",
       "participant": [
         {
           "actor_id": "actor.labs",
-          "role": "chip design and manufacture"
+          "role": "chip specification and manufacture"
         },
         {
           "actor_id": "actor.logix",
@@ -7361,12 +7361,12 @@
         {
           "number": 1,
           "type": "action",
-          "description": "July 1980: start the design, when Logix commits to a hard disk in Corinna."
+          "description": "July 1980: write the specification, when Logix commits to a hard disk in Corinna."
         },
         {
           "number": 2,
           "type": "action",
-          "description": "Second half of 1980 to mid-1981: design the reading and writing of the disk signal, error checking, sector buffering, the control of floppy drives and the SASI interface to the 2 µm rules."
+          "description": "Second half of 1980 to mid-1981: the design covers the reading and writing of the disk signal, error checking, sector buffering, the control of floppy drives and the SASI interface, to the 2 µm rules."
         },
         {
           "number": 3,
@@ -7391,6 +7391,90 @@
           "description": "A single-chip SASI disk controller offered to every maker on equal terms.",
           "subject_ids": [
             "technology.sasi"
+          ]
+        }
+      ],
+      "subject_ids": []
+    },
+    {
+      "id": "process.aion_chip_design_system",
+      "title": "AION chip design system and mask shop",
+      "kind": "development",
+      "category": "Product dev & launch",
+      "description": "From December 1980 to the end of 1984 AION Labs and AION Software build the tools and the mask shop with which AION Labs designs chips and makes masks itself. Adam guides the work and passes designs and opinions between the team and the outside supplier.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "chip designers, process engineers and mask shop"
+        },
+        {
+          "actor_id": "actor.aion",
+          "role": "writes the design system"
+        },
+        {
+          "actor_id": "actor.adam",
+          "role": "guides the method and is the only link to the outside supplier"
+        }
+      ],
+      "period": {
+        "start": {
+          "value": "1980-12",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1984-12",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "requirement",
+          "description": "The outside supply of designs and masks ends with 1984.",
+          "subject_ids": [
+            "assumption.aion_design_independence"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "action",
+          "description": "December 1980: form the team and equip it with Corinna computers with full memory and a hard disk."
+        },
+        {
+          "number": 2,
+          "type": "action",
+          "description": "1981: write the description language, the simulator, the layout editor with rule checking and the output in the Caltech Intermediate Form; draw the 2.0 µm cell library; connect a large plotter. Rebuild one known small chip and one test chip in-house, have the masks made by the supplier and prove both on silicon."
+        },
+        {
+          "number": 3,
+          "type": "action",
+          "description": "1982: write the compiler that places and wires the cells; design the first chip wholly in-house; first printed opinions from Adam. Order the first electron-beam writer in the first half of the year, build the mask clean room, hire the mask team and write the converter. Run an in-house test chip beside the supplied one for 1.5 µm."
+        },
+        {
+          "number": 4,
+          "type": "action",
+          "description": "1983: the first writer arrives early in the year and is proven against the supplier's plates; production reticles from late in the year. Redo the small controllers of the 32-bit computers for 1.5 µm in-house. Order the second writer."
+        },
+        {
+          "number": 5,
+          "type": "action",
+          "description": "1984: design the first large chips in-house; second writer in use; review of the difference in area in the middle of the year; the large chips of 1985 to 1987 are commissioned from the supplier."
+        },
+        {
+          "number": 6,
+          "type": "milestone",
+          "description": "End of 1984: the outside supply ends."
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "deliverable",
+          "description": "A chip design system for in-house use and a mask shop with two electron-beam writers.",
+          "subject_ids": [
+            "assumption.aion_design_independence"
           ]
         }
       ],

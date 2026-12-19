@@ -72,10 +72,12 @@
       ],
       "topic": "Future engineering equipment",
       "statements": [
-        "Adam’s private facility is separate from Logix Tech, AION Labs and AION Software. It stands in Cambridge, England, and in public is an independent photomask maker whose only customer is AION Labs.",
+        "Adam's private facility is separate from Logix, AION Labs and AION Software. It stands in Singapore, in a leased unit of a small trading company that Adam owns through a nominee. On paper that company is AION Labs' supplier of masks: it consigns each parcel to Cambridge by air and invoices it at a market price.",
         "Circuit and mask design is done in the 2020s by engineers Adam commissions there. He brings back finished, checked mask data; nobody in the 1970s sees the design tools.",
         "The facility holds a HEIDELBERG DWL 66+ laser-lithography system brought from the 2020s. It stands in a locked room that only Adam enters, and he alone loads the plates and runs it.",
-        "Hired technicians develop, etch, inspect, pack and deliver the plates by the methods of the 1970s, under a strict confidentiality agreement. They never see the writer.",
+        "Technicians hired in Singapore develop, etch, inspect, pack and dispatch the plates by the methods of the 1970s, under a strict confidentiality agreement. They never see the writer and do not know who designs the chips.",
+        "The staff of AION Labs hear one account from 1975: the company buys its chip designs and masks from a firm in Asia under a non-disclosure agreement, because working with a competitor could have consequences for both sides. Adam is the only go-between and may not name the firm; the Singapore company is taken to be its shipping affiliate.",
+        "A mask or a revision reaches Cambridge three to five days after it is written, the time of the air freight.",
         "From February 1975, Adam can supply circuit designs, design-rule checks, test structures, mask data and master masks to accelerate memory development. Cambridge must verify mask tone, scale, overlay, defects and compatibility with its projection tools and qualify its own silicon.",
         "The secret facility supplies no commercial wafer capacity, automatic licence rights or transferred production qualification. Contemporary process-transfer and second-source rights require separate agreements."
       ]
@@ -730,6 +732,7 @@
         "AION Labs moves from 3 µm straight to 2.0 µm, in production in mid-1981, then to 1.5 µm in December 1982, a 1.2 µm CMOS process in 1985 and 1.0 µm in 1987. No intermediate 2.75 µm step is taken: each chip is redrawn and requalified once.",
         "A new production line opens on rules already proven, so that it starts with one new thing at a time.",
         "Production lines rotate. When a new line carries a chip, the old line stops making it; an old line is run down shift by shift and closed, not kept full with products for outside sale. The 3 µm line drops to two shifts in 1981 and one in 1982 and closes by mid-1983 after a final run of the chips for the 8-bit computers; its clean room is refitted for the next line.",
+        "The chips move to a finer process in the order of what the move saves. The 64 Kbit memory goes to 2.0 µm in July 1981, the graphics chips in early 1982 and the ERA processor in mid-1982; a large chip gains most, because it is made smaller and far fewer are spoiled. The small controllers of the 32-bit computers are not moved to 2.0 µm, where each would save less than a dollar: they are redone once for 1.5 µm, so that the lines change from 3 µm with 2.0 µm to 2.0 µm with 1.5 µm. A chip redrawn for 2.0 µm takes about 55% of its earlier area.",
         "AION Labs sells memory outside only in modest amounts, to makers in the Logix ecosystem first: 16 Kbit memory ends with 1980, and 64 Kbit memory stays under about a tenth of the world market. It does not fill spare capacity by starting a price war.",
         "AION Labs buys its steppers from preferred suppliers who deliver each new model six to nine months before general sale, in return for volume orders and acceptance testing: GCA through 1982, Nikon as a second supplier from 1982, and ASML considered from 1984.",
         "Once Adam's loans are repaid, AION Labs pays no dividend and puts nearly all its profit into new processes, new lines and chip design.",
@@ -866,6 +869,28 @@
         "Under the protocol Logix uses a link of its own, LogixLAN: twisted-pair cable to a hub. The reason is cost. Ethernet exists, but in 1981 a connection to it costs more than half a Berenice, and an 8-bit computer cannot use its speed. LogixLAN is published through the LAN Consortium so that any maker can build to it.",
         "All computers on one hub run at the rate of the slowest. A mixed office therefore uses one hub for its 8-bit computers and one for its 32-bit computers. Corinna Server holds one network card for each hub and passes traffic between them; this is why it has six expansion slots.",
         "Because the protocol does not depend on the link, an Ethernet card can be added without changing programs. Logix plans one for Corinna Server in 1982 or 1983, when controller chips make it affordable, to join the networks of universities and minicomputer sites."
+      ]
+    },
+    {
+      "id": "assumption.aion_design_independence",
+      "kind": "policy",
+      "scope_ids": [
+        "actor.labs",
+        "actor.aion",
+        "actor.adam"
+      ],
+      "topic": "AION Labs: designing chips and making masks without the private facility",
+      "statements": [
+        "The private facility closes at the end of 1984. From 1985 Adam turns to other work and has no time to supply designs and masks, so by then AION Labs designs its chips and makes its masks with the technology of its own time.",
+        "From December 1980 AION Labs and AION Software, guided by Adam, build a chip design system that runs on Corinna computers with full memory and a hard disk. The designer describes the logic of a chip in a language, and the system turns the description into a checked layout. It is used in-house only and is not sold; Logix has no part in it.",
+        "The system grows in steps: in 1981 the description language, a simulator, a layout editor with rule checking, a library of cells for the 2.0 µm process and a large plotter of A1 or A0 size; in 1982 the compiler that places and wires the cells; then each new Logix computer gives it more speed and room.",
+        "The small chips go first and the large ones last. A chip made with the tools of the 1980s is larger than one from the facility, at first by about 1.8 times; for a small controller that costs cents, for a processor, a graphics chip or a memory it decides the cost. The small controllers of the 32-bit computers are redone in-house for 1.5 µm in 1983; large chips follow from 1984.",
+        "In 1982 and 1983 each chip designed in-house goes to Adam, who returns a printed opinion with remarks on the design and on the method. The aim is to bring the difference in area down to about 1.2 times. For a key design such as a new ERA processor Adam may still have the design checked as an exception until the facility closes.",
+        "Design and mask writing meet at one data format, the published Caltech Intermediate Form. The design system writes it, the facility reads it, and a converter feeds the same data to a bought mask writer.",
+        "Until its own writer works, AION Labs sends its in-house designs to the outside supplier for masks. It buys no optical pattern generator, which is too slow for dense chips.",
+        "AION Labs buys electron-beam mask writers of the raster-scan kind that is the standard of the trade: the first ordered in the first half of 1982 for delivery early in 1983, the second ordered during 1983 for 1984. With the first come a mask clean room, inspection equipment and a mask team hired from 1982. The first year proves the writer against the supplier's plates on the same chips; production reticles start late in 1983.",
+        "The rules of each process and the test structures that prove them belong to AION Labs' process engineers, and the design team keeps one process file that the tools read. A test chip is drawn in-house on the 2.0 µm line in 1981; in 1982 an in-house test chip runs beside the supplied one for 1.5 µm and the rules are derived independently and compared; the 1.2 µm process of 1985 is the first whose rules AION Labs sets alone.",
+        "Before the facility closes Adam commissions the large chips planned for 1985 to 1987, so that the product plan does not depend on how far the design system has come. A review in the middle of 1984 measures the difference and decides which chips of 1985 are designed in-house."
       ]
     }
   ]
