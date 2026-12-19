@@ -9455,7 +9455,7 @@
       "id": "device.ram_256kb_x32",
       "name": "Logix 256 KiB memory module",
       "kind": "memory_module",
-      "description": "Removable 32-bit memory module of 256 KiB. It works alone in any MemSocket32 socket.",
+      "description": "Removable 32-bit memory module of 256 KiB. It works alone in any MemSocket32 socket. A module is marked with the access time of its chips: 200 ns for a 6 MHz computer, 150 ns for an 8 MHz computer; a 150 ns module works in both.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -11913,7 +11913,8 @@
             "event_id": "event.artemis_launch"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.network_launch"
           },
           "technical_definition": {
             "processor": {
@@ -11968,6 +11969,359 @@
               "id": "line_1",
               "target": {
                 "record_id": "base_part.erav1_6mhz"
+              },
+              "quantity": 1,
+              "element_type": "CPU"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.artemis_dma"
+              },
+              "quantity": 1,
+              "element_type": "One controller per owning device"
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.artemis_mmu"
+              },
+              "quantity": 1,
+              "element_type": "One controller per owning device"
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "base_part.artemis_fdd_hdd_controller"
+              },
+              "quantity": 1,
+              "element_type": "One controller per owning device"
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "base_part.flexibus_host_controller"
+              },
+              "quantity": 1,
+              "element_type": "One controller per owning device"
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "base_part.computer.artemis.paired_bank_dram_controller_refresh_and_data_buffers"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_7",
+              "target": {
+                "record_id": "base_part.computer.artemis.mainboard_pcb"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_8",
+              "target": {
+                "record_id": "base_part.computer.artemis.psu"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_9",
+              "target": {
+                "record_id": "base_part.computer.artemis.enclosure_and_chassis"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_10",
+              "target": {
+                "record_id": "base_part.computer.artemis.boot_rom_chips"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_11",
+              "target": {
+                "record_id": "base_part.computer.artemis.clock_reset_interrupts_mapper_and_bus_buffers"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_12",
+              "target": {
+                "record_id": "base_part.computer.artemis.connectors_passives_fasteners_and_harnesses"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_13",
+              "target": {
+                "record_id": "base_part.device.base_computer.artemis.documentation"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_14",
+              "target": {
+                "record_id": "base_part.device.base_computer.artemis.mains_cable"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_15",
+              "target": {
+                "record_id": "base_part.device.base_computer.artemis.packout"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_16",
+              "target": {
+                "record_id": "base_part.device.storage.computer.artemis.525_inch_double_density_floppy_mechanism.controller_cable"
+              },
+              "quantity": 1,
+              "element_type": "One shared FDD data harness per base computer"
+            },
+            {
+              "id": "line_17",
+              "target": {
+                "record_id": "base_part.aion_sound_generator"
+              },
+              "quantity": 1,
+              "element_type": "Three-voice sound generator"
+            },
+            {
+              "id": "line_18",
+              "target": {
+                "record_id": "base_part.sampled_sound_converter"
+              },
+              "quantity": 1,
+              "element_type": "Sampled-sound channel"
+            },
+            {
+              "id": "line_19",
+              "target": {
+                "record_id": "base_part.computer.aurelia_plus.loudspeaker_and_amplifier"
+              },
+              "quantity": 1,
+              "element_type": "Loudspeaker and amplifier"
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Replace old module model with the two-density, four-bank architecture. Add DRAM controller/refresh/buffers and capacity straps, numeric physical map, boot/reset ROM path, bus width adapters and exact custom-chip quantities/packages. Define FDD mechanisms and HDD interface even when no HDD ships. Determine which chip implements four FlexiBUS ports."
+            },
+            {
+              "number": 2,
+              "kind": "testing",
+              "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+            },
+            {
+              "number": 3,
+              "kind": "testing",
+              "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+            },
+            {
+              "number": 4,
+              "kind": "testing",
+              "description": "Firmware image capacity/revision, programming and verification"
+            },
+            {
+              "number": 5,
+              "kind": "testing",
+              "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+            },
+            {
+              "number": 6,
+              "kind": "testing",
+              "description": "One replaceable video card is included in every chassis, on a dedicated connector, in addition to four general-purpose slots. Qualify the selected 16/32 KiB card and 1 KiB sprite SRAM; Mono Pro is offered with the 32 KiB card only."
+            }
+          ],
+          "expansion_socket_groups": [
+            {
+              "id": "memory",
+              "name": "RAM modules",
+              "sockets": [
+                {
+                  "id": "ram_long",
+                  "name": "Long memory sockets",
+                  "connection": "memory_module",
+                  "capacity": 2,
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Long MemSocket32 sockets: take every module, including modules of three-supply chips."
+                  ]
+                },
+                {
+                  "id": "ram",
+                  "name": "Short memory sockets",
+                  "connection": "memory_module",
+                  "capacity": 6,
+                  "population_order": "Any order; sockets may stay empty.",
+                  "requirements": [
+                    "Short MemSocket32 sockets: take modules of single-supply chips."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "expansion",
+              "name": "Expansion cards",
+              "sockets": [
+                {
+                  "id": "expansion",
+                  "name": "General expansion slots",
+                  "connection": "expansion_card",
+                  "capacity": 4,
+                  "requirements": [
+                    "Takes PCbus32 cards with Plug and Execute."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "graphics",
+              "name": "Video card",
+              "sockets": [
+                {
+                  "id": "video_card",
+                  "name": "VPCbus32 primary video slot",
+                  "connection": "dedicated_video",
+                  "capacity": 1,
+                  "requirements": [
+                    "Takes any VPCbus32 primary video card."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cartridges",
+              "name": "ROM cartridges",
+              "sockets": [
+                {
+                  "id": "system_cartridge",
+                  "name": "System cartridge slot",
+                  "connection": "rom_cartridge",
+                  "capacity": 1,
+                  "compatible_device_ids": [
+                    "device.rom_cartridge.aionix",
+                    "device.rom_cartridge.aionix_server"
+                  ]
+                },
+                {
+                  "id": "application_cartridge",
+                  "name": "Application cartridge slot",
+                  "connection": "rom_cartridge",
+                  "capacity": 1,
+                  "compatible_device_ids": [
+                    "device.rom_cartridge.business_tools_artemis"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "external",
+              "name": "External connections",
+              "sockets": [
+                {
+                  "id": "flexibus",
+                  "name": "FlexiBUS ports",
+                  "connection": "flexibus",
+                  "capacity": 4,
+                  "requirements": [
+                    "Takes any FlexiBUS device."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "internal_drive",
+              "name": "Internal storage",
+              "sockets": [
+                {
+                  "id": "internal_drive",
+                  "name": "Internal drive bays",
+                  "connection": "internal_storage",
+                  "capacity": 2,
+                  "compatible_device_ids": [
+                    "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                    "device.storage.hdd_5mb",
+                    "device.storage.miniscribe_4010"
+                  ],
+                  "requirements": [
+                    "Recorded fitted-drive count; additional spare bays are not established."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version_number": 2,
+          "description": "8 MHz board: the faster processor grade, a boot ROM fast enough and 150 ns memory; otherwise as revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.network_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "processor": {
+              "part_id": "base_part.erav1_6mhz"
+            },
+            "form_factor": "full desktop",
+            "io_and_expansion": {
+              "expansion_slots": {
+                "width_bits": 32,
+                "plug_and_execute": true
+              },
+              "rom_eeprom_cartridge_slots": {
+                "rear": "operating system",
+                "front": "office/application cartridge"
+              },
+              "dedicated_video_slot": {
+                "replaceable": true,
+                "hot_swap": false,
+                "general_purpose_slots_consumed": 0,
+                "interface": "Keyed dedicated connector; buffered host data/address, wait/ready, DMA access and independent card clocks; electrical pinout pending."
+              }
+            },
+            "configuration_requirements": {
+              "scope": "complete_system",
+              "rules": [
+                "RAM must satisfy the selected configuration.",
+                "Installed cartridges must match software platform and socket role.",
+                "A monitor connects to an installed video provider, not to an empty video-card socket."
+              ],
+              "external_application_cartridges_supported": true
+            },
+            "memory_constraints": {
+              "max_ram_kib": null,
+              "mixed_module_types_allowed": true
+            },
+            "technical_profile": {
+              "memory": {
+                "population_policy": "Independent 32-bit MemSocket32 modules, one per socket, in any order; sockets may stay empty.",
+                "upgrade_policy": "Add or exchange single modules; capacities may be mixed where the socket forms allow.",
+                "reliability_policy": "No parity or ECC is fitted; any future parity design requires a separate qualified BOM.",
+                "parity_bits": 0
+              },
+              "software_compatibility": {
+                "native_target": "era_aionix",
+                "api_id": "technology.aion_c_portability_framework",
+                "adaptive_text": "Applications query usable columns/rows instead of selecting behavior from model name."
+              }
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.erav1_8mhz"
               },
               "quantity": 1,
               "element_type": "CPU"
@@ -12451,7 +12805,7 @@
                 "upgrade_policy": "Add or exchange single modules; capacities may be mixed where the socket forms allow.",
                 "reliability_policy": "No parity or ECC is fitted; any future parity design requires a separate qualified BOM.",
                 "parity_bits": 0,
-                "sourcing_policy": "Qualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending."
+                "sourcing_policy": "256 KiB modules with 150 ns chips, as the 8 MHz processor requires: two modules for 512 KiB, more as the buyer orders."
               },
               "software_compatibility": {
                 "native_target": "era_aionix",
