@@ -406,7 +406,7 @@
           "description": "Sales model, provisional after the Corinna review: the line shares of each customer group in 1981 use the 1980 shares, which moves 1981 sales towards the 8-bit computers; store sales from 1981 and the years 1982 to 1984 are still on the older method."
         },
         {
-          "description": "Roadmap away from the private facility, reviewer's proposal of 19 December 2026, not yet decided; no pace was agreed before. Design track: from the end of 1980 AION Labs and AION Software build a chip design system on Corinna computers with full memory and a hard disk (direction of the author): a language that describes the logic, a simulator, then in 1981 a layout editor with rule checking, a cell library for the 2.0 µm process and a large plotter of A1 or A0 size; in 1982 a compiler from the language to placed and wired cells and the first chip designed wholly in-house; in 1983 the small Corinna controllers redone for 1.5 µm in-house; large chips from 1984. Mask track: the stepper lines need only 10 times reticles, which an optical pattern generator of the period can write, with reticle inspection; an electron-beam writer for dense chips and memory from about 1983; the laser writer is needed for full-wafer masks only until the 3 µm line closes in mid-1983. Open: which chips stay with the commissioned designs longest (the reviewer advises processor, graphics and memory, where area decides cost), the date the facility closes, cost of the equipment and the tools team, how the public mask maker explains its output during the change."
+          "description": "Roadmap away from the private facility, agreed by the author on 19 December 2026: the facility closes in 1984–85, because Adam turns to other business in 1985 and has no time to make masks. Design track: from the end of 1980 AION Labs and AION Software, guided by Adam, build a chip design system on Corinna computers with full memory and a hard disk, for use in-house only and not for sale: a language that describes the logic and a simulator; in 1981 a layout editor with rule checking, a 2.0 µm cell library and a large plotter (A1 or A0); in 1982 a compiler from the language to placed and wired cells and the first chip designed wholly in-house; in 1983 the small 32-bit controllers redone for 1.5 µm in-house; large chips in 1984–85. Order: small controllers first; processor, graphics and memory last, because their area decides cost. Mask track, not yet decided: an in-house optical pattern generator from 1981 or outside mask shops for simple chips; an electron-beam writer for dense chips from about 1983; the laser writer is needed for full-wafer masks only until the 3 µm line closes in mid-1983. To record once the mask question is answered: a policy record, the development process and the equipment costs."
         }
       ],
       "priority": 8,
@@ -666,7 +666,7 @@
           "description": "Economic evidence: Berenice stays at 250 kbit/s on the network at 6 MHz, with more margin (proposal change.logix_network_design_1981)."
         },
         {
-          "description": "Move to 2.0 µm, decided by the author on 19 December 2026: 64 Kbit memory in July 1981 (recorded); the three graphics chips in early 1982; the ERA processor in mid-1982, because the saving repays the redesign within months and the 1982 volume needs the capacity; the small Corinna controllers are not moved to 2.0 µm but redone for 1.5 µm, so that the lines go from 3 µm with 2 µm to 2 µm with 1.5 µm; the chips of the 8-bit computers get a final run on 3 µm. Die area after the move: 55% of the 3 µm area, between the full shrink (about 47 to 53% once bond pads are allowed for) and a cautious 60%; a real processor of the period went to 54% of its area when its circuits shrank to 40%. Reviewer's figures in June 1978 dollars at half area: graphics chip 23.3 to 14.4, 64 KB graphics chip 27.6 to 15.9, professional graphics controller 33.3 to 18.7, ERA processor 17.5 to 12.2. To do: proposal with the dates, the cost model's die area for each moved chip, and removal of the sentence 'existing processors retain their current process' from the 2.0 µm release event."
+          "description": "Move to 2.0 µm: decided on 19 December 2026 and proposed in change.aion_chips_move_to_2um; the cost model moves the three graphics chips from February 1982 and the ERA processor from July 1982 at 55% of their area. Left for the 1982 and 1983 reviews: the small 32-bit controllers and the 4 Kbit static memory redone for 1.5 µm, and the final 3 µm run of the 8-bit chips."
         }
       ],
       "priority": 8,
@@ -4037,6 +4037,123 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.aion_chips_move_to_2um",
+      "category": "foundation",
+      "created_at": "2026-12-19T11:05:00Z",
+      "title": "Which AION chips move to 2.0 µm, and when",
+      "reason": "Decided by the author on 19 December 2026: the order of moves (64 Kbit memory July 1981, graphics chips early 1982, ERA processor mid-1982 because the saving repays the redesign and the 1982 volume needs the capacity), the small 32-bit controllers redone for 1.5 µm in place of a move to 2.0 µm, and an area of 55% after the move. The release event of June 1981 loses the sentence that existing processors keep their process. The cost model already uses these dates and areas.",
+      "elements": [
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.aion_labs_process_policy",
+          "before": {
+            "id": "assumption.aion_labs_process_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs"
+            ],
+            "topic": "AION Labs: pace of new processes, rotation of production lines and reinvestment",
+            "statements": [
+              "AION Labs moves from 3 µm straight to 2.0 µm, in production in mid-1981, then to 1.5 µm in December 1982, a 1.2 µm CMOS process in 1985 and 1.0 µm in 1987. No intermediate 2.75 µm step is taken: each chip is redrawn and requalified once.",
+              "A new production line opens on rules already proven, so that it starts with one new thing at a time.",
+              "Production lines rotate. When a new line carries a chip, the old line stops making it; an old line is run down shift by shift and closed, not kept full with products for outside sale. The 3 µm line drops to two shifts in 1981 and one in 1982 and closes by mid-1983 after a final run of the chips for the 8-bit computers; its clean room is refitted for the next line.",
+              "AION Labs sells memory outside only in modest amounts, to makers in the Logix ecosystem first: 16 Kbit memory ends with 1980, and 64 Kbit memory stays under about a tenth of the world market. It does not fill spare capacity by starting a price war.",
+              "AION Labs buys its steppers from preferred suppliers who deliver each new model six to nine months before general sale, in return for volume orders and acceptance testing: GCA through 1982, Nikon as a second supplier from 1982, and ASML considered from 1984.",
+              "Once Adam's loans are repaid, AION Labs pays no dividend and puts nearly all its profit into new processes, new lines and chip design.",
+              "The dates are planning targets. In the density of the whole chip they are level with or ahead of the leading makers of the period, so each step carries real risk."
+            ]
+          },
+          "after": {
+            "id": "assumption.aion_labs_process_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs"
+            ],
+            "topic": "AION Labs: pace of new processes, rotation of production lines and reinvestment",
+            "statements": [
+              "AION Labs moves from 3 µm straight to 2.0 µm, in production in mid-1981, then to 1.5 µm in December 1982, a 1.2 µm CMOS process in 1985 and 1.0 µm in 1987. No intermediate 2.75 µm step is taken: each chip is redrawn and requalified once.",
+              "A new production line opens on rules already proven, so that it starts with one new thing at a time.",
+              "Production lines rotate. When a new line carries a chip, the old line stops making it; an old line is run down shift by shift and closed, not kept full with products for outside sale. The 3 µm line drops to two shifts in 1981 and one in 1982 and closes by mid-1983 after a final run of the chips for the 8-bit computers; its clean room is refitted for the next line.",
+              "The chips move to a finer process in the order of what the move saves. The 64 Kbit memory goes to 2.0 µm in July 1981, the graphics chips in early 1982 and the ERA processor in mid-1982; a large chip gains most, because it is made smaller and far fewer are spoiled. The small controllers of the 32-bit computers are not moved to 2.0 µm, where each would save less than a dollar: they are redone once for 1.5 µm, so that the lines change from 3 µm with 2.0 µm to 2.0 µm with 1.5 µm. A chip redrawn for 2.0 µm takes about 55% of its earlier area.",
+              "AION Labs sells memory outside only in modest amounts, to makers in the Logix ecosystem first: 16 Kbit memory ends with 1980, and 64 Kbit memory stays under about a tenth of the world market. It does not fill spare capacity by starting a price war.",
+              "AION Labs buys its steppers from preferred suppliers who deliver each new model six to nine months before general sale, in return for volume orders and acceptance testing: GCA through 1982, Nikon as a second supplier from 1982, and ASML considered from 1984.",
+              "Once Adam's loans are repaid, AION Labs pays no dividend and puts nearly all its profit into new processes, new lines and chip design.",
+              "The dates are planning targets. In the density of the whole chip they are level with or ahead of the leading makers of the period, so each step carries real risk."
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.production_2",
+          "before": {
+            "id": "event.production_2",
+            "title": "Selected 2.0 µm process release review",
+            "kind": "activity",
+            "description": "Qualify measured process, retention/speed, tool matching and cost before release. Existing processors retain their current process.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer"
+              }
+            ],
+            "subject_ids": [
+              "technology.nmos_2um"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "maturity_transition",
+                "description": "Review the selected 2.0 µm process for the production released stage.",
+                "subject_ids": [
+                  "manufacturing_capability.aion_nmos_2um_logic"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1981-06",
+              "precision": "month"
+            }
+          },
+          "after": {
+            "id": "event.production_2",
+            "title": "2.0 µm process released for production",
+            "kind": "activity",
+            "description": "AION Labs releases its 2.0 µm process for production on the second line, after measuring the process, speed and data retention, the matching of the steppers and the cost. The 64 Kbit memory is its first product in July 1981; the graphics chips follow in early 1982 and the ERA processor in mid-1982.",
+            "participant": [
+              {
+                "actor_id": "actor.labs",
+                "role": "manufacturer"
+              }
+            ],
+            "subject_ids": [
+              "technology.nmos_2um"
+            ],
+            "inputs": [],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "maturity_transition",
+                "description": "The 2.0 µm process is released for production.",
+                "subject_ids": [
+                  "manufacturing_capability.aion_nmos_2um_logic"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1981-06",
+              "precision": "month"
+            }
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "assumption.aion_labs_process_policy",
+        "event.production_2"
+      ],
+      "launch_event_id": "event.network_launch"
     }
   ]
 }

@@ -33,7 +33,9 @@ test('month-only gates do not improve the June 15 estimate and shrinks do not si
  assert.equal(model.partQuote('base_part.aion_4164','1980-12-15').route_id,'dram64_control');
  assert.equal(model.partQuote('base_part.aion_4164','1981-06-15').route_id,'dram64_repair_125');
  assert.equal(model.partQuote('base_part.aion_4164_2um','1983-12-15').route_id,'dram64_2');
- assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').route_id,'erav1');assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').die_area_mm2,55);
+ assert.equal(model.partQuote('base_part.erav1_8mhz','1982-06-15').route_id,'erav1');assert.equal(model.partQuote('base_part.erav1_8mhz','1982-06-15').die_area_mm2,55);
+ // The author moved the ERA processor to 2.0 µm from July 1982, redrawn to 55% of its area.
+ assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').route_id,'logic2');assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').die_area_mm2,30.25);
 });
 test('root revisions change with time, but child BOM pins remain explicit',()=>{
  const p=index.get('product.artemis_128_mono');assert.equal(costComposition(p,'1980-12-15',index).version_number,1);assert.equal(costComposition(p,'1981-06-15',index).version_number,2);

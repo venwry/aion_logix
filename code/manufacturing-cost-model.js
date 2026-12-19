@@ -40,12 +40,14 @@ export function chipQuote(profile,date,index,assumptions){
  for(const routeId of profile.route_ids){
   const route=assumptions.fabrication_routes.find(x=>x.id===routeId);if(!route)throw Error('Missing route '+routeId);
   if(eventCostDate(index,route.release_event_id)>date)continue;
+  // A chip moves to a route on its own date, and is redrawn for it with its own die area.
+  if(profile.route_from?.[routeId]>date)continue;
   const capability=index.get(route.capability_id);if(!capability)throw Error('Missing capability '+route.capability_id);
   const technology=index.get(capability.technology_id);const dated=latest(route.learning,date);
   // Wafer size can change during a process's life: a dated learning state, then the route, then the technology record decide it.
   const diameter=dated?.wafer_diameter_mm??route.wafer_diameter_mm??technology?.fabrication?.wafer_diameter_mm;if(!diameter)throw Error('Missing wafer diameter '+capability.technology_id);
   const params=parameterValues(index.get(profile.record_id)?.technical_specification?.parameters);
-  const area=route.die_area_mm2??(profile.die_area_parameter?params.get(profile.die_area_parameter):profile.die_area_mm2);
+  const area=profile.die_area_by_route?.[routeId]??route.die_area_mm2??(profile.die_area_parameter?params.get(profile.die_area_parameter):profile.die_area_mm2);
   if(!(area>0))throw Error('Missing die-area estimate '+profile.record_id);
   const state=latest(route.learning,date);if(!state)throw Error('No learning state '+route.id+' on '+date);
   const electrical=state.electrical_yield??Math.min(.95,Math.exp(-state.defects_cm2*area/100)*(1+(route.repair_recovery||0)*state.defects_cm2*area/100));
