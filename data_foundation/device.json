@@ -1055,7 +1055,7 @@
           {
             "number": 1,
             "chapter_name": "Expansion and address mapping",
-            "description": "The card adds {capacity_kb} KiB to {host_base_computer_aurelia}, raising lower RAM from 44 to 60 KiB before workspace reservations. Eight {dram_id} chips form an 8-bit bank. Its four 4 KiB pages occupy B000–EFFF in the normal mapping; the existing common system RAM remains at F000–FFFF.\n\nThe card occupies one expansion slot. Install it with power off and restart: firmware discovers, tests and maps the pages without address switches. Common-memory service routines save the mapping, temporarily select ROM or video RAM and restore the card pages on return. The host schedules refresh independently of CPU mapping and refreshes all 128 rows within 2 ms even while the card is overlaid. The card decoder forwards those refresh cycles while suppressing ordinary accesses when deselected; board acceptance tests this interface and the three-rail power sequencing with the released AION part."
+            "description": "The card adds {capacity_kb} KiB to {host_base_computer_aurelia}, raising lower RAM from 44 to 60 KiB before workspace reservations. Eight {dram_id} chips form an 8-bit bank. Its four 4 KiB pages occupy B000–EFFF in the normal mapping; the existing common system RAM remains at F000–FFFF.\n\nThe card occupies one expansion slot. Install it with power off and restart: firmware discovers, tests and maps the pages without address switches. Common-memory service routines save the mapping, temporarily select ROM or video RAM and restore the card pages on return. The host schedules refresh independently of CPU mapping and refreshes all 128 rows within 2 ms even while the card is overlaid. The card decoder forwards those refresh cycles while suppressing ordinary accesses when deselected."
           }
         ],
         "parameters": [
@@ -1684,7 +1684,7 @@
           {
             "number": 3,
             "chapter_name": "Loading on Apple II",
-            "description": "Move the completed diskette to a compatible Apple Disk II drive and load/run the binary under an existing Apple DOS 3.2 installation. This media-transfer route requires no Logix interface on the Apple. Alternatively, connect FlexiDisk II to the Apple through the Logix Apple II Expansion Card and its qualified disk-service adapter. Neither route runs CP/M on the Apple. Formatting a data disk does not supply or install Apple DOS; the developer uses an existing compatible boot disk. Later DOS 3.3 formats require a separately qualified update."
+            "description": "Move the completed diskette to a compatible Apple Disk II drive and load/run the binary under an existing Apple DOS 3.2 installation. This media-transfer route requires no Logix interface on the Apple. Alternatively, connect FlexiDisk II to the Apple through the Logix Apple II Expansion Card and its qualified disk-service adapter. Neither route runs CP/M on the Apple. Formatting a data disk does not supply or install Apple DOS; the developer uses an existing compatible boot disk. Later DOS 3.3 formats require a separate update."
           },
           {
             "number": 4,
@@ -2092,7 +2092,7 @@
           {
             "number": 2,
             "chapter_name": "Packet buffering and host service",
-            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM. Its chip population remains unresolved; transmit/receive partitions, metadata, maximum frame length and IP MTU must be qualified together.\n\nAt the respective host ceilings, Aurelia and Berenice have 128 CPU clocks per raw byte at 4 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
+            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM.\n\nAt the respective host ceilings, Aurelia and Berenice have 128 CPU clocks per raw byte at 4 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
           }
         ],
         "parameters": [
@@ -2381,7 +2381,7 @@
           {
             "number": 1,
             "chapter_name": "Host connection and purpose",
-            "description": "This removable 32-bit Plug and Execute adapter occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It is fitted to networking-era systems and can upgrade earlier Corinna computers; electrical implementation remains open. Corinna PRO supports the server role.\n\nThe same baseline is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}, subject to host qualification."
+            "description": "This removable 32-bit Plug and Execute adapter occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It is fitted to networking-era systems and can upgrade earlier Corinna computers. Corinna PRO supports the server role.\n\nThe same baseline is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}."
           },
           {
             "number": 2,
@@ -2391,7 +2391,7 @@
           {
             "number": 3,
             "chapter_name": "Packet buffering and host service",
-            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM. Its chip population remains unresolved; transmit/receive partitions, metadata, maximum frame length and IP MTU must be qualified together.\n\nThe host must service packets within a validated worst-case latency without per-byte interrupts. A persistently slow host may advertise a lower configured ceiling."
+            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM.\n\nThe host services whole packets, without per-byte interrupts. A persistently slow host may advertise a lower configured ceiling."
           }
         ],
         "parameters": [
@@ -2989,7 +2989,7 @@
           {
             "number": 1,
             "chapter_name": "S-100 bus and peripheral service",
-            "description": "The configurable 8-bit S-100 interface provides {flexibus_ports} ports using {host_controller_id} and the {bus_protocol_id} protocol. Controller die count remains unspecified. Address decode, waits, power and conflicts require qualification on named hosts.\n\nCP/M BIOS adapters, installation diagnostics and optional Platform Extensions/GlyphUI support target qualified 8080/Z80 systems with declared ISA and memory prerequisites. Driver loading from an existing boot disk is the baseline; booting through FlexiBUS needs a separately qualified boot ROM. The card does not include a Disk II interface."
+            "description": "The configurable 8-bit S-100 interface provides {flexibus_ports} ports using {host_controller_id} and the {bus_protocol_id} protocol. One host controller chip serves both ports.\n\nCP/M BIOS adapters, installation diagnostics and optional Platform Extensions/GlyphUI support target qualified 8080/Z80 systems with declared ISA and memory prerequisites. Driver loading from an existing boot disk is the baseline; booting through FlexiBUS needs a separate boot ROM. The card does not include a Disk II interface."
           }
         ],
         "parameters": [
@@ -3229,12 +3229,12 @@
           {
             "number": 1,
             "chapter_name": "Host integration",
-            "description": "Native MOS 6502 ROM firmware and libraries expose the common Aurelia GlyphUI and graphics API without CP/M or a Z80 CPU. Apple-native graphics, sound and peripherals remain accessible through separate target libraries. Existing programs that bypass the API are not transparently redirected. Preserve the host memory map, qualify address decoding and wait states, and avoid conflicts with other installed cards."
+            "description": "Native MOS 6502 ROM firmware and libraries expose the common Aurelia GlyphUI and graphics API without CP/M or a Z80 CPU. Apple-native graphics, sound and peripherals remain accessible through separate target libraries. Existing programs that bypass the API are not transparently redirected. The card preserves the host memory map and avoids conflicts with other installed cards."
           },
           {
             "number": 2,
             "chapter_name": "Independent display and sprite memory",
-            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor, and all modes need card/monitor qualification. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
+            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           },
           {
             "number": 3,
@@ -3503,12 +3503,12 @@
           {
             "number": 1,
             "chapter_name": "Host integration",
-            "description": "ROM firmware, BIOS adapters and libraries expose the common Aurelia GlyphUI and graphics API only on qualified CP/M installations with the matching GlyphUI/Platform Extensions. Supply an 8080-compatible core for supported 8080 and Z80 machines; any Z80-specific optimization must be selected explicitly. Other S-100 CPUs are outside this firmware profile. Preserve the host memory map, qualify address decoding and wait states, and avoid conflicts with other installed cards."
+            "description": "ROM firmware, BIOS adapters and libraries expose the common Aurelia GlyphUI and graphics API only on qualified CP/M installations with the matching GlyphUI/Platform Extensions. Supply an 8080-compatible core for supported 8080 and Z80 machines; any Z80-specific optimization must be selected explicitly. Other S-100 CPUs are outside this firmware profile. The card preserves the host memory map and avoids conflicts with other installed cards."
           },
           {
             "number": 2,
             "chapter_name": "Independent display and sprite memory",
-            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor, and all modes need card/monitor qualification. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
+            "description": "The card reuses {display_controller_id} with {video_ram_kib} KiB of local display RAM from {video_chip_count} {video_chip_id} chips. Windowed or addressed host access leaves display refresh independent and does not add general-purpose host RAM. Two {sprite_chip_id} chips provide an exclusive 1 KiB, 8-bit sprite bus.\n\nAll five sprites remain available in supported Aurelia-family modes through a host-specific upload interface. The card has no Aurelia system DMA controller. Output uses {video_link_id}; 80-column output requires a compatible 640-pixel monitor. Host CPU performance limits drawing throughput. No monitor or FlexiBUS ports are included. The controller works with {scanout_chip_id}, which adds sprites, buffers the finished pixels and generates the raster."
           },
           {
             "number": 3,
@@ -4169,7 +4169,7 @@
           {
             "number": 4,
             "chapter_name": "Memory arbitration and display qualification",
-            "description": "Card-local sequencer arbitrates display fetch and deadline-reserved independent DRAM refresh before bounded host/DMA transfers with READY. Sprite SRAM has its own 8-bit bus. System DMA/MMU remain dedicated host components; the card does not replace system-memory refresh.\n\nAt 250 ns conservative DRAM cycle, 80 glyph fetches consume 20 microseconds per active line; 160-byte row prefetch amortizes across 8/10/16 scanlines. Two row caches and 16-bit reads cover text-row transitions. Verify sprites, refresh and bounded host/DMA slots together at voltage/temperature corners; no guaranteed maximum CPU upload rate.\n\nRead capability descriptor before enabling sync. Mono Pro accepts only raster_640_400; integer-scale legacy modes. Old monitors retain their advertised 200-line raster(s), never 640×400. Native 400-line modes require Mono Pro; new 200-line bitmap modes also work on capable older displays. This is display-mode/API compatibility, not Z80 binary compatibility."
+            "description": "Card-local sequencer arbitrates display fetch and deadline-reserved independent DRAM refresh before bounded host/DMA transfers with READY. Sprite SRAM has its own 8-bit bus. System DMA/MMU remain dedicated host components; the card does not replace system-memory refresh.\n\nAt 250 ns conservative DRAM cycle, 80 glyph fetches consume 20 microseconds per active line; 160-byte row prefetch amortizes across 8/10/16 scanlines. Two row caches and 16-bit reads cover text-row transitions. No maximum CPU upload rate is guaranteed.\n\nRead capability descriptor before enabling sync. Mono Pro accepts only raster_640_400; integer-scale legacy modes. Old monitors retain their advertised 200-line raster(s), never 640×400. Native 400-line modes require Mono Pro; new 200-line bitmap modes also work on capable older displays. This is display-mode/API compatibility, not Z80 binary compatibility."
           }
         ],
         "parameters": [
@@ -6424,12 +6424,12 @@
           {
             "number": 4,
             "chapter_name": "Memory arbitration and display qualification",
-            "description": "Card-local sequencer arbitrates display fetch and deadline-reserved independent DRAM refresh before bounded host/DMA transfers with READY. Sprite SRAM has its own 8-bit bus. System DMA/MMU remain dedicated host components; the card does not replace system-memory refresh.\n\nRequalify existing renderer/FIFO and 16-bit DRAM organization for 640x400x2 and 640x200x4, refresh, sprite fetches, list prefetch and host/DMA stalls together. No greater upload throughput is promised by added capacity.\n\nAll earlier modes and sprite/host/API features retained subject to monitor capabilities. Color Pro 14 and Mono Pro support the 640x400 raster; older displays retain their declared raster limits. Horizontal-retrace palette lists require explicit monitor capability; otherwise use static/vertical-retrace palette updates. No forced high scan rate on old monitors.\n\nUse on {planned_base_computer_athena} and {planned_base_computer_athena_server} requires electrical and firmware qualification; selection of the existing baseline does not establish that these hosts are ready."
+            "description": "Card-local sequencer arbitrates display fetch and deadline-reserved independent DRAM refresh before bounded host/DMA transfers with READY. Sprite SRAM has its own 8-bit bus. System DMA/MMU remain dedicated host components; the card does not replace system-memory refresh.\n\nRequalify existing renderer/FIFO and 16-bit DRAM organization for 640x400x2 and 640x200x4, refresh, sprite fetches, list prefetch and host/DMA stalls together. No greater upload throughput is promised by added capacity.\n\nAll earlier modes and sprite/host/API features retained subject to monitor capabilities. Color Pro 14 and Mono Pro support the 640x400 raster; older displays retain their declared raster limits. Horizontal-retrace palette lists require explicit monitor capability; otherwise use static/vertical-retrace palette updates. No forced high scan rate on old monitors.\n\nUse on {planned_base_computer_athena} and {planned_base_computer_athena_server} is planned."
           },
           {
             "number": 5,
             "chapter_name": "Mosaic cell scanout",
-            "description": "The renderer prefetches four bytes per cell into paired 320-byte row caches. Each aligned 16-bit glyph-row read supplies eight two-bit selectors. Four nibbles cached with the glyph index supply the output palette indices for the existing eight-pixel renderer and serializer. At a 250 ns memory cycle, forty glyph reads take 10 µs per 320-pixel bank against a 14.881 µs drain time. Fetch the next 320-byte descriptor row across ten scanlines. Qualification must cover row transitions, worst-case refresh, all five sprites, palette traffic and sustained host/DMA requests with zero underruns. Bound host bursts and use READY backpressure. These budgets do not establish measured redraw latency."
+            "description": "The renderer prefetches four bytes per cell into paired 320-byte row caches. Each aligned 16-bit glyph-row read supplies eight two-bit selectors. Four nibbles cached with the glyph index supply the output palette indices for the existing eight-pixel renderer and serializer. At a 250 ns memory cycle, forty glyph reads take 10 µs per 320-pixel bank against a 14.881 µs drain time. Fetch the next 320-byte descriptor row across ten scanlines. Bound host bursts and use READY backpressure."
           }
         ],
         "parameters": [
@@ -7349,7 +7349,7 @@
           {
             "number": 1,
             "chapter_name": "Pointing and scrolling controls",
-            "description": "This relative X/Y mouse uses {bus_id} and {pointing_protocol_id}. It has {buttons} primary/secondary buttons and two independent rollers: one beneath the middle finger for vertical scrolling, and a thumb-side roller for horizontal scrolling. Mechanical-ball quadrature tracking is the design baseline.\n\nIt supports {host_base_computer_aurelia}, {host_base_computer_aurelia_plus}, {host_base_computer_artemis} and {host_base_computer_artemis_pro}. Resolution, tracking, accidental actuation, handedness, detent force, reach and side-wheel placement require qualification. Port power is a target; current draw, connector and protection remain to be validated."
+            "description": "This relative X/Y mouse uses {bus_id} and {pointing_protocol_id}. It has {buttons} primary/secondary buttons and two independent rollers: one beneath the middle finger for vertical scrolling, and a thumb-side roller for horizontal scrolling. Mechanical-ball quadrature tracking is the design baseline.\n\nIt supports {host_base_computer_aurelia}, {host_base_computer_aurelia_plus}, {host_base_computer_artemis} and {host_base_computer_artemis_pro}."
           }
         ],
         "parameters": [
@@ -7599,12 +7599,12 @@
           {
             "number": 3,
             "chapter_name": "Palette sequencing and qualification",
-            "description": "Reserve {palette_list_bytes} bytes at {palette_list_address_range} for up to {palette_command_count} three-byte commands. Byte 0 is an unsigned scanline delta; byte 1 combines palette-register index and red, and byte 2 combines green and blue, each colour component occupying four bits. The palette has sixteen registers.\n\nDeltas accumulate from active output line zero; zero permits another write at the same boundary. Execute in preceding horizontal blank and latch before the line. A 10-bit count distinguishes 0–512 entries. Split gaps over 255 lines with harmless writes, which still consume entries. At vertical blank restore the initial palette and list position; edit or swap only in a defined safe interval.\n\nThe target is at most four writes per output-line boundary, subject to transfer/settling qualification at the faster raster. Reject over-budget lists. Static grayscale is the CAD default; 512 commands neither imply 512 distinct scanlines nor sixteen simultaneous shades in a 2bpp mode."
+            "description": "Reserve {palette_list_bytes} bytes at {palette_list_address_range} for up to {palette_command_count} three-byte commands. Byte 0 is an unsigned scanline delta; byte 1 combines palette-register index and red, and byte 2 combines green and blue, each colour component occupying four bits. The palette has sixteen registers.\n\nDeltas accumulate from active output line zero; zero permits another write at the same boundary. Execute in preceding horizontal blank and latch before the line. A 10-bit count distinguishes 0–512 entries. Split gaps over 255 lines with harmless writes, which still consume entries. At vertical blank restore the initial palette and list position; edit or swap only in a defined safe interval.\n\nThe target is at most four writes per output-line boundary. Reject over-budget lists. Static grayscale is the CAD default; 512 commands neither imply 512 distinct scanlines nor sixteen simultaneous shades in a 2bpp mode."
           },
           {
             "number": 4,
             "chapter_name": "Mosaic UI on the professional output",
-            "description": "The native 80 × 40 mode uses the inherited four-index cell decoder. Center its logical 640 × 400 image on the fixed 800 × 600 output and translate pointer coordinates into that rectangle. On Mono Pro 17 the sixteen logical palette entries map to available intensities. Qualify line prefetch at the actual output clock with independent display, blitter, sprite and DMA traffic before enabling the mode. Two maps, the standard glyph bank and the 1,536-byte list occupy 47,616 bytes."
+            "description": "The native 80 × 40 mode uses the inherited four-index cell decoder. Center its logical 640 × 400 image on the fixed 800 × 600 output and translate pointer coordinates into that rectangle. On Mono Pro 17 the sixteen logical palette entries map to available intensities. Two maps, the standard glyph bank and the 1,536-byte list occupy 47,616 bytes."
           }
         ],
         "parameters": [
@@ -8443,7 +8443,7 @@
           {
             "number": 2,
             "chapter_name": "Timing target and OEM qualification",
-            "description": "The production target is {refresh_hz} Hz at totals of {raster_totals}, requiring {horizontal_khz} kHz horizontal and {pixel_clock_mhz} MHz pixel timing.\n\nA Ball HD-series HD17H horizontal-format OEM assembly with the analog/linear-video option is a candidate, not a confirmed or qualified supplier. Its documented 26–36 kHz horizontal and 40–80 Hz vertical ranges and typical 35 MHz linear amplifier do not establish the target timing or grayscale performance. Qualify a deflection revision, contrast, grayscale settling, geometry and corner focus. The 56 Hz/35 kHz fallback remains an engineering option rather than the production specification."
+            "description": "The production target is {refresh_hz} Hz at totals of {raster_totals}, requiring {horizontal_khz} kHz horizontal and {pixel_clock_mhz} MHz pixel timing.\n\nA Ball HD-series HD17H horizontal-format OEM assembly with the analog/linear-video option is a candidate, not a confirmed or qualified supplier. Its documented 26–36 kHz horizontal and 40–80 Hz vertical ranges and typical 35 MHz linear amplifier do not establish the target timing or grayscale performance. The 56 Hz/35 kHz fallback remains an engineering option rather than the production specification."
           }
         ],
         "parameters": [
@@ -11766,12 +11766,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Corinna — base computer is a full desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+            "description": "Logix Corinna — base computer is a full desktop built around {processor_id}.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
           },
           {
             "number": 3,
@@ -12273,12 +12273,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Corinna PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided, but electrical pinout remains open.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+            "description": "Logix Corinna PRO — base computer is a full desktop / server built around {processor_id}. The PRO configuration serves as a network server.\n\nThe {expansion_bus_bits}-bit expansion interface supports Plug and Execute. The rear ROM/EEPROM position serves the operating system and the front position serves office/application software. The host provides a dedicated keyed connector for a separately installed, non-hot-swappable video card without consuming a general-purpose slot; buffered data/address, wait/ready and DMA access are provided.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. Cartridges must match both the software platform and their socket role; external application cartridges are supported.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nQualified AION 64K×1 grades for 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB shipping capacities. Full-population qualification pending.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. Sockets 1 and 2 are the long form, which also supplies +12 V and −5 V for modules of three-supply chips; sockets 3 to 8 are the short form. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted.\n\nAION 64K×1 chips on 256 KiB modules: 64 or 128 chips for the 512 KiB and 1 MiB capacities.\n\nNative ERA/Kinetix applications use {application_api_id}. Applications query the capabilities of the separately installed display hardware."
           },
           {
             "number": 3,
@@ -12685,12 +12685,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Danica — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card. The November 1984 router configuration accommodates five independently addressed network cards, including the normally supplied card."
+            "description": "Logix Danica — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card. The November 1984 router configuration accommodates five independently addressed network cards, including the normally supplied card."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. All eight are the short form, for modules of single-supply chips. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. All eight are the short form, for modules of single-supply chips. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility."
           }
         ],
         "parameters": [
@@ -12843,7 +12843,7 @@
           {
             "number": 1,
             "chapter_name": "Storage mechanism",
-            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording. It is double-sided (DS/DD); formatted capacity remains unspecified."
+            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording. It is double-sided (DS/DD)."
           }
         ],
         "parameters": [
@@ -12940,7 +12940,7 @@
           {
             "number": 1,
             "chapter_name": "Executable system cartridge",
-            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only Kinetix 2 code for {host_base_computer_athena}. Private writable state and patch overlays remain in DRAM. The ROM organization, carrier, connector, enclosure and access timing require host qualification."
+            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only Kinetix 2 code for {host_base_computer_athena}. Private writable state and patch overlays remain in DRAM."
           }
         ],
         "parameters": [
@@ -13189,12 +13189,12 @@
           {
             "number": 1,
             "chapter_name": "System architecture",
-            "description": "Logix Danica Server — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. BIOS capacity and chassis mechanics remain unspecified. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
+            "description": "Logix Danica Server — base computer uses a desktop/server chassis built around {processor_id}.\n\nIts EEPROM BIOS boots and initializes hardware, runs diagnostics and selects ROM-based Kinetix 2/recovery or disk patches. External application ROM cards are not supported.\n\nInstalled RAM must satisfy the selected configuration, and a monitor must connect to a fitted video provider. The internal system cartridge does not establish support for external application cartridges.\n\nThe base computer is supplied without a graphics card. Display capabilities are defined by the card and monitor selected for the complete system.\n\nThe shared 32-bit video interface accepts the 16, 32, 64 and 256 KiB primary cards in the VPCbus32 primary video slot. The 128 KiB professional second-display card uses a general 32-bit expansion slot alongside the primary card."
           },
           {
             "number": 2,
             "chapter_name": "RAM population and software environment",
-            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. All eight are the short form, for modules of single-supply chips. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted; adding it requires a separately qualified BOM.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. Cartridge chip organization, connector, timing and exchange procedure require qualification. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility, with individual editions still requiring qualification."
+            "description": "Eight {memory_standard_id} sockets take independent 32-bit memory modules in any order, and sockets may stay empty. All eight are the short form, for modules of single-supply chips. Each socket has its own address window, and the operating system finds the installed memory at start-up. Installed memory is bounded only by the eight sockets and the modules that exist, within the physical address space of the processor. No parity or ECC is fitted.\n\nA replaceable cartridge supplies {system_rom_bytes} bytes of shared executable Kinetix 2 code; private writable state and patch overlays consume DRAM. {recommended_system_id} preserves documented ERA/Kinetix binaries through versioned compatibility."
           }
         ],
         "parameters": [
@@ -13347,7 +13347,7 @@
           {
             "number": 1,
             "chapter_name": "Storage mechanism",
-            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording. It is double-sided (DS/DD); formatted capacity remains unspecified."
+            "description": "This internal {diameter_inches}-inch floppy mechanism uses {density} recording. It is double-sided (DS/DD)."
           }
         ],
         "parameters": [
@@ -13443,7 +13443,7 @@
           {
             "number": 1,
             "chapter_name": "Executable system cartridge",
-            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only Kinetix 2 code for {host_base_computer_athena_server}. Private writable state and patch overlays remain in DRAM. The ROM organization, carrier, connector, enclosure and access timing require host qualification."
+            "description": "This replaceable cartridge supplies {capacity_bytes} bytes of directly executable, shared read-only Kinetix 2 code for {host_base_computer_athena_server}. Private writable state and patch overlays remain in DRAM."
           }
         ],
         "parameters": [
@@ -14422,7 +14422,7 @@
         "chapters": [
           {
             "chapter_name": "Drive selection",
-            "description": "Qualify the drive geometry and parking command against the controller before production. Verify usable capacity after formatting.",
+            "description": "The drive parks its heads on command from the controller.",
             "number": 1
           }
         ],
