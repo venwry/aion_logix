@@ -268,6 +268,66 @@
       "wafer_diameter_mm": 100
     },
     {
+      "id": "rom3",
+      "capability_id": "manufacturing_capability.aion_mask_rom_3um",
+      "release_event_id": "event.aion_3um_repeatable",
+      "basis": "Mask ROM on the 3 µm line. Wafer cost, completion, defect density and package yield are taken equal to the 3 µm logic route, since mask ROM is a product of the same silicon-gate process; a ROM is a regular array and may in fact yield better than logic. Estimate of 19 December 2026.",
+      "learning": [
+        {
+          "date": "1978-06-15",
+          "processed_wafer_cost": 230,
+          "wafer_completion": 0.9,
+          "package_yield": 0.93,
+          "defects_cm2": 3.6,
+          "wafer_diameter_mm": 75
+        },
+        {
+          "date": "1978-07-15",
+          "processed_wafer_cost": 322.0,
+          "wafer_completion": 0.9,
+          "package_yield": 0.93,
+          "defects_cm2": 3.9,
+          "wafer_diameter_mm": 100
+        },
+        {
+          "date": "1979-06-15",
+          "processed_wafer_cost": 315.0,
+          "wafer_completion": 0.92,
+          "package_yield": 0.94,
+          "defects_cm2": 2.8
+        },
+        {
+          "date": "1980-06-15",
+          "processed_wafer_cost": 308.0,
+          "wafer_completion": 0.93,
+          "package_yield": 0.95,
+          "defects_cm2": 2.0
+        },
+        {
+          "date": "1981-06-15",
+          "processed_wafer_cost": 301.0,
+          "wafer_completion": 0.94,
+          "package_yield": 0.96,
+          "defects_cm2": 1.35
+        },
+        {
+          "date": "1982-06-15",
+          "processed_wafer_cost": 294.0,
+          "wafer_completion": 0.95,
+          "package_yield": 0.97,
+          "defects_cm2": 1.2
+        },
+        {
+          "date": "1983-06-15",
+          "processed_wafer_cost": 287.0,
+          "wafer_completion": 0.95,
+          "package_yield": 0.97,
+          "defects_cm2": 1.1
+        }
+      ],
+      "wafer_diameter_mm": 100
+    },
+    {
       "id": "erav1",
       "capability_id": "manufacturing_capability.aion_erav1_3um",
       "release_event_id": "event.aion_erav1_release",
@@ -2081,12 +2141,20 @@
     },
     {
       "record_id": "base_part.software.cpm_aurelia.rom_eprom_eeprom_or_media_selection",
-      "method": "aion_allowance",
-      "unit_cost": 12,
-      "base_date": "1978-06-15",
-      "annual_real_change": -0.1,
-      "basis": "Authorized storage-set definition assigns the production mask-ROM baseline to AION. Provisional $12 June-1978 manufacturing allowance for the complete ROM-chip set, before the separate 25% markup. Exact chip populations, density-specific die sizes and release yields remain open; carrier, sockets, decoding, enclosure and software are excluded. A purchased EPROM alternative needs a separate quote and programming cost.",
-      "confidence": "low"
+      "method": "fabricated",
+      "route_ids": [
+        "rom3"
+      ],
+      "package_test_cost": 0.5,
+      "grade_fraction": 0.95,
+      "confidence": "low",
+      "basis": "Set of three mask-ROM chips of 8 KB each, costed from the wafer: die area and chip count come from the part's specification. Package and final test USD 0.50 a chip (24-pin plastic), 95% of good dies meet the access time. Die area, package cost and grade are estimates of 19 December 2026.",
+      "die_area_parameter_by_route": {
+        "rom3": "die_area_mm2"
+      },
+      "chip_count_parameter_by_route": {
+        "rom3": "chip_count"
+      }
     },
     {
       "record_id": "base_part.software.cpm_aurelia.cartridge_pcb_and_connector_if_cartridge_delivered",
@@ -2108,12 +2176,20 @@
     },
     {
       "record_id": "base_part.software.business_tools_aurelia.rom_eprom_eeprom_or_media_selection",
-      "method": "aion_allowance",
-      "unit_cost": 12,
-      "base_date": "1978-06-15",
-      "annual_real_change": -0.1,
-      "basis": "Authorized storage-set definition assigns the production mask-ROM baseline to AION. Provisional $12 June-1978 manufacturing allowance for the complete ROM-chip set, before the separate 25% markup. Exact chip populations, density-specific die sizes and release yields remain open; carrier, sockets, decoding, enclosure and software are excluded. A purchased EPROM alternative needs a separate quote and programming cost.",
-      "confidence": "low"
+      "method": "fabricated",
+      "route_ids": [
+        "rom3"
+      ],
+      "package_test_cost": 0.5,
+      "grade_fraction": 0.95,
+      "confidence": "low",
+      "basis": "Set of two mask-ROM chips of 8 KB each, costed from the wafer: die area and chip count come from the part's specification. Package and final test USD 0.50 a chip (24-pin plastic), 95% of good dies meet the access time. Die area, package cost and grade are estimates of 19 December 2026.",
+      "die_area_parameter_by_route": {
+        "rom3": "die_area_mm2"
+      },
+      "chip_count_parameter_by_route": {
+        "rom3": "chip_count"
+      }
     },
     {
       "record_id": "base_part.software.business_tools_aurelia.cartridge_pcb_and_connector_if_cartridge_delivered",
@@ -2135,12 +2211,35 @@
     },
     {
       "record_id": "base_part.software.aionix.rom_eprom_eeprom_or_media_selection",
-      "method": "aion_allowance",
-      "unit_cost": 28,
-      "base_date": "1978-06-15",
-      "annual_real_change": -0.1,
-      "basis": "Kinetix holds about 128 KB of ROM at first and 160 KB from version 1.2, against 24 KB for GlyphOS CP/M at USD 12: taken as USD 28 in June 1978 dollars for the whole period, since larger ROM chips offset the growth. Reviewer's estimate of 19 December 2026.",
-      "confidence": "low"
+      "method": "fabricated",
+      "route_ids": [
+        "rom3",
+        "logic2"
+      ],
+      "package_test_cost": 0.6,
+      "grade_fraction": 0.95,
+      "confidence": "low",
+      "basis": "Set of mask-ROM chips of 16 KB each on the 3 µm line, costed from the wafer: die area and chip count come from the part's specification. Package and final test USD 0.60 a chip (28-pin plastic), 95% of good dies meet the access time. Die area, package cost and grade are estimates of 19 December 2026. From 1 July 1982 the set is eight 32 KB chips on the 2 µm process of the second line. Until May 1981 the set is eight chips (128 KB), then twelve.",
+      "die_area_parameter_by_route": {
+        "rom3": "die_area_mm2",
+        "logic2": "die_area_2um_mm2"
+      },
+      "chip_count_parameter_by_route": {
+        "rom3": [
+          {
+            "date": "1978-01-01",
+            "parameter": "chip_count_first"
+          },
+          {
+            "date": "1981-05-04",
+            "parameter": "chip_count"
+          }
+        ],
+        "logic2": "chip_count_2um"
+      },
+      "route_from": {
+        "logic2": "1982-07-01"
+      }
     },
     {
       "record_id": "base_part.software.aionix.cartridge_pcb_and_connector_if_cartridge_delivered",
@@ -2162,12 +2261,20 @@
     },
     {
       "record_id": "base_part.software.business_tools_artemis.rom_eprom_eeprom_or_media_selection",
-      "method": "aion_allowance",
-      "unit_cost": 16,
-      "base_date": "1978-06-15",
-      "annual_real_change": -0.1,
-      "basis": "Authorized storage-set definition assigns the production mask-ROM baseline to AION. Provisional $12 June-1978 manufacturing allowance for the complete ROM-chip set, before the separate 25% markup. Exact chip populations, density-specific die sizes and release yields remain open; carrier, sockets, decoding, enclosure and software are excluded. A purchased EPROM alternative needs a separate quote and programming cost.",
-      "confidence": "low"
+      "method": "fabricated",
+      "route_ids": [
+        "rom3"
+      ],
+      "package_test_cost": 0.6,
+      "grade_fraction": 0.95,
+      "confidence": "low",
+      "basis": "Set of mask-ROM chips of 16 KB each on the 3 µm line, costed from the wafer: die area and chip count come from the part's specification. Package and final test USD 0.60 a chip (28-pin plastic), 95% of good dies meet the access time. Die area, package cost and grade are estimates of 19 December 2026.",
+      "die_area_parameter_by_route": {
+        "rom3": "die_area_mm2"
+      },
+      "chip_count_parameter_by_route": {
+        "rom3": "chip_count"
+      }
     },
     {
       "record_id": "base_part.software.business_tools_artemis.cartridge_pcb_and_connector_if_cartridge_delivered",
@@ -2189,12 +2296,26 @@
     },
     {
       "record_id": "base_part.software.aionix_server.rom_eprom_eeprom_or_media_selection",
-      "method": "aion_allowance",
-      "unit_cost": 36,
-      "base_date": "1978-06-15",
-      "annual_real_change": -0.1,
-      "basis": "Kinetix Server holds about 192 KB of ROM: USD 36 in June 1978 dollars. Reviewer's estimate of 19 December 2026.",
-      "confidence": "low"
+      "method": "fabricated",
+      "route_ids": [
+        "rom3",
+        "logic2"
+      ],
+      "package_test_cost": 0.6,
+      "grade_fraction": 0.95,
+      "confidence": "low",
+      "basis": "Set of mask-ROM chips of 16 KB each on the 3 µm line, costed from the wafer: die area and chip count come from the part's specification. Package and final test USD 0.60 a chip (28-pin plastic), 95% of good dies meet the access time. Die area, package cost and grade are estimates of 19 December 2026. From 1 July 1982 the set is eight 32 KB chips on the 2 µm process of the second line.",
+      "die_area_parameter_by_route": {
+        "rom3": "die_area_mm2",
+        "logic2": "die_area_2um_mm2"
+      },
+      "chip_count_parameter_by_route": {
+        "rom3": "chip_count",
+        "logic2": "chip_count_2um"
+      },
+      "route_from": {
+        "logic2": "1982-07-01"
+      }
     },
     {
       "record_id": "base_part.software.aionix_server.cartridge_pcb_and_connector_if_cartridge_delivered",
@@ -2216,12 +2337,20 @@
     },
     {
       "record_id": "base_part.software.cpm_aurelia_networking.rom_eprom_eeprom_or_media_selection",
-      "method": "aion_allowance",
-      "unit_cost": 24,
-      "base_date": "1978-06-15",
-      "annual_real_change": -0.1,
-      "basis": "GlyphOS CP/M 2.0 holds about 16 KB more ROM than the standard system (limited TCP/IP, card driver, shared files and printers, setup tools), taken as twice the ROM set of the standard cartridge: USD 24 in June 1978 dollars against 12. Reviewer's estimate of 18 December 2026; the foundation records no ROM sizes.",
-      "confidence": "low"
+      "method": "fabricated",
+      "route_ids": [
+        "rom3"
+      ],
+      "package_test_cost": 0.5,
+      "grade_fraction": 0.95,
+      "confidence": "low",
+      "basis": "Set of five mask-ROM chips of 8 KB each, costed from the wafer: die area and chip count come from the part's specification. Package and final test USD 0.50 a chip (24-pin plastic), 95% of good dies meet the access time. Die area, package cost and grade are estimates of 19 December 2026.",
+      "die_area_parameter_by_route": {
+        "rom3": "die_area_mm2"
+      },
+      "chip_count_parameter_by_route": {
+        "rom3": "chip_count"
+      }
     },
     {
       "record_id": "base_part.software.cpm_aurelia_networking.cartridge_pcb_and_connector_if_cartridge_delivered",
