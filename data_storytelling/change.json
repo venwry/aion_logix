@@ -652,9 +652,6 @@
           "description": "Move to 2.0 µm: authorized on 19 December 2026. Left for the 1982 and 1983 reviews: the small 32-bit controllers and the 4 Kbit static memory redone for 1.5 µm, and the final 3 µm run of the 8-bit chips."
         },
         {
-          "description": "Working list — design, state of 19 December 2026. Done: networking design authorized; Corinna Server's own parts costed from Corinna's (about USD 2,950 cost and 6,640 price in mid-1981 before the cheaper floppy drive). Proposed: change.corinna_server_drives_and_disk_addons (Tandon floppy drive, four bays, internal 5 MB hard disk and SASI controller card as add-ons). Open: a second source for 5 MB drives (Tandon shipped one in 1980) against the 1981 volume of about 17,000 Corinna Mono HD; the 10 MB drive of late 1981 for COMDEX 1981 or NCC 1982. Then: ROM sizes of both system cartridges and the memory left to CP/M programs; the 1981 revision ideas (floppy electronics from AION Labs, monitors from a television maker, ending the 16 KB video card); the recorded pilots of 30 June 1981."
-        },
-        {
           "description": "Hard-disk demand and supply, reviewer's simulation of 19 December 2026: after the offering changes the sales model has about 24,800 Corinna Mono HD and 9,800 Corinna Server in 1981, about 35,000 hard disks before add-ons; Seagate alone reported about 13,000 drives in its year to June 1981, so a second supplier is proposed (change.tandon_second_source_hard_disks). The model itself hardly reacts to the drive's cost: a drive 20% cheaper lowers Corinna Mono HD's price by only about USD 110, because the price is set between break-even and the rival's price, and the split between models does not follow price. With the model's own elasticity of 3.0 and the saving passed on in full, a drive 20, 40 or 60% cheaper would lower the price by about 6, 12 or 18% and raise sales by about 19, 40 or 62%, to about 30,000, 35,000 or 40,000. To settle at the price step: how much of a cheaper drive Logix passes on, and whether 9,800 servers in the first eight months is too many, since the server's share is a fixed weight and not tied to how many customers build networks."
         },
         {
@@ -662,6 +659,9 @@
         },
         {
           "description": "1981 cost review: Corinna Base with 256 KB and the standard card and the 1982 sourcing policy are authorized (19 December 2026); the 16 KB video card's sale ends in the sales inputs. Proposed: change.corinna_one_mono_model. Price of Corinna Base, decided by the author: hold it near its earlier level; the price position is set to 0.28 from 5 May 1981 (about USD 3,120) in place of 0.4, to be reviewed at the price step. Floppy mechanisms: Logix asks Japanese makers for offers from the start, as the authorized policy allows."
+        },
+        {
+          "description": "Working list — design, state of 19 December 2026: all design points are decided. Waiting for authorization: change.corinna_one_mono_model, change.system_rom_sizes_1981, change.network_first_installations_1981. Then step 4 (devices and software in detail), step 5 (prices and sales: review of the price positions, add-on rates for cards, hubs, cables, disks and Messenger Service, the server's volume tied to network adoption, the price of Messenger Service), step 6 (records), step 7 (market reactions and campaign), step 8 (finance and baseline)."
         }
       ],
       "priority": 8,
@@ -5646,6 +5646,1841 @@
       "affected_record_ids": [
         "product.artemis_256_mono_pro",
         "product.artemis_128_mono"
+      ],
+      "launch_event_id": "event.network_launch"
+    },
+    {
+      "id": "change.system_rom_sizes_1981",
+      "category": "foundation",
+      "created_at": "2026-12-19T18:40:00Z",
+      "title": "ROM sizes and program memory of the system cartridges",
+      "reason": "The records had empty fields for the ROM size and the memory left to programs. Reviewer's estimates of 19 December 2026, no measurement exists: GlyphOS CP/M 1 holds 24 KB of ROM and leaves programs about 56 KB, since the ROM is switched in only during a system call and 4 KB at each end of memory is reserved; GlyphOS CP/M 2.0 holds 40 KB (16 KB more for networking) and leaves 55 KB, one KB going to resident network tables while packets stay in the card's own memory; Kinetix 1.2 holds 160 KB and Kinetix Server 192 KB, and the server needs at least 256 KB of memory. The schema allows no figure for program memory on these editions, so the 55 KB is stated in the description of version 2.0. The cost of the Kinetix ROM sets is raised in the cost inputs.",
+      "elements": [
+        {
+          "record_type": "software_edition",
+          "record_id": "software_edition.cpm_aurelia",
+          "before": {
+            "id": "software_edition.cpm_aurelia",
+            "name": "GlyphOS CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition)",
+            "version": "1.4-derived / Platform Extensions 1.0",
+            "edition": "Aurelia",
+            "family_name": "GlyphOS CP/M",
+            "description": "A ROM-adapted CP/M 1.4 platform combining the standard application and file-service interfaces with Logix memory, peripheral and GlyphUI services. The same architecture supports Aurelia and Berenice.",
+            "provider_actor_ids": [
+              "actor.dri"
+            ],
+            "technology_ids": [
+              "technology.aion_c_portability_framework",
+              "technology.logix_tui_standard",
+              "technology.flexibus"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.aurelia_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "components": {
+                    "mainboard_rom": [
+                      "Boot",
+                      "Monitor",
+                      "BIOS",
+                      "Hardware Drivers"
+                    ],
+                    "system_cartridge": [
+                      "CP/M CCP",
+                      "CP/M BDOS",
+                      "Aurelia BIOS extension",
+                      "Utilities",
+                      "Version Info",
+                      "AION-developed GlyphUI implementation accepted and maintained by DRI",
+                      "Clipboard and bounded I/O service interfaces"
+                    ]
+                  },
+                  "extensions": [
+                    "FlexiBUS support",
+                    "Aurelia video support",
+                    "system clipboard",
+                    "Business Tools workspace when resident",
+                    "common command-line editing behavior",
+                    "GlyphUI libraries/API",
+                    "Named user areas as an explicit extension to the 1.4-derived core",
+                    "Bounded consolidated I/O request service with separate device ordering"
+                  ],
+                  "base_version": "CP/M 1.4",
+                  "vanilla_architecture": {
+                    "execution_model": "Single user, one foreground application; conventional operating-system and application images execute in RAM.",
+                    "memory_layout": [
+                      {
+                        "region": "0000H–00FFH",
+                        "purpose": "System vectors, default file-control information and command/disk buffer"
+                      },
+                      {
+                        "region": "From 0100H",
+                        "purpose": "Transient Program Area (TPA): application code and data"
+                      },
+                      {
+                        "region": "Above TPA",
+                        "purpose": "CCP, then BDOS, then machine-specific BIOS at the high end of configured memory"
+                      }
+                    ],
+                    "application_entry": "CALL 0005H",
+                    "program_load_address": "0100H",
+                    "components": [
+                      {
+                        "id": "ccp",
+                        "name": "CCP — Console Command Processor",
+                        "description": "Reads commands, executes built-in commands and loads transient programs. Uses BDOS services."
+                      },
+                      {
+                        "id": "bdos",
+                        "name": "BDOS — Basic Disk Operating System",
+                        "description": "Provides console and file services, directory/allocation management and record operations. Calls BIOS for hardware operations."
+                      },
+                      {
+                        "id": "bios",
+                        "name": "BIOS — Basic Input/Output System",
+                        "description": "Machine-specific console, printer and disk primitives, including startup and sector transfers."
+                      },
+                      {
+                        "id": "tpa",
+                        "name": "TPA — Transient Program Area",
+                        "description": "Application code and data in RAM. A memory region, not an executable OS module."
+                      },
+                      {
+                        "id": "utilities",
+                        "name": "Transient utilities",
+                        "description": "Separate editing, copying, assembly, debugging and maintenance programs loaded when needed."
+                      }
+                    ],
+                    "changes_from_1_3": [
+                      "Four logical disk drives; BIOS drive selection accepts 0–3.",
+                      "Disk-sector translation moves into BIOS.",
+                      "Drive selection can maintain additional disk state.",
+                      "BDOS begins one 256-byte page lower; CCP and BIOS bases remain unchanged.",
+                      "Revised disk-error handling interface.",
+                      "DE returns the same value as HL.",
+                      "BDOS implementation is divided into a PL/M main body and an assembly interface module."
+                    ],
+                    "limits": [
+                      "No built-in banked-ROM runtime, cartridge manager or dynamic driver registry.",
+                      "No shared GlyphUI widgets, clipboard or resident Business Tools workspace.",
+                      "The generalized CP/M 2.0 disk-parameter-block model is not part of vanilla 1.4."
+                    ]
+                  },
+                  "internal_organization": [
+                    {
+                      "id": "boot",
+                      "name": "Boot and recovery firmware",
+                      "responsibility": "Logix",
+                      "residence": "Motherboard ROM",
+                      "description": "Initialize hardware, discover the system cartridge and provide diagnostics/recovery.",
+                      "diagram_label": "Boot & recovery"
+                    },
+                    {
+                      "id": "runtime",
+                      "name": "Memory / cartridge runtime",
+                      "responsibility": "DRI operating-system runtime over Logix boot and mapping primitives",
+                      "residence": "Stable common-memory entry routines plus ROM services",
+                      "description": "Select banks, preserve mappings and stacks, support nested calls and execute cartridge components.",
+                      "diagram_label": "Memory runtime"
+                    },
+                    {
+                      "id": "drivers",
+                      "name": "Hardware drivers and device registry",
+                      "responsibility": "Logix",
+                      "residence": "Motherboard ROM, device ROM and replaceable extensions",
+                      "description": "Operate video, keyboard, floppy and FlexiBUS hardware; discover devices and register compatible drivers.",
+                      "diagram_label": "Drivers & registry"
+                    },
+                    {
+                      "id": "bios",
+                      "name": "GlyphOS CP/M BIOS adapter",
+                      "responsibility": "DRI CP/M adapter over Logix low-level hardware drivers",
+                      "residence": "Stable firmware primitives plus system-cartridge adaptation",
+                      "description": "Translate CP/M console, printer and disk operations into Logix driver calls.",
+                      "diagram_label": "BIOS adapter"
+                    },
+                    {
+                      "id": "bdos",
+                      "name": "GlyphOS CP/M 1.4-derived BDOS",
+                      "responsibility": "DRI",
+                      "residence": "System cartridge; mutable state in RAM",
+                      "description": "Preserve file/application services; adapt disk-format assumptions and code for banked ROM execution.",
+                      "diagram_label": "BDOS"
+                    },
+                    {
+                      "id": "ccp",
+                      "name": "GlyphOS CP/M 1.4-derived CCP",
+                      "responsibility": "DRI",
+                      "residence": "System cartridge; command buffers in RAM",
+                      "description": "Interpret commands, launch disk/cartridge applications and use shared command-line editing.",
+                      "diagram_label": "CCP"
+                    },
+                    {
+                      "id": "tui",
+                      "name": "Logix GlyphUI and shared services",
+                      "responsibility": "AION development and source delivery; DRI ownership, integration and CP/M maintenance",
+                      "residence": "CP/M system cartridge; mutable state in reserved RAM; hardware operations delegated to drivers",
+                      "description": "Own the shared application-facing screen and keyboard API, editing controls, menus, forms, lists, popup windows, clipboard service and workspace entry/return support. Business Tools and other compatible applications call these services rather than carrying a second shared GlyphUI library. DRI manages shared clipboard storage and lifecycle; AION defines application-facing editing behaviour with DRI. Logix supplies low-level display/input drivers.",
+                      "diagram_label": "GlyphUI & services"
+                    },
+                    {
+                      "id": "apps",
+                      "name": "Utilities and applications",
+                      "responsibility": "Platform software",
+                      "residence": "RAM or optional application cartridges",
+                      "description": "Use standard CP/M calls and, when Logix-aware, the versioned extension interface.",
+                      "diagram_label": "Applications"
+                    }
+                  ],
+                  "internal_relationships": [
+                    [
+                      "apps",
+                      "bdos"
+                    ],
+                    [
+                      "apps",
+                      "tui"
+                    ],
+                    [
+                      "ccp",
+                      "bdos"
+                    ],
+                    [
+                      "ccp",
+                      "tui"
+                    ],
+                    [
+                      "bdos",
+                      "bios"
+                    ],
+                    [
+                      "bios",
+                      "drivers"
+                    ],
+                    [
+                      "tui",
+                      "drivers"
+                    ],
+                    [
+                      "boot",
+                      "runtime"
+                    ],
+                    [
+                      "runtime",
+                      "drivers"
+                    ]
+                  ],
+                  "logix_requirements": [
+                    "Preserve standard CP/M entry points, loading conventions and available-memory boundaries.",
+                    "Adapt both BIOS and relevant BDOS assumptions to Aurelia floppy formats.",
+                    "Keep bank-switching entry code, stack and critical interrupt handling permanently accessible.",
+                    "Separate ROM code/constants from RAM state; adapt self-modifying routines.",
+                    "Discover cartridge/device ROMs through defined, versioned interfaces.",
+                    "Map Logix peripherals to standard CP/M console, printer and disk services.",
+                    "Provide a separate versioned Logix service interface and C bindings.",
+                    "Drivers use bounded DMA transfers with physical-bank descriptors and device-ready handshakes; abort/drain transfers before warm boot or reusing buffers.",
+                    "Video API exposes dedicated sprite SRAM, atomic descriptor swaps and upload-port backpressure; use programmed I/O fallback where peripherals lack DMA endpoints.",
+                    "DRI freezes group-name metadata, valid names, default group, enumeration and rename rules while preserving ordinary CP/M tool behaviour.",
+                    "DRI and AION specify clipboard formats, maximum capacity, overflow, copy ownership and persistence across exit/warm boot. Clipboard storage is separate from in-flight I/O buffers.",
+                    "DRI specifies request bounds, buffer ownership until completion, cancellation, timeouts, error/flush semantics and recovery. Logix drivers supply completion and device errors; printer traffic cannot block keyboard service.",
+                    "Measure combined clipboard, I/O, stack and resident-workspace use against the existing 4 KiB lower and 4 KiB common reservations. Revise the advertised TPA before application launch if those allocations are insufficient.",
+                    "DRI integrates accepted AION GlyphUI code into a versioned ROM image; Logix and AION Labs qualify physical capacity, timing, production image verification and replacement/patch procedures."
+                  ],
+                  "tui_features": [
+                    {
+                      "name": "Layout and screen",
+                      "description": "Query usable dimensions, clip and scroll; separate document coordinates from screen coordinates."
+                    },
+                    {
+                      "name": "Adaptive layouts",
+                      "description": "Compact 40-column and expanded 80-column layouts; dialogs, long names and errors fit either width."
+                    },
+                    {
+                      "name": "Semantic colors",
+                      "description": "Normal text, selection and warning roles map to color or monochrome attributes."
+                    },
+                    {
+                      "name": "Input",
+                      "description": "Structured character, function/navigation key and modifier events; blocking input and polling."
+                    },
+                    {
+                      "name": "Controls",
+                      "description": "Fields, lists, menus, dialogs, popup windows and consistent focus movement."
+                    },
+                    {
+                      "name": "Editing",
+                      "description": "Common selection, insertion/deletion and clipboard commands."
+                    },
+                    {
+                      "name": "Clipboard",
+                      "description": "Explicit formats, lengths, bounded capacity, ownership and errors."
+                    },
+                    {
+                      "name": "Context lifecycle",
+                      "description": "Create/destroy and activate/deactivate contexts; redraw when needed. A context describes an assigned display region, which may be the full Aurelia screen."
+                    },
+                    {
+                      "name": "Timing",
+                      "description": "System timing and keyboard-repeat services replace CPU-speed-dependent loops."
+                    }
+                  ],
+                  "compatibility_notes": [
+                    "Ordinary CP/M applications keep character/file services; rich GlyphUI behavior requires use of Logix APIs.",
+                    "Shared GlyphUI routines do not require multitasking; applications may remain sequential.",
+                    "Clipboard capacity, exact widgets and workspace behavior remain implementation decisions.",
+                    "Keep the same API behavior across Aurelia, Berenice and Corinna.",
+                    "Do not assume display stride, video RAM address, last column or direct peripheral registers.",
+                    "Legacy CP/M console behavior is preserved; Logix-aware interfaces use the documented editing conventions.",
+                    "Corinna implementation mediates process access to shared clipboard and display services.",
+                    "Named user areas are an extension to the 1.4-derived baseline; plain CP/M 1.4 does not supply them.",
+                    "Consolidated I/O uses a common bounded request interface with device-specific ordering; ordinary CP/M operations retain synchronous semantics.",
+                    "AION retains rights to port the GlyphUI; DRI owns and independently licenses the accepted CP/M implementation."
+                  ],
+                  "tui_ownership": {
+                    "owner": "System GlyphUI & services",
+                    "interface_id": "technology.logix_tui_standard",
+                    "consumers": [
+                      "software_edition.business_tools_aurelia",
+                      "software_edition.abacus_1",
+                      "software_edition.abacus_2",
+                      "software_edition.bpi_suite",
+                      "software_edition.pulse_1"
+                    ],
+                    "boundary": "System services supply reusable controls and clipboard/workspace mechanisms. Applications own their documents, calculations, file-management workflows and calendar records."
+                  },
+                  "portable_runtime": {
+                    "api_id": "technology.aion_c_portability_framework",
+                    "display_id": "technology.aion_c_portability_framework",
+                    "implementation_target": "z80_cpm",
+                    "ownership": "System owns shared GlyphUI implementation; Business Tools applications consume it.",
+                    "capability_discovery": "Report supported services, limits and usable display configurations.",
+                    "abi_policy": "Stable binary interfaces within this target; shared C API across targets."
+                  },
+                  "memory_discovery_id": "technology.aurelia_memory_model",
+                  "execution_target": "z80_cpm",
+                  "role": "operating_system",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    {
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 48,
+                    "application_ram_bytes": null,
+                    "rom_bytes": null
+                  },
+                  "dependency_ids": [],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "edition_delivery",
+                    "execution": [
+                      "mainboard XIP ROM",
+                      "System ROM cartridge"
+                    ]
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "CP/M services and Logix extensions",
+                  "description": "The system adapts {base_version} for banked-ROM execution while preserving standard entry points, loading conventions and available-memory boundaries. A single foreground application can use ordinary CP/M console/file services; richer behaviour uses the separate versioned Logix API.\n\nThe CCP interprets commands and loads disk/cartridge programs; BDOS supplies file services through the machine BIOS, which adapts calls to Logix drivers. Motherboard ROM supplies {firmware_contents}. The system cartridge supplies {cartridge_contents}; command buffers and mutable system state remain in RAM. ROM constants/code must be separated from state and self-modifying routines adapted. Named groups map persistent names to CP/M user numbers. This extension adds no directory hierarchy."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Addressing, startup and device access",
+                  "description": "In conventional CP/M, 0000H–00FFH holds vectors, default file-control data and the command/disk buffer. Programs load at {program_load_address} in the transient program area and call BDOS through {bdos_entry}; CCP, BDOS and BIOS occupy higher memory. The TPA is application RAM, not an OS module. Transient editor/copy/assembler/debugger/maintenance utilities load when needed.\n\nCompared with 1.3, the 1.4 base supports four logical drives, BIOS sector translation and extra drive state; BDOS begins one 256-byte page lower while CCP/BIOS bases stay fixed. It revises disk errors, returns DE consistently with HL and splits BDOS into PL/M logic plus an assembly interface. Vanilla 1.4 does not contain Logix banked-ROM, cartridge, dynamic-driver, GlyphUI/clipboard/workspace services or the later CP/M 2.0 disk-parameter-block model.\n\nLogix boot firmware discovers cartridges and provides diagnostics/recovery. The common-memory runtime preserves accessible entry code, stack and interrupt state across nested bank switches, following {memory_model_id}. Drivers in motherboard/device ROM or extensions register video, keyboard, floppy and FlexiBUS services. BIOS and relevant BDOS assumptions must match Aurelia disk formats. DMA uses physical-bank descriptors, bounded transfers and ready handshakes; drain or abort it before warm boot or buffer reuse. Video uploads expose dedicated sprite SRAM and atomic descriptors with backpressure, falling back to programmed I/O where needed. Cartridge image headers identify entry points and relocation needs. Startup initialises writable state separately. The dispatcher restores mappings and stacks after nested calls and callbacks. An ordinary CP/M binary cannot be assumed to run directly from ROM."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Shared GlyphUI runtime and application behaviour",
+                  "description": "The system implements {tui_contract_id}, exposed through {portable_api_id} and {display_api_id}. It supplies reusable controls, while {consumer_business_tools_aurelia}, {consumer_abacus_1}, {consumer_abacus_2}, {consumer_ssg_general_ledger} and {consumer_pulse_1} retain their document, calculation, file-management and scheduling logic.\n\nScreen services query usable dimensions, clip/scroll and distinguish document from display coordinates. Compact 40-column and expanded 80-column layouts fit dialogs, names and errors; semantic text/selection/warning roles map to colour or monochrome. Structured character, function/navigation and modifier events support blocking or polled input. Shared fields, lists, menus, forms, popups and focus movement use consistent editing and clipboard commands. Clipboard formats, lengths, capacity, ownership and errors are explicit. Contexts are created/destroyed and activated/deactivated with redraw; one may cover the whole screen. System timing and repeat replace CPU-speed loops.\n\nSequential applications can use these services without multitasking. Exact widgets, clipboard capacity and workspace reservations remain implementation choices. Preserve legacy console behaviour and stable target ABI, use capability discovery, and avoid hard-coded stride, video addresses, last columns or hardware registers. The same documented API spans Aurelia, Berenice and Corinna; Corinna mediates shared display/clipboard access between processes. The system cartridge shares one GlyphUI runtime across applications and reserves RAM for mutable state. Clipboard data and outstanding device buffers have separate lifetimes. Bounded device requests leave keyboard service available while standard application calls remain synchronous."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This operating system targets Z80/CP/M on {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}. The installed-RAM requirement is {minimum_ram_kib} KiB. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Sound services",
+                  "description": "On Aurelia64 and Berenice the system offers three sound calls to programs: a beep, a tone of chosen pitch and length, and direct setting of pitch and volume for each of the three voices and the noise source of the sound generator. A program may also click the loudspeaker itself. On the 1978 Aurelia the calls return without effect, so one program runs on both. Sound is not part of the CP/M Alliance minimum."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "base_version",
+                  "value": "CP/M 1.4"
+                },
+                {
+                  "key": "firmware_contents",
+                  "value": "Boot, Monitor, BIOS, Hardware Drivers"
+                },
+                {
+                  "key": "cartridge_contents",
+                  "value": "CP/M CCP, CP/M BDOS, Aurelia BIOS extension, Utilities, Version Info"
+                },
+                {
+                  "key": "program_load_address",
+                  "value": "0100H"
+                },
+                {
+                  "key": "bdos_entry",
+                  "value": "CALL 0005H"
+                },
+                {
+                  "key": "memory_model_id",
+                  "ref_id": "technology.aurelia_memory_model",
+                  "ref_role": "Bank mapping and discoverable RAM contract"
+                },
+                {
+                  "key": "tui_contract_id",
+                  "ref_id": "technology.logix_tui_standard",
+                  "ref_role": "Shared screen, input, clipboard and workspace service contract"
+                },
+                {
+                  "key": "portable_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Shared C interface"
+                },
+                {
+                  "key": "display_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Display capability discovery"
+                },
+                {
+                  "key": "consumer_business_tools_aurelia",
+                  "ref_id": "software_edition.business_tools_aurelia",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_abacus_1",
+                  "ref_id": "software_edition.abacus_1",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_abacus_2",
+                  "ref_id": "software_edition.abacus_2",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_ssg_general_ledger",
+                  "ref_id": "software_edition.bpi_suite",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_pulse_1",
+                  "ref_id": "software_edition.pulse_1",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 48
+                }
+              ]
+            },
+            "standard_compatibility": [
+              {
+                "revision_id": "standard_contract.cpm_alliance.v1_0",
+                "mode_ids": [
+                  "standard_contract.cpm_alliance.v1_0.cpm80",
+                  "standard_contract.cpm_alliance.v1_0.glyphos"
+                ],
+                "description": "The banked-ROM edition provides the shared system runtime for Aurelia and Berenice."
+              }
+            ]
+          },
+          "after": {
+            "id": "software_edition.cpm_aurelia",
+            "name": "GlyphOS CP/M 1.4-derived / Platform Extensions 1.0 (Aurelia edition)",
+            "version": "1.4-derived / Platform Extensions 1.0",
+            "edition": "Aurelia",
+            "family_name": "GlyphOS CP/M",
+            "description": "A ROM-adapted CP/M 1.4 platform combining the standard application and file-service interfaces with Logix memory, peripheral and GlyphUI services. The same architecture supports Aurelia and Berenice.",
+            "provider_actor_ids": [
+              "actor.dri"
+            ],
+            "technology_ids": [
+              "technology.aion_c_portability_framework",
+              "technology.logix_tui_standard",
+              "technology.flexibus"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.aurelia_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "components": {
+                    "mainboard_rom": [
+                      "Boot",
+                      "Monitor",
+                      "BIOS",
+                      "Hardware Drivers"
+                    ],
+                    "system_cartridge": [
+                      "CP/M CCP",
+                      "CP/M BDOS",
+                      "Aurelia BIOS extension",
+                      "Utilities",
+                      "Version Info",
+                      "AION-developed GlyphUI implementation accepted and maintained by DRI",
+                      "Clipboard and bounded I/O service interfaces"
+                    ]
+                  },
+                  "extensions": [
+                    "FlexiBUS support",
+                    "Aurelia video support",
+                    "system clipboard",
+                    "Business Tools workspace when resident",
+                    "common command-line editing behavior",
+                    "GlyphUI libraries/API",
+                    "Named user areas as an explicit extension to the 1.4-derived core",
+                    "Bounded consolidated I/O request service with separate device ordering"
+                  ],
+                  "base_version": "CP/M 1.4",
+                  "vanilla_architecture": {
+                    "execution_model": "Single user, one foreground application; conventional operating-system and application images execute in RAM.",
+                    "memory_layout": [
+                      {
+                        "region": "0000H–00FFH",
+                        "purpose": "System vectors, default file-control information and command/disk buffer"
+                      },
+                      {
+                        "region": "From 0100H",
+                        "purpose": "Transient Program Area (TPA): application code and data"
+                      },
+                      {
+                        "region": "Above TPA",
+                        "purpose": "CCP, then BDOS, then machine-specific BIOS at the high end of configured memory"
+                      }
+                    ],
+                    "application_entry": "CALL 0005H",
+                    "program_load_address": "0100H",
+                    "components": [
+                      {
+                        "id": "ccp",
+                        "name": "CCP — Console Command Processor",
+                        "description": "Reads commands, executes built-in commands and loads transient programs. Uses BDOS services."
+                      },
+                      {
+                        "id": "bdos",
+                        "name": "BDOS — Basic Disk Operating System",
+                        "description": "Provides console and file services, directory/allocation management and record operations. Calls BIOS for hardware operations."
+                      },
+                      {
+                        "id": "bios",
+                        "name": "BIOS — Basic Input/Output System",
+                        "description": "Machine-specific console, printer and disk primitives, including startup and sector transfers."
+                      },
+                      {
+                        "id": "tpa",
+                        "name": "TPA — Transient Program Area",
+                        "description": "Application code and data in RAM. A memory region, not an executable OS module."
+                      },
+                      {
+                        "id": "utilities",
+                        "name": "Transient utilities",
+                        "description": "Separate editing, copying, assembly, debugging and maintenance programs loaded when needed."
+                      }
+                    ],
+                    "changes_from_1_3": [
+                      "Four logical disk drives; BIOS drive selection accepts 0–3.",
+                      "Disk-sector translation moves into BIOS.",
+                      "Drive selection can maintain additional disk state.",
+                      "BDOS begins one 256-byte page lower; CCP and BIOS bases remain unchanged.",
+                      "Revised disk-error handling interface.",
+                      "DE returns the same value as HL.",
+                      "BDOS implementation is divided into a PL/M main body and an assembly interface module."
+                    ],
+                    "limits": [
+                      "No built-in banked-ROM runtime, cartridge manager or dynamic driver registry.",
+                      "No shared GlyphUI widgets, clipboard or resident Business Tools workspace.",
+                      "The generalized CP/M 2.0 disk-parameter-block model is not part of vanilla 1.4."
+                    ]
+                  },
+                  "internal_organization": [
+                    {
+                      "id": "boot",
+                      "name": "Boot and recovery firmware",
+                      "responsibility": "Logix",
+                      "residence": "Motherboard ROM",
+                      "description": "Initialize hardware, discover the system cartridge and provide diagnostics/recovery.",
+                      "diagram_label": "Boot & recovery"
+                    },
+                    {
+                      "id": "runtime",
+                      "name": "Memory / cartridge runtime",
+                      "responsibility": "DRI operating-system runtime over Logix boot and mapping primitives",
+                      "residence": "Stable common-memory entry routines plus ROM services",
+                      "description": "Select banks, preserve mappings and stacks, support nested calls and execute cartridge components.",
+                      "diagram_label": "Memory runtime"
+                    },
+                    {
+                      "id": "drivers",
+                      "name": "Hardware drivers and device registry",
+                      "responsibility": "Logix",
+                      "residence": "Motherboard ROM, device ROM and replaceable extensions",
+                      "description": "Operate video, keyboard, floppy and FlexiBUS hardware; discover devices and register compatible drivers.",
+                      "diagram_label": "Drivers & registry"
+                    },
+                    {
+                      "id": "bios",
+                      "name": "GlyphOS CP/M BIOS adapter",
+                      "responsibility": "DRI CP/M adapter over Logix low-level hardware drivers",
+                      "residence": "Stable firmware primitives plus system-cartridge adaptation",
+                      "description": "Translate CP/M console, printer and disk operations into Logix driver calls.",
+                      "diagram_label": "BIOS adapter"
+                    },
+                    {
+                      "id": "bdos",
+                      "name": "GlyphOS CP/M 1.4-derived BDOS",
+                      "responsibility": "DRI",
+                      "residence": "System cartridge; mutable state in RAM",
+                      "description": "Preserve file/application services; adapt disk-format assumptions and code for banked ROM execution.",
+                      "diagram_label": "BDOS"
+                    },
+                    {
+                      "id": "ccp",
+                      "name": "GlyphOS CP/M 1.4-derived CCP",
+                      "responsibility": "DRI",
+                      "residence": "System cartridge; command buffers in RAM",
+                      "description": "Interpret commands, launch disk/cartridge applications and use shared command-line editing.",
+                      "diagram_label": "CCP"
+                    },
+                    {
+                      "id": "tui",
+                      "name": "Logix GlyphUI and shared services",
+                      "responsibility": "AION development and source delivery; DRI ownership, integration and CP/M maintenance",
+                      "residence": "CP/M system cartridge; mutable state in reserved RAM; hardware operations delegated to drivers",
+                      "description": "Own the shared application-facing screen and keyboard API, editing controls, menus, forms, lists, popup windows, clipboard service and workspace entry/return support. Business Tools and other compatible applications call these services rather than carrying a second shared GlyphUI library. DRI manages shared clipboard storage and lifecycle; AION defines application-facing editing behaviour with DRI. Logix supplies low-level display/input drivers.",
+                      "diagram_label": "GlyphUI & services"
+                    },
+                    {
+                      "id": "apps",
+                      "name": "Utilities and applications",
+                      "responsibility": "Platform software",
+                      "residence": "RAM or optional application cartridges",
+                      "description": "Use standard CP/M calls and, when Logix-aware, the versioned extension interface.",
+                      "diagram_label": "Applications"
+                    }
+                  ],
+                  "internal_relationships": [
+                    [
+                      "apps",
+                      "bdos"
+                    ],
+                    [
+                      "apps",
+                      "tui"
+                    ],
+                    [
+                      "ccp",
+                      "bdos"
+                    ],
+                    [
+                      "ccp",
+                      "tui"
+                    ],
+                    [
+                      "bdos",
+                      "bios"
+                    ],
+                    [
+                      "bios",
+                      "drivers"
+                    ],
+                    [
+                      "tui",
+                      "drivers"
+                    ],
+                    [
+                      "boot",
+                      "runtime"
+                    ],
+                    [
+                      "runtime",
+                      "drivers"
+                    ]
+                  ],
+                  "logix_requirements": [
+                    "Preserve standard CP/M entry points, loading conventions and available-memory boundaries.",
+                    "Adapt both BIOS and relevant BDOS assumptions to Aurelia floppy formats.",
+                    "Keep bank-switching entry code, stack and critical interrupt handling permanently accessible.",
+                    "Separate ROM code/constants from RAM state; adapt self-modifying routines.",
+                    "Discover cartridge/device ROMs through defined, versioned interfaces.",
+                    "Map Logix peripherals to standard CP/M console, printer and disk services.",
+                    "Provide a separate versioned Logix service interface and C bindings.",
+                    "Drivers use bounded DMA transfers with physical-bank descriptors and device-ready handshakes; abort/drain transfers before warm boot or reusing buffers.",
+                    "Video API exposes dedicated sprite SRAM, atomic descriptor swaps and upload-port backpressure; use programmed I/O fallback where peripherals lack DMA endpoints.",
+                    "DRI freezes group-name metadata, valid names, default group, enumeration and rename rules while preserving ordinary CP/M tool behaviour.",
+                    "DRI and AION specify clipboard formats, maximum capacity, overflow, copy ownership and persistence across exit/warm boot. Clipboard storage is separate from in-flight I/O buffers.",
+                    "DRI specifies request bounds, buffer ownership until completion, cancellation, timeouts, error/flush semantics and recovery. Logix drivers supply completion and device errors; printer traffic cannot block keyboard service.",
+                    "Measure combined clipboard, I/O, stack and resident-workspace use against the existing 4 KiB lower and 4 KiB common reservations. Revise the advertised TPA before application launch if those allocations are insufficient.",
+                    "DRI integrates accepted AION GlyphUI code into a versioned ROM image; Logix and AION Labs qualify physical capacity, timing, production image verification and replacement/patch procedures."
+                  ],
+                  "tui_features": [
+                    {
+                      "name": "Layout and screen",
+                      "description": "Query usable dimensions, clip and scroll; separate document coordinates from screen coordinates."
+                    },
+                    {
+                      "name": "Adaptive layouts",
+                      "description": "Compact 40-column and expanded 80-column layouts; dialogs, long names and errors fit either width."
+                    },
+                    {
+                      "name": "Semantic colors",
+                      "description": "Normal text, selection and warning roles map to color or monochrome attributes."
+                    },
+                    {
+                      "name": "Input",
+                      "description": "Structured character, function/navigation key and modifier events; blocking input and polling."
+                    },
+                    {
+                      "name": "Controls",
+                      "description": "Fields, lists, menus, dialogs, popup windows and consistent focus movement."
+                    },
+                    {
+                      "name": "Editing",
+                      "description": "Common selection, insertion/deletion and clipboard commands."
+                    },
+                    {
+                      "name": "Clipboard",
+                      "description": "Explicit formats, lengths, bounded capacity, ownership and errors."
+                    },
+                    {
+                      "name": "Context lifecycle",
+                      "description": "Create/destroy and activate/deactivate contexts; redraw when needed. A context describes an assigned display region, which may be the full Aurelia screen."
+                    },
+                    {
+                      "name": "Timing",
+                      "description": "System timing and keyboard-repeat services replace CPU-speed-dependent loops."
+                    }
+                  ],
+                  "compatibility_notes": [
+                    "Ordinary CP/M applications keep character/file services; rich GlyphUI behavior requires use of Logix APIs.",
+                    "Shared GlyphUI routines do not require multitasking; applications may remain sequential.",
+                    "Clipboard capacity, exact widgets and workspace behavior remain implementation decisions.",
+                    "Keep the same API behavior across Aurelia, Berenice and Corinna.",
+                    "Do not assume display stride, video RAM address, last column or direct peripheral registers.",
+                    "Legacy CP/M console behavior is preserved; Logix-aware interfaces use the documented editing conventions.",
+                    "Corinna implementation mediates process access to shared clipboard and display services.",
+                    "Named user areas are an extension to the 1.4-derived baseline; plain CP/M 1.4 does not supply them.",
+                    "Consolidated I/O uses a common bounded request interface with device-specific ordering; ordinary CP/M operations retain synchronous semantics.",
+                    "AION retains rights to port the GlyphUI; DRI owns and independently licenses the accepted CP/M implementation."
+                  ],
+                  "tui_ownership": {
+                    "owner": "System GlyphUI & services",
+                    "interface_id": "technology.logix_tui_standard",
+                    "consumers": [
+                      "software_edition.business_tools_aurelia",
+                      "software_edition.abacus_1",
+                      "software_edition.abacus_2",
+                      "software_edition.bpi_suite",
+                      "software_edition.pulse_1"
+                    ],
+                    "boundary": "System services supply reusable controls and clipboard/workspace mechanisms. Applications own their documents, calculations, file-management workflows and calendar records."
+                  },
+                  "portable_runtime": {
+                    "api_id": "technology.aion_c_portability_framework",
+                    "display_id": "technology.aion_c_portability_framework",
+                    "implementation_target": "z80_cpm",
+                    "ownership": "System owns shared GlyphUI implementation; Business Tools applications consume it.",
+                    "capability_discovery": "Report supported services, limits and usable display configurations.",
+                    "abi_policy": "Stable binary interfaces within this target; shared C API across targets."
+                  },
+                  "memory_discovery_id": "technology.aurelia_memory_model",
+                  "execution_target": "z80_cpm",
+                  "role": "operating_system",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    {
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 48,
+                    "application_ram_bytes": null,
+                    "rom_bytes": 24576
+                  },
+                  "dependency_ids": [],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "edition_delivery",
+                    "execution": [
+                      "mainboard XIP ROM",
+                      "System ROM cartridge"
+                    ]
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "CP/M services and Logix extensions",
+                  "description": "The system adapts {base_version} for banked-ROM execution while preserving standard entry points, loading conventions and available-memory boundaries. A single foreground application can use ordinary CP/M console/file services; richer behaviour uses the separate versioned Logix API.\n\nThe CCP interprets commands and loads disk/cartridge programs; BDOS supplies file services through the machine BIOS, which adapts calls to Logix drivers. Motherboard ROM supplies {firmware_contents}. The system cartridge supplies {cartridge_contents}; command buffers and mutable system state remain in RAM. ROM constants/code must be separated from state and self-modifying routines adapted. Named groups map persistent names to CP/M user numbers. This extension adds no directory hierarchy."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Addressing, startup and device access",
+                  "description": "In conventional CP/M, 0000H–00FFH holds vectors, default file-control data and the command/disk buffer. Programs load at {program_load_address} in the transient program area and call BDOS through {bdos_entry}; CCP, BDOS and BIOS occupy higher memory. The TPA is application RAM, not an OS module. Transient editor/copy/assembler/debugger/maintenance utilities load when needed.\n\nCompared with 1.3, the 1.4 base supports four logical drives, BIOS sector translation and extra drive state; BDOS begins one 256-byte page lower while CCP/BIOS bases stay fixed. It revises disk errors, returns DE consistently with HL and splits BDOS into PL/M logic plus an assembly interface. Vanilla 1.4 does not contain Logix banked-ROM, cartridge, dynamic-driver, GlyphUI/clipboard/workspace services or the later CP/M 2.0 disk-parameter-block model.\n\nLogix boot firmware discovers cartridges and provides diagnostics/recovery. The common-memory runtime preserves accessible entry code, stack and interrupt state across nested bank switches, following {memory_model_id}. Drivers in motherboard/device ROM or extensions register video, keyboard, floppy and FlexiBUS services. BIOS and relevant BDOS assumptions must match Aurelia disk formats. DMA uses physical-bank descriptors, bounded transfers and ready handshakes; drain or abort it before warm boot or buffer reuse. Video uploads expose dedicated sprite SRAM and atomic descriptors with backpressure, falling back to programmed I/O where needed. Cartridge image headers identify entry points and relocation needs. Startup initialises writable state separately. The dispatcher restores mappings and stacks after nested calls and callbacks. An ordinary CP/M binary cannot be assumed to run directly from ROM."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Shared GlyphUI runtime and application behaviour",
+                  "description": "The system implements {tui_contract_id}, exposed through {portable_api_id} and {display_api_id}. It supplies reusable controls, while {consumer_business_tools_aurelia}, {consumer_abacus_1}, {consumer_abacus_2}, {consumer_ssg_general_ledger} and {consumer_pulse_1} retain their document, calculation, file-management and scheduling logic.\n\nScreen services query usable dimensions, clip/scroll and distinguish document from display coordinates. Compact 40-column and expanded 80-column layouts fit dialogs, names and errors; semantic text/selection/warning roles map to colour or monochrome. Structured character, function/navigation and modifier events support blocking or polled input. Shared fields, lists, menus, forms, popups and focus movement use consistent editing and clipboard commands. Clipboard formats, lengths, capacity, ownership and errors are explicit. Contexts are created/destroyed and activated/deactivated with redraw; one may cover the whole screen. System timing and repeat replace CPU-speed loops.\n\nSequential applications can use these services without multitasking. Exact widgets, clipboard capacity and workspace reservations remain implementation choices. Preserve legacy console behaviour and stable target ABI, use capability discovery, and avoid hard-coded stride, video addresses, last columns or hardware registers. The same documented API spans Aurelia, Berenice and Corinna; Corinna mediates shared display/clipboard access between processes. The system cartridge shares one GlyphUI runtime across applications and reserves RAM for mutable state. Clipboard data and outstanding device buffers have separate lifetimes. Bounded device requests leave keyboard service available while standard application calls remain synchronous."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This operating system targets Z80/CP/M on {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}. The installed-RAM requirement is {minimum_ram_kib} KiB. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Sound services",
+                  "description": "On Aurelia64 and Berenice the system offers three sound calls to programs: a beep, a tone of chosen pitch and length, and direct setting of pitch and volume for each of the three voices and the noise source of the sound generator. A program may also click the loudspeaker itself. On the 1978 Aurelia the calls return without effect, so one program runs on both. Sound is not part of the CP/M Alliance minimum."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "base_version",
+                  "value": "CP/M 1.4"
+                },
+                {
+                  "key": "firmware_contents",
+                  "value": "Boot, Monitor, BIOS, Hardware Drivers"
+                },
+                {
+                  "key": "cartridge_contents",
+                  "value": "CP/M CCP, CP/M BDOS, Aurelia BIOS extension, Utilities, Version Info"
+                },
+                {
+                  "key": "program_load_address",
+                  "value": "0100H"
+                },
+                {
+                  "key": "bdos_entry",
+                  "value": "CALL 0005H"
+                },
+                {
+                  "key": "memory_model_id",
+                  "ref_id": "technology.aurelia_memory_model",
+                  "ref_role": "Bank mapping and discoverable RAM contract"
+                },
+                {
+                  "key": "tui_contract_id",
+                  "ref_id": "technology.logix_tui_standard",
+                  "ref_role": "Shared screen, input, clipboard and workspace service contract"
+                },
+                {
+                  "key": "portable_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Shared C interface"
+                },
+                {
+                  "key": "display_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Display capability discovery"
+                },
+                {
+                  "key": "consumer_business_tools_aurelia",
+                  "ref_id": "software_edition.business_tools_aurelia",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_abacus_1",
+                  "ref_id": "software_edition.abacus_1",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_abacus_2",
+                  "ref_id": "software_edition.abacus_2",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_ssg_general_ledger",
+                  "ref_id": "software_edition.bpi_suite",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "consumer_pulse_1",
+                  "ref_id": "software_edition.pulse_1",
+                  "ref_role": "Application consuming system-owned GlyphUI services"
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 48
+                }
+              ]
+            },
+            "standard_compatibility": [
+              {
+                "revision_id": "standard_contract.cpm_alliance.v1_0",
+                "mode_ids": [
+                  "standard_contract.cpm_alliance.v1_0.cpm80",
+                  "standard_contract.cpm_alliance.v1_0.glyphos"
+                ],
+                "description": "The banked-ROM edition provides the shared system runtime for Aurelia and Berenice."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "software_edition",
+          "record_id": "software_edition.cpm_aurelia_networking",
+          "before": {
+            "id": "software_edition.cpm_aurelia_networking",
+            "name": "GlyphOS CP/M 2.0",
+            "version": "2.0",
+            "edition": "networking",
+            "family_name": "GlyphOS CP/M",
+            "description": "GlyphOS CP/M 2.0 is the regular version of CP/M for the 8-bit computers from May 1981, and it contains networking. Digital Research and AION Software write it together, and Digital Research may license it to any other maker.",
+            "provider_actor_ids": [],
+            "technology_ids": [
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.logix_tui_standard",
+              "technology.aion_c_portability_framework"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "adds": [
+                    "limited TCP/IP: the standard protocol with one or two connections at a time, opened by this computer, and single-packet messages exchanged directly with other computers",
+                    "shared files and printers of a server shown as ordinary CP/M drives and printers",
+                    "LogixLAN negotiated-rate adapter driver",
+                    "network configuration tools",
+                    "SSG client networking API"
+                  ],
+                  "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+                  "network_link_policy": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+                  },
+                  "execution_target": "z80_cpm",
+                  "role": "network_extension",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    {
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    },
+                    {
+                      "computer_id": "device.base_computer.berenice"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 48,
+                    "application_ram_bytes": null,
+                    "rom_bytes": null
+                  },
+                  "dependency_ids": [
+                    "software_edition.cpm_aurelia",
+                    "device.network_card_aurelia"
+                  ],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "system/software upgrade supplied with the Aurelia network-adapter offer",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network services and system continuity",
+                  "description": "The Aurelia extension adds a TCP/IP stack, negotiated-rate adapter driver, network configuration tools and the SSG client networking API. It retains the underlying CP/M platform services.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate and must be measured."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This network extension targets Z80/CP/M on {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. It requires {runtime_cpm_aurelia} and {runtime_network_card_aurelia}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 48
+                },
+                {
+                  "key": "runtime_cpm_aurelia",
+                  "ref_id": "software_edition.cpm_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                },
+                {
+                  "key": "runtime_network_card_aurelia",
+                  "ref_id": "device.network_card_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "software_edition.cpm_aurelia_networking",
+            "name": "GlyphOS CP/M 2.0",
+            "version": "2.0",
+            "edition": "networking",
+            "family_name": "GlyphOS CP/M",
+            "description": "GlyphOS CP/M 2.0 is the regular version of CP/M for the 8-bit computers from May 1981, and it contains networking. Digital Research and AION Software write it together, and Digital Research may license it to any other maker. Its 40 KB of ROM is switched in only during a system call, so programs keep about 55 KB of memory, 1 KB less than before.",
+            "provider_actor_ids": [],
+            "technology_ids": [
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.logix_tui_standard",
+              "technology.aion_c_portability_framework"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "adds": [
+                    "limited TCP/IP: the standard protocol with one or two connections at a time, opened by this computer, and single-packet messages exchanged directly with other computers",
+                    "shared files and printers of a server shown as ordinary CP/M drives and printers",
+                    "LogixLAN negotiated-rate adapter driver",
+                    "network configuration tools",
+                    "SSG client networking API"
+                  ],
+                  "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+                  "network_link_policy": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+                  },
+                  "execution_target": "z80_cpm",
+                  "role": "network_extension",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    {
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    },
+                    {
+                      "computer_id": "device.base_computer.berenice"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 48,
+                    "application_ram_bytes": null,
+                    "rom_bytes": 40960
+                  },
+                  "dependency_ids": [
+                    "software_edition.cpm_aurelia",
+                    "device.network_card_aurelia"
+                  ],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "system/software upgrade supplied with the Aurelia network-adapter offer",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network services and system continuity",
+                  "description": "The Aurelia extension adds a TCP/IP stack, negotiated-rate adapter driver, network configuration tools and the SSG client networking API. It retains the underlying CP/M platform services.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate and must be measured."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This network extension targets Z80/CP/M on {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. It requires {runtime_cpm_aurelia} and {runtime_network_card_aurelia}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 48
+                },
+                {
+                  "key": "runtime_cpm_aurelia",
+                  "ref_id": "software_edition.cpm_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                },
+                {
+                  "key": "runtime_network_card_aurelia",
+                  "ref_id": "device.network_card_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "software_edition",
+          "record_id": "software_edition.aionix",
+          "before": {
+            "id": "software_edition.aionix",
+            "name": "Kinetix 1.2 (ERA edition)",
+            "version": "1.2",
+            "edition": "ERA",
+            "family_name": "Kinetix",
+            "description": "Kinetix 1 for ERAline-32 computers. Release 1.0 comes with Corinna in May 1980; 1.1 of October 1980 adds hard disks; 1.2 of May 1981 adds networking: TCP/IP and the use of a server's shared files and printers. Each release supersedes the one before: every new computer has the current one and an owner exchanges the system cartridge for it.",
+            "provider_actor_ids": [],
+            "technology_ids": [
+              "technology.aion_c_portability_framework",
+              "technology.logix_tui_standard",
+              "technology.flexibus",
+              "technology.mosaic_ui",
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.artemis_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "technology_id": "technology.aionix_os_model",
+                  "portable_runtime": {
+                    "api_id": "technology.aion_c_portability_framework",
+                    "display_id": "technology.aion_c_portability_framework",
+                    "implementation_target": "era_aionix",
+                    "ownership": "System owns shared GlyphUI implementation; Business Tools applications consume it.",
+                    "capability_discovery": "Report supported services, limits and usable display configurations.",
+                    "abi_policy": "Stable binary interfaces within this target; shared C API across targets."
+                  },
+                  "forward_compatibility_commitment": {
+                    "scope": "Source portability is a separate commitment, not a substitute for the binary execution path.",
+                    "exclusions": "Undocumented hardware access, unqualified peripherals and unsupported interfaces; no promise of unchanged speed, unlimited memory, or every future device. Z80 programs use their separately qualified compatibility path.",
+                    "delivery_requirements": "Publish versioned ABI/API eligibility and conformance tests; preserve reference binaries and regression workloads; budget compatibility engineering, runtime distribution and support. Staffing, funding and validation remain explicit launch readiness gates."
+                  },
+                  "execution_target": "era_aionix",
+                  "role": "operating_system",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.artemis"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 128,
+                    "application_ram_bytes": null,
+                    "rom_bytes": null
+                  },
+                  "dependency_ids": [],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "System XIP ROM cartridge",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.aionix.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.aionix.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System services and application compatibility",
+                  "description": "Kinetix implements {os_model_id} and supplies the shared GlyphUI runtime. Applications use {portable_api_id} and {display_api_id}; Business Tools consumes those system services rather than supplying another shared GlyphUI library. Capability queries report available services, limits and usable displays.\n\nBinary interfaces remain stable within the ERA target; the shared C API provides a separate source-portability path. Compatibility excludes undocumented hardware access, unqualified peripherals and unsupported interfaces, with no guarantee of unchanged speed or unlimited memory. Z80 software uses its separately qualified execution path. Publish ABI/API eligibility and tests, retain reference binaries and regression workloads, and fund engineering, runtime distribution and support before launch."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Mosaic UI display selection",
+                  "description": "Kinetix exposes Mosaic UI per display on the AION 64 KiB, 128 KiB professional and 256 KiB graphics cards from their respective introductions. CP/M and Kinetix displays driven by the 16 or 32 KiB cards retain GlyphUI. The June 1982 update introduces the Mosaic service to the ERA line. Later system editions retain the interface. A CP/M guest continues to use its own interface even on an eligible Kinetix host."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "os_model_id",
+                  "ref_id": "technology.aionix_os_model",
+                  "ref_role": "Operating-system service and process architecture"
+                },
+                {
+                  "key": "portable_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Common application service API"
+                },
+                {
+                  "key": "display_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Display capability discovery"
+                },
+                {
+                  "key": "host_base_computer_artemis",
+                  "ref_id": "device.base_computer.artemis",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 128
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "software_edition.aionix",
+            "name": "Kinetix 1.2 (ERA edition)",
+            "version": "1.2",
+            "edition": "ERA",
+            "family_name": "Kinetix",
+            "description": "Kinetix 1 for ERAline-32 computers. Release 1.0 comes with Corinna in May 1980; 1.1 of October 1980 adds hard disks; 1.2 of May 1981 adds networking: TCP/IP and the use of a server's shared files and printers. Each release supersedes the one before: every new computer has the current one and an owner exchanges the system cartridge for it.",
+            "provider_actor_ids": [],
+            "technology_ids": [
+              "technology.aion_c_portability_framework",
+              "technology.logix_tui_standard",
+              "technology.flexibus",
+              "technology.mosaic_ui",
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.artemis_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "technology_id": "technology.aionix_os_model",
+                  "portable_runtime": {
+                    "api_id": "technology.aion_c_portability_framework",
+                    "display_id": "technology.aion_c_portability_framework",
+                    "implementation_target": "era_aionix",
+                    "ownership": "System owns shared GlyphUI implementation; Business Tools applications consume it.",
+                    "capability_discovery": "Report supported services, limits and usable display configurations.",
+                    "abi_policy": "Stable binary interfaces within this target; shared C API across targets."
+                  },
+                  "forward_compatibility_commitment": {
+                    "scope": "Source portability is a separate commitment, not a substitute for the binary execution path.",
+                    "exclusions": "Undocumented hardware access, unqualified peripherals and unsupported interfaces; no promise of unchanged speed, unlimited memory, or every future device. Z80 programs use their separately qualified compatibility path.",
+                    "delivery_requirements": "Publish versioned ABI/API eligibility and conformance tests; preserve reference binaries and regression workloads; budget compatibility engineering, runtime distribution and support. Staffing, funding and validation remain explicit launch readiness gates."
+                  },
+                  "execution_target": "era_aionix",
+                  "role": "operating_system",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.artemis"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 128,
+                    "application_ram_bytes": null,
+                    "rom_bytes": 163840
+                  },
+                  "dependency_ids": [],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "System XIP ROM cartridge",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.aionix.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.aionix.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System services and application compatibility",
+                  "description": "Kinetix implements {os_model_id} and supplies the shared GlyphUI runtime. Applications use {portable_api_id} and {display_api_id}; Business Tools consumes those system services rather than supplying another shared GlyphUI library. Capability queries report available services, limits and usable displays.\n\nBinary interfaces remain stable within the ERA target; the shared C API provides a separate source-portability path. Compatibility excludes undocumented hardware access, unqualified peripherals and unsupported interfaces, with no guarantee of unchanged speed or unlimited memory. Z80 software uses its separately qualified execution path. Publish ABI/API eligibility and tests, retain reference binaries and regression workloads, and fund engineering, runtime distribution and support before launch."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Mosaic UI display selection",
+                  "description": "Kinetix exposes Mosaic UI per display on the AION 64 KiB, 128 KiB professional and 256 KiB graphics cards from their respective introductions. CP/M and Kinetix displays driven by the 16 or 32 KiB cards retain GlyphUI. The June 1982 update introduces the Mosaic service to the ERA line. Later system editions retain the interface. A CP/M guest continues to use its own interface even on an eligible Kinetix host."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "os_model_id",
+                  "ref_id": "technology.aionix_os_model",
+                  "ref_role": "Operating-system service and process architecture"
+                },
+                {
+                  "key": "portable_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Common application service API"
+                },
+                {
+                  "key": "display_api_id",
+                  "ref_id": "technology.aion_c_portability_framework",
+                  "ref_role": "Display capability discovery"
+                },
+                {
+                  "key": "host_base_computer_artemis",
+                  "ref_id": "device.base_computer.artemis",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 128
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "software_edition",
+          "record_id": "software_edition.aionix_server",
+          "before": {
+            "id": "software_edition.aionix_server",
+            "name": "Kinetix Server 1.2",
+            "version": "1.2",
+            "edition": "Server",
+            "family_name": "Kinetix",
+            "description": "Kinetix for Corinna Server. It contains Kinetix 1.2 and the server services: file sharing and printer sharing for the computers on the network, and the administrator's login. Other server programs, such as the message service, are separate offerings.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "technology_ids": [
+              "technology.aionix_os_model",
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.aion_c_portability_framework",
+              "technology.logix_tui_standard",
+              "technology.mosaic_ui"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+                  "features": [
+                    "TCP/IP networking support for Logix LAN",
+                    "Base Kinetix process, file, device and GlyphUI services",
+                    "Network service lifecycle and server administration interfaces",
+                    "File sharing and printer sharing for the computers on the network",
+                    "Routing between networks: with one network card for each network, the server passes traffic between them"
+                  ],
+                  "network_link_policy": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+                  },
+                  "execution_target": "era_aionix",
+                  "role": "operating_system",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.artemis_pro"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": null,
+                    "application_ram_bytes": null,
+                    "rom_bytes": null
+                  },
+                  "dependency_ids": [
+                    "device.network_card_artemis"
+                  ],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "Complete system ROM/EEPROM cartridge image, including the base Kinetix services and networking; not an incremental upgrade.",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.aionix_server.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.aionix_server.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network services and system continuity",
+                  "description": "This complete system cartridge combines base Kinetix process, file, device and GlyphUI services with TCP/IP support, service lifecycle control and server administration. It is not an incremental base-system upgrade.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate and must be measured."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It requires {runtime_network_card_artemis}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Mosaic UI display selection",
+                  "description": "Kinetix exposes Mosaic UI per display on the AION 64 KiB, 128 KiB professional and 256 KiB graphics cards from their respective introductions. CP/M and Kinetix displays driven by the 16 or 32 KiB cards retain GlyphUI. The June 1982 update introduces the Mosaic service to the ERA line. Later system editions retain the interface. A CP/M guest continues to use its own interface even on an eligible Kinetix host."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+                },
+                {
+                  "key": "host_base_computer_artemis",
+                  "ref_id": "device.base_computer.artemis",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_artemis_pro",
+                  "ref_id": "device.base_computer.artemis_pro",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "runtime_network_card_artemis",
+                  "ref_id": "device.network_card_artemis",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "software_edition.aionix_server",
+            "name": "Kinetix Server 1.2",
+            "version": "1.2",
+            "edition": "Server",
+            "family_name": "Kinetix",
+            "description": "Kinetix for Corinna Server. It contains Kinetix 1.2 and the server services: file sharing and printer sharing for the computers on the network, and the administrator's login. Other server programs, such as the message service, are separate offerings.",
+            "provider_actor_ids": [
+              "actor.aion"
+            ],
+            "technology_ids": [
+              "technology.aionix_os_model",
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.aion_c_portability_framework",
+              "technology.logix_tui_standard",
+              "technology.mosaic_ui"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+                  "features": [
+                    "TCP/IP networking support for Logix LAN",
+                    "Base Kinetix process, file, device and GlyphUI services",
+                    "Network service lifecycle and server administration interfaces",
+                    "File sharing and printer sharing for the computers on the network",
+                    "Routing between networks: with one network card for each network, the server passes traffic between them"
+                  ],
+                  "network_link_policy": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+                  },
+                  "execution_target": "era_aionix",
+                  "role": "operating_system",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.artemis_pro"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 256,
+                    "application_ram_bytes": null,
+                    "rom_bytes": 196608
+                  },
+                  "dependency_ids": [
+                    "device.network_card_artemis"
+                  ],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "Complete system ROM/EEPROM cartridge image, including the base Kinetix services and networking; not an incremental upgrade.",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.aionix_server.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.aionix_server.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network services and system continuity",
+                  "description": "This complete system cartridge combines base Kinetix process, file, device and GlyphUI services with TCP/IP support, service lifecycle control and server administration. It is not an incremental base-system upgrade.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate and must be measured."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It requires {runtime_network_card_artemis}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge. Application workspace and ROM footprint remain unspecified."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Mosaic UI display selection",
+                  "description": "Kinetix exposes Mosaic UI per display on the AION 64 KiB, 128 KiB professional and 256 KiB graphics cards from their respective introductions. CP/M and Kinetix displays driven by the 16 or 32 KiB cards retain GlyphUI. The June 1982 update introduces the Mosaic service to the ERA line. Later system editions retain the interface. A CP/M guest continues to use its own interface even on an eligible Kinetix host."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+                },
+                {
+                  "key": "host_base_computer_artemis",
+                  "ref_id": "device.base_computer.artemis",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_artemis_pro",
+                  "ref_id": "device.base_computer.artemis_pro",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "runtime_network_card_artemis",
+                  "ref_id": "device.network_card_artemis",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "software_edition.cpm_aurelia",
+        "software_edition.cpm_aurelia_networking",
+        "software_edition.aionix",
+        "software_edition.aionix_server"
+      ],
+      "launch_event_id": "event.network_launch"
+    },
+    {
+      "id": "change.network_first_installations_1981",
+      "category": "foundation",
+      "created_at": "2026-12-19T18:40:00Z",
+      "title": "June 1981: first networks in use, in place of the conditional pilots",
+      "reason": "The recorded pilots of 30 June 1981 said that sales and shipments wait for tests, which contradicts the sale from 5 May 1981 decided by the author, and they mentioned Team Edition, which comes in November. The event is restated as what happens: first installations and the acceptance of the General Ledger. The separate market response repeated the same text and is removed.",
+      "elements": [
+        {
+          "record_type": "event",
+          "record_id": "event.network_pilots",
+          "before": {
+            "id": "event.network_pilots",
+            "title": "Dealers and SSG gate server sales on recovery tests",
+            "kind": "activity",
+            "description": "Run multi-client authentication, locking, backup and crash-recovery pilots. PRO shipments from July remain conditional. Five-megabyte storage confines early Team Edition deployments to small repositories; larger repositories require separately qualified storage. SSG retains General Ledger acceptance and maintenance, and the funded integration phase closes only after its agreed recovery tests and source/build handover.",
+            "participant": [
+              {
+                "actor_id": "actor.bpi",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The networked business-computing platform presented at NCC on 4 May provides the configurations for subsequent multi-client authentication, locking, backup and crash-recovery pilots. Sales and shipments remain conditional on the pilot results.",
+                "event_id": "event.network_launch"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "market_response",
+                "description": "Establish the response described in Dealers and SSG gate server sales on recovery tests.",
+                "subject_ids": [
+                  "market_response.network_pilots"
+                ]
+              }
+            ],
+            "time": {
+              "value": "1981-06-30",
+              "precision": "day"
+            }
+          },
+          "after": {
+            "id": "event.network_pilots",
+            "title": "First networks in use; the General Ledger for several users is accepted",
+            "kind": "activity",
+            "description": "By the end of June 1981 dealers and Logix Stores have the first networks at work in customers' offices. Structured Systems Group runs its acceptance tests of the General Ledger for several users there: sign-on from several computers, locking of records, backup, and recovery after a fault. With the tests passed, AION Software hands the source and the build procedure to Structured Systems Group, and the integration work it paid for ends.",
+            "participant": [
+              {
+                "actor_id": "actor.bpi",
+                "role": "participant"
+              }
+            ],
+            "subject_ids": [],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The network products on sale since 5 May 1981.",
+                "event_id": "event.network_launch"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "Structured Systems Group maintains the General Ledger for several users itself from July 1981."
+              }
+            ],
+            "time": {
+              "value": "1981-06-30",
+              "precision": "day"
+            }
+          }
+        },
+        {
+          "record_type": "market_response",
+          "record_id": "market_response.network_pilots",
+          "before": {
+            "id": "market_response.network_pilots",
+            "title": "Dealers and SSG gate server sales on recovery tests",
+            "kind": "market_response",
+            "respondent_actor_ids": [
+              "actor.bpi"
+            ],
+            "subject_ids": [],
+            "trigger_ids": [],
+            "description": "Run multi-client authentication, locking, backup and crash-recovery pilots. PRO shipments from July remain conditional. Five-megabyte storage confines early Team Edition deployments to small repositories; larger repositories require separately qualified storage."
+          },
+          "after": null
+        }
+      ],
+      "affected_record_ids": [
+        "event.network_pilots",
+        "market_response.network_pilots"
       ],
       "launch_event_id": "event.network_launch"
     }
