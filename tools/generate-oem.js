@@ -15,7 +15,8 @@ export function buildOem(index,costAssumptions,a,annualSales,pricing){
  for(const year of a.years){
   let outsideRevenue=0,outsideCost=0,wafers=0,wafers2=0;const second=a.factory.second_line;
   // Chips made on the second line's wafer size use its capacity, not the first line's.
-  const use=(q,n)=>{const w=n/goodPerWafer(q);if(second&&q.wafer_diameter_mm===second.wafer_diameter_mm)wafers2+=w;else wafers+=w;};
+  // A set of identical chips (a ROM set) takes one die per chip.
+  const use=(q,n)=>{const w=n*(q.chip_count||1)/goodPerWafer(q);if(second&&q.wafer_diameter_mm===second.wafer_diameter_mm)wafers2+=w;else wafers+=w;};
   for(const line of a.lines){const units=line.outside_units[year]||0;if(!units)continue;
    if(!index.has(line.part_id))throw Error('Unknown part '+line.part_id);
    const q=quote(line.part_id,year),price=line.rule==='market_price'?line.price_usd[year]:round(q.fabrication_cost*line.cost_multiple[year],2);
