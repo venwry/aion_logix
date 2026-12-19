@@ -628,9 +628,6 @@
           "description": "Carried from COMDEX 1980 — cost: the package of Abacus 3.0 does not yet include a Pulse manual."
         },
         {
-          "description": "Carried from COMDEX 1980 — supply: the sales model has about 17,000 Corinna Mono HD in 1981, more than one drive maker could deliver in its second year; check against Seagate's quantities and a second drive source."
-        },
-        {
           "description": "Carried from COMDEX 1980 — sales model: the buying mix of each customer group for 1981 still uses the 1980 shares."
         },
         {
@@ -658,7 +655,7 @@
           "description": "Working list — design, state of 19 December 2026. Done: networking design authorized; Corinna Server's own parts costed from Corinna's (about USD 2,950 cost and 6,640 price in mid-1981 before the cheaper floppy drive). Proposed: change.corinna_server_drives_and_disk_addons (Tandon floppy drive, four bays, internal 5 MB hard disk and SASI controller card as add-ons). Open: a second source for 5 MB drives (Tandon shipped one in 1980) against the 1981 volume of about 17,000 Corinna Mono HD; the 10 MB drive of late 1981 for COMDEX 1981 or NCC 1982. Then: ROM sizes of both system cartridges and the memory left to CP/M programs; the 1981 revision ideas (floppy electronics from AION Labs, monitors from a television maker, ending the 16 KB video card); the recorded pilots of 30 June 1981."
         },
         {
-          "description": "Hard-disk supply, figures of 19 December 2026: Seagate's prospectus of September 1981 reports about 13,000 drives sold in its year to June 1981 at an average of about USD 750, against a list price of USD 1,500 at introduction; the cost model's figure for the drive matches that average. The sales model has about 17,000 Corinna Mono HD in 1981 plus servers and add-on disks, more than Seagate's whole real output, so either a second source or a lower volume is needed. No price was found for Tandon's 5 MB drive (TM602S); Tandon shipped a competing drive in 1980. Waiting for the author's decision on a second source."
+          "description": "Hard-disk demand and supply, reviewer's simulation of 19 December 2026: after the offering changes the sales model has about 24,800 Corinna Mono HD and 9,800 Corinna Server in 1981, about 35,000 hard disks before add-ons; Seagate alone reported about 13,000 drives in its year to June 1981, so a second supplier is proposed (change.tandon_second_source_hard_disks). The model itself hardly reacts to the drive's cost: a drive 20% cheaper lowers Corinna Mono HD's price by only about USD 110, because the price is set between break-even and the rival's price, and the split between models does not follow price. With the model's own elasticity of 3.0 and the saving passed on in full, a drive 20, 40 or 60% cheaper would lower the price by about 6, 12 or 18% and raise sales by about 19, 40 or 62%, to about 30,000, 35,000 or 40,000. To settle at the price step: how much of a cheaper drive Logix passes on, and whether 9,800 servers in the first eight months is too many, since the server's share is a fixed weight and not tied to how many customers build networks."
         }
       ],
       "priority": 8,
@@ -4044,6 +4041,387 @@
       ],
       "priority": 1,
       "created_at": "2026-11-09T13:46:57Z"
+    },
+    {
+      "id": "change.tandon_second_source_hard_disks",
+      "category": "foundation",
+      "created_at": "2026-12-19T13:20:00Z",
+      "title": "Tandon becomes the second supplier of 5 MB hard disks",
+      "reason": "Agreed by the author on 19 December 2026: a Tandon contract from mid-1981, split about 60 to 40. Reason found by the assistant: Seagate's prospectus reports about 13,000 drives sold in its whole year to June 1981, while the sales model has about 24,800 Corinna Mono HD and 9,800 Corinna Server in 1981. Tandon shipped a competing 5.25-inch hard disk in 1980. No price was found for the Tandon drive, so the cost model keeps one cost for the drive. Chosen by the assistant: signing on 16 March 1981 and first deliveries in June 1981. The drive's records are named by its interface, since two makers supply it.",
+      "elements": [
+        {
+          "record_type": "actor",
+          "record_id": "actor.tandon",
+          "before": null,
+          "after": {
+            "id": "actor.tandon",
+            "kind": "organisation",
+            "name": "Tandon Magnetics",
+            "aliases": [
+              "Tandon"
+            ],
+            "description": "American maker of floppy drives and, from 1980, of 5.25-inch hard disks; it supplies the floppy drives of Corinna."
+          }
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.tandon_hdd_supply",
+          "before": null,
+          "after": {
+            "id": "agreement.tandon_hdd_supply",
+            "title": "Tandon supplies 5 MB hard disks to Logix",
+            "kind": "supply",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.logix",
+                "role": "Buyer"
+              },
+              {
+                "actor_id": "actor.tandon",
+                "role": "Supplier"
+              }
+            ],
+            "description": "Logix needs more hard disks in 1981 than one young maker can deliver: Corinna Mono HD, Corinna Server and the internal hard disk sold as an add-on. It takes a second supplier beside Seagate.",
+            "clauses": [
+              {
+                "id": "clause.tandon_hdd_quantities",
+                "kind": "term",
+                "statement": "Tandon delivers its 5 MB drive with the same interface to Logix from June 1981, in quantities agreed quarter by quarter. Logix plans about two fifths of its hard disks from Tandon and three fifths from Seagate, and each supplier can cover part of the other's share for a time.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.tandon_hdd_qualification",
+                "kind": "qualification",
+                "statement": "Logix qualifies the Tandon drive with its SASI controller card and Kinetix before the first delivery, so that either drive can be fitted in any model.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.tandon_hdd_supply_signed",
+          "before": null,
+          "after": {
+            "id": "event.tandon_hdd_supply_signed",
+            "title": "Logix and Tandon sign a supply contract for hard disks",
+            "kind": "agreement_milestone",
+            "description": "Logix takes Tandon as its second supplier of 5 MB hard disks, seven weeks before the network launch.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "buyer"
+              },
+              {
+                "actor_id": "actor.tandon",
+                "role": "supplier"
+              }
+            ],
+            "subject_ids": [
+              "base_part.hdd_5mb"
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "time": {
+              "value": "1981-03-16",
+              "precision": "day"
+            },
+            "agreement_id": "agreement.tandon_hdd_supply"
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.hdd_5mb",
+          "before": {
+            "id": "base_part.hdd_5mb",
+            "name": "Seagate ST506 5 MB hard disk drive",
+            "kind": "material",
+            "description": "Seagate ST506 5 MB hard disk drive",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.seagate",
+            "supplier_actor_ids": [
+              "actor.seagate"
+            ],
+            "manufacturer_part_number": "ST506",
+            "manufacturer_name": "Seagate Technology",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_mb": 5
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Exact manufacturer/model, interface, formatted versus raw capacity, power/spin-up, dimensions, required controller/cables, defect handling and incoming burn-in."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Selected ST506: 5.0 MB formatted / 6.38 MB unformatted, MFM 5 Mbit/s, 34-pin control and 20-pin data. Budget +12 V 4.5 A startup and +5 V 1 A maximum; qualify controller, spin-up, airflow, harness and mounting."
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 6,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Storage capacity",
+                  "description": "This hard-disk mechanism supplies {capacity_mb} MB of storage."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_mb",
+                  "value": 5
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.hdd_5mb",
+            "name": "5 MB hard disk drive, ST-506 interface",
+            "kind": "material",
+            "description": "5.25-inch hard disk of 5 MB with the ST-506 interface: the Seagate ST-506, and from June 1981 also the Tandon TM602S.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.seagate",
+            "supplier_actor_ids": [
+              "actor.seagate",
+              "actor.tandon"
+            ],
+            "manufacturer_part_number": "ST506",
+            "manufacturer_name": "Seagate Technology",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_mb": 5
+              }
+            },
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Exact manufacturer/model, interface, formatted versus raw capacity, power/spin-up, dimensions, required controller/cables, defect handling and incoming burn-in."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "Selected ST506: 5.0 MB formatted / 6.38 MB unformatted, MFM 5 Mbit/s, 34-pin control and 20-pin data. Budget +12 V 4.5 A startup and +5 V 1 A maximum; qualify controller, spin-up, airflow, harness and mounting."
+              },
+              {
+                "number": 3,
+                "kind": "testing",
+                "description": "PCB dimensions, layer stack, finish, connectors, fitted passives and reference designators"
+              },
+              {
+                "number": 4,
+                "kind": "testing",
+                "description": "Power per rail, startup/thermal limits and region-specific power configuration"
+              },
+              {
+                "number": 5,
+                "kind": "testing",
+                "description": "Firmware image capacity/revision, programming and verification"
+              },
+              {
+                "number": 6,
+                "kind": "testing",
+                "description": "Assembly routing, test fixtures, cycle times, yield/rework/scrap and packout"
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Storage capacity",
+                  "description": "This hard-disk mechanism supplies {capacity_mb} MB of storage."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_mb",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.storage.hdd_5mb",
+          "before": {
+            "id": "device.storage.hdd_5mb",
+            "name": "Seagate ST506 5 MB hard disk drive",
+            "kind": "storage_device",
+            "description": "Seagate ST506 5 MB hard disk drive",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "connection": "internal_storage",
+                  "specification": {
+                    "capacity_mb": 5
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.hdd_5mb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.storage.st506.control_data_cables"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.storage.st506.mounting_set"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Storage mechanism",
+                  "description": "The internal hard disk provides {capacity_mb} MB."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_mb",
+                  "value": 5
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.storage.hdd_5mb",
+            "name": "5 MB hard disk drive, ST-506 interface",
+            "kind": "storage_device",
+            "description": "Internal 5 MB hard disk with its cables and mounting set, from either of Logix's two suppliers.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.software32"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "connection": "internal_storage",
+                  "specification": {
+                    "capacity_mb": 5
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.hdd_5mb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.storage.st506.control_data_cables"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.storage.st506.mounting_set"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": []
+              }
+            ],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Storage mechanism",
+                  "description": "The internal hard disk provides {capacity_mb} MB."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_mb",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "actor.tandon",
+        "agreement.tandon_hdd_supply",
+        "event.tandon_hdd_supply_signed",
+        "base_part.hdd_5mb",
+        "device.storage.hdd_5mb"
+      ],
+      "launch_event_id": "event.network_launch"
     }
   ]
 }
