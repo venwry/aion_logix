@@ -3761,10 +3761,10 @@
     {
       "id": "software_edition.simple_c_z80",
       "name": "AION C IDE (GlyphOS CP/M edition)",
-      "version": "1.0",
+      "version": "1.1",
       "edition": "CP/M",
       "family_name": "AION C IDE",
-      "description": "AION C IDE 1.0 for Aurelia enhanced CP/M: an integrated syntax-highlighting editor, project build workflow, optimizing Z80 C compiler, assembler/linker, debugger and tuned runtime libraries. Shared ROM GlyphUI bindings and SDK helpers support keyboard-operated forms and data controls; capability-based drawing supports text and bitmap modes. Tools run sequentially with overlays as required by the 48/64 KiB profiles.",
+      "description": "AION C IDE for Aurelia enhanced CP/M: an integrated syntax-highlighting editor, project build workflow, optimizing Z80 C compiler, assembler/linker, debugger and tuned runtime libraries. Shared ROM GlyphUI bindings and SDK helpers support keyboard-operated forms and data controls; capability-based drawing supports text and bitmap modes. Tools run sequentially with overlays as required by the 48/64 KiB profiles. Release 1.1 of May 1981 adds the network library: a program opens and accepts connections over TCP/IP, sends and receives data and uses a server's shared files and printers, with the same calls on Kinetix 1.2 and on GlyphOS CP/M 2.0, so that a networked program is written once for both lines. On the 8-bit computers the library needs GlyphOS CP/M 2.0 and a network card. New buyers get the current release; an owner gets it from the dealer for the cost of the diskettes.",
       "provider_actor_ids": [
         "actor.aion"
       ],
@@ -3810,7 +3810,8 @@
               "User-supplied Z80 assembly modules and libraries link with C objects using a published ABI, symbol convention and object/archive format; examples cover C-to-assembly calls, assembly-to-C calls and safe callbacks.",
               "Assembly interfaces document arguments/returns, preserved registers, stack balance, integer/pointer sizes, layout, clobbers and reentrancy. ROM-call stubs preserve banks/stacks; interrupt code must not reenter non-reentrant OS/GlyphUI services.",
               "Debug builds retain source/line-to-address maps where emitted, symbol inspection and RAM breakpoints/single-step. Optimized instructions may not map one-to-one to source; ROM code is debugged through supported stubs or qualified RAM-loaded equivalents.",
-              "Measure tool overlays, editor buffers, optimizer intermediates, stack, system workspaces and disk scratch usage on 48/64 KiB hosts; resource requirements are qualification gates and no measured throughput or fit is invented."
+              "Measure tool overlays, editor buffers, optimizer intermediates, stack, system workspaces and disk scratch usage on 48/64 KiB hosts; resource requirements are qualification gates and no measured throughput or fit is invented.",
+              "Network library for TCP/IP connections and a server's shared files and printers on GlyphOS CP/M 2.0, with the same calls as on Kinetix"
             ],
             "toolchain": {
               "host": [
@@ -3961,6 +3962,11 @@
             "number": 9,
             "chapter_name": "Acceptance workloads and performance evidence",
             "description": "Report executable size, peak workspace, stack estimates, disk scratch use and build/run times."
+          },
+          {
+            "number": 10,
+            "chapter_name": "Network library",
+            "description": "The network library gives a program connections over TCP/IP: it opens a connection to a named computer, accepts connections, sends and receives data and closes the connection. A second part opens the shared files of a server and prints on its shared printers. The calls are the same on Kinetix and on GlyphOS CP/M 2.0. On the 8-bit computers a program holds only a few connections at a time."
           }
         ],
         "parameters": [
@@ -4265,10 +4271,10 @@
     {
       "id": "software_edition.aion_c_ide",
       "name": "AION C IDE (Kinetix edition)",
-      "version": "1.0",
+      "version": "1.1",
       "edition": "Kinetix",
       "family_name": "AION C IDE",
-      "description": "Corinna-hosted multi-target IDE. Produces native ERA/Kinetix programs and Z80/enhanced-CP/M binaries for Aurelia and Berenice from shared application projects.",
+      "description": "Corinna-hosted multi-target IDE. Produces native ERA/Kinetix programs and Z80/enhanced-CP/M binaries for Aurelia and Berenice from shared application projects. Release 1.1 of May 1981 adds the network library: a program opens and accepts connections over TCP/IP, sends and receives data and uses a server's shared files and printers, with the same calls on Kinetix 1.2 and on GlyphOS CP/M 2.0, so that a networked program is written once for both lines. On the 8-bit computers the library needs GlyphOS CP/M 2.0 and a network card. New buyers get the current release; an owner gets it from the dealer for the cost of the diskettes.",
       "provider_actor_ids": [
         "actor.aion"
       ],
@@ -4299,7 +4305,8 @@
               "Named build profiles and separate output directories",
               "Disk-image and cartridge-image generation",
               "Memory-budget and portability reports",
-              "Regression profiles for 40-column, 80-column and monochrome displays"
+              "Regression profiles for 40-column, 80-column and monochrome displays",
+              "Network library for TCP/IP connections and a server's shared files and printers, with the same calls on Kinetix and GlyphOS CP/M 2.0"
             ],
             "technology_id": "technology.aion_c_portability_framework",
             "toolchain": {
@@ -4401,6 +4408,11 @@
             "number": 3,
             "chapter_name": "Execution and delivery",
             "description": "This development toolset targets native ERA/Kinetix on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It requires {runtime_aionix_os_model}. The edition is delivered on diskette."
+          },
+          {
+            "number": 4,
+            "chapter_name": "Network library",
+            "description": "The network library gives a program connections over TCP/IP: it opens a connection to a named computer, accepts connections, sends and receives data and closes the connection. A second part opens the shared files of a server and prints on its shared printers. The calls are the same on Kinetix and on GlyphOS CP/M 2.0. On the 8-bit computers a program holds only a few connections at a time."
           }
         ],
         "parameters": [
@@ -5523,11 +5535,11 @@
     },
     {
       "id": "software_edition.aion_c_2_cpm",
-      "name": "AION C IDE 2.0 — Aurelia and Apple II targets",
-      "version": "2.0",
+      "name": "AION C IDE 2.1 — Aurelia and Apple II targets",
+      "version": "2.1",
       "edition": "CP/M",
       "family_name": "AION C IDE",
-      "description": "Aurelia-hosted C IDE retaining native Z80 development and adding native MOS 6502 output for Apple II. Save Apple-format executable disks through FlexiDisk II, then run them on Apple II. Optional Logix video provides the complete contemporary Aurelia GlyphUI/graphics profile; separate libraries expose native Apple hardware.",
+      "description": "Aurelia-hosted C IDE retaining native Z80 development and adding native MOS 6502 output for Apple II. Save Apple-format executable disks through FlexiDisk II, then run them on Apple II. Optional Logix video provides the complete contemporary Aurelia GlyphUI/graphics profile; separate libraries expose native Apple hardware. Release 2.1 of May 1981 adds the network library: a program opens and accepts connections over TCP/IP, sends and receives data and uses a server's shared files and printers, with the same calls on Kinetix 1.2 and on GlyphOS CP/M 2.0, so that a networked program is written once for both lines. On the 8-bit computers the library needs GlyphOS CP/M 2.0 and a network card. New buyers get the current release; an owner gets it from the dealer for the cost of the diskettes. The Apple II target has no network library.",
       "provider_actor_ids": [
         "actor.aion"
       ],
@@ -5645,6 +5657,11 @@
             "number": 13,
             "chapter_name": "Cross-platform acceptance",
             "description": "Build the same portable console, arithmetic, file and bounded GlyphUI workloads for Z80 and 6502 and compare semantic results and serialized data."
+          },
+          {
+            "number": 14,
+            "chapter_name": "Network library",
+            "description": "The network library gives a program connections over TCP/IP: it opens a connection to a named computer, accepts connections, sends and receives data and closes the connection. A second part opens the shared files of a server and prints on its shared printers. The calls are the same on Kinetix and on GlyphOS CP/M 2.0. On the 8-bit computers a program holds only a few connections at a time."
           }
         ],
         "parameters": [
