@@ -377,7 +377,7 @@
     },
     {
       "id": "financial_transaction.trading_gain_1981",
-      "title": "Net trading gain, 1981",
+      "title": "Trading gain, 1981",
       "owner_id": "actor.adam",
       "time": {
         "value": "1981",
@@ -387,7 +387,7 @@
         "process.international_market_investment",
         "assumption.finance"
       ],
-      "description": "Adam earns the combined gain across {markets}, after trading expenses and provision for personal taxes.",
+      "description": "Adam earns the combined gain across {markets}, after trading expenses and before personal tax.",
       "parameters": [
         {
           "key": "markets",
@@ -397,13 +397,13 @@
       "debit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 32500000000
+          "usd_cents": 46428571429
         }
       ],
       "credit": [
         {
           "account": "income.trading_gain",
-          "usd_cents": 32500000000
+          "usd_cents": 46428571429
         }
       ]
     },
@@ -423,19 +423,19 @@
       "parameters": [
         {
           "key": "programme",
-          "value": "bringing the second production line to its first capacity and equipment for its second half"
+          "value": "bringing the second production line to its first capacity, equipment for its second half, and the third shift kept on the first line through the year"
         }
       ],
       "debit": [
         {
           "account": "asset.loan_to.aion_labs",
-          "usd_cents": 3000000000
+          "usd_cents": 3300000000
         }
       ],
       "credit": [
         {
           "account": "asset.trading_portfolio",
-          "usd_cents": 3000000000
+          "usd_cents": 3300000000
         }
       ]
     },
@@ -5484,6 +5484,362 @@
       ],
       "source_ids": [
         "event.pl_japan_second"
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_provision_1981",
+      "title": "Tax owed on 1981 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.international_market_investment"
+      ],
+      "description": "At the year end Adam owes {rate} of the year’s recorded trading gains of {gains} in tax, leaving {net}.",
+      "parameters": [
+        {
+          "key": "rate",
+          "value": "30%"
+        },
+        {
+          "key": "gains",
+          "value": "USD 464,285,714.29"
+        },
+        {
+          "key": "net",
+          "value": "USD 325,000,000.00"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.taxes",
+          "usd_cents": 13928571429
+        }
+      ],
+      "credit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 13928571429
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.tax_payment_1981",
+      "title": "Payment of tax on 1981 trading gains",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1982-06",
+        "precision": "month"
+      },
+      "source_ids": [
+        "process.international_market_investment",
+        "financial_transaction.tax_provision_1981"
+      ],
+      "description": "Adam pays the tax owed on his {year} trading gains with his annual return.",
+      "parameters": [
+        {
+          "key": "year",
+          "value": "1981"
+        }
+      ],
+      "debit": [
+        {
+          "account": "liability.payable",
+          "usd_cents": 13928571429
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 13928571429
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.logix_loan_1981",
+      "title": "Loan to Logix, 1981",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981",
+        "precision": "year"
+      },
+      "source_ids": [
+        "agreement.logix_labs_founding",
+        "process.aurelia_hardware_development"
+      ],
+      "description": "Adam lends portfolio capital to Logix, free of interest, for {purpose}. Logix repays nothing at the year end, because the growth of the next half-year needs more than it holds.",
+      "parameters": [
+        {
+          "key": "purpose",
+          "value": "the stock and the second assembly building for the network launch in the first half of the year"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.loan_to.logix",
+          "usd_cents": 420000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 420000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.aion_software_repayment_1981",
+      "title": "AION Software repays the rest of its loans, 1981",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "financial_transaction.aion_software_loan_1979"
+      ],
+      "description": "AION Software repays {share} of what Adam lent it, out of the year's earnings and beyond what it needs for the next half-year.",
+      "parameters": [
+        {
+          "key": "share",
+          "value": "the remaining half"
+        }
+      ],
+      "debit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 200000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.loan_to.aion_software",
+          "usd_cents": 200000000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.living_1981_h1",
+      "title": "Living expenses and ordinary travel, 1981 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "Adam pays for {scope} during the half-year.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "housing at his three homes, meals, clothing and ordinary travel"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 2475000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 2475000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.living_1981_h2",
+      "title": "Living expenses and ordinary travel, 1981 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment"
+      ],
+      "description": "Adam pays for {scope} during the half-year.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "housing at his three homes, meals, clothing and ordinary travel"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 2475000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 2475000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.analysis_office_1981_h1",
+      "title": "Analysis-office operations, 1981 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam funds {scope} for his private analysis office.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 6600000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 6600000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.analysis_office_1981_h2",
+      "title": "Analysis-office operations, 1981 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam funds {scope} for his private analysis office.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "three staff, premises, utilities, telephone, market data, maintenance and supplies"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 6600000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 6600000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.private_facility_1981_h1",
+      "title": "Private facility operations, 1981 H1",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-06-30",
+        "precision": "day"
+      },
+      "source_ids": [
+        "event.facility",
+        "assumption.secret_facility"
+      ],
+      "description": "Adam pays the facility’s {scope}.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "rent, utilities, security, consumables and maintenance"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 4455000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 4455000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.private_facility_1981_h2",
+      "title": "Private facility operations, 1981 H2",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "event.facility",
+        "assumption.secret_facility"
+      ],
+      "description": "Adam pays the facility’s {scope}.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "rent, utilities, security, consumables and maintenance"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 4455000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 4455000
+        }
+      ]
+    },
+    {
+      "id": "financial_transaction.london_office_network_1981",
+      "title": "A network of Corinnas replaces the minicomputer in the London analysis office",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-12-31",
+        "precision": "day"
+      },
+      "source_ids": [
+        "process.stock_market_investment",
+        "event.office"
+      ],
+      "description": "Adam buys {scope} in the United States and has them carried to his London analysis office. The analysis programs and the historical data move to the network, and the minicomputer is retired.",
+      "parameters": [
+        {
+          "key": "scope",
+          "value": "a Corinna Server, six Corinna computers with network cards, a hub, cables, programs, a printer, shipping, duty and mains conversion"
+        }
+      ],
+      "debit": [
+        {
+          "account": "expense.personal",
+          "usd_cents": 6000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 6000000
+        }
       ]
     }
   ]
