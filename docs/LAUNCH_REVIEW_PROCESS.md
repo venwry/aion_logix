@@ -21,7 +21,7 @@ The price positions show the direction and rough size of the effect of price on 
 
 ## Rules settled by earlier launch reviews
 
-- From 1980 Adam's trading portfolio must not fall below USD 400 million in any month; every finance step checks it. Where it would, the review resolves it by changing the plans or by extra financing (he may, for one, borrow USD 150 million for one year). If it is left unresolved, the recorded trading gains are no longer realistic and have to be recalculated.
+- From 1980 Adam's trading portfolio must not fall below USD 400 million in any month; every finance step checks it with `node tools/adam-portfolio.js` and, when a month falls below, warns the author before anything else is done. Where it would, the review resolves it by changing the plans or by extra financing (he may, for one, borrow USD 150 million for one year). If it is left unresolved, the recorded trading gains are no longer realistic and have to be recalculated.
 - Later money from Adam is an interest-free loan. A company repays what exceeds its needs for the next half-year. No dividends while a company has no public shareholders.
 - Logix peripherals are a start-up line. Logix does not sell keyboards or monitors separately, and its own printers end in May 1980.
 - Pricing, margin and experience rules are listed in the [calculation guide](CALCULATION_GUIDE.md#rules-in-force).
