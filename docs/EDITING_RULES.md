@@ -65,6 +65,7 @@ After any authorized foundation change the calculation files are stale. Before a
 4. State the consequences for later years and for Adam's ledger.
 5. When a choice is made on the author's behalf, say so and say how to reverse it.
 6. Report in plain language: what changed, the numbers, what is unverified, and the order in which to authorize.
+7. A long report that touches several topics is divided into lettered sections (A, B, C, …). Each section ends with its own questions, numbered A1, A2, B1 and so on, and each question says enough to be answered on its own. A short report on one topic keeps a single Questions section at the end.
 
 ## Data model principles
 
