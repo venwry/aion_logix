@@ -40,13 +40,17 @@ export function buildOem(index,costAssumptions,a,annualSales,pricing){
  // AION Software: what its own programs earn after dealer margin and cost, less development. Programs sold through another maker's shops are shown apart.
  const sw=a.aion_software,software=[];
  if(sw){const price=new Map(pricing.product_pricing.map(p=>[p.product_id,p.estimates]));
+  // Company tax on the yearly profit, after earlier losses are set against it.
+  let lossCarried=0;
   for(const year of sw.years){let own=0,partner=0,partnerUnits=0;
    for(const s of annualSales.filter(s=>s.scenario==='baseline'&&s.year===year&&s.estimated_units>0)){
     if(!index.get(s.product_id)?.provider_actor_ids?.includes(sw.company_id))continue;
     const e=price.get(s.product_id)?.find(x=>x.date===year+'-12-15'&&x.retail_price);if(!e)continue;
     if(sw.partner_editions.includes(s.product_id)){partner+=s.estimated_units*e.profit;partnerUnits+=s.estimated_units;}else own+=s.estimated_units*e.profit;}
    const development=sw.development_cost_usd[year];if(development===undefined)throw Error('No AION Software development cost for '+year);
-   software.push({year,own_programs_margin_usd:round(own),partner_edition_units:partnerUnits,partner_editions_margin_usd:round(partner),development_cost_usd:development,result_usd:round(own+partner-development)});}}
+   const result=own+partner-development,rate=sw.tax_rate_by_year?.[year];let tax=0;
+   if(rate!==undefined){const taxable=Math.max(0,result-lossCarried);lossCarried=Math.max(0,lossCarried-result);tax=taxable*rate;}
+   software.push({year,own_programs_margin_usd:round(own),partner_edition_units:partnerUnits,partner_editions_margin_usd:round(partner),development_cost_usd:development,result_usd:round(result),...(rate!==undefined?{tax_usd:round(tax),result_after_tax_usd:round(result-tax)}:{})});}}
  return {oem_sales:{basis:a.basis,company_id:'actor.labs',lines,statement,...(sw?{aion_software_statement:software}:{})}};
 }
 if(import.meta.url===`file://${process.argv[1]}`){
