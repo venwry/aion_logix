@@ -303,7 +303,7 @@ export function generateSales(adjust=(id,e)=>e){
    const investedCapital=capital+inventoryCapital+channelCapital;
    // Corporate tax on the cumulative profit, once earlier losses are used up; what the owner must have put in is the capital employed less earnings kept after tax.
    const taxPaid=Math.max(0,earnings)*(a.corporate_tax?.rate||0),ownerFunding=investedCapital-(earnings-taxPaid);
-   const partnerSales=a.european_channel.map(channel=>year<1982?0:Math.round(6*channel.outlets[year-1982]*channel.systems_per_outlet_month[year-1982]*s.logix_demand));
+   const partnerSales=a.european_channel.map(channel=>{const f=channel.first_year??1982,i=year-f;return year<f||(year===f&&half+1<(channel.first_half??1))?0:Math.round(6*channel.outlets[i]*channel.systems_per_outlet_month[i]*s.logix_demand);});
    const marketAll=market+newUnits+memoryUnits;
    periods.push({segments,partnerSales,year,half:half+1,historical:base,market:marketAll,added:marketAll-base,computers:vendorUnits[0],vendorUnits,directUnits,directNewUnits:newUnits,storeUnits,computerlandAboveThreshold:Math.round(computerlandOver),memoryUnits,...(grouped?{channel:grouped.channel}:{}),directCost:Math.round(directFixed),
     revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expenseAll),credits:Math.round(credits),
