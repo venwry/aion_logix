@@ -2959,17 +2959,17 @@
     },
     {
       "id": "financial_transaction.pl_japan_first",
-      "title": "First payment to Japanese creditors",
+      "title": "First purchase of claims from the Japanese creditors",
       "owner_id": "actor.adam",
       "time": {
         "value": "event.pl_japan_first",
         "precision": "event"
       },
-      "description": "Adam pays USD 230 million, the first of three yearly payments, toward the reconciled obligations on Poland’s behalf, without recourse to the borrowers.",
+      "description": "Adam pays USD 230 million, the first of three yearly parts, and the claims paid for pass to him.",
       "parameters": [],
       "debit": [
         {
-          "account": "expense.personal",
+          "account": "asset.other_investments",
           "usd_cents": 23000000000
         }
       ],
@@ -2985,17 +2985,17 @@
     },
     {
       "id": "financial_transaction.pl_japan_final",
-      "title": "Polish debt to Japanese creditors discharged in full",
+      "title": "Adam holds all of Poland's former debt to Japanese creditors",
       "owner_id": "actor.adam",
       "time": {
         "value": "event.pl_japan_final",
         "precision": "event"
       },
-      "description": "Adam pays the last USD 225 million. Creditors confirm full discharge of the reconciled Polish debt, including agreed interest and charges. Adam retains no reimbursement claim.",
+      "description": "Adam pays the last USD 225 million. The Japanese creditors confirm that they hold no further claim on Poland. Poland owes the reconciled debt, with its interest and charges, to Adam.",
       "parameters": [],
       "debit": [
         {
-          "account": "expense.personal",
+          "account": "asset.other_investments",
           "usd_cents": 22500000000
         }
       ],
@@ -3007,32 +3007,6 @@
       ],
       "source_ids": [
         "event.pl_japan_final"
-      ]
-    },
-    {
-      "id": "financial_transaction.pl_japan_research",
-      "title": "Sponsor peripheral testing and instructor exchange",
-      "owner_id": "actor.adam",
-      "time": {
-        "value": "event.pl_japan_research",
-        "precision": "event"
-      },
-      "description": "Adam funds test fixtures, engineer travel, interpretation and preparation of the institute workshop from his personal capital.",
-      "parameters": [],
-      "debit": [
-        {
-          "account": "expense.personal",
-          "usd_cents": 45000000
-        }
-      ],
-      "credit": [
-        {
-          "account": "asset.trading_portfolio",
-          "usd_cents": 45000000
-        }
-      ],
-      "source_ids": [
-        "event.pl_japan_research"
       ]
     },
     {
@@ -5462,17 +5436,17 @@
     },
     {
       "id": "financial_transaction.pl_japan_second",
-      "title": "Second payment to Japanese creditors",
+      "title": "Second purchase of claims from the Japanese creditors",
       "owner_id": "actor.adam",
       "time": {
         "value": "event.pl_japan_second",
         "precision": "event"
       },
-      "description": "Adam pays USD 225 million, the second of three yearly payments, on Poland’s behalf.",
+      "description": "Adam pays USD 225 million, the second of three yearly parts, and the claims paid for pass to him.",
       "parameters": [],
       "debit": [
         {
-          "account": "expense.personal",
+          "account": "asset.other_investments",
           "usd_cents": 22500000000
         }
       ],
@@ -5840,6 +5814,86 @@
           "account": "asset.trading_portfolio",
           "usd_cents": 6000000
         }
+      ]
+    },
+    {
+      "id": "financial_transaction.byteshop_purchase",
+      "title": "Purchase of Byte Shop",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.byteshop_purchase",
+        "precision": "event"
+      },
+      "description": "Adam pays the receiver GBP 400,000, about USD 930,000.",
+      "parameters": [],
+      "debit": [
+        {
+          "account": "asset.other_investments",
+          "usd_cents": 93000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 93000000
+        }
+      ],
+      "source_ids": [
+        "event.byteshop_purchase",
+        "agreement.byteshop_purchase"
+      ]
+    },
+    {
+      "id": "financial_transaction.byteshop_loan_1980",
+      "title": "First half of the loan to Byte Shop",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "event.byteshop_purchase",
+        "precision": "event"
+      },
+      "description": "Adam lends Byte Shop GBP 300,000, about USD 700,000, for stock and new shops.",
+      "parameters": [],
+      "debit": [
+        {
+          "account": "asset.other_investments",
+          "usd_cents": 70000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 70000000
+        }
+      ],
+      "source_ids": [
+        "event.byteshop_purchase",
+        "agreement.byteshop_purchase"
+      ]
+    },
+    {
+      "id": "financial_transaction.byteshop_loan_1981",
+      "title": "Second half of the loan to Byte Shop",
+      "owner_id": "actor.adam",
+      "time": {
+        "value": "1981-01",
+        "precision": "month"
+      },
+      "description": "Adam lends Byte Shop a further GBP 300,000, about USD 610,000.",
+      "parameters": [],
+      "debit": [
+        {
+          "account": "asset.other_investments",
+          "usd_cents": 61000000
+        }
+      ],
+      "credit": [
+        {
+          "account": "asset.trading_portfolio",
+          "usd_cents": 61000000
+        }
+      ],
+      "source_ids": [
+        "agreement.byteshop_purchase"
       ]
     }
   ]
