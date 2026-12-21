@@ -8880,13 +8880,14 @@
       "composition_history": [
         {
           "version_number": 1,
-          "description": "System cartridge hardware and software composition",
+          "description": "Kinetix 1.0 on the system cartridge",
           "effective_from": {
             "kind": "event",
             "event_id": "event.artemis_launch"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.kinetix_hard_disk_support"
           },
           "technical_definition": {
             "connection": "rom_cartridge",
@@ -8923,6 +8924,155 @@
               "id": "line_4",
               "target": {
                 "record_id": "software_edition.aionix",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "Operating-system image, software documentation and licence"
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Use the image-specific ROM storage-set definition in this cartridge BOM. Freeze its actual image allocation and qualified population; mask ROM is the stable-production preference and a separately qualified EPROM route is an alternative. Do not default to EEPROM."
+            },
+            {
+              "number": 2,
+              "kind": "testing",
+              "description": "Evaluate four 8-bit ROM lanes for a 32-bit XIP interface. If narrower storage is selected, include width-adaptation hardware, lane sequencing and qualified wait states in the carrier definition; do not claim unchanged fetch performance."
+            },
+            {
+              "number": 3,
+              "kind": "testing",
+              "description": "The storage set covers packaged ROM devices only. Release carrier PCB, connector, sockets or solder mounting, decoding/buffering, decoupling and mechanical fit in the separate carrier set; enclosure, label and packout remain separate. Do not duplicate these constituents in the storage cost."
+            },
+            {
+              "number": 4,
+              "kind": "testing",
+              "description": "Verify the accepted image revision, bank/lane mapping, checksum, electrical limits and successful boot/function on each qualified host. Control mask/programming revisions, replacement stock and patch/replacement procedures together."
+            }
+          ]
+        },
+        {
+          "version_number": 2,
+          "description": "Kinetix 1.1 on the system cartridge",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.kinetix_hard_disk_support"
+          },
+          "effective_until": {
+            "kind": "event",
+            "event_id": "event.network_launch"
+          },
+          "technical_definition": {
+            "connection": "rom_cartridge",
+            "compatible_with": [
+              "device.base_computer.artemis"
+            ]
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.aionix_1_1.rom_eprom_eeprom_or_media_selection"
+              },
+              "quantity": 1,
+              "element_type": "ROM storage set"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.software.aionix.cartridge_pcb_and_connector_if_cartridge_delivered"
+              },
+              "quantity": 1,
+              "element_type": "Cartridge carrier PCB and connector set"
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.software.aionix.cartridge_shell_label_and_instructions"
+              },
+              "quantity": 1,
+              "element_type": "Cartridge shell, label and hardware packaging set"
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "software_edition.aionix_1_1",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "Operating-system image, software documentation and licence"
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Use the image-specific ROM storage-set definition in this cartridge BOM. Freeze its actual image allocation and qualified population; mask ROM is the stable-production preference and a separately qualified EPROM route is an alternative. Do not default to EEPROM."
+            },
+            {
+              "number": 2,
+              "kind": "testing",
+              "description": "Evaluate four 8-bit ROM lanes for a 32-bit XIP interface. If narrower storage is selected, include width-adaptation hardware, lane sequencing and qualified wait states in the carrier definition; do not claim unchanged fetch performance."
+            },
+            {
+              "number": 3,
+              "kind": "testing",
+              "description": "The storage set covers packaged ROM devices only. Release carrier PCB, connector, sockets or solder mounting, decoding/buffering, decoupling and mechanical fit in the separate carrier set; enclosure, label and packout remain separate. Do not duplicate these constituents in the storage cost."
+            },
+            {
+              "number": 4,
+              "kind": "testing",
+              "description": "Verify the accepted image revision, bank/lane mapping, checksum, electrical limits and successful boot/function on each qualified host. Control mask/programming revisions, replacement stock and patch/replacement procedures together."
+            }
+          ]
+        },
+        {
+          "version_number": 3,
+          "description": "Kinetix 1.2 on the system cartridge",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.network_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "connection": "rom_cartridge",
+            "compatible_with": [
+              "device.base_computer.artemis"
+            ]
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.aionix_1_2.rom_eprom_eeprom_or_media_selection"
+              },
+              "quantity": 1,
+              "element_type": "ROM storage set"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.software.aionix.cartridge_pcb_and_connector_if_cartridge_delivered"
+              },
+              "quantity": 1,
+              "element_type": "Cartridge carrier PCB and connector set"
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.software.aionix.cartridge_shell_label_and_instructions"
+              },
+              "quantity": 1,
+              "element_type": "Cartridge shell, label and hardware packaging set"
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "software_edition.aionix_1_2",
                 "version_number": 1
               },
               "quantity": 1,
@@ -13973,7 +14123,7 @@
               "id": "line_5",
               "target": {
                 "record_id": "device.rom_cartridge.aionix",
-                "version_number": 1
+                "version_number": 3
               },
               "quantity": 1,
               "element_type": "System ROM"

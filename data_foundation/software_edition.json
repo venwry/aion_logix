@@ -1129,19 +1129,17 @@
     },
     {
       "id": "software_edition.aionix",
-      "name": "Kinetix 1.2 (ERA edition)",
-      "version": "1.2",
+      "name": "Kinetix 1.0 (ERA edition)",
+      "version": "1.0",
       "edition": "ERA",
       "family_name": "Kinetix",
-      "description": "Kinetix 1 for ERAline-32 computers. Release 1.0 comes with Corinna in May 1980; 1.1 of October 1980 adds hard disks; 1.2 of May 1981 adds networking: TCP/IP and the use of a server's shared files and printers. Each release supersedes the one before: every new computer has the current one and an owner exchanges the system cartridge for it.",
+      "description": "Kinetix 1.0, the first release for ERAline-32 computers. It comes with Corinna in May 1980.",
       "provider_actor_ids": [],
       "technology_ids": [
         "technology.aion_c_portability_framework",
         "technology.logix_tui_standard",
         "technology.flexibus",
-        "technology.mosaic_ui",
-        "technology.logix_tcpip_lan",
-        "technology.logix_lan100_link"
+        "technology.mosaic_ui"
       ],
       "composition_history": [
         {
@@ -1179,7 +1177,7 @@
             "minimum_resources": {
               "installed_ram_kb": 128,
               "application_ram_bytes": null,
-              "rom_bytes": 163840
+              "rom_bytes": null
             },
             "dependency_ids": [],
             "distribution": {
@@ -6084,7 +6082,7 @@
               }
             ],
             "dependency_ids": [
-              "software_edition.aionix"
+              "software_edition.aionix_1_2"
             ],
             "minimum_resources": {
               "installed_ram_kb": 128,
@@ -6832,6 +6830,244 @@
             "key": "apple_video",
             "ref_id": "device.apple2_video_card",
             "ref_role": "Native Apple implementation of the contemporary Aurelia presentation profile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "software_edition.aionix_1_1",
+      "name": "Kinetix 1.1 (ERA edition)",
+      "version": "1.1",
+      "edition": "ERA",
+      "family_name": "Kinetix",
+      "description": "Kinetix 1.1, the release of October 1980. It adds hard disks: files are kept on a hard disk and programs start from it. Kinetix sees the disk as numbered blocks through the SASI host adapter, so it needs no knowledge of the drive.",
+      "provider_actor_ids": [],
+      "technology_ids": [
+        "technology.aion_c_portability_framework",
+        "technology.logix_tui_standard",
+        "technology.flexibus"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.kinetix_hard_disk_support"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "technology_id": "technology.aionix_os_model",
+            "portable_runtime": {
+              "api_id": "technology.aion_c_portability_framework",
+              "display_id": "technology.aion_c_portability_framework",
+              "implementation_target": "era_aionix",
+              "ownership": "System owns shared GlyphUI implementation; Business Tools applications consume it.",
+              "capability_discovery": "Report supported services, limits and usable display configurations.",
+              "abi_policy": "Stable binary interfaces within this target; shared C API across targets."
+            },
+            "forward_compatibility_commitment": {
+              "scope": "Source portability is a separate commitment, not a substitute for the binary execution path.",
+              "exclusions": "Undocumented hardware access, unqualified peripherals and unsupported interfaces; no promise of unchanged speed, unlimited memory, or every future device. Z80 programs use their separately qualified compatibility path.",
+              "delivery_requirements": "Publish versioned ABI/API eligibility and conformance tests; preserve reference binaries and regression workloads; budget compatibility engineering, runtime distribution and support. Staffing, funding and validation remain explicit launch readiness gates."
+            },
+            "execution_target": "era_aionix",
+            "role": "operating_system",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.artemis"
+              }
+            ],
+            "minimum_resources": {
+              "installed_ram_kb": 128,
+              "application_ram_bytes": null,
+              "rom_bytes": null
+            },
+            "dependency_ids": [],
+            "distribution": {
+              "medium": "cartridge",
+              "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+              "execution": "System XIP ROM cartridge",
+              "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.aionix_1_1.software_documentation"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.software.aionix.license_document"
+              },
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "System services and application compatibility",
+            "description": "Kinetix implements {os_model_id} and supplies the shared GlyphUI runtime. Applications use {portable_api_id} and {display_api_id}; Business Tools consumes those system services rather than supplying another shared GlyphUI library. Capability queries report available services, limits and usable displays.\n\nBinary interfaces remain stable within the ERA target; the shared C API provides a separate source-portability path. Compatibility excludes undocumented hardware access, unqualified peripherals and unsupported interfaces, with no guarantee of unchanged speed or unlimited memory. Z80 software runs through its own execution path."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Execution and delivery",
+            "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "os_model_id",
+            "ref_id": "technology.aionix_os_model",
+            "ref_role": "Operating-system service and process architecture"
+          },
+          {
+            "key": "portable_api_id",
+            "ref_id": "technology.aion_c_portability_framework",
+            "ref_role": "Common application service API"
+          },
+          {
+            "key": "display_api_id",
+            "ref_id": "technology.aion_c_portability_framework",
+            "ref_role": "Display capability discovery"
+          },
+          {
+            "key": "host_base_computer_artemis",
+            "ref_id": "device.base_computer.artemis",
+            "ref_role": "Supported execution host for this edition"
+          },
+          {
+            "key": "minimum_ram_kib",
+            "value": 128
+          }
+        ]
+      }
+    },
+    {
+      "id": "software_edition.aionix_1_2",
+      "name": "Kinetix 1.2 (ERA edition)",
+      "version": "1.2",
+      "edition": "ERA",
+      "family_name": "Kinetix",
+      "description": "Kinetix 1.2, the release of May 1981. It adds networking: TCP/IP and the use of a server's shared files and printers. On a network it also runs programs kept on the server, so that a computer need not hold every program on its own diskettes; and a computer with a hard disk can share its own files and its printer directly with other computers, as a plain network drive and printer.",
+      "provider_actor_ids": [],
+      "technology_ids": [
+        "technology.aion_c_portability_framework",
+        "technology.logix_tui_standard",
+        "technology.flexibus",
+        "technology.logix_tcpip_lan",
+        "technology.logix_lan100_link"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.network_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "technology_id": "technology.aionix_os_model",
+            "portable_runtime": {
+              "api_id": "technology.aion_c_portability_framework",
+              "display_id": "technology.aion_c_portability_framework",
+              "implementation_target": "era_aionix",
+              "ownership": "System owns shared GlyphUI implementation; Business Tools applications consume it.",
+              "capability_discovery": "Report supported services, limits and usable display configurations.",
+              "abi_policy": "Stable binary interfaces within this target; shared C API across targets."
+            },
+            "forward_compatibility_commitment": {
+              "scope": "Source portability is a separate commitment, not a substitute for the binary execution path.",
+              "exclusions": "Undocumented hardware access, unqualified peripherals and unsupported interfaces; no promise of unchanged speed, unlimited memory, or every future device. Z80 programs use their separately qualified compatibility path.",
+              "delivery_requirements": "Publish versioned ABI/API eligibility and conformance tests; preserve reference binaries and regression workloads; budget compatibility engineering, runtime distribution and support. Staffing, funding and validation remain explicit launch readiness gates."
+            },
+            "execution_target": "era_aionix",
+            "role": "operating_system",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.artemis"
+              }
+            ],
+            "minimum_resources": {
+              "installed_ram_kb": 128,
+              "application_ram_bytes": null,
+              "rom_bytes": 163840
+            },
+            "dependency_ids": [],
+            "distribution": {
+              "medium": "cartridge",
+              "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+              "execution": "System XIP ROM cartridge",
+              "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.aionix_1_2.software_documentation"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.software.aionix.license_document"
+              },
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "System services and application compatibility",
+            "description": "Kinetix implements {os_model_id} and supplies the shared GlyphUI runtime. Applications use {portable_api_id} and {display_api_id}; Business Tools consumes those system services rather than supplying another shared GlyphUI library. Capability queries report available services, limits and usable displays.\n\nBinary interfaces remain stable within the ERA target; the shared C API provides a separate source-portability path. Compatibility excludes undocumented hardware access, unqualified peripherals and unsupported interfaces, with no guarantee of unchanged speed or unlimited memory. Z80 software runs through its own execution path."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Execution and delivery",
+            "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "os_model_id",
+            "ref_id": "technology.aionix_os_model",
+            "ref_role": "Operating-system service and process architecture"
+          },
+          {
+            "key": "portable_api_id",
+            "ref_id": "technology.aion_c_portability_framework",
+            "ref_role": "Common application service API"
+          },
+          {
+            "key": "display_api_id",
+            "ref_id": "technology.aion_c_portability_framework",
+            "ref_role": "Display capability discovery"
+          },
+          {
+            "key": "host_base_computer_artemis",
+            "ref_id": "device.base_computer.artemis",
+            "ref_role": "Supported execution host for this edition"
+          },
+          {
+            "key": "minimum_ram_kib",
+            "value": 128
           }
         ]
       }
