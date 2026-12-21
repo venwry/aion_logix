@@ -38,9 +38,9 @@ test('month-only gates do not improve the June 15 estimate and shrinks do not si
  assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').route_id,'logic2');assert.equal(model.partQuote('base_part.erav1_8mhz','1983-12-15').die_area_mm2,30.25);
 });
 test('root revisions change with time, but child BOM pins remain explicit',()=>{
- const p=index.get('product.artemis_128_mono');assert.equal(costComposition(p,'1980-12-15',index).version_number,1);assert.equal(costComposition(p,'1981-06-15',index).version_number,2);
+ const p=index.get('product.artemis_128_mono');assert.equal(costComposition(p,'1980-12-15',index).version_number,2);assert.equal(costComposition(p,'1981-06-15',index).version_number,3);
  assert.equal(costComposition(p,'1981-06-15',index,1).version_number,1);
- const a=model.estimate(p.id,'1980-12-15'),b=model.estimate(p.id,'1981-06-15');assert.equal(a.composition_version,1);assert.equal(b.composition_version,2);
+ const a=model.estimate(p.id,'1980-12-15'),b=model.estimate(p.id,'1981-06-15');assert.equal(a.composition_version,2);assert.equal(b.composition_version,3);
 });
 test('validation rejects missing cells, bad totals, wrong source references and stale input hashes',()=>{
  for(const mutate of [d=>d.manufacturing_costs.pop(),d=>d.manufacturing_costs[0].estimates.pop(),d=>d.manufacturing_costs[0].estimates[0].total+=1,d=>d.manufacturing_costs.push(d.manufacturing_costs[0]),d=>d.foundation_sha256='0'.repeat(64)]){const d=structuredClone(costs);mutate(d);assert(validateManufacturingCosts(d,assumptions,index).errors.length);}
