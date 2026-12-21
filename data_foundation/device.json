@@ -11687,7 +11687,8 @@
                   "compatible_device_ids": [
                     "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
                     "device.storage.hdd_5mb",
-                    "device.storage.miniscribe_4010"
+                    "device.storage.miniscribe_4010",
+                    "device.storage.hdd_10mb"
                   ],
                   "requirements": [
                     "Recorded fitted-drive count; additional spare bays are not established."
@@ -12040,7 +12041,8 @@
                   "compatible_device_ids": [
                     "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
                     "device.storage.hdd_5mb",
-                    "device.storage.miniscribe_4010"
+                    "device.storage.miniscribe_4010",
+                    "device.storage.hdd_10mb"
                   ],
                   "requirements": [
                     "Recorded fitted-drive count; additional spare bays are not established."
@@ -12547,7 +12549,8 @@
                     "device.storage.computer.artemis_pro.525_inch_double_density_floppy_mechanism",
                     "device.storage.hdd_5mb",
                     "device.storage.miniscribe_4010",
-                    "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism"
+                    "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                    "device.storage.hdd_10mb"
                   ],
                   "requirements": [
                     "Recorded fitted-drive count; additional spare bays are not established."
@@ -16231,9 +16234,9 @@
     },
     {
       "id": "device.hdd_controller_card_32",
-      "name": "Logix SASI host adapter card with disk controller",
+      "name": "Logix SASI disk controller card",
       "kind": "expansion_card",
-      "description": "Connects hard disks to a PCbus32 expansion slot through the SASI interface. The card is the host adapter; a bought-in SASI controller board supplied with it drives one or two 5.25-inch hard disks.",
+      "description": "Connects hard disks to a PCbus32 expansion slot through the SASI interface. Until November 1981 the card is a host adapter with a bought-in SASI controller board that drives one or two 5.25-inch hard disks. From then AION's disk controller chip on the card takes the place of the board and drives two hard disks and two floppy drives.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -16245,13 +16248,14 @@
       "composition_history": [
         {
           "version_number": 1,
-          "description": "Product definition revision 1",
+          "description": "Host adapter with bought-in controller board",
           "effective_from": {
             "kind": "event",
             "event_id": "event.software32"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.team_launch"
           },
           "technical_definition": {
             "packaging": "Removable 32-bit Plug and Execute card occupying one general-purpose expansion slot; its ROM carries the SASI driver for the operating system. The controller board is mounted beside the drive.",
@@ -16280,9 +16284,123 @@
               "description": "Qualify with the drive, the power supply at start-up current and the hard-disk support of the operating system."
             }
           ]
+        },
+        {
+          "version_number": 2,
+          "description": "Card built on the AION disk controller chip",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "packaging": "Removable 32-bit Plug and Execute card occupying one general-purpose expansion slot; its ROM carries the SASI driver for the operating system. The controller board is mounted beside the drive.",
+            "slot_count": 1
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.aion_disk_controller_chip"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.storage.hdd_controller_card_pcb"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.storage.hdd_controller_support_parts"
+              },
+              "quantity": 1
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Qualify with the drive, the power supply at start-up current and the hard-disk support of the operating system."
+            }
+          ]
         }
       ],
       "requirements": []
+    },
+    {
+      "id": "device.storage.hdd_10mb",
+      "name": "10 MB hard disk drive, ST-506 interface",
+      "kind": "storage_device",
+      "description": "Internal 10 MB hard disk with its cables and mounting set.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "technology_ids": [],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "connection": "internal_storage",
+            "specification": {
+              "capacity_mb": 10
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.hdd_10mb"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.storage.st506.control_data_cables"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "base_part.storage.st506.mounting_set"
+              },
+              "quantity": 1
+            }
+          ],
+          "assembly_requirements": []
+        }
+      ],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Storage mechanism",
+            "description": "The internal hard disk provides {capacity_mb} MB."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "capacity_mb",
+            "value": 10
+          }
+        ]
+      }
     }
   ]
 }

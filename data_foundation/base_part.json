@@ -13466,6 +13466,114 @@
           "description": "One physical recorded diskette, with its label and sleeve, from this edition media group. The containing software-edition composition specifies the disk count."
         }
       ]
+    },
+    {
+      "id": "base_part.aion_disk_controller_chip",
+      "name": "AION disk controller chip",
+      "kind": "integrated_circuit",
+      "description": "One chip that does the work of a SASI disk controller board: it reads and writes the disk signal, checks errors and controls two hard disks with the ST-506 interface and two floppy drives. It is made on the 2 µm process and sold to every maker.",
+      "supply_form": "individual_part",
+      "manufacturer_actor_id": "actor.labs",
+      "supplier_actor_ids": [
+        "actor.labs"
+      ],
+      "manufacturer_part_number": null,
+      "manufacturer_name": "AION Labs",
+      "technology_ids": [],
+      "technical_definition": {
+        "specification": {
+          "supported_fdd_count": 2,
+          "fdd_size_inch": 5.25,
+          "fdd_density": "double density",
+          "hdd_interface_supported": true
+        }
+      },
+      "specification": [],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Storage control",
+            "description": "The chip controls {hdd_count} hard disks with the ST-506 interface and {floppy_count} 5.25-inch double-density floppy drives, and answers the computer through the SASI interface. A small memory chip beside it holds the sector being read or written."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "hdd_count",
+            "value": 2
+          },
+          {
+            "key": "floppy_count",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "base_part.storage.hdd_controller_support_parts",
+      "name": "Disk controller card — sector memory and signal parts",
+      "kind": "supplied_assembly",
+      "description": "The parts that stand beside the AION disk controller chip on the card: a small static memory chip for the sector buffer, the crystal and the passive parts of the data separator.",
+      "supply_form": "supplied_set",
+      "manufacturer_actor_id": "actor.logix",
+      "supplier_actor_ids": [
+        "actor.logix"
+      ],
+      "manufacturer_part_number": null,
+      "manufacturer_name": "Logix",
+      "technology_ids": [],
+      "technical_definition": {},
+      "specification": [],
+      "requirements": [
+        {
+          "number": 1,
+          "kind": "testing",
+          "description": "One per card; supplied by Logix."
+        }
+      ]
+    },
+    {
+      "id": "base_part.hdd_10mb",
+      "name": "10 MB hard disk drive, ST-506 interface",
+      "kind": "material",
+      "description": "5.25-inch hard disk of 10 MB with the ST-506 interface: the Seagate ST-412, introduced late in 1981.",
+      "supply_form": "individual_part",
+      "manufacturer_actor_id": "actor.seagate",
+      "supplier_actor_ids": [
+        "actor.seagate"
+      ],
+      "manufacturer_part_number": "ST412",
+      "manufacturer_name": "Seagate Technology",
+      "technology_ids": [],
+      "technical_definition": {
+        "specification": {
+          "capacity_mb": 10
+        }
+      },
+      "specification": [],
+      "requirements": [
+        {
+          "number": 1,
+          "kind": "testing",
+          "description": "10.0 MB formatted / 12.76 MB unformatted on 306 cylinders, MFM at 5 Mbit/s, 34-pin control and 20-pin data connectors as on the 5 MB drive."
+        }
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Storage capacity",
+            "description": "This hard-disk mechanism supplies {capacity_mb} MB of storage."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "capacity_mb",
+            "value": 10
+          }
+        ]
+      }
     }
   ]
 }

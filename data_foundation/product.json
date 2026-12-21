@@ -1695,7 +1695,7 @@
       "id": "product.artemis_pro_512_server",
       "name": "Logix Corinna Server",
       "kind": "computer",
-      "description": "Corinna Server with 512 KB of memory, one 5 MB hard disk on a SASI controller card, one floppy drive, a network card, Kinetix Server, a monochrome monitor and a keyboard. Two drive bays and four expansion slots stay free; more memory is added as modules.",
+      "description": "Corinna Server with 512 KB of memory, one hard disk, of 5 MB until November 1981 and of 10 MB from then, on a SASI controller card, one floppy drive, a network card, Kinetix Server, a monochrome monitor and a keyboard. Two drive bays and four expansion slots stay free; more memory is added as modules.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -1711,7 +1711,7 @@
           },
           "effective_until": {
             "kind": "event",
-            "event_id": "event.ncc82_graphics_mouse"
+            "event_id": "event.team_launch"
           },
           "composition_definition": [
             {
@@ -1856,6 +1856,158 @@
         },
         {
           "version_number": 2,
+          "description": "10 MB hard disk and the disk controller card built on the AION chip",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "event",
+            "event_id": "event.ncc82_graphics_mouse"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "device.base_computer.artemis_pro",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "main_product"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "device.storage.hdd_10mb",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.artemis_video_card",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "video_card"
+              }
+            },
+            {
+              "id": "line_5",
+              "target": {
+                "record_id": "device.ram_256kb_x32",
+                "version_number": 1
+              },
+              "quantity": 2,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "ram"
+              }
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "device.network_card_artemis",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "expansion"
+              }
+            },
+            {
+              "id": "line_7",
+              "target": {
+                "record_id": "device.rom_cartridge.aionix_server",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "system_cartridge"
+              }
+            },
+            {
+              "id": "line_8",
+              "target": {
+                "record_id": "device.hdd_controller_card_32",
+                "version_number": 2
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "expansion"
+              }
+            },
+            {
+              "id": "line_9",
+              "target": {
+                "record_id": "device.flexibus_keyboard",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "flexibus"
+              }
+            },
+            {
+              "id": "line_10",
+              "target": {
+                "record_id": "device.mono_monitor_2",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_4",
+                "socket_id": "video_out"
+              }
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "512 KB in 256 KB modules, one hard disk with its controller card, one floppy drive, one network card, Kinetix Server, monitor and keyboard."
+            },
+            {
+              "number": 2,
+              "kind": "testing",
+              "description": "Final product integration and shipment checks; constituent device manufacture, testing and delivery items belong to their device versions."
+            }
+          ]
+        },
+        {
+          "version_number": 3,
           "description": "NCC 1982 storage configuration: one floppy and one MiniScribe 4010 HDD per Corinna computer",
           "effective_from": {
             "kind": "event",
@@ -1956,7 +2108,7 @@
               "id": "line_8",
               "target": {
                 "record_id": "device.hdd_controller_card_32",
-                "version_number": 1
+                "version_number": 2
               },
               "quantity": 1,
               "element_type": "connected_device",
@@ -7718,7 +7870,8 @@
             "event_id": "event.network_launch"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.team_launch"
           },
           "composition_definition": [
             {
@@ -7834,6 +7987,152 @@
               "target": {
                 "record_id": "device.hdd_controller_card_32",
                 "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "expansion"
+              }
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Includes Mono Pro 640×400 monitor and keyboard; one video card already included in host, not added twice."
+            },
+            {
+              "number": 2,
+              "kind": "testing",
+              "description": "Final product integration and shipment checks; constituent device manufacture, testing and delivery items belong to their device versions."
+            }
+          ]
+        },
+        {
+          "version_number": 3,
+          "description": "Disk controller card built on the AION chip",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "device.base_computer.artemis",
+                "version_number": 2
+              },
+              "quantity": 1,
+              "element_type": "main_product"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "device.ram_256kb_x32",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "ram"
+              }
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.artemis_video_card",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "video_card"
+              }
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "device.flexibus_keyboard",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "flexibus"
+              }
+            },
+            {
+              "id": "line_7",
+              "target": {
+                "record_id": "device.mono_pro",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_4",
+                "socket_id": "video_out"
+              }
+            },
+            {
+              "id": "line_8",
+              "target": {
+                "record_id": "device.rom_cartridge.aionix",
+                "version_number": 3
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "system_cartridge"
+              }
+            },
+            {
+              "id": "line_9",
+              "target": {
+                "record_id": "product.service_regular_support"
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            },
+            {
+              "id": "line_10",
+              "target": {
+                "record_id": "device.storage.hdd_5mb",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_11",
+              "target": {
+                "record_id": "device.hdd_controller_card_32",
+                "version_number": 2
               },
               "quantity": 1,
               "element_type": "connected_device",
@@ -8056,7 +8355,7 @@
       "id": "product.sasi_disk_controller_card_32",
       "name": "Logix SASI disk controller card, PCbus32",
       "kind": "hardware",
-      "description": "The SASI host adapter card with its disk controller, for a PCbus32 expansion slot. One card drives two hard disks. It gives a computer without a hard disk its first controller, and a server with two disks the controller for a third and a fourth.",
+      "description": "The SASI disk controller card for a PCbus32 expansion slot. One card drives two hard disks and, from November 1981, two floppy drives as well. It gives a computer without a hard disk its first controller, and a server with two disks the controller for a third and a fourth.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -8089,7 +8388,8 @@
             "event_id": "event.network_launch"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.team_launch"
           },
           "composition_definition": [
             {
@@ -8097,6 +8397,29 @@
               "target": {
                 "record_id": "device.hdd_controller_card_32",
                 "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product — Supplied device"
+            }
+          ],
+          "assembly_requirements": []
+        },
+        {
+          "version_number": 2,
+          "description": "Card built on the AION disk controller chip",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "device.hdd_controller_card_32",
+                "version_number": 2
               },
               "quantity": 1,
               "element_type": "attached_product — Supplied device"
@@ -8483,6 +8806,167 @@
       "technical_identity": {
         "record_id": "software_edition.pulse_2_1"
       }
+    },
+    {
+      "id": "product.artemis_256_color_hd",
+      "name": "Logix Corinna Color HD",
+      "kind": "computer",
+      "description": "The Corinna Color with one floppy drive and a 5 MB hard disk in place of the second floppy drive.",
+      "provider_actor_ids": [
+        "actor.logix"
+      ],
+      "specification": [],
+      "offering_category": "computer",
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "device.base_computer.artemis",
+                "version_number": 2
+              },
+              "quantity": 1,
+              "element_type": "main_product"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "device.storage.computer.artemis.525_inch_double_density_floppy_mechanism",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_3",
+              "target": {
+                "record_id": "device.ram_256kb_x32",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "ram"
+              }
+            },
+            {
+              "id": "line_4",
+              "target": {
+                "record_id": "device.artemis_video_card",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "video_card"
+              }
+            },
+            {
+              "id": "line_6",
+              "target": {
+                "record_id": "device.flexibus_keyboard",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "flexibus"
+              }
+            },
+            {
+              "id": "line_7",
+              "target": {
+                "record_id": "device.color_monitor_2",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_4",
+                "socket_id": "video_out"
+              }
+            },
+            {
+              "id": "line_8",
+              "target": {
+                "record_id": "device.rom_cartridge.aionix",
+                "version_number": 3
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "system_cartridge"
+              }
+            },
+            {
+              "id": "line_9",
+              "target": {
+                "record_id": "product.service_regular_support"
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            },
+            {
+              "id": "line_10",
+              "target": {
+                "record_id": "device.storage.hdd_5mb",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "internal_drive"
+              }
+            },
+            {
+              "id": "line_11",
+              "target": {
+                "record_id": "device.hdd_controller_card_32",
+                "version_number": 2
+              },
+              "quantity": 1,
+              "element_type": "connected_device",
+              "connection": {
+                "host_line_id": "line_1",
+                "socket_id": "expansion"
+              }
+            }
+          ],
+          "assembly_requirements": [
+            {
+              "number": 1,
+              "kind": "testing",
+              "description": "Includes Mono Pro 640×400 monitor and keyboard; one video card already included in host, not added twice."
+            },
+            {
+              "number": 2,
+              "kind": "testing",
+              "description": "Final product integration and shipment checks; constituent device manufacture, testing and delivery items belong to their device versions."
+            }
+          ]
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch"
     }
   ]
 }
