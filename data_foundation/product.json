@@ -3427,10 +3427,34 @@
       "composition_history": [
         {
           "version_number": 1,
-          "description": "Product definition revision 1",
+          "description": "Business Tools 1.0",
           "effective_from": {
             "kind": "event",
             "event_id": "event.aurelia_launch"
+          },
+          "effective_until": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "device.rom_cartridge.business_tools_aurelia",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        },
+        {
+          "version_number": 2,
+          "description": "Business Tools 1.1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
           },
           "effective_until": {
             "kind": "simulation_end"
@@ -3440,7 +3464,7 @@
               "id": "line_1",
               "target": {
                 "record_id": "device.rom_cartridge.business_tools_aurelia",
-                "version_number": 1
+                "version_number": 2
               },
               "quantity": 1,
               "element_type": "attached_product"
@@ -3468,10 +3492,34 @@
       "composition_history": [
         {
           "version_number": 1,
-          "description": "Product definition revision 1",
+          "description": "Business Tools 1.0",
           "effective_from": {
             "kind": "event",
             "event_id": "event.artemis_launch"
+          },
+          "effective_until": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "device.rom_cartridge.business_tools_artemis",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        },
+        {
+          "version_number": 2,
+          "description": "Business Tools 1.1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
           },
           "effective_until": {
             "kind": "simulation_end"
@@ -3481,7 +3529,7 @@
               "id": "line_1",
               "target": {
                 "record_id": "device.rom_cartridge.business_tools_artemis",
-                "version_number": 1
+                "version_number": 2
               },
               "quantity": 1,
               "element_type": "attached_product"
@@ -3621,13 +3669,37 @@
             "event_id": "event.network_launch"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.team_launch"
           },
           "composition_definition": [
             {
               "id": "line_1",
               "target": {
                 "record_id": "software_edition.aion_c_ide_1_1",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        },
+        {
+          "version_number": 3,
+          "description": "AION C IDE 1.2",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "software_edition.aion_c_ide_1_2",
                 "version_number": 1
               },
               "quantity": 1,
@@ -3733,9 +3805,9 @@
     },
     {
       "id": "product.aion_development_team",
-      "name": "AION Development Team",
+      "name": "AION Development System",
       "kind": "software",
-      "description": "AION Development System — Team Edition is one commercial package with an Corinna PRO server entitlement and four concurrent network developer sessions. It includes the server implementation and distinct Kinetix/ERA and CP/M/Z80 client editions; those editions are not separate customer packages. Hardware, network adapters, hub and backup media are supplied separately.",
+      "description": "A repository under version control for a development team on Corinna Server, with recorded builds and searchable documentation. The package is the licence for one server; every developer works in an AION C IDE under its own licence, and there is no limit on their number.",
       "provider_actor_ids": [
         "actor.aion"
       ],
@@ -3743,38 +3815,14 @@
         {
           "number": 1,
           "type": "entitlement",
-          "description": "The package permits one server and this number of concurrent developer sessions.",
-          "value": "1 server; 4 concurrent sessions"
+          "description": "The package licenses the server program for this number of servers.",
+          "value": "1 server"
         },
         {
           "number": 2,
-          "type": "service",
-          "description": "The package includes this amount of onboarding assistance.",
-          "value": "20 staff-hours"
-        },
-        {
-          "number": 3,
-          "type": "service",
-          "description": "First-year support is limited to this amount of staff time.",
-          "value": "12 staff-hours"
-        },
-        {
-          "number": 4,
           "type": "package",
           "description": "The package includes software delivery media and documentation.",
           "value": "Media and documentation"
-        },
-        {
-          "number": 5,
-          "type": "renewal",
-          "description": "Further support requires a separate arrangement; renewal is not automatic.",
-          "value": "No automatic renewal"
-        },
-        {
-          "number": 6,
-          "type": "expansion",
-          "description": "Additional concurrency packs are planned and are not shipping offers.",
-          "value": "Planned only"
         }
       ],
       "offering_category": "software",
@@ -3793,7 +3841,7 @@
             {
               "id": "line_1",
               "target": {
-                "record_id": "software_edition.aion_development_team.era_client",
+                "record_id": "software_edition.aion_development_team",
                 "version_number": 1
               },
               "quantity": 1,
@@ -3802,31 +3850,13 @@
             {
               "id": "line_2",
               "target": {
-                "record_id": "software_edition.aion_development_team.z80_client",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "attached_product"
-            },
-            {
-              "id": "line_3",
-              "target": {
-                "record_id": "software_edition.aion_development_team",
-                "version_number": 1
-              },
-              "quantity": 1,
-              "element_type": "attached_product"
-            },
-            {
-              "id": "line_4",
-              "target": {
                 "record_id": "base_part.product.aion_development_team.package_license"
               },
               "quantity": 1,
               "element_type": "attached_product"
             },
             {
-              "id": "line_5",
+              "id": "line_3",
               "target": {
                 "record_id": "base_part.product.aion_development_team.package_packaging"
               },
@@ -5805,13 +5835,37 @@
             "event_id": "event.network_launch"
           },
           "effective_until": {
-            "kind": "simulation_end"
+            "kind": "event",
+            "event_id": "event.team_launch"
           },
           "composition_definition": [
             {
               "id": "line_1",
               "target": {
                 "record_id": "software_edition.aion_c_2_1_cpm",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        },
+        {
+          "version_number": 3,
+          "description": "AION C IDE 2.2",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "software_edition.aion_c_2_2_cpm",
                 "version_number": 1
               },
               "quantity": 1,
@@ -8095,6 +8149,340 @@
       "launch_campaign_id": "campaign.ncc1981",
       "launch_event_id": "event.network_launch",
       "offering_category": "service"
+    },
+    {
+      "id": "product.productivity_suite",
+      "name": "AION Productivity Suite",
+      "kind": "software",
+      "description": "Shared work for an organisation or a university on a network: messages, discussion channels, tasks, a calendar, hyper-documents under version control and search through all of it. This package is the licence for one Corinna Server; each computer that uses it needs a client seat.",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "type": "entitlement",
+          "description": "The package licenses the server program for this number of servers.",
+          "value": "1 server"
+        },
+        {
+          "number": 2,
+          "type": "entitlement",
+          "description": "An owner of Messenger Service who replaces it with the Suite gets a reduction equal to this share of the price of Messenger Service.",
+          "value": "80% of the Messenger Service price"
+        }
+      ],
+      "offering_category": "software",
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "software_edition.productivity_suite.server",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch",
+      "technical_identity": {
+        "record_id": "software_edition.productivity_suite.server"
+      }
+    },
+    {
+      "id": "product.productivity_suite_seat",
+      "name": "AION Productivity Suite client seat",
+      "kind": "software",
+      "description": "The licence for one computer to use an AION Productivity Suite server, with the client programs for Kinetix and for GlyphOS CP/M.",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "type": "entitlement",
+          "description": "The package licenses this number of computers.",
+          "value": "1 computer"
+        },
+        {
+          "number": 2,
+          "type": "entitlement",
+          "description": "A Business Tools cartridge is taken in exchange for this number of client seats.",
+          "value": "2 client seats"
+        }
+      ],
+      "offering_category": "software",
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "software_edition.productivity_suite.era_client",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "software_edition.productivity_suite.z80_client",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch",
+      "technical_identity": {
+        "record_id": "software_edition.productivity_suite.era_client"
+      }
+    },
+    {
+      "id": "product.academy_course_suite",
+      "name": "Working with AION Productivity Suite",
+      "kind": "service",
+      "description": "Working with AION Productivity Suite: two days for office staff and for the person who looks after the server: writing and linking hyper-documents, revisions, tasks and calendar, discussion channels and search, and the care of users, groups and rights.",
+      "provider_actor_ids": [
+        "actor.academy"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "type": "duration",
+          "description": "The course provides this amount of instruction.",
+          "value": "2 days"
+        },
+        {
+          "number": 2,
+          "type": "feature",
+          "description": "Write, format and link hyper-documents, include objects from other programs and work with revisions.",
+          "value": "Hyper-documents"
+        },
+        {
+          "number": 3,
+          "type": "feature",
+          "description": "Use messages, discussion channels, tasks, calendar and search in daily work.",
+          "value": "Shared work"
+        },
+        {
+          "number": 4,
+          "type": "feature",
+          "description": "Set up users, groups and rights and keep copies of the server's data.",
+          "value": "Care of the server"
+        },
+        {
+          "number": 5,
+          "type": "location",
+          "description": "The course is delivered at this location.",
+          "value": "Logix Computer Academy facility"
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch",
+      "offering_category": "service"
+    },
+    {
+      "id": "product.academy_course_dev_system",
+      "name": "AION Development System for teams",
+      "kind": "service",
+      "description": "AION Development System for teams: three days for developers and for the person who looks after the repository: commits, branches and release labels, comparing and rolling back, recorded and queued builds, the documentation as hyper-documents, and the care and copying of the repository.",
+      "provider_actor_ids": [
+        "actor.academy"
+      ],
+      "specification": [
+        {
+          "number": 1,
+          "type": "duration",
+          "description": "The course provides this amount of instruction.",
+          "value": "3 days"
+        },
+        {
+          "number": 2,
+          "type": "feature",
+          "description": "Work with commits, branches, release labels, comparison and rollback from the AION C IDE.",
+          "value": "Version control"
+        },
+        {
+          "number": 3,
+          "type": "feature",
+          "description": "Make recorded builds, queue heavy builds on the server and build for both targets.",
+          "value": "Builds"
+        },
+        {
+          "number": 4,
+          "type": "feature",
+          "description": "Keep project documentation as hyper-documents and search it with the AION C documentation.",
+          "value": "Documentation"
+        },
+        {
+          "number": 5,
+          "type": "feature",
+          "description": "Set up the repository, its users and rights, and keep copies of it.",
+          "value": "Care of the repository"
+        },
+        {
+          "number": 6,
+          "type": "location",
+          "description": "The course is delivered at this location.",
+          "value": "Logix Computer Academy facility"
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch",
+      "offering_category": "service"
+    },
+    {
+      "id": "product.business_tools_artemis_disk",
+      "name": "Business Tools 1.1D (Kinetix edition on diskette)",
+      "kind": "software",
+      "description": "Business Tools 1.1 for a Corinna with a hard disk, supplied on diskette.",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "specification": [],
+      "offering_category": "software",
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "software_edition.business_tools_artemis_1_1d",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch",
+      "technical_identity": {
+        "record_id": "software_edition.business_tools_artemis_1_1d"
+      }
+    },
+    {
+      "id": "product.abacus_2_1_upgrade",
+      "name": "Abacus 2.1 upgrade (GlyphOS CP/M edition)",
+      "kind": "software",
+      "description": "The complete Abacus 2.1 for owners of Abacus 2.0, at a reduced price against the old program diskette.",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "specification": [],
+      "offering_category": "software",
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "software_edition.abacus_2_1",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch",
+      "technical_identity": {
+        "record_id": "software_edition.abacus_2_1"
+      }
+    },
+    {
+      "id": "product.pulse_2_1_upgrade",
+      "name": "Pulse 2.1 upgrade (GlyphOS CP/M edition)",
+      "kind": "software",
+      "description": "The complete Pulse 2.1 for owners of the first Pulse, at a reduced price against the old program diskette.",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "specification": [],
+      "offering_category": "software",
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.team_launch"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "software_edition.pulse_2_1",
+                "version_number": 1
+              },
+              "quantity": 1,
+              "element_type": "attached_product"
+            }
+          ],
+          "assembly_requirements": []
+        }
+      ],
+      "launch_campaign_id": "campaign.comdex1981",
+      "launch_event_id": "event.team_launch",
+      "technical_identity": {
+        "record_id": "software_edition.pulse_2_1"
+      }
     }
   ]
 }
