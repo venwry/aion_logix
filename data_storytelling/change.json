@@ -1,6 +1,94 @@
 {
   "change": [
     {
+      "id": "change.logix_loan_1982",
+      "category": "foundation",
+      "created_at": "2026-12-22T10:10:00Z",
+      "title": "Adam lends Logix USD 7 million in 1982, in two parts",
+      "reason": "Author decision of 22 December 2026. In the high case of the 1982 forecast Logix needs about USD 7 million more owner funding by the middle of 1982 than Adam has lent. Adam lends 2.5 million in the first half and 4.5 million in July, because his portfolio stands at USD 402.9 million at the end of June 1982, the month of his tax; with the first part it stands at about 400.4 million. The month of March for the first part is the reviewer's. Adam's loans to Logix then come to USD 132.3 million. The forecast of 1982 rests on reviewer estimates and the amount is looked at again in the finance step of 1982.",
+      "elements": [
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.logix_loan_1982_first",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.logix_loan_1982_first",
+            "title": "Loan to Logix, first half of 1982",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1982-03",
+              "precision": "month"
+            },
+            "source_ids": [
+              "agreement.logix_labs_founding",
+              "process.aurelia_hardware_development"
+            ],
+            "description": "Adam lends portfolio capital to Logix, free of interest, for {purpose}.",
+            "parameters": [
+              {
+                "key": "purpose",
+                "value": "the stock and wages of the second assembly shift"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.logix",
+                "usd_cents": 250000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 250000000
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "financial_transaction",
+          "record_id": "financial_transaction.logix_loan_1982_july",
+          "before": null,
+          "after": {
+            "id": "financial_transaction.logix_loan_1982_july",
+            "title": "Loan to Logix, July 1982",
+            "owner_id": "actor.adam",
+            "time": {
+              "value": "1982-07",
+              "precision": "month"
+            },
+            "source_ids": [
+              "agreement.logix_labs_founding",
+              "process.aurelia_hardware_development"
+            ],
+            "description": "Adam lends portfolio capital to Logix, free of interest, for {purpose}, after he has paid his tax of June.",
+            "parameters": [
+              {
+                "key": "purpose",
+                "value": "the growth of the second half of the year"
+              }
+            ],
+            "debit": [
+              {
+                "account": "asset.loan_to.logix",
+                "usd_cents": 450000000
+              }
+            ],
+            "credit": [
+              {
+                "account": "asset.trading_portfolio",
+                "usd_cents": 450000000
+              }
+            ]
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "financial_transaction.logix_loan_1982_first",
+        "financial_transaction.logix_loan_1982_july"
+      ],
+      "launch_event_id": "event.team_launch"
+    },
+    {
       "id": "change.team81_unverified",
       "category": "discussion",
       "created_at": "2026-12-20T17:00:00Z",
@@ -639,7 +727,7 @@
           "description": "Price step of COMDEX 1981, decided by the author on 21 December 2026 and entered in the price inputs: Corinna Color HD at P2 (5,212), every other computer unchanged, dealer margin left at 20%; Productivity Suite server 595, client seat 75, Development System 495, Business Tools 1.1D 140, Suite course 140, Development System course 210, upgrades to Abacus 2.1 and Pulse 2.1 at 35 and 40. Not modelled: the reduction for owners of Messenger Service and the exchange of a Business Tools cartridge for two seats. Sales rates for the six weeks of 1981, estimates: the Suite on a quarter of servers; client seats on 8% of Corinnas and 2.7% of 8-bit computers, which gives about ten seats to a Suite server, as the author agreed; Business Tools 1.1D on 5% of Corinnas; a quarter of owners upgrading within a year. Dealer margin against IBM: to look at again at NCC 1982 with IBM's first sales."
         },
         {
-          "description": "Capacity step of COMDEX 1981, state on 22 December 2026. The forecast of 1982 runs on the method of 1981 with reviewer estimates: about 462,000 Logix computers in the baseline and 548,000 in the high case. Decided by the author: a second assembly shift in place of a third building; quantities of 1982 added to the drive agreements; the extra money Logix needs by mid-1982, about USD 3 to 7 million, is lent by Adam (proposals change.capacity_1982 and change.seagate_10mb_supply). Open: the date and amount of that loan, because Adam's portfolio stands at USD 402.9 million in June 1982 and a loan of more than 2.9 million paid before July takes it below 400 million; AION Labs' first line, which needs about 44,000 wafers for Logix alone in 1982 and more in the high case, against the planned drop to two shifts; and Logix's fit against IBM in 1982, which waits for the author's picture of IBM's computer."
+          "description": "Capacity step of COMDEX 1981, state on 22 December 2026. The forecast of 1982 runs on the method of 1981 with reviewer estimates: about 462,000 Logix computers in the baseline and 548,000 in the high case. In the foundation: the second assembly shift, the drive quantities and floppy contracts of 1982, the 10 MB drive from Seagate. Waiting for authorization: Adam's loan to Logix in two parts (change.logix_loan_1982). Open: AION Labs' first line in 1982, where 16 Kbit memory and 4 Kbit static memory take about half of the roughly 44,000 wafers Logix needs, so buying those two commodity memories outside would let the line drop to two shifts without redesigning any chip, against moving ROM sets (about USD 0.4 million, four to six months) or logic chips (about USD 0.3 million each, nine to twelve months) to the second line, all reviewer estimates; and Logix's fit against IBM in 1982, with IBM's use of FlexiBUS still to be decided by the author."
         }
       ],
       "priority": 8,
