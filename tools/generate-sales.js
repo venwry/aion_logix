@@ -282,6 +282,10 @@ export function generateSales(adjust=(id,e)=>e){
     }
     yearSales.get(key).estimated_units+=units;
    }
+   const partnerSales=a.european_channel.map(channel=>{const f=channel.first_year??1982,i=year-f;return year<f||(year===f&&half+1<(channel.first_half??1))?0:Math.round(6*channel.outlets[i]*channel.systems_per_outlet_month[i]*s.logix_demand);});
+   // A European channel that buys from Logix as a dealer adds its computers to Logix's sales from the stated year, at the average revenue, cost and profit of a computer sold in the half-year.
+   const dealerUnits=a.european_channel.reduce((n,c,j)=>n+(c.logix_revenue_from_year&&year>=c.logix_revenue_from_year?partnerSales[j]:0),0);
+   if(dealerUnits&&vendorUnits[0]){const f=1+dealerUnits/vendorUnits[0];revenue*=f;contribution*=f;supplyCost*=f;}
    // A launch campaign beyond ordinary selling expense is added in the half-year it is spent.
    const expense=a.fixed_operating_expense_usd[i]*s.fixed_spending/2+revenue*a.variable_operating_fraction_of_retail+(a.campaign_spending_usd?.periods?.[year+'H'+(half+1)]||0);
    // On a direct sale Logix keeps the dealer's margin and pays commission, volume discount and the installing dealer's fee out of it.
@@ -303,7 +307,6 @@ export function generateSales(adjust=(id,e)=>e){
    const investedCapital=capital+inventoryCapital+channelCapital;
    // Corporate tax on the cumulative profit, once earlier losses are used up; what the owner must have put in is the capital employed less earnings kept after tax.
    const taxPaid=Math.max(0,earnings)*(a.corporate_tax?.rate||0),ownerFunding=investedCapital-(earnings-taxPaid);
-   const partnerSales=a.european_channel.map(channel=>{const f=channel.first_year??1982,i=year-f;return year<f||(year===f&&half+1<(channel.first_half??1))?0:Math.round(6*channel.outlets[i]*channel.systems_per_outlet_month[i]*s.logix_demand);});
    const marketAll=market+newUnits+memoryUnits;
    periods.push({segments,partnerSales,year,half:half+1,historical:base,market:marketAll,added:marketAll-base,computers:vendorUnits[0],vendorUnits,directUnits,directNewUnits:newUnits,storeUnits,computerlandAboveThreshold:Math.round(computerlandOver),memoryUnits,...(grouped?{channel:grouped.channel}:{}),directCost:Math.round(directFixed),
     revenue:Math.round(revenue),contribution:Math.round(contribution),overhead:Math.round(expenseAll),credits:Math.round(credits),
