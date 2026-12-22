@@ -31,9 +31,9 @@ test('RAM comparisons preserve foundation, dated module availability, total capa
  assert(small.candidates.every(c=>c.module_id==='device.ram_64kb_x32'));
  const athena=d.configurations.find(c=>c.host_id==='device.base_computer.athena');assert(athena.candidates.some(c=>c.module_id==='device.ram_256kb_x32_2um'&&c.module_count===1));
 });
-test('commercial 16K RAM can beat AION late; the exact 2um population never receives the 1.5um route',()=>{
+test('from 1982 the 16K module is costed with the commercial chip; the exact 2um population never receives the 1.5um route',()=>{
  const early=ram.dates[0].modules.find(m=>m.record_id==='device.subsystem.aurelia.base_memory');assert.equal(early.cheapest_id,'aion16');
- const late=ram.dates.find(d=>d.date==='1983-12-15'),m=late.modules.find(m=>m.record_id==='device.ram_64kb_x32');assert.equal(m.cheapest_id,'commercial16');
+ const late=ram.dates.find(d=>d.date==='1983-12-15'),m=late.modules.find(m=>m.record_id==='device.ram_64kb_x32');{const c=id=>m.candidates.find(x=>x.id===id).cost;assert.equal(c('aion16'),c('commercial16'));} // from 1982 Logix buys the 16 Kbit memory outside, so the recorded module is costed with the commercial chip
  const server=late.configurations.find(c=>c.host_id==='device.base_computer.athena_server');const exact=server.candidates.filter(c=>c.module_id==='device.ram_256kb_x32_2um');assert(exact.length&&exact.every(c=>c.source_id!=='aion64'));assert.equal(exact.reduce((a,b)=>a.cost<=b.cost?a:b).source_id,'aion64_2um');
 });
 test('changing a winner, date or source invalidates saved comparison results',()=>{

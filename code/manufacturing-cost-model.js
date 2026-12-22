@@ -109,6 +109,9 @@ export function createCostEstimator(index,assumptions){
     function emit(q,quantity){
      if(q.components){flags.add('A functional RAM assembly uses an estimated internal chip population.');for(const c of q.components)emit(c,quantity*c.quantity);const remainder=q.unit_cost-q.components.reduce((sum,c)=>sum+c.quantity*c.unit_cost,0);charge('purchased_parts',remainder*quantity,q.record_id,quantity,q.basis);}
      else{
+      // From a stated date a part may be bought outside: it is then costed as the named bought-in part or at the stated price.
+      const pf=parts.get(q.record_id)?.purchased_from;
+      if(pf&&date>=pf.date)q=pf.record_id?leaf(pf.record_id,date):{unit_cost:pf.unit_cost*Math.pow(1+pf.annual_real_change,years(date,pf.base_date)),category:'purchased_parts',basis:pf.basis,record_id:q.record_id};
       const cost=q.fabrication_cost??q.unit_cost;
       charge(q.category,cost*quantity,q.record_id,quantity,q.basis,{unit_cost:cost,chip:q.route_id?q:undefined,market_observation:q.market_observation});
       if(q.aion_markup!==undefined)charge('aion_chip_markup',q.aion_markup*quantity,q.record_id,quantity,'AION Labs operational and profit markup: 25% of chip manufacturing cost, charged once.',{unit_cost:q.aion_markup});
