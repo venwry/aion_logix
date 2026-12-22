@@ -26,7 +26,7 @@ test('horizontal swim-lane packing separates categories and preserves supplied c
 test('category schema accepts empty values and rejects unknown labels and child overrides',()=>{
  const docs=readDocuments(new URL('../../data_foundation/',import.meta.url));
  const root=docs.process.process.find(r=>r.id==='process.harvard_education'),child=docs.process.process.find(r=>r.id==='process.harvard_year_1');
- root.category='Ventures in Europe';
+ root.category='Ventures in Europe and Japan';
  docs.campaign.campaign.find(r=>r.id==='campaign.comdex1979').category='Transformation in Poland';
  child.category='';assert.deepEqual(validateDocuments(docs).errors,[]);
  child.category='Competition';assert(validateDocuments(docs).errors.some(e=>e.includes('inherit')));

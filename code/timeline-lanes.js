@@ -4,7 +4,7 @@ export const timelineCategories = [
  {id:'product',label:'Product dev & launch',color:'#eaf6ee'},
  {id:'ecosystem',label:'Ecosystem & Partners',color:'#fff5df'},
  {id:'competition',label:'Competition',color:'#fceeed'},
- {id:'europe',label:'Ventures in Europe',color:'#e4f5f4'},
+ {id:'europe',label:'Ventures in Europe and Japan',color:'#e4f5f4'},
  {id:'poland',label:'Transformation in Poland',color:'#f9eaf4'},
 ];
 export const uncategorisedLane={id:'uncategorised',label:'Uncategorised',color:'#f1f3f5'};

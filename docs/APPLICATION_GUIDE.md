@@ -117,7 +117,7 @@ Agreement details show simplified clause columns: id, kind, statement, value and
 
 ## Timeline categories and swim lanes
 
-Processes and campaigns support an optional `category` string; the unused event category declaration is retired in contract 0.16.0. The permitted non-empty values are `Adam's personal`, `Logix/AION investment`, `Product dev & launch`, `Ecosystem & Partners`, `Competition`, `Ventures in Europe`, and `Transformation in Poland`. An omitted field or `""` is empty; `null` and other spellings are invalid.
+Processes and campaigns support an optional `category` string; the unused event category declaration is retired in contract 0.16.0. The permitted non-empty values are `Adam's personal`, `Logix/AION investment`, `Product dev & launch`, `Ecosystem & Partners`, `Competition`, `Ventures in Europe and Japan`, and `Transformation in Poland`. An omitted field or `""` is empty; `null` and other spellings are invalid.
 
 Assign a category only to a top-level process or campaign. Children must leave it empty and inherit their root's category. Ownership comes from process steps, campaign marketing-step references and event-based process boundaries. The former event membership field is retired. Inputs, outcomes, subjects and related-process references do not establish ownership. The model validator rejects a non-empty category on an owned child. When reparenting a root, clear its category in the same approval batch. Campaigns inherit from their parent or use their own root category. Marketing-step details use narrative presentation blocks with expandable parameter tables. Each step header shows number, type and description; a second line shows the referenced event/process name and date/start date when reference_id is present.
 
