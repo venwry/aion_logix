@@ -10,7 +10,7 @@ const entries = [
   {id:'model-guide',title:'Current model guide',path:'docs/data_model/MODEL_GUIDE.md',type:'md'},
   {id:'application-guide',title:'Application guide',path:'docs/APPLICATION_GUIDE.md',type:'md'},
   {id:'editing',title:'Editing rules',path:'docs/EDITING_RULES.md',type:'md'},
-  {id:'launch-review',title:'Launch review process',path:'docs/LAUNCH_REVIEW_PROCESS.md',type:'md'},
+  {id:'launch-review',title:'Year review process',path:'docs/YEAR_REVIEW_PROCESS.md',type:'md'},
   {id:'repository-map',title:'Repository map',path:'docs/REPOSITORY_MAP.md',type:'md'},
   {id:'reference-rules',title:'Reference rules — dependencies and launches',path:'docs/data_model/REFERENCE_RULES.md',type:'md'},
   {id:'storytelling-files',title:'Storytelling — file reference',path:'docs/data_model/STORYTELLING_FILE_REFERENCE.md',type:'md'},

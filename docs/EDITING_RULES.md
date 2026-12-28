@@ -1,6 +1,6 @@
 # Editing rules
 
-General rules for changing this repository. The step-by-step method for reviewing one story year, with its product launches, is in the [year review process](LAUNCH_REVIEW_PROCESS.md). Any change to these rules is agreed between the author and the editor first.
+General rules for changing this repository. The step-by-step method for reviewing one story year, with its product launches, is in the [year review process](YEAR_REVIEW_PROCESS.md). Any change to these rules is agreed between the author and the editor first.
 
 ## What needs the author's permission
 
