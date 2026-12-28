@@ -1,6 +1,6 @@
 # Year review process
 
-The foundation is reviewed one story year at a time, in order. A year is opened once, each product launch in it is reviewed in turn, and the year is closed once. A year without a launch has only its opening and its closing. The [editing rules](EDITING_RULES.md) apply throughout; the [calculation guide](CALCULATION_GUIDE.md) describes the cost, price and sales models.
+The foundation is reviewed one story year at a time, in order. A year is opened once, each product launch in it is reviewed in turn, and the year is closed once. A year without a launch has only its opening and its closing. The process sets no last year: discussions may be collected for years up to 2000, and a year is reviewed when the story reaches it. The [editing rules](EDITING_RULES.md) apply throughout; the [calculation guide](CALCULATION_GUIDE.md) describes the cost, price and sales models.
 
 Each step ends with the author's decision. Foundation changes are proposals; calculation inputs are changed directly and reported. Open points that belong to a later year become discussions of that year.
 
