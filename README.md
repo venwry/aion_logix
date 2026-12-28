@@ -33,7 +33,7 @@ These are all the markdown documents in the repository.
 | [Repository map](docs/REPOSITORY_MAP.md) | Every directory and file: purpose, and whether the application uses it. |
 | [Application guide](docs/APPLICATION_GUIDE.md) | How to use the Timeline, Data browser, Product Catalog, Changes confirm, pricing, sales and ledger pages. |
 | [Editing rules](docs/EDITING_RULES.md) | General rules: what needs the author's permission, where information belongs, record quality, proposals, checks, data model principles. |
-| [Launch review process](docs/LAUNCH_REVIEW_PROCESS.md) | The step-by-step method for reviewing the story one product launch at a time. |
+| [Year review process](docs/LAUNCH_REVIEW_PROCESS.md) | The step-by-step method for reviewing the story one year at a time, with its product launches. |
 | [Calculation guide](docs/CALCULATION_GUIDE.md) | How costs, prices, sales, company values and Adam's ledger are calculated, and the rules in force. |
 | [Render setup](docs/RENDER_SETUP.md) | Deployment of the saving service and the static site. |
 | [Model guide](docs/data_model/MODEL_GUIDE.md) | What each kind of record is responsible for. |

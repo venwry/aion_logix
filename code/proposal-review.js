@@ -2,7 +2,7 @@
 // Authorization, removal and priority edits still use the full proposal digest.
 export function feedbackContent(proposal) {
   if (proposal.category !== 'discussion') return proposal;
-  const {priority, created_at, launch_event_id, ...content} = proposal;
+  const {priority, created_at, launch_event_id, year, ...content} = proposal;
   return content;
 }
 

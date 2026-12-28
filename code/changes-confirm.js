@@ -17,7 +17,7 @@ try{
  const priorities=new Map(),feedbackHashes=new Map();
  const priority=p=>priorities.get(p.id)??p.priority;
  const launchEvent=p=>p.launch_event_id?data.originals.get(p.launch_event_id):null;
- const launchDate=p=>launchEvent(p)?.time?.value||null;
+ const launchDate=p=>launchEvent(p)?.time?.value||(p.year?String(p.year):null);
  async function refreshHashes(){
   feedbackHashes.clear();
   await Promise.all(proposals.map(async p=>feedbackHashes.set(p.id,
@@ -26,7 +26,7 @@ try{
  await refreshHashes();
  function sortOptions(){
   const sort=$('sort'),previous=sort.value;
-  const fields=[['launch','Launch date'],['name','Name'],['date','Creation date']];
+  const fields=[['launch','Year and launch'],['name','Name'],['date','Creation date']];
   if($('category').value==='discussion')fields.splice(2,0,['priority','Priority']);
   sort.replaceChildren(...fields.flatMap(([key,label])=>[
    new Option(label+' ascending',key+'-asc'),new Option(label+' descending',key+'-desc')
@@ -51,7 +51,7 @@ try{
   const nav=$('proposal-nav');nav.replaceChildren();for(const p of matching()){
    const button=el('button','proposal-nav-item');button.type='button';button.dataset.changeId=p.id;button.setAttribute('aria-current',String(current===p.id));
    button.append(el('strong','',p.title),el('span','',(p.category==='discussion'?p.affected_record_ids.length:p.elements.length)+' affected record(s)'),el('span','',removals.has(p.id)?'Marked for removal':selected.has(p.id)?'Selected for authorization':drafts.get(p.id)?'Unsaved feedback':review(p)?'Needs refinement':stale(p)?'Stale comparison':p.category==='discussion'?'Discussion · remarks needed':'Pending review'));
-   if(p.category==='discussion')button.append(el('span','launch-date',launchDate(p)?'Launch '+launchDate(p):'No launch'));
+   if(p.category==='discussion')button.append(el('span','launch-date',p.year?'Year '+p.year+(launchEvent(p)?' · launch '+launchDate(p):''):launchDate(p)?'Launch '+launchDate(p):'No year'));
    const meta=el('span','','Created '+p.created_at.slice(0,10));
    if(p.category==='discussion')meta.textContent+=' · Priority '+priority(p)+(priorities.has(p.id)?' (unsaved)':'');
    button.append(meta);
@@ -83,7 +83,7 @@ try{
   const card=el('article','proposal-card');card.dataset.changeId=p.id;card.append(el('span','type-tag',review(p)?'Needs refinement':p.category==='discussion'?'Discussion':'Pending review'),el('h2','',p.title),el('p','',p.reason));host.append(card);
   const metadata=el('div','proposal-meta');
   metadata.append(el('span','','Created '+p.created_at.replace('T',' ').replace('Z',' UTC')));
-  if(p.category==='discussion')metadata.append(el('span','',launchEvent(p)?'Launch '+launchDate(p)+' · '+titleOf(launchEvent(p)):'No launch'));
+  if(p.category==='discussion')metadata.append(el('span','',(p.year?'Year '+p.year:'No year')+(launchEvent(p)?' · launch '+launchDate(p)+' · '+titleOf(launchEvent(p)):'')));
   if(p.category==='discussion'){
    const label=el('label','','Priority '),input=el('select');
    input.id='priority';input.disabled=saving||removals.has(p.id);
@@ -121,7 +121,7 @@ try{
   const earlier=reviews.filter(r=>r.change_id===p.id&&r.id!==previous?.id);if(earlier.length){const history=el('details','feedback-history');history.append(el('summary','','Earlier feedback ('+earlier.length+')'));for(const r of earlier)history.append(el('p','',r.text));card.append(history);}
   if(p.category==='discussion'){
    const affected=el('details','discussion-records');affected.append(el('summary','','Affected records ('+p.affected_record_ids.length+')'));const list=el('ul');for(const id of p.affected_record_ids){const item=el('li'),link=el('a','ref-link',id+' — '+titleOf(data.originals.get(id)||{id}));link.href='browser.html#'+encodeURIComponent(id);item.append(link);list.append(item);}affected.append(list);card.append(affected);
-   const evidence=el('details','discussion-findings');evidence.append(el('summary','','Findings ('+p.findings.length+')'));for(const f of p.findings){const item=el('div','discussion-finding');if(f.record_id||f.path)item.append(el('code','',[f.record_id,f.path].filter(Boolean).join(' ')));item.append(el('p','',f.description));evidence.append(item);}card.append(evidence);updateSelection();return;
+   const evidence=el('details','discussion-findings');evidence.append(el('summary','','Findings ('+p.findings.length+')'));for(const f of p.findings){const item=el('div','discussion-finding');if(f.kind||f.when||f.source)item.append(el('small','finding-tags',[f.kind,f.when,f.source&&'from '+f.source].filter(Boolean).join(' · ')));if(f.record_id||f.path)item.append(el('code','',[f.record_id,f.path].filter(Boolean).join(' ')));item.append(el('p','',f.description));if(f.blueprint){const draft=el('details','finding-blueprint');draft.append(el('summary','','Blueprint: '+f.blueprint.record_type),el('pre','',JSON.stringify(f.blueprint.content,null,2)));item.append(draft);}evidence.append(item);}card.append(evidence);updateSelection();return;
   }
   const mode=$('comparison-mode').value;$('full-json-control').hidden=mode!=='json';
   if(mode==='json'){

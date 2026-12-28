@@ -1,6 +1,6 @@
 # Editing rules
 
-General rules for changing this repository. The step-by-step method for reviewing one product launch is in the [launch review process](LAUNCH_REVIEW_PROCESS.md). Any change to these rules is agreed between the author and the editor first.
+General rules for changing this repository. The step-by-step method for reviewing one story year, with its product launches, is in the [year review process](LAUNCH_REVIEW_PROCESS.md). Any change to these rules is agreed between the author and the editor first.
 
 ## What needs the author's permission
 
@@ -44,8 +44,11 @@ The story is set into real history. A real event stands as it happened unless a 
 - A proposal has `id`, `category` (`foundation` or `discussion`), `created_at` (UTC), `title`, `reason`, `elements[]` and optional `depends_on_change_ids`.
 - Each element has `record_type`, `record_id` and complete `before` and `after` content. `before: null` adds a record; `after: null` removes one.
 - Proposals apply in file order. When several touch one record, each `before` equals the previous `after`, and the later one names the earlier in `depends_on_change_ids`.
-- A discussion has `elements: []`, `affected_record_ids`, `findings[]`, a `priority` and a `launch_event_id`: the launch whose review resolves it. A finding on a part, device, software or other element belongs to the launch where that element first appears; findings left from a closed launch move to the next one. Keep three to eight discussions for a launch: a working list, open points by topic, and record backlogs. Only housekeeping and records without any date have no launch. A discussion has It may name only records that already exist; naming a record that a pending proposal will create makes every authorization fail.
-- Each finding is an object with a `description` and, where it concerns one record, a `record_id` that is also listed in `affected_record_ids`. A finding written as plain text makes the application refuse to save.
+- A discussion has `elements: []`, `affected_record_ids`, `findings[]`, a `priority` and a `year`: the story year whose review resolves it. A discussion about one product launch also names it in `launch_event_id`. A finding on a part, device, software or other element belongs to the year where that element first appears; findings left from a closed year move to the year where they fall due. Only housekeeping and records without any date have no year. A discussion may name only records that already exist; naming a record that a pending proposal will create makes every authorization fail.
+- A discussion covers one topic. A new point on a topic that an existing discussion of the year already covers is added to that discussion, not put into a new one. A year has at most 15 discussions.
+- Each finding is an object with a `description` and, where it concerns one record, a `record_id` that is also listed in `affected_record_ids`. A finding written as plain text makes the application refuse to save. A finding may also carry a `kind` (`decision`, `question`, `idea`, `plan`, `blueprint`, `verified`, `unverified` or `open`), a `when` (the story year, month or day it refers to) and a `source` (a short name of the session that wrote it).
+- A blueprint is a draft of a foundation record that is not yet sure. It is written as a finding of kind `blueprint` with the draft in its `blueprint` field (`record_type` and `content`); the draft is not checked against the foundation and may name records that do not exist yet. It becomes a proposal at the review of its year, once the author is sure.
+- Only the review session, the one the author runs the year reviews in, writes foundation proposals. Every other session writes discussions: its ideas, questions, plans and blueprints.
 - A discussion that names a record blocks any proposal that removes that record.
 - A proposal the author has not yet authorized may be corrected in place. A proposal that needs another one names it in `depends_on_change_ids`; the application then asks for both to be selected.
 - A finished discussion is removed; a partly finished one is trimmed to what remains. Past rationales are not kept.

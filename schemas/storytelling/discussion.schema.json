@@ -2,28 +2,131 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aion-logix.invalid/schemas/storytelling/discussion.schema.json",
   "type": "object",
-  "required": ["id", "category", "title", "reason", "elements", "affected_record_ids", "findings", "priority", "created_at"],
+  "required": [
+    "id",
+    "category",
+    "title",
+    "reason",
+    "elements",
+    "affected_record_ids",
+    "findings",
+    "priority",
+    "created_at"
+  ],
   "properties": {
-    "priority": {"type": "integer", "minimum": 1, "maximum": 10},
-    "launch_event_id": {"type": "string", "pattern": "^event\\.[a-zA-Z0-9_.-]+$", "description": "The product launch whose review resolves this discussion; its date is read from the event record."},
-    "created_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
-    "id": {"type": "string", "pattern": "^change\\.[a-z0-9_.-]+$"},
-    "category": {"const": "discussion"},
-    "title": {"type": "string", "minLength": 1},
-    "reason": {"type": "string", "minLength": 1},
-    "elements": {"type": "array", "maxItems": 0},
-    "affected_record_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
-    "findings": {
-      "type": "array", "minItems": 1,
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "launch_event_id": {
+      "type": "string",
+      "pattern": "^event\\.[a-zA-Z0-9_.-]+$",
+      "description": "For a discussion about one product launch: that launch. Its date is read from the event record. The discussion is resolved in the review of its year."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^change\\.[a-z0-9_.-]+$"
+    },
+    "category": {
+      "const": "discussion"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "elements": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "affected_record_ids": {
+      "type": "array",
       "items": {
-        "type": "object", "required": ["description"],
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "description"
+        ],
         "properties": {
-          "record_id": {"type": "string", "minLength": 1},
-          "path": {"type": "string"},
-          "description": {"type": "string", "minLength": 1}
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "decision",
+              "question",
+              "idea",
+              "plan",
+              "blueprint",
+              "verified",
+              "unverified",
+              "open"
+            ],
+            "description": "What the finding is."
+          },
+          "when": {
+            "type": "string",
+            "pattern": "^(19[0-9]{2})(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+            "description": "The story date a plan step or blueprint refers to: a year, a month or a day."
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "Short name of the session that wrote the finding."
+          },
+          "blueprint": {
+            "type": "object",
+            "required": [
+              "record_type",
+              "content"
+            ],
+            "properties": {
+              "record_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "content": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "description": "A draft record written for the review session. It is not checked against the foundation and may name records that do not exist yet. Only the review session turns it into a foundation proposal."
+          }
         },
         "additionalProperties": false
       }
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1972,
+      "maximum": 1994,
+      "description": "The story year whose review resolves this discussion. Absent only for housekeeping and for records without any date."
     }
   },
   "additionalProperties": false

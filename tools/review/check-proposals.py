@@ -61,5 +61,9 @@ for c in json.load(open(R + '/data_storytelling/change.json', encoding='utf-8'))
     if c.get('launch_event_id') and c['launch_event_id'] not in known: derr += 1; print('  ', c['id'], 'names a launch event that does not exist:', c['launch_event_id'])
     for rid in list(c.get('affected_record_ids', [])) + [f['record_id'] for f in c.get('findings', []) if isinstance(f, dict) and 'record_id' in f]:
         if rid not in known: derr += 1; print('  ', c['id'], 'names a record that does not exist:', rid)
+from collections import Counter
+per_year = Counter(c['year'] for c in json.load(open(R + '/data_storytelling/change.json', encoding='utf-8'))['change'] if c.get('category') == 'discussion' and c.get('year'))
+for y, n in sorted(per_year.items()):
+    if n > 15: derr += 1; print('   year', y, 'has', n, 'discussions; the maximum is 15')
 print('discussion errors', derr)
 sys.exit(1 if total or derr else 0)
