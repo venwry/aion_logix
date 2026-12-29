@@ -631,7 +631,7 @@
         {
           "number": 8,
           "type": "milestone",
-          "description": "Review January-launch readiness on 14 December 1981: approve qualified country configurations and platform editions, confirm warranty/support ownership, stock allocation, dealer and instructor readiness and configuration sheets, and retain AION fallback supply for unqualified SGS parts.",
+          "description": "Review January-launch readiness on 14 December 1981: approve qualified country configurations and platform editions, confirm warranty/support ownership, stock allocation, dealer and instructor readiness and configuration sheets.",
           "event_id": "event.clone_release_gate"
         }
       ],
@@ -639,25 +639,17 @@
     },
     {
       "id": "process.sgs_transfer",
-      "title": "SGS process, controller and ERAv1 transfer",
+      "title": "SGS-ATES brings licensed AION Labs chips into production",
       "kind": "transfer",
-      "description": "SGS process, controller and ERAv1 transfer Audit, transfer, pilot and qualify the agreed chip portfolio; preserve fallback AION supply.",
+      "description": "From the first talks to the first chips on sale: SGS-ATES takes the standard licence, adapts the layouts to its own process and passes the conformance test chip by chip.",
       "participant": [
         {
-          "actor_id": "actor.labs",
-          "role": "programme_partner"
-        },
-        {
           "actor_id": "actor.sgs",
-          "role": "programme_partner"
+          "role": "licensee; adapts and produces the chips"
         },
         {
           "actor_id": "actor.labs",
-          "role": "sponsor"
-        },
-        {
-          "actor_id": "actor.sgs",
-          "role": "sponsor"
+          "role": "licensor; runs the conformance test"
         }
       ],
       "period": {
@@ -675,36 +667,31 @@
         {
           "number": 1,
           "type": "deliverable",
-          "description": "SGS process, controller and ERAv1 transfer Audit, transfer, pilot and qualify the agreed chip portfolio; preserve fallback AION supply.",
-          "subject_ids": [
-            "technology.nmos_3um",
-            "technology.era1_isa"
-          ]
+          "description": "Licensed controllers from a European maker.",
+          "subject_ids": []
         }
       ],
       "steps": [
         {
           "number": 1,
-          "type": "action",
-          "description": "Fund feasibility, process adaptation, masks, test engineering and per-part pilot/production qualification; transfer all agreed controllers and 3 µm ERAv1. Initial controller and ERA schedules are targets, not simultaneous availability. AION launch supply remains available."
+          "type": "milestone",
+          "event_id": "event.sgs_contacts",
+          "description": "Talks begin."
         },
         {
           "number": 2,
           "type": "milestone",
-          "description": "Execute the SGS-ATES funded second-source agreement on 12 July 1982, preserving the existing funding commitments and qualification-dependent production targets.",
-          "event_id": "event.sgs_transfer_agreement"
+          "event_id": "event.sgs_transfer_agreement",
+          "description": "Licence signed."
         },
         {
           "number": 3,
           "type": "milestone",
-          "description": "Review controller pilots on 17 January 1983 for electrical equivalence, yield, reliability and test coverage; release only passing parts and retain AION supply for unqualified parts.",
-          "event_id": "event.sgs_controller_gate"
+          "event_id": "event.sgs_controller_gate",
+          "description": "First controllers pass the conformance test."
         }
       ],
-      "subject_ids": [
-        "technology.nmos_3um",
-        "technology.era1_isa"
-      ]
+      "subject_ids": []
     },
     {
       "id": "process.clone_channel_readiness",
@@ -1333,147 +1320,6 @@
       "category": "Product dev & launch"
     },
     {
-      "id": "process.smc_transfer",
-      "title": "SMC engineering transfer and first-sale qualification",
-      "kind": "preparation",
-      "description": "SMC engineering transfer and first-sale qualification Transfer manufacturing knowledge and qualify independent chip sales individually.",
-      "participant": [
-        {
-          "actor_id": "actor.labs",
-          "role": "programme participant"
-        },
-        {
-          "actor_id": "actor.smc",
-          "role": "programme participant"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "programme participant"
-        },
-        {
-          "actor_id": "actor.labs",
-          "role": "sponsor"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "sponsor"
-        },
-        {
-          "actor_id": "actor.smc",
-          "role": "sponsor"
-        }
-      ],
-      "period": {
-        "start": {
-          "value": "event.smc_agreement",
-          "precision": "event"
-        },
-        "end": {
-          "value": "event.smc_sales",
-          "precision": "event"
-        }
-      },
-      "inputs": [
-        {
-          "number": 1,
-          "type": "acceptance_criterion",
-          "description": "Process/mask compatibility"
-        },
-        {
-          "number": 2,
-          "type": "acceptance_criterion",
-          "description": "DRAM retention, sensing and refresh; pixel FIFO and renderer timing"
-        },
-        {
-          "number": 3,
-          "type": "acceptance_criterion",
-          "description": "Controller speed, electrical equivalence and system validation"
-        },
-        {
-          "number": 4,
-          "type": "acceptance_criterion",
-          "description": "Independent wafer fabrication, packaging, final test and reliability"
-        },
-        {
-          "number": 5,
-          "type": "acceptance_criterion",
-          "description": "Qualified order codes and capacity before substitution"
-        },
-        {
-          "number": 6,
-          "type": "resource",
-          "description": "rights: Non-exclusive independent wafer fabrication and external sales; no ERA CPU license."
-        },
-        {
-          "number": 7,
-          "type": "resource",
-          "description": "AION-prepared SMC-compatible ready-to-use masks and revisions"
-        },
-        {
-          "number": 8,
-          "type": "resource",
-          "description": "Known-good reference silicon and characterization"
-        },
-        {
-          "number": 9,
-          "type": "resource",
-          "description": "Process recipes/adaptation know-how and on-site engineering assistance"
-        },
-        {
-          "number": 10,
-          "type": "resource",
-          "description": "Wafer test structures, probe/final-test programs, reliability acceptance criteria"
-        }
-      ],
-      "outcomes": [
-        {
-          "number": 1,
-          "type": "deliverable",
-          "description": "SMC process/lithography requirements",
-          "subject_ids": [
-            "technology.flexibus",
-            "technology.nmos_3um"
-          ]
-        }
-      ],
-      "steps": [
-        {
-          "number": 1,
-          "type": "action",
-          "description": "SMC process/lithography requirements"
-        },
-        {
-          "number": 2,
-          "type": "action",
-          "description": "AION-prepared SMC-compatible ready-to-use masks and revisions"
-        },
-        {
-          "number": 3,
-          "type": "action",
-          "description": "Known-good reference silicon and characterization"
-        },
-        {
-          "number": 4,
-          "type": "action",
-          "description": "Process recipes/adaptation know-how and on-site engineering assistance"
-        },
-        {
-          "number": 5,
-          "type": "action",
-          "description": "Wafer test structures, probe/final-test programs, reliability acceptance criteria"
-        },
-        {
-          "number": 6,
-          "type": "action",
-          "description": "Initial sales are a story event; individual part release codes, tested margins and production yields remain unmeasured engineering inputs."
-        }
-      ],
-      "subject_ids": [
-        "technology.flexibus",
-        "technology.nmos_3um"
-      ]
-    },
-    {
       "id": "process.aionix_development",
       "title": "Kinetix exploratory and formal development",
       "kind": "development",
@@ -1671,7 +1517,7 @@
       "id": "process.open_compatibility",
       "title": "Ecosystem growth and market response — CP/M / 8-bit era",
       "kind": "coordination",
-      "description": "Coordinate independent eight-bit host development, peripheral suppliers, portable CP/M extensions and second sourcing alongside the later Corinna programme.",
+      "description": "Coordinate independent eight-bit host development, peripheral suppliers and portable CP/M extensions alongside the later Corinna programme.",
       "period": {
         "start": {
           "value": "1978-07",
@@ -1697,11 +1543,7 @@
         },
         {
           "actor_id": "actor.labs",
-          "role": "silicon designs and second-source transfer"
-        },
-        {
-          "actor_id": "actor.smc",
-          "role": "independent licensed chip manufacturer"
+          "role": "chips for hosts and peripherals, sold to all makers on equal terms"
         },
         {
           "actor_id": "actor.tandy",
@@ -1737,7 +1579,7 @@
         {
           "number": 2,
           "type": "result",
-          "description": "DRI releases the portable extensions, Tandy ships its supported configuration and SMC begins sales of the qualified chips."
+          "description": "DRI releases the portable extensions and Tandy ships its supported configuration."
         },
         {
           "number": 3,
@@ -1754,34 +1596,28 @@
         {
           "number": 1,
           "type": "action",
-          "description": "Transfer engineering knowledge and qualify independently manufactured SMC chips.",
-          "process_id": "process.smc_transfer"
-        },
-        {
-          "number": 2,
-          "type": "action",
           "description": "DRI follows up international manufacturer enquiries, distributes implementation material and collects test results. Logix supports reference hardware questions. AION Software assists with application behaviour and AION Labs with interface implementation."
         },
         {
-          "number": 3,
+          "number": 2,
           "type": "action",
           "description": "Apply the Alliance kit to Tandy’s Model II. Test Abacus and GlyphUI through the native display adapter and check peripheral discovery and I/O with the optional board installed.",
           "process_id": "process.tandy_cooperation"
         },
         {
-          "number": 4,
+          "number": 3,
           "type": "milestone",
           "description": "Begin external OEM implementations, documentation and qualification of portable CP/M extensions.",
           "event_id": "event.dri_portable"
         },
         {
-          "number": 5,
+          "number": 4,
           "type": "milestone",
           "description": "Release documented optional GlyphUI, capability-discovery and FlexiBUS extensions for non-Logix manufacturers.",
           "event_id": "event.dri_release"
         },
         {
-          "number": 6,
+          "number": 5,
           "type": "milestone",
           "description": "Microsoft releases licensed Microsoft BASIC for Aurelia at NCC 1979, contributing third-party language software to the ecosystem.",
           "event_id": "event.basic_launch"
@@ -2085,7 +1921,7 @@
         {
           "number": 1,
           "type": "result",
-          "description": "Partners deliver dealer feedback, campaign costs and local support assessments to the 90-day review. Sales performance and SGS qualification require separate evidence."
+          "description": "Partners deliver dealer feedback, campaign costs and local support assessments to the 90-day review. Sales performance requires separate evidence."
         }
       ],
       "steps": [
@@ -3290,9 +3126,9 @@
     },
     {
       "id": "process.clone_second_source_development",
-      "title": "Clone partnerships and second-source development",
+      "title": "Founding partner makers: preparation and launch",
       "kind": "development",
-      "description": "Coordinate the five founding clone partnerships, manufacturer product and production preparation, common-core localisation, channel readiness and independent chip sourcing from the first contacts on 12 January 1981 through the SGS transfer programme ending 30 June 1982. Preserve independent brands, manufacturer-specific agreements, qualification gates, narrow initial product ranges and fallback AION supply.",
+      "description": "Coordinate the five founding clone partnerships, manufacturer product and production preparation, common-core localisation and channel readiness from the first contacts on 12 January 1981 to 30 June 1982. Preserve independent brands, manufacturer-specific agreements, qualification gates and narrow initial product ranges. All custom chips come from AION Labs at the launch.",
       "participant": [
         {
           "actor_id": "actor.adam",
@@ -3308,11 +3144,7 @@
         },
         {
           "actor_id": "actor.labs",
-          "role": "silicon and manufacturing transfer"
-        },
-        {
-          "actor_id": "actor.sgs",
-          "role": "independent licensed chip manufacturer"
+          "role": "supplies the custom chips"
         },
         {
           "actor_id": "actor.northstar",
@@ -3355,47 +3187,41 @@
         {
           "number": 2,
           "type": "requirement",
-          "description": "Assess partner finances, manufacturing and support resources, licensing obligations and process-transfer feasibility before treating prospects or target schedules as qualified deliveries."
+          "description": "Assess partner finances, manufacturing and support resources and licensing obligations before treating prospects or target schedules as qualified deliveries."
         }
       ],
       "steps": [
         {
           "number": 1,
           "type": "action",
-          "description": "Begin with SGS process-transfer contacts and carry out audit, transfer and per-part qualification while preserving fallback AION supply.",
-          "process_id": "process.sgs_transfer"
-        },
-        {
-          "number": 2,
-          "type": "action",
           "description": "From 12 January to 31 December 1981, audit the five manufacturers, agree terms, prototype and qualify their local products, arrange contracted manufacturing and build launch stock. Keep initial ranges narrow and allow Logix and third-party complements."
         },
         {
-          "number": 3,
+          "number": 2,
           "type": "action",
           "description": "Conclude the five manufacturer-specific agreements and prepare common-core language editions, shared document formats and local tests; preserve independent brands and third-party licensing.",
           "process_id": "process.clone_localisation"
         },
         {
-          "number": 4,
+          "number": 3,
           "type": "milestone",
           "description": "Byte Shop, Logix's dealer in Britain since 1980, prepares stock, spares, support and Academy delivery for the launch from 1 June 1981.",
           "event_id": "event.aion_tech_uk_setup"
         },
         {
-          "number": 5,
+          "number": 4,
           "type": "action",
           "description": "Prepare dealers, service staff and Academy delivery from June 1981 through March 1982, including training, spares and escalation; reuse existing capacity and cost any incremental country facilities.",
           "process_id": "process.clone_channel_readiness"
         },
         {
-          "number": 6,
+          "number": 5,
           "type": "milestone",
           "description": "Run engineering pilots and local software acceptance on 13 July 1981, testing hardware, document exchange and service readiness while arranging SKS contractor capacity and staged EINA pilot lots.",
           "event_id": "event.clone_engineering_pilots"
         },
         {
-          "number": 7,
+          "number": 6,
           "type": "milestone",
           "description": "Run country customer and dealer-readiness pilots on 5 October 1981, covering representative workflows, backup and restore, installation and support; offer local accounting or payroll only where independently qualified.",
           "event_id": "event.clone_customer_pilots"
@@ -3405,14 +3231,13 @@
         {
           "number": 1,
           "type": "result",
-          "description": "The programme coordinates qualified manufacturer product preparation, launch stock, common-core localisation, dealer and service readiness, and independent chip-source qualification. Existing agreement terms, the January 1982 launch and configuration-specific availability limits remain unchanged; the SGS transfer work continues through June 1982.",
+          "description": "The programme coordinates qualified manufacturer product preparation, launch stock, common-core localisation and dealer and service readiness. Existing agreement terms, the January 1982 launch and configuration-specific availability limits remain unchanged.",
           "subject_ids": [
             "actor.northstar",
             "actor.vector",
             "actor.sks",
             "actor.goupil",
-            "actor.eina",
-            "actor.sgs"
+            "actor.eina"
           ]
         }
       ],
@@ -7434,7 +7259,7 @@
       "title": "AION chip design system and mask shop",
       "kind": "development",
       "category": "Product dev & launch",
-      "description": "From December 1980 to the end of 1984 AION Labs and AION Software build the tools and the mask shop with which AION Labs designs chips and makes masks itself. Adam guides the work and passes designs and opinions between the team and the outside supplier.",
+      "description": "From January 1980 to the end of 1984 AION Labs and AION Software build the team, the tools and the mask shop with which AION Labs designs chips and makes masks itself. The team first takes control of the existing chips, then designs its own. Adam guides the work and passes designs and opinions between the team and the outside supplier.",
       "participant": [
         {
           "actor_id": "actor.labs",
@@ -7447,11 +7272,23 @@
         {
           "actor_id": "actor.adam",
           "role": "guides the method and is the only link to the outside supplier"
+        },
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "takes over and designs the chips"
+        },
+        {
+          "actor_id": "actor.sophie_wilson",
+          "role": "logic description and simulation"
+        },
+        {
+          "actor_id": "actor.steve_furber",
+          "role": "circuits and layout"
         }
       ],
       "period": {
         "start": {
-          "value": "1980-12",
+          "value": "1980-01",
           "precision": "month"
         },
         "end": {
@@ -7472,33 +7309,75 @@
       "steps": [
         {
           "number": 1,
-          "type": "action",
-          "description": "December 1980: form the team and equip it with Corinna computers with full memory and a hard disk."
+          "type": "milestone",
+          "event_id": "event.aion_design_team_formed",
+          "description": "Team formed on a minicomputer with graphics terminals and an A0 plotter."
         },
         {
           "number": 2,
-          "type": "action",
-          "description": "1981: write the description language, the simulator, the layout editor with rule checking and the output in the Caltech Intermediate Form; draw the 2.0 µm cell library; connect a large plotter. Rebuild one known small chip and one test chip in-house, have the masks made by the supplier and prove both on silicon."
+          "type": "milestone",
+          "event_id": "event.aion_design_wilson_furber_join",
+          "description": "Sophie Wilson and Steve Furber join."
         },
         {
           "number": 3,
-          "type": "action",
-          "description": "1982: write the compiler that places and wires the cells; design the first chip wholly in-house; first printed opinions from Adam. Order the first electron-beam writer in the first half of the year, build the mask clean room, hire the mask team and write the converter. Run an in-house test chip beside the supplied one for 1.5 µm."
+          "type": "milestone",
+          "event_id": "event.aion_design_first_chip_loaded",
+          "description": "First existing chip loaded and drawn."
         },
         {
           "number": 4,
-          "type": "action",
-          "description": "1983: the first writer arrives early in the year and is proven against the supplier's plates; production reticles from late in the year. Redo the small controllers of the 32-bit computers for 1.5 µm in-house. Order the second writer."
+          "type": "milestone",
+          "event_id": "event.aion_design_rom_generator",
+          "description": "Rule checking, circuit recovery, simulation and ROM generation; first controllers loaded."
         },
         {
           "number": 5,
-          "type": "action",
-          "description": "1984: design the first large chips in-house; second writer in use; review of the difference in area in the middle of the year; the large chips of 1985 to 1987 are commissioned from the supplier."
+          "type": "milestone",
+          "event_id": "event.aion_design_first_revision",
+          "description": "First in-house revision on silicon; packages for other makers."
         },
         {
           "number": 6,
           "type": "milestone",
-          "description": "End of 1984: the outside supply ends."
+          "event_id": "event.aion_mask_writer_ordered",
+          "description": "First mask writer ordered."
+        },
+        {
+          "number": 7,
+          "type": "milestone",
+          "event_id": "event.aion_design_display_chips",
+          "description": "Display chips and small Corinna controllers under control."
+        },
+        {
+          "number": 8,
+          "type": "milestone",
+          "event_id": "event.aion_design_first_own_chip",
+          "description": "First chip designed wholly in-house; first writer installed."
+        },
+        {
+          "number": 9,
+          "type": "milestone",
+          "event_id": "event.aion_mask_production",
+          "description": "Production masks made in-house."
+        },
+        {
+          "number": 10,
+          "type": "milestone",
+          "event_id": "event.aion_design_controllers_15",
+          "description": "Small controllers redone for 1.5 µm."
+        },
+        {
+          "number": 11,
+          "type": "milestone",
+          "event_id": "event.aion_design_processor_memory",
+          "description": "Processor and memory designs taken over; first large chips."
+        },
+        {
+          "number": 12,
+          "type": "milestone",
+          "event_id": "event.aion_design_supply_ends",
+          "description": "Outside supply ends."
         }
       ],
       "outcomes": [
@@ -8336,6 +8215,106 @@
         }
       ],
       "outcomes": []
+    },
+    {
+      "id": "process.aion_chip_licensing",
+      "title": "AION Labs licenses its chips to other makers",
+      "kind": "programme",
+      "category": "Product dev & launch",
+      "description": "From the middle of 1981 AION Labs offers its standard licence for chips that are not strategic. Four makers take it: Standard Microsystems and Intel in the United States, SGS-ATES in Europe and NEC in Asia.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "licensor"
+        },
+        {
+          "actor_id": "actor.smc",
+          "role": "licensee"
+        },
+        {
+          "actor_id": "actor.intel",
+          "role": "licensee"
+        },
+        {
+          "actor_id": "actor.sgs",
+          "role": "licensee"
+        },
+        {
+          "actor_id": "actor.nec",
+          "role": "licensee"
+        }
+      ],
+      "period": {
+        "start": {
+          "value": "1981-06",
+          "precision": "month"
+        },
+        "end": {
+          "value": "1983-01",
+          "precision": "month"
+        }
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "requirement",
+          "description": "The rules of the licence.",
+          "subject_ids": [
+            "assumption.aion_second_source_policy"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "type": "milestone",
+          "event_id": "event.aion_design_first_revision",
+          "description": "Packages for other makers ready."
+        },
+        {
+          "number": 2,
+          "type": "milestone",
+          "event_id": "event.aion_licence_smc_signed",
+          "description": "Standard Microsystems signs."
+        },
+        {
+          "number": 3,
+          "type": "milestone",
+          "event_id": "event.aion_licence_intel_signed",
+          "description": "Intel signs."
+        },
+        {
+          "number": 4,
+          "type": "milestone",
+          "event_id": "event.aion_licence_first_sales",
+          "description": "First licensed controllers on sale."
+        },
+        {
+          "number": 5,
+          "type": "milestone",
+          "event_id": "event.sgs_transfer_agreement",
+          "description": "SGS-ATES signs."
+        },
+        {
+          "number": 6,
+          "type": "milestone",
+          "event_id": "event.aion_licence_nec_signed",
+          "description": "NEC signs."
+        },
+        {
+          "number": 7,
+          "type": "milestone",
+          "event_id": "event.sgs_controller_gate",
+          "description": "First SGS-ATES controllers pass the test."
+        }
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "type": "result",
+          "description": "Each licensed chip has several makers."
+        }
+      ]
     }
   ]
 }

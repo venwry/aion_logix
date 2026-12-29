@@ -918,46 +918,6 @@
       ]
     },
     {
-      "id": "event.smc_agreement",
-      "title": "SMC second-source and technology-transfer agreement",
-      "kind": "agreement_milestone",
-      "description": "Start independent second-source manufacturing and sales cooperation after Aurelia’s premiere. AION transfers working reference silicon, SMC-compatible ready-to-use masks, process know-how and production-test specifications; SMC supplies process/mask requirements and performs its own wafer fabrication. Logix supplies reference boards, system tests and initial purchase commitments.",
-      "participant": [
-        {
-          "actor_id": "actor.labs",
-          "role": "partner"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "partner"
-        },
-        {
-          "actor_id": "actor.smc",
-          "role": "partner"
-        }
-      ],
-      "inputs": [],
-      "outcomes": [
-        {
-          "number": 1,
-          "type": "decision",
-          "description": "Agree independent second-source fabrication and technology-transfer work for the FlexiBUS host/device controllers, Aurelia display controller and scan-out chip and 4116-equivalent DRAM. Reference silicon, masks, process know-how and production tests define the transfer scope; availability still requires SMC qualification.",
-          "subject_ids": [
-            "base_part.flexibus_host_controller",
-            "base_part.flexibus_device_controller",
-            "base_part.aurelia_video_chip",
-            "base_part.aurelia_scanout_chip",
-            "base_part.aion_4116"
-          ]
-        }
-      ],
-      "time": {
-        "value": "1978-07",
-        "precision": "month"
-      },
-      "agreement_id": "agreement.smc"
-    },
-    {
       "id": "event.apple_business_initiative",
       "title": "Apple coordinates business-software recruitment",
       "kind": "activity",
@@ -2049,52 +2009,6 @@
       }
     },
     {
-      "id": "event.smc_sales",
-      "title": "SMC begins licensed chip sales",
-      "kind": "launch",
-      "description": "Initial qualified SMC-manufactured chips become commercially available. This begins staged availability, not guaranteed release of every chip or mature yields; video RAM retains a separate qualification gate. SMC performs wafer fabrication rather than merely packaging AION dies.",
-      "participant": [
-        {
-          "actor_id": "actor.smc",
-          "role": "partner"
-        },
-        {
-          "actor_id": "actor.labs",
-          "role": "partner"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "partner"
-        }
-      ],
-      "inputs": [
-        {
-          "number": 1,
-          "type": "resource",
-          "description": "The second-source agreement enables SMC fabrication, qualification and staged independent sales.",
-          "event_id": "event.smc_agreement"
-        }
-      ],
-      "outcomes": [
-        {
-          "number": 1,
-          "type": "result",
-          "description": "AION remains the launch supplier for June 1979 cards. Qualified SMC parts become independently purchasable alternatives; no automatic procurement switch or high-volume yield is asserted. The referenced chips identify the cooperation scope, not simultaneous release of every part; video RAM retains its separate qualification gate.",
-          "subject_ids": [
-            "base_part.flexibus_host_controller",
-            "base_part.flexibus_device_controller",
-            "base_part.aurelia_video_chip",
-            "base_part.aurelia_scanout_chip",
-            "base_part.aion_4116"
-          ]
-        }
-      ],
-      "time": {
-        "value": "1979-10",
-        "precision": "month"
-      }
-    },
-    {
       "id": "event.tandy_release",
       "title": "Supported Model II CP/M and Abacus configuration released",
       "kind": "launch",
@@ -2712,24 +2626,23 @@
     },
     {
       "id": "event.sgs_contacts",
-      "title": "SGS-ATES process-transfer discussions begin",
-      "kind": "activity",
-      "description": "Adam and AION engineers begin an SGS fab/process audit covering 3 µm ERAv1 and the custom-controller family. Review design-rule compatibility, production sites, masks, packaging, test capability, pilot risks and capacity. The processor experience of SGS does not establish immediate ERA process compatibility.",
+      "title": "Licence talks with SGS-ATES begin",
+      "kind": "milestone",
+      "description": "SGS-ATES, which already makes another firm's processor under licence for Europe, asks for AION Labs' standard licence in order to supply the European partner makers. AION Labs shows the packages and the conformance test. Adam takes part in the talks.",
       "participant": [
         {
           "actor_id": "actor.adam",
-          "role": "programme_partner"
+          "role": "takes part in the talks"
         },
         {
           "actor_id": "actor.labs",
-          "role": "programme_partner"
+          "role": "licensor"
         },
         {
           "actor_id": "actor.sgs",
-          "role": "programme_partner"
+          "role": "asks for the licence"
         }
       ],
-      "subject_ids": [],
       "inputs": [],
       "outcomes": [],
       "time": {
@@ -2919,25 +2832,27 @@
     },
     {
       "id": "event.sgs_transfer_agreement",
-      "title": "SGS-ATES funded second-source agreement",
-      "kind": "agreement_milestone",
-      "description": "Execute the accepted transfer framework. Funding shares are planning commitments against a yet-to-be-costed programme; royalty and dedicated-equipment terms remain negotiable. Target first controller production in 1983.",
+      "title": "SGS-ATES takes AION Labs' chip licence",
+      "kind": "milestone",
+      "description": "SGS-ATES signs the standard licence as the maker in Europe. It receives the packages for the FlexiBUS and monitor controllers and for the display chips of the 8-bit computers.",
       "participant": [
         {
-          "actor_id": "actor.adam",
-          "role": "programme_partner"
-        },
-        {
           "actor_id": "actor.labs",
-          "role": "programme_partner"
+          "role": "licensor"
         },
         {
           "actor_id": "actor.sgs",
-          "role": "programme_partner"
+          "role": "licensee"
         }
       ],
-      "subject_ids": [],
-      "inputs": [],
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The talks of May 1982.",
+          "event_id": "event.sgs_contacts"
+        }
+      ],
       "outcomes": [],
       "time": {
         "value": "1982-07-12",
@@ -3353,21 +3268,27 @@
     },
     {
       "id": "event.sgs_controller_gate",
-      "title": "SGS controller pilot qualification review",
-      "kind": "activity",
-      "description": "Review each controller pilot independently for electrical equivalence, yield, reliability and test coverage. Release only passing parts. Continue ERA and support-chip engineering lots; preserve AION supply for unqualified parts.",
+      "title": "First SGS-ATES controllers pass the Cambridge test",
+      "kind": "milestone",
+      "description": "Controllers from SGS-ATES' own production pass AION Labs' conformance test, each chip on its own. Those that pass go on sale under the compatible part numbers; the others are corrected and tested again.",
       "participant": [
         {
           "actor_id": "actor.labs",
-          "role": "programme_partner"
+          "role": "runs the conformance test"
         },
         {
           "actor_id": "actor.sgs",
-          "role": "programme_partner"
+          "role": "submits its chips"
         }
       ],
-      "subject_ids": [],
-      "inputs": [],
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The licence of July 1982.",
+          "event_id": "event.sgs_transfer_agreement"
+        }
+      ],
       "outcomes": [],
       "time": {
         "value": "1983-01-17",
@@ -3464,7 +3385,7 @@
       "id": "event.clone_campaign_preview",
       "title": "January launch campaign: partner preview and press preparation",
       "kind": "activity",
-      "description": "Prepare translated trade-press material, dealer demonstrations, country catalogues and qualified application lists. Message: Your local computer. A shared software future. Present choice of brands, common applications, documented expansion, long-term Corinna continuity and two-source silicon programme; never claim every SGS part is already shipping. Publish availability by configuration. Matching campaign funds require a capped budget and evidence of partner expenditure.",
+      "description": "Prepare translated trade-press material, dealer demonstrations, country catalogues and qualified application lists. Message: Your local computer. A shared software future. Present choice of brands, common applications, documented expansion, long-term Corinna continuity and the licensing of support chips to other makers; never claim that a licensed chip is shipping before it is. Publish availability by configuration. Matching campaign funds require a capped budget and evidence of partner expenditure.",
       "participant": [
         {
           "actor_id": "actor.logix",
@@ -3539,7 +3460,7 @@
       "id": "event.clone_release_gate",
       "title": "January launch release and supply readiness review",
       "kind": "activity",
-      "description": "Approve initial country configurations and local platform editions, complete warranty/support ownership, stock allocation, dealer/instructor readiness and country configuration sheets. Reserve production at demand plus 5% headroom once country demand is assessed; do not add 5% to sales. AION is the fallback for SGS-unqualified parts. Delay only failing configurations, keeping Logix/third-party complements available.",
+      "description": "Approve initial country configurations and local platform editions, complete warranty/support ownership, stock allocation, dealer/instructor readiness and country configuration sheets. Reserve production at demand plus 5% headroom once country demand is assessed; do not add 5% to sales. All custom chips come from AION Labs. Delay only failing configurations, keeping Logix/third-party complements available.",
       "participant": [
         {
           "actor_id": "actor.logix",
@@ -3547,10 +3468,6 @@
         },
         {
           "actor_id": "actor.labs",
-          "role": "programme_partner"
-        },
-        {
-          "actor_id": "actor.sgs",
           "role": "programme_partner"
         },
         {
@@ -3690,7 +3607,7 @@
         {
           "number": 1,
           "type": "resource",
-          "description": "The manufacturer pilots and launch preparations supply the initial ranges and stock. SGS qualification continues separately.",
+          "description": "The manufacturer pilots and launch preparations supply the initial ranges and stock. All custom chips come from AION Labs.",
           "process_id": "process.clone_second_source_development"
         },
         {
@@ -3897,9 +3814,9 @@
     },
     {
       "id": "event.clone_90day_review",
-      "title": "Founding partner launch and SGS ramp review",
+      "title": "Founding partner launch review",
       "kind": "activity",
-      "description": "Review 90-day sales, returns, customer references, local software gaps and manufacturing yields. Reconcile existing OEM forecasts and new country demand, chip supply, campaign costs and training capacity before recalculating ROI. SGS expands only qualified parts; partners add products when supported by demand and service readiness.",
+      "description": "Review 90-day sales, returns, customer references, local software gaps and manufacturing yields. Reconcile existing OEM forecasts and new country demand, chip supply, campaign costs and training capacity before recalculating ROI. Partners add products when supported by demand and service readiness.",
       "participant": [
         {
           "actor_id": "actor.logix",
@@ -3907,10 +3824,6 @@
         },
         {
           "actor_id": "actor.labs",
-          "role": "programme_partner"
-        },
-        {
-          "actor_id": "actor.sgs",
           "role": "programme_partner"
         },
         {
@@ -11719,6 +11632,506 @@
       },
       "inputs": [],
       "outcomes": []
+    },
+    {
+      "id": "event.aion_design_team_formed",
+      "title": "AION Labs forms its own chip design team",
+      "kind": "milestone",
+      "description": "AION Labs forms a team of chip designers in Cambridge, and AION Software assigns programmers to write its tools. The team works on a bought minicomputer with colour graphics terminals and a large pen plotter for A0 sheets. Its first tools read and write chip layouts in the published Caltech Intermediate Form and draw them. Adam sets the method and is the team's only link to the outside supplier of designs and masks.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "forms the team"
+        },
+        {
+          "actor_id": "actor.aion",
+          "role": "writes the tools"
+        },
+        {
+          "actor_id": "actor.adam",
+          "role": "sets the method; only link to the supplier"
+        },
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        }
+      ],
+      "time": {
+        "value": "1980-01",
+        "precision": "month"
+      },
+      "inputs": [],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_wilson_furber_join",
+      "title": "Sophie Wilson and Steve Furber join the design team",
+      "kind": "milestone",
+      "description": "AION Labs, by now a well-known chip maker in their own city, offers positions to two young Cambridge designers of small computers. Sophie Wilson leaves Acorn after its second computer is finished. Steve Furber, who has his doctorate and has helped Acorn's founders unpaid, gives up his research fellowship. Wilson takes the description of logic and its simulation, Furber circuits and layout.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "employer"
+        },
+        {
+          "actor_id": "actor.sophie_wilson",
+          "role": "joins"
+        },
+        {
+          "actor_id": "actor.steve_furber",
+          "role": "joins"
+        },
+        {
+          "actor_id": "actor.acorn",
+          "role": "Wilson's former employer"
+        },
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        }
+      ],
+      "time": {
+        "value": "1980-04",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The team they join.",
+          "event_id": "event.aion_design_team_formed"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_first_chip_loaded",
+      "title": "First existing chip is loaded into the team's tools",
+      "kind": "milestone",
+      "description": "Adam brings the supplier's design data for the FlexiBUS device controller: its schematic and its layout. The team loads the layout, draws it on A0 sheets and compares it with the chip under the microscope. It is the first design that AION Labs holds as data and not only as masks.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        },
+        {
+          "actor_id": "actor.adam",
+          "role": "brings the design data"
+        }
+      ],
+      "time": {
+        "value": "1980-06",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Tools that read and draw layouts.",
+          "event_id": "event.aion_design_team_formed"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_rom_generator",
+      "title": "Team makes ROM mask data itself and controls the first controllers",
+      "kind": "milestone",
+      "description": "The tools now include a layout editor that checks the rules of the process, a program that recovers the circuit from a layout, and a simulator that runs it against the test patterns. A generator turns a code tape into the mask data of a ROM, so a new software revision no longer needs a design from the supplier. The FlexiBUS host and device controllers and the monitor controllers of the 8-bit computers are loaded, checked and simulated. From November the designers work at Corinna computers with a hard disk beside the minicomputer.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        },
+        {
+          "actor_id": "actor.aion",
+          "role": "writes the tools"
+        }
+      ],
+      "time": {
+        "value": "1980-12",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The first chip held as data.",
+          "event_id": "event.aion_design_first_chip_loaded"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_first_revision",
+      "title": "First in-house revision works on silicon",
+      "kind": "milestone",
+      "description": "A test chip drawn by the team and a controller that the team has revised itself come back from the Cambridge line and work. Their masks were made by the outside supplier from the team's data. With this the FlexiBUS controllers and the monitor controllers count as under the team's control. The team also has a language in which a designer describes logic, a logic simulator and a library of cells for the 2.0 µm process. For each chip under its control it assembles a package for other makers: description, schematic, layout on A0 sheets and on tape, the electrical values the layout assumes, data sheet, test description and reference chips.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "runs the wafers"
+        },
+        {
+          "actor_id": "actor.adam",
+          "role": "passes the mask data to the supplier"
+        }
+      ],
+      "time": {
+        "value": "1981-06",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Checked and simulated controllers.",
+          "event_id": "event.aion_design_rom_generator"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_mask_writer_ordered",
+      "title": "AION Labs orders its first electron-beam mask writer",
+      "kind": "milestone",
+      "description": "AION Labs orders an electron-beam mask writer of the raster-scan kind that is the standard of the trade. It begins a mask clean room, buys inspection equipment and hires a mask team. AION Software writes the converter from the design data to the writer.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "orders the writer and builds the mask shop"
+        },
+        {
+          "actor_id": "actor.aion",
+          "role": "writes the converter"
+        }
+      ],
+      "time": {
+        "value": "1981-09",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "In-house design data proven on silicon.",
+          "event_id": "event.aion_design_first_revision"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_display_chips",
+      "title": "Display chips and Corinna's small controllers come under the team's control",
+      "kind": "milestone",
+      "description": "The display and sound chips of Aurelia and Berenice, the small controllers of Corinna and the SASI and disk controller are loaded, simulated and revised in-house. The team starts the compiler that places and wires cells from a description.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        }
+      ],
+      "time": {
+        "value": "1981-12",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The method proven on the first controllers.",
+          "event_id": "event.aion_design_first_revision"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_first_own_chip",
+      "title": "First chip designed wholly in-house",
+      "kind": "milestone",
+      "description": "The compiler that places and wires cells is in use. A small controller described in the team's language becomes the first chip that AION Labs designs from nothing; it is larger than the supplier would have drawn it, and Adam returns his first printed opinion on a design. The 32 KB video controller of Corinna and the memory management unit come under the team's control. The first mask writer arrives and its plates are compared with the supplier's on the same chips. A test chip of the team runs beside the supplied one on the 1.5 µm pilot lots.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "installs the mask writer"
+        },
+        {
+          "actor_id": "actor.adam",
+          "role": "reviews the design"
+        }
+      ],
+      "time": {
+        "value": "1982-06",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The mask writer ordered in 1981.",
+          "event_id": "event.aion_mask_writer_ordered"
+        },
+        {
+          "number": 2,
+          "type": "resource",
+          "description": "The compiler begun in 1981.",
+          "event_id": "event.aion_design_display_chips"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_mask_production",
+      "title": "AION Labs makes its production masks itself",
+      "kind": "milestone",
+      "description": "After a year of comparison the mask shop supplies production masks for the chips under the team's control. Masks of chips still designed by the supplier keep coming from the supplier. A second writer is ordered.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "mask shop"
+        },
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        }
+      ],
+      "time": {
+        "value": "1983-03",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The first writer, proven against the supplier's plates.",
+          "event_id": "event.aion_design_first_own_chip"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_controllers_15",
+      "title": "Small controllers redone in-house for 1.5 µm",
+      "kind": "milestone",
+      "description": "The team redoes the small controllers of the 32-bit computers for the 1.5 µm process. It takes over the 64 KB video controller, a year after its launch.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        }
+      ],
+      "time": {
+        "value": "1983-09",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Production masks made in-house.",
+          "event_id": "event.aion_mask_production"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_processor_memory",
+      "title": "Processor and memory designs come under the team's control",
+      "kind": "milestone",
+      "description": "The team takes over the ERA processor of 1980, the 128 KB professional video controller and the memory designs, and designs its first large chips. A review measures how much larger its own designs are than the supplier's and decides which chips of 1985 it designs itself. The second mask writer is in use.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        },
+        {
+          "actor_id": "actor.adam",
+          "role": "holds the review"
+        }
+      ],
+      "time": {
+        "value": "1984-06",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Experience with the smaller chips.",
+          "event_id": "event.aion_design_controllers_15"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_design_supply_ends",
+      "title": "Outside supply of designs and masks ends",
+      "kind": "milestone",
+      "description": "The team takes over the ERA² processor, the last design it had not held. The supplier delivers the large chips that Adam commissioned for 1985 to 1987, and its supply of designs and masks to AION Labs ends.",
+      "participant": [
+        {
+          "actor_id": "actor.aion_design_team",
+          "role": "does the work"
+        },
+        {
+          "actor_id": "actor.labs",
+          "role": "designs and makes masks alone from now on"
+        },
+        {
+          "actor_id": "actor.adam",
+          "role": "ends the supply"
+        }
+      ],
+      "time": {
+        "value": "1984-12",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "All earlier designs held as data.",
+          "event_id": "event.aion_design_processor_memory"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_licence_smc_signed",
+      "title": "Standard Microsystems takes AION Labs' chip licence",
+      "kind": "milestone",
+      "description": "Standard Microsystems is the first maker to sign AION Labs' standard licence. It receives the packages for the FlexiBUS host and device controllers and the monitor controllers and begins to adapt them to its own process.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "licensor"
+        },
+        {
+          "actor_id": "actor.smc",
+          "role": "licensee"
+        }
+      ],
+      "time": {
+        "value": "1981-09",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The packages for other makers, ready since June 1981.",
+          "event_id": "event.aion_design_first_revision"
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.aion_chip_licence_smc"
+    },
+    {
+      "id": "event.aion_licence_intel_signed",
+      "title": "Intel takes AION Labs' chip licence",
+      "kind": "milestone",
+      "description": "Intel, which offered itself as a second source in the middle of the year, signs the same licence. It receives the packages for the FlexiBUS and monitor controllers. The ERA processor is not part of it.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "licensor"
+        },
+        {
+          "actor_id": "actor.intel",
+          "role": "licensee"
+        }
+      ],
+      "time": {
+        "value": "1981-10",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The packages for other makers, ready since June 1981.",
+          "event_id": "event.aion_design_first_revision"
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.aion_chip_licence_intel"
+    },
+    {
+      "id": "event.aion_licence_first_sales",
+      "title": "First licensed controllers pass the Cambridge test and go on sale",
+      "kind": "milestone",
+      "description": "FlexiBUS and monitor controllers from Standard Microsystems and from Intel pass AION Labs' conformance test and are sold under the compatible part numbers. Makers of computers, monitors and peripherals now have three suppliers for these chips.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "runs the conformance test"
+        },
+        {
+          "actor_id": "actor.smc",
+          "role": "sells licensed chips"
+        },
+        {
+          "actor_id": "actor.intel",
+          "role": "sells licensed chips"
+        }
+      ],
+      "time": {
+        "value": "1982-06",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "The licence of September 1981.",
+          "event_id": "event.aion_licence_smc_signed"
+        },
+        {
+          "number": 2,
+          "type": "resource",
+          "description": "The licence of October 1981.",
+          "event_id": "event.aion_licence_intel_signed"
+        }
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "event.aion_licence_nec_signed",
+      "title": "NEC takes AION Labs' chip licence",
+      "kind": "milestone",
+      "description": "NEC, which supplies Logix a display assembly and makes monitors and printers of its own, signs the standard licence as the maker in Asia. It receives the packages for the FlexiBUS and monitor controllers and for the display chips of the 8-bit computers.",
+      "participant": [
+        {
+          "actor_id": "actor.labs",
+          "role": "licensor"
+        },
+        {
+          "actor_id": "actor.nec",
+          "role": "licensee"
+        }
+      ],
+      "time": {
+        "value": "1982-10",
+        "precision": "month"
+      },
+      "inputs": [
+        {
+          "number": 1,
+          "type": "resource",
+          "description": "Licensed controllers proven on the market.",
+          "event_id": "event.aion_licence_first_sales"
+        }
+      ],
+      "outcomes": [],
+      "agreement_id": "agreement.aion_chip_licence_nec"
     }
   ]
 }
