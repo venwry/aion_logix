@@ -578,6 +578,12 @@
           "when": "1982-01",
           "source": "author",
           "description": "Decisions of 29 December 2026, night: the target is a mark-up on cost of 50% for controllers and video chips and 60% for the processor and memory management unit (33% and 37.5% of the price); the price never exceeds the target, and once it is reached further savings lower the price at the same percentage; the programmed ROM set is priced the same way; the Kinetix licence is about USD 100 a computer and about USD 150 for the server edition; a ROM set is charged as a new system with licence until the replaced chips are returned, and licence keys come later with a diskette version of Kinetix; AION Labs sells chips, each maker builds its own cartridge, the socket Logix uses is the recommended standard. First rough comparison from the cost model, Corinna Base in mid-1982: AION chips cost USD 197 and Logix pays 246 under cost plus 25% and nothing for Kinetix; under the new terms the chips come to roughly USD 300 and the licence to 100, about USD 150 more per computer. To build: the pricing rule as an assumption, the Kinetix licence terms for all makers, AION Labs as provider of the ROM sets from 1980, the mark-ups by chip family in the cost model, and the three-category estimate of partner computers."
+        },
+        {
+          "kind": "open",
+          "when": "1982-01",
+          "source": "review session",
+          "description": "Waiting for authorization: change.aion_one_price_list. The cost model already charges the new mark-ups and the Kinetix licence from 1 January 1982 (Corinna Base in mid-1982: USD 2,075 against 1,942 before). Still to do: the products 'programmed ROM set' and 'Kinetix licence' for other makers at step 3 of NCC 1982; the outside price of controllers in the OEM model, which still stands at three times cost; AION Software's licence income in its statement (step 10); Kinetix 2 of 1983 sits in a system ROM on the board and has no licence charge yet; the three-category estimate of partner computers."
         }
       ],
       "priority": 7,
@@ -4813,6 +4819,2217 @@
       ],
       "priority": 5,
       "year": 1994
+    },
+    {
+      "id": "change.aion_one_price_list",
+      "category": "foundation",
+      "created_at": "2026-12-30T00:20:00Z",
+      "title": "One price list for all makers from 1 January 1982; AION Labs is the maker of the programmed ROM sets",
+      "reason": "The author decided that AION Labs and AION Software treat all computer makers alike: mark-ups of 50% and 60% on cost for the chips only AION Labs makes, memory as before, Kinetix as a ROM set from AION Labs and a licence from AION Software, both paid by Logix too from January 1982. Thirteen ROM parts named Logix as their maker; a ROM chip is made by AION Labs, and this is corrected back to their first use.",
+      "elements": [
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.aion_maker_prices",
+          "before": null,
+          "after": {
+            "id": "assumption.aion_maker_prices",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs",
+              "actor.aion"
+            ],
+            "topic": "AION Labs and AION Software: prices to computer makers",
+            "statements": [
+              "AION Labs and AION Software sell to every computer maker on the same published terms, and Logix receives no better price than any other maker. Makers can then trust the platform, and what Adam's companies earn on a computer does not depend on who builds it.",
+              "A chip that only AION Labs makes is priced at its manufacturing cost plus a mark-up: 50% for controllers, video chips and programmed ROM sets, 60% for the processor and the memory management unit. This is less than chip makers of the time take on such chips, which helps the makers grow.",
+              "The price never exceeds cost plus the mark-up. While a chip is priced below it, each saving in cost is shared: three quarters raise the margin and one quarter lowers the price. Once the mark-up is reached, further savings lower the price in full.",
+              "Memory is the exception, because it is a commodity: Logix buys it at cost plus 25% and others at the market price. The exception ends by itself when AION Labs stops making memory.",
+              "Kinetix reaches every maker as two products. AION Labs sells the programmed ROM set, one product for new computers and for upgrades. AION Software sells the licence at one published price for each edition, the server edition at a higher one. The maker builds its own cartridge; AION Labs sells chips, not boards, and the socket of the Logix cartridge is the recommended standard.",
+              "Each ROM set is charged as a new system with its licence until the maker returns the chips it replaced. Licence keys are left for a later version of Kinetix delivered on diskettes.",
+              "Software is a product with a price, not a fee on the maker's computer. The platform itself carries no entry fee and no royalty."
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.aion_one_price_list",
+          "before": null,
+          "after": {
+            "id": "event.aion_one_price_list",
+            "title": "AION Labs and AION Software put all makers on one price list",
+            "kind": "milestone",
+            "description": "From 1 January 1982, as the first partner makers prepare their launch, AION Labs and AION Software apply one price list to every computer maker. Until now Logix bought every chip at cost plus 25% and paid nothing for Kinetix, while outside buyers of controllers paid three times cost. Now the controllers, video chips and ROM sets cost every maker their manufacturing cost plus 50%, and the processor and memory management unit cost plus 60%. Every new computer carries a Kinetix licence bought from AION Software, Logix's included. Because the chips have just become cheaper to make on the 2.0 µm process, no maker's chip bill rises; Logix keeps less of the saving and its profit on each computer is smaller.",
+            "participant": [
+              {
+                "actor_id": "actor.adam",
+                "role": "decides the terms"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "sells chips and programmed ROM sets"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "sells the Kinetix licence"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "pays the same prices as other makers"
+              }
+            ],
+            "time": {
+              "value": "1982-01-01",
+              "precision": "day"
+            },
+            "inputs": [],
+            "outcomes": []
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.athena.system_rom",
+          "before": {
+            "id": "base_part.athena.system_rom",
+            "name": "Directly executable Kinetix 2 system ROM bank",
+            "kind": "material",
+            "description": "Directly executable Kinetix 2 system ROM bank",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_bytes": 262144
+              }
+            },
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System ROM storage",
+                  "description": "This physical ROM provision stores {capacity_bytes} bytes of system code for its owning Danica cartridge. Execution behaviour belongs to the software and cartridge definitions."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_bytes",
+                  "value": 262144
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.athena.system_rom",
+            "name": "Directly executable Kinetix 2 system ROM bank",
+            "kind": "material",
+            "description": "Directly executable Kinetix 2 system ROM bank",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_bytes": 262144
+              }
+            },
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System ROM storage",
+                  "description": "This physical ROM provision stores {capacity_bytes} bytes of system code for its owning Danica cartridge. Execution behaviour belongs to the software and cartridge definitions."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_bytes",
+                  "value": 262144
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.athena_server.system_rom",
+          "before": {
+            "id": "base_part.athena_server.system_rom",
+            "name": "Directly executable Kinetix 2 system ROM bank",
+            "kind": "material",
+            "description": "Directly executable Kinetix 2 system ROM bank",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_bytes": 262144
+              }
+            },
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System ROM storage",
+                  "description": "This physical ROM provision stores {capacity_bytes} bytes of system code for its owning Danica cartridge. Execution behaviour belongs to the software and cartridge definitions."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_bytes",
+                  "value": 262144
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.athena_server.system_rom",
+            "name": "Directly executable Kinetix 2 system ROM bank",
+            "kind": "material",
+            "description": "Directly executable Kinetix 2 system ROM bank",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {
+              "specification": {
+                "capacity_bytes": 262144
+              }
+            },
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "System ROM storage",
+                  "description": "This physical ROM provision stores {capacity_bytes} bytes of system code for its owning Danica cartridge. Execution behaviour belongs to the software and cartridge definitions."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "capacity_bytes",
+                  "value": 262144
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.artemis_cpm80_module.boot_rom_or_host_upload_implementation",
+          "before": {
+            "id": "base_part.device.artemis_cpm80_module.boot_rom_or_host_upload_implementation",
+            "name": "boot ROM or host upload implementation",
+            "kind": "material",
+            "description": "boot ROM or host upload implementation",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.artemis_cpm80_module.boot_rom_or_host_upload_implementation",
+            "name": "boot ROM or host upload implementation",
+            "kind": "material",
+            "description": "boot ROM or host upload implementation",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.aionix.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.aionix.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix 1.0 — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time. It is therefore larger than the software it holds."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 128
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.aionix.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix 1.0 — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time. It is therefore larger than the software it holds."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 128
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.aionix_1_1.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.aionix_1_1.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix 1.1 — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time. It is therefore larger than the software it holds."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix_1_1",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 128
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.aionix_1_1.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix 1.1 — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time. It is therefore larger than the software it holds."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix_1_1",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 128
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.aionix_1_2.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.aionix_1_2.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix 1.2 — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time. It is therefore larger than the software it holds."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². From July 1982 the set is {chip_count_2um} chips of {chip_capacity_2um_kb} KB each, {capacity_2um_kb} KB in all, made on the 2 µm process ({rom_recipe_2um}) with a die of about {die_area_2um_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix_1_2",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 12
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 192
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                },
+                {
+                  "key": "chip_count_2um",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_2um_kb",
+                  "value": 32
+                },
+                {
+                  "key": "capacity_2um_kb",
+                  "value": 256
+                },
+                {
+                  "key": "rom_recipe_2um",
+                  "ref_id": "manufacturing_capability.aion_nmos_2um_logic",
+                  "ref_role": "AION Labs process on which the 32 KB chips are made"
+                },
+                {
+                  "key": "die_area_2um_mm2",
+                  "value": 22
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.aionix_1_2.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix 1.2 — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time. It is therefore larger than the software it holds."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². From July 1982 the set is {chip_count_2um} chips of {chip_capacity_2um_kb} KB each, {capacity_2um_kb} KB in all, made on the 2 µm process ({rom_recipe_2um}) with a die of about {die_area_2um_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix_1_2",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 12
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 192
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                },
+                {
+                  "key": "chip_count_2um",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_2um_kb",
+                  "value": 32
+                },
+                {
+                  "key": "capacity_2um_kb",
+                  "value": 256
+                },
+                {
+                  "key": "rom_recipe_2um",
+                  "ref_id": "manufacturing_capability.aion_nmos_2um_logic",
+                  "ref_role": "AION Labs process on which the 32 KB chips are made"
+                },
+                {
+                  "key": "die_area_2um_mm2",
+                  "value": 22
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.aionix_server.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.aionix_server.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix Server — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². From July 1982 the set is {chip_count_2um} chips of {chip_capacity_2um_kb} KB each, {capacity_2um_kb} KB in all, made on the 2 µm process ({rom_recipe_2um}) with a die of about {die_area_2um_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix_server",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 12
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 192
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                },
+                {
+                  "key": "chip_count_2um",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_2um_kb",
+                  "value": 32
+                },
+                {
+                  "key": "capacity_2um_kb",
+                  "value": 256
+                },
+                {
+                  "key": "rom_recipe_2um",
+                  "ref_id": "manufacturing_capability.aion_nmos_2um_logic",
+                  "ref_role": "AION Labs process on which the 32 KB chips are made"
+                },
+                {
+                  "key": "die_area_2um_mm2",
+                  "value": 22
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.aionix_server.rom_eprom_eeprom_or_media_selection",
+            "name": "Kinetix Server — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². From July 1982 the set is {chip_count_2um} chips of {chip_capacity_2um_kb} KB each, {capacity_2um_kb} KB in all, made on the 2 µm process ({rom_recipe_2um}) with a die of about {die_area_2um_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.aionix_server",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 12
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 192
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                },
+                {
+                  "key": "chip_count_2um",
+                  "value": 8
+                },
+                {
+                  "key": "chip_capacity_2um_kb",
+                  "value": 32
+                },
+                {
+                  "key": "capacity_2um_kb",
+                  "value": 256
+                },
+                {
+                  "key": "rom_recipe_2um",
+                  "ref_id": "manufacturing_capability.aion_nmos_2um_logic",
+                  "ref_role": "AION Labs process on which the 32 KB chips are made"
+                },
+                {
+                  "key": "die_area_2um_mm2",
+                  "value": 22
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.business_tools_artemis.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.business_tools_artemis.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools Corinna — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_artemis",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 4
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 64
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.business_tools_artemis.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools Corinna — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_artemis",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 4
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 64
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.business_tools_artemis_1_1.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.business_tools_artemis_1_1.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools 1.1 Corinna — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_artemis_1_1",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 4
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 64
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.business_tools_artemis_1_1.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools 1.1 Corinna — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide and work in fours to give the {interface_width_bits}-bit word, so the set grows four chips at a time."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_artemis_1_1",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 32
+                },
+                {
+                  "key": "chip_count",
+                  "value": 4
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 64
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 25
+                },
+                {
+                  "key": "access_ns",
+                  "value": 250
+                },
+                {
+                  "key": "package_pins",
+                  "value": 28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.business_tools_aurelia.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.business_tools_aurelia.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_aurelia",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 2
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.business_tools_aurelia.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_aurelia",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 2
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.business_tools_aurelia_1_1.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.business_tools_aurelia_1_1.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools 1.1 Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_aurelia_1_1",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 2
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.business_tools_aurelia_1_1.rom_eprom_eeprom_or_media_selection",
+            "name": "Business Tools 1.1 Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.business_tools_aurelia_1_1",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 2
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 16
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.cpm_aurelia.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.cpm_aurelia.rom_eprom_eeprom_or_media_selection",
+            "name": "CP/M Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.cpm_aurelia",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 3
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 24
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.cpm_aurelia.rom_eprom_eeprom_or_media_selection",
+            "name": "CP/M Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.cpm_aurelia",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 3
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 24
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.software.cpm_aurelia_networking.rom_eprom_eeprom_or_media_selection",
+          "before": {
+            "id": "base_part.software.cpm_aurelia_networking.rom_eprom_eeprom_or_media_selection",
+            "name": "Networking CP/M Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.cpm_aurelia_networking",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 5
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 40
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.software.cpm_aurelia_networking.rom_eprom_eeprom_or_media_selection",
+            "name": "Networking CP/M Aurelia — programmed ROM storage set",
+            "kind": "supplied_assembly",
+            "description": "The set of mask-ROM chips that holds the software of one cartridge. The carrier board, connector, case and manual are separate parts.",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Purpose",
+                  "description": "The set holds {software_image} as read-only memory. The computer runs the software directly from these chips, without copying it into its working memory. The carrier board, connector, case and manual of the cartridge are separate parts."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Capacity and chips",
+                  "description": "The set is {chip_count} mask-ROM chips of {chip_capacity_kb} KB each, {capacity_kb} KB in all. The chips are byte-wide, on the {interface_width_bits}-bit bus of the cartridge, and the cartridge's bank selection places them in the processor's address space."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Manufacture",
+                  "description": "AION Labs makes the chips under {rom_recipe} on its {process_um} µm process. The die of one chip measures about {die_area_mm2} mm². Purchased EPROMs take the place of mask ROM in development and in small correction batches."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Electrical and package",
+                  "description": "Access time is {access_ns} ns. Each chip is in a {package_pins}-pin plastic dual in-line package and works from a single 5 V supply."
+                },
+                {
+                  "number": 5,
+                  "chapter_name": "Updates",
+                  "description": "A new version of the software is a new set of chips in a replacement cartridge. The chips cannot be rewritten in the computer."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "software_image",
+                  "ref_id": "software_edition.cpm_aurelia_networking",
+                  "ref_role": "Software held in the set"
+                },
+                {
+                  "key": "rom_recipe",
+                  "ref_id": "manufacturing_capability.aion_mask_rom_3um",
+                  "ref_role": "AION Labs recipe under which the chips are made"
+                },
+                {
+                  "key": "interface_width_bits",
+                  "value": 8
+                },
+                {
+                  "key": "chip_count",
+                  "value": 5
+                },
+                {
+                  "key": "chip_capacity_kb",
+                  "value": 8
+                },
+                {
+                  "key": "capacity_kb",
+                  "value": 40
+                },
+                {
+                  "key": "process_um",
+                  "value": 3
+                },
+                {
+                  "key": "die_area_mm2",
+                  "value": 14
+                },
+                {
+                  "key": "access_ns",
+                  "value": 450
+                },
+                {
+                  "key": "package_pins",
+                  "value": 24
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "assumption.aion_maker_prices",
+        "event.aion_one_price_list",
+        "base_part.athena.system_rom",
+        "base_part.athena_server.system_rom",
+        "base_part.device.artemis_cpm80_module.boot_rom_or_host_upload_implementation",
+        "base_part.software.aionix.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.aionix_1_1.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.aionix_1_2.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.aionix_server.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.business_tools_artemis.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.business_tools_artemis_1_1.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.business_tools_aurelia.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.business_tools_aurelia_1_1.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.cpm_aurelia.rom_eprom_eeprom_or_media_selection",
+        "base_part.software.cpm_aurelia_networking.rom_eprom_eeprom_or_media_selection"
+      ],
+      "launch_event_id": "event.ncc82_graphics_mouse"
     }
   ]
 }

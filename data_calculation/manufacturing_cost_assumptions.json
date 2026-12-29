@@ -695,7 +695,8 @@
       "grade_fraction": 0.95,
       "confidence": "low",
       "basis": "AION recurring fabricated-part estimate; die size uses an explicit planning allowance. Package/test and grade fractions are estimates. Route availability does not assert this chip’s specific release.",
-      "die_area_mm2": 24
+      "die_area_mm2": 24,
+      "markup_family": "processor"
     },
     {
       "record_id": "base_part.artemis_graphics_chip",
@@ -797,7 +798,8 @@
         "date": "1982-01-01",
         "record_id": "base_part.dram_16kbit",
         "basis": "From 1982 Logix buys 16 Kbit memory from other makers (author decision, 22 December 2026). It is costed as the commercial 16 Kbit chip of the dated market series."
-      }
+      },
+      "markup_family": "memory"
     },
     {
       "record_id": "base_part.aion_2114",
@@ -816,7 +818,8 @@
         "base_date": "1982-01-15",
         "annual_real_change": -0.1,
         "basis": "From 1982 Logix buys 4 Kbit static memory from other makers (author decision, 22 December 2026). About USD 1.80 a chip in early 1982, entered in the model's reference dollars; recalled market price, not verified."
-      }
+      },
+      "markup_family": "memory"
     },
     {
       "record_id": "base_part.aurelia_system_controller",
@@ -866,7 +869,8 @@
       "grade_fraction": 1,
       "confidence": "low",
       "basis": "AION recurring fabricated-part estimate; die size uses an explicit planning allowance. Package/test and grade fractions are estimates. Route availability does not assert this chip’s specific release.",
-      "die_area_mm2": 26
+      "die_area_mm2": 26,
+      "markup_family": "memory"
     },
     {
       "record_id": "base_part.artemis_graphics_chip_64kb",
@@ -949,7 +953,8 @@
       "grade_fraction": 1,
       "confidence": "low",
       "basis": "AION recurring fabricated-part estimate; die size uses the root specification parameter die_area_mm2. Package/test and grade fractions are estimates. Route availability does not assert this chip’s specific release.",
-      "die_area_parameter": "die_area_mm2"
+      "die_area_parameter": "die_area_mm2",
+      "markup_family": "memory"
     },
     {
       "record_id": "base_part.artemis_ram_module_128kb.module_pcb",
@@ -3046,7 +3051,8 @@
       },
       "die_area_by_route": {
         "logic2": 30.25
-      }
+      },
+      "markup_family": "processor"
     },
     {
       "record_id": "base_part.erav1_8mhz",
@@ -3065,7 +3071,8 @@
       },
       "die_area_by_route": {
         "logic2": 30.25
-      }
+      },
+      "markup_family": "processor"
     },
     {
       "record_id": "base_part.era2_12mhz",
@@ -3077,7 +3084,8 @@
       "grade_fraction": 0.75,
       "confidence": "low",
       "basis": "AION recurring fabricated-part estimate; die size uses the root specification parameter die_area_mm2. Package/test and grade fractions are estimates. Route availability does not assert this chip’s specific release.",
-      "die_area_parameter": "die_area_mm2"
+      "die_area_parameter": "die_area_mm2",
+      "markup_family": "processor"
     },
     {
       "record_id": "base_part.athena.fdd",
@@ -4664,7 +4672,8 @@
       "grade_fraction": 0.95,
       "confidence": "low",
       "basis": "AION recurring fabricated-part estimate; die size uses an explicit planning allowance. Package/test and grade fractions are estimates. Route availability does not assert this chip’s specific release.",
-      "die_area_mm2": 12
+      "die_area_mm2": 12,
+      "markup_family": "memory"
     },
     {
       "record_id": "base_part.miniscribe_4010",
@@ -5224,8 +5233,19 @@
       "overhead_fraction": 0.2,
       "loss_fraction": 0.015,
       "licensing_cost": 0,
-      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
-      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged."
+      "licensing_basis": "Until the end of 1981 Logix pays nothing for Kinetix. A cartridge update carries no licence, because the replaced chips are returned.",
+      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged.",
+      "licensing_schedule": [
+        {
+          "from": "1982-01-01",
+          "cost": 100,
+          "basis": "Kinetix licence bought from AION Software with each new computer from 1 January 1982, at one price for every maker: about USD 100, and about USD 150 for the server edition (author's rough levels of 29 December 2026, to be evaluated)."
+        }
+      ],
+      "licensing_not_for_products": [
+        "product.software_aionix",
+        "product.device_network_card_artemis"
+      ]
     },
     {
       "record_id": "device.rom_cartridge.aionix_server",
@@ -5234,8 +5254,19 @@
       "overhead_fraction": 0.2,
       "loss_fraction": 0.015,
       "licensing_cost": 0,
-      "licensing_basis": "No external recurring licence allowance; AION-owned software R&D is outside recurring delivery cost.",
-      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged."
+      "licensing_basis": "Until the end of 1981 Logix pays nothing for Kinetix. A cartridge update carries no licence, because the replaced chips are returned.",
+      "basis": "Estimated per-unit assembly, duplication/configuration and final verification time. Only incremental work at this node is charged.",
+      "licensing_schedule": [
+        {
+          "from": "1982-01-01",
+          "cost": 150,
+          "basis": "Kinetix licence bought from AION Software with each new computer from 1 January 1982, at one price for every maker: about USD 100, and about USD 150 for the server edition (author's rough levels of 29 December 2026, to be evaluated)."
+        }
+      ],
+      "licensing_not_for_products": [
+        "product.software_aionix",
+        "product.device_network_card_artemis"
+      ]
     },
     {
       "record_id": "device.rom_cartridge.cpm_aurelia",
@@ -7124,6 +7155,22 @@
     ]
   },
   "aion_chip_markup_rate": 0.25,
+  "aion_chip_markup_schedule": [
+    {
+      "from": "1972-01-01",
+      "default": 0.25,
+      "basis": "Until the end of 1981 AION Labs sells every chip to Logix at manufacturing cost plus 25%."
+    },
+    {
+      "from": "1982-01-01",
+      "default": 0.5,
+      "families": {
+        "processor": 0.6,
+        "memory": 0.25
+      },
+      "basis": "From 1 January 1982 AION Labs sells to every computer maker on the same terms (author, 29 December 2026): cost plus 50% for controllers, video chips and programmed ROM sets, cost plus 60% for the processor and the memory management unit; memory stays at cost plus 25% for Logix. The price never exceeds cost plus the mark-up, so the model charges the mark-up itself; the sharing of smaller savings on the way to it is not modelled."
+    }
+  ],
   "aion_chip_import_duty": {
     "basis": "AION Labs makes its chips in Cambridge, England. Logix imports them into the United States and pays the duty on integrated circuits on the transfer price (cost plus 25%): 6% from 1972, 5.8% in 1980 and 5.6% in 1981 under the Tokyo Round, 4.2% from January 1982 under the accelerated cut agreed with Japan. Later changes are not yet checked.",
     "rates": [

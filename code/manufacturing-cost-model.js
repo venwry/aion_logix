@@ -61,10 +61,16 @@ export function chipQuote(profile,date,index,assumptions){
   // Package/test is spent on each accepted die entering assembly, including final rejects.
   const packageTestCost=state.package_test_cost??profile.package_test_cost;
   const chipCost=(waferCost/(gross*state.wafer_completion*dieYield)+packageTestCost)/state.package_yield,unitCost=chipCost*count;
-  candidates.push({unit_cost:unitCost*(1+assumptions.aion_chip_markup_rate),fabrication_cost:unitCost,aion_markup:unitCost*assumptions.aion_chip_markup_rate,route_id:route.id,capability_id:route.capability_id,release_event_id:route.release_event_id,wafer_diameter_mm:diameter,die_area_mm2:area,gross_die:gross,wafer_completion:state.wafer_completion,electrical_yield:electrical,grade_fraction:grade,package_yield:state.package_yield,processed_wafer_cost:waferCost,package_test_cost:packageTestCost,...(count>1?{chip_count:count,chip_fabrication_cost:chipCost}:{})});
+  candidates.push({unit_cost:unitCost*(1+aionMarkupRate(profile,date,assumptions)),fabrication_cost:unitCost,aion_markup:unitCost*aionMarkupRate(profile,date,assumptions),route_id:route.id,capability_id:route.capability_id,release_event_id:route.release_event_id,wafer_diameter_mm:diameter,die_area_mm2:area,gross_die:gross,wafer_completion:state.wafer_completion,electrical_yield:electrical,grade_fraction:grade,package_yield:state.package_yield,processed_wafer_cost:waferCost,package_test_cost:packageTestCost,...(count>1?{chip_count:count,chip_fabrication_cost:chipCost}:{})});
  }
  if(!candidates.length)throw Error('No dated fabrication route available for '+profile.record_id+' on '+date);
  return candidates.sort((a,b)=>a.unit_cost-b.unit_cost)[0];
+}
+// AION Labs' mark-up on its own chips: one rate until a schedule sets a default and rates by family from a date.
+export function aionMarkupRate(profile,date,assumptions){
+ const e=(assumptions.aion_chip_markup_schedule||[]).filter(x=>x.from<=date).at(-1);
+ if(!e)return assumptions.aion_chip_markup_rate;
+ return e.families?.[profile.markup_family]??e.default;
 }
 export function createCostEstimator(index,assumptions){
  const parts=new Map(assumptions.parts.map(p=>[p.record_id,p])),operations=new Map(assumptions.operations.map(p=>[p.record_id,p])),services=new Map(assumptions.services.map(p=>[p.record_id,p]));
@@ -77,7 +83,7 @@ export function createCostEstimator(index,assumptions){
   if(p.method==='fabricated'){quote=chipQuote(p,date,index,assumptions);category='fabricated_parts';}
   else if(p.method==='aion_allowance'){
    const cost=p.unit_cost*Math.pow(1+p.annual_real_change,years(date,p.base_date));
-   quote={unit_cost:cost*(1+assumptions.aion_chip_markup_rate),fabrication_cost:cost,aion_markup:cost*assumptions.aion_chip_markup_rate};category='fabricated_parts';
+   const rate=aionMarkupRate(p,date,assumptions);quote={unit_cost:cost*(1+rate),fabrication_cost:cost,aion_markup:cost*rate};category='fabricated_parts';
   }
   else if(p.method==='market'){
    const series=assumptions.market_series.find(s=>s.id===p.market_series_id),observation=latest(series?.observations||[],date);
@@ -114,7 +120,7 @@ export function createCostEstimator(index,assumptions){
       if(pf&&date>=pf.date)q=pf.record_id?leaf(pf.record_id,date):{unit_cost:pf.unit_cost*Math.pow(1+pf.annual_real_change,years(date,pf.base_date)),category:'purchased_parts',basis:pf.basis,record_id:q.record_id};
       const cost=q.fabrication_cost??q.unit_cost;
       charge(q.category,cost*quantity,q.record_id,quantity,q.basis,{unit_cost:cost,chip:q.route_id?q:undefined,market_observation:q.market_observation});
-      if(q.aion_markup!==undefined)charge('aion_chip_markup',q.aion_markup*quantity,q.record_id,quantity,'AION Labs operational and profit markup: 25% of chip manufacturing cost, charged once.',{unit_cost:q.aion_markup});
+      if(q.aion_markup!==undefined)charge('aion_chip_markup',q.aion_markup*quantity,q.record_id,quantity,'AION Labs mark-up on the chip manufacturing cost, charged once: 25% until 1981; from 1982 by chip family.',{unit_cost:q.aion_markup});
       // AION chips are made in Cambridge, England; the importer pays US duty on the transfer price.
       const duty=q.aion_markup!==undefined?(assumptions.aion_chip_import_duty?.rates||[]).filter(x=>x.from<=date).at(-1)?.rate||0:0;
       if(duty)charge('import_duty',(cost+q.aion_markup)*duty*quantity,q.record_id,quantity,'US import duty on chips from AION Labs in the United Kingdom, on the transfer price.',{unit_cost:(cost+q.aion_markup)*duty});
@@ -137,6 +143,8 @@ export function createCostEstimator(index,assumptions){
     // Reject/rework loss only on direct hardware components and conversion, never on service or licence rights.
     if(op.loss_fraction){const hardware=lines.slice(firstLine).filter(l=>!['service_delivery','third_party_licensing'].includes(l.category)).reduce((sum,l)=>sum+l.cost,0);charge('assembly_loss',hardware*op.loss_fraction/(1-op.loss_fraction),id,multiplier,'Estimated unrecovered assembly/rework loss on this assembly; component wafer losses are already included.');}
     if(op.licensing_cost)charge('third_party_licensing',op.licensing_cost*multiplier,id,multiplier,op.licensing_basis);
+    // A licence bought with the part from a stated date, priced in dollars of the day, such as the Kinetix licence from AION Software; not charged to the listed products (cartridge updates, where the replaced chips are returned).
+    const lic=(op.licensing_schedule||[]).filter(x=>x.from<=date).at(-1);if(lic&&!(op.licensing_not_for_products||[]).includes(product.id))charge('third_party_licensing',lic.cost/nominalFactor(date,assumptions)*multiplier,id,multiplier,lic.basis);
    }
    const service=services.get(id);
    if(service){charge('service_delivery',service.labor_hours*assumptions.labor[service.labor_rate]+service.other_cost,id,1,service.basis);if(multiplier!==1){const last=lines.at(-1);breakdown.service_delivery+=last.cost*(multiplier-1);last.cost*=multiplier;last.quantity=multiplier;}if(service.provisional)flags.add('Service scope or utilisation is estimated; see the per-unit service basis.');}
