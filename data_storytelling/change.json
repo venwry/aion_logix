@@ -661,7 +661,7 @@
           "kind": "open",
           "when": "1982",
           "source": "review session",
-          "description": "Waiting for authorization: change.world_1982_compaq_microsoft and change.world_1982_lotus_nec. Chosen by the reviewer: Lotus's first programs appear in November 1982; NEC decides in October 1982, with its chip licence. Recalled and not verified: Lotus's founding in 1982 in Cambridge, Massachusetts, and Kapor's earlier charting and statistics programs."
+          "description": "Waiting for authorization: change.world_1982_sun. Decided by the author on 30 December 2026: the interfaces of Kinetix and Mosaic are published and may be implemented on computers built on the ERA processor; no compatibility mark is required for such a system and its maker sets its own level of compatibility. Consequence to carry into the statements of AION Software: its licence income is no longer certain on every ERAline-32 computer. Recalled and not verified: Sun's founding in February 1982 by people from Stanford and Berkeley."
         }
       ],
       "priority": 7,
@@ -1587,6 +1587,19 @@
             "record_type": "event",
             "content": {
               "title": "Lotus brings out its spreadsheet for IBM's Motorola computer",
+              "time": "1983"
+            }
+          }
+        },
+        {
+          "kind": "blueprint",
+          "when": "1983",
+          "source": "review session",
+          "description": "From the review of 1982: Sun's first workstation on ERAline-32 hardware with its own Unix-based system, which runs programs written for Kinetix as far as Sun chooses, is planned for 1983. Settle its date and what it does to Corinna PRO and to Kinetix's licence income at this review.",
+          "blueprint": {
+            "record_type": "event",
+            "content": {
+              "title": "Sun's first workstation on ERAline-32 hardware",
               "time": "1983"
             }
           }
@@ -4949,6 +4962,88 @@
       ],
       "priority": 5,
       "year": 1994
+    },
+    {
+      "id": "change.world_1982_sun",
+      "category": "foundation",
+      "created_at": "2026-12-30T18:30:00Z",
+      "title": "1982: Sun builds on ERAline-32 hardware with its own Unix; the interfaces of Kinetix and Mosaic may be implemented on ERA computers",
+      "reason": "The author decided that Sun, founded in February 1982, takes the hardware of the standard and writes its own Unix-based system that stays as compatible with Kinetix as Sun chooses. That requires a rule: the interfaces of Kinetix and Mosaic are published and may be implemented by others on computers built on the ERA processor, with no mark required, while no help is given on rival processors, so that the programs of the standard do not strengthen IBM's side.",
+      "elements": [
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.kinetix_interfaces",
+          "before": null,
+          "after": {
+            "id": "assumption.kinetix_interfaces",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.aion"
+            ],
+            "topic": "Kinetix and Mosaic: who may implement their interfaces",
+            "statements": [
+              "AION Software publishes the programming interfaces of Kinetix and Mosaic. Their code stays its own and is not ported or copied into other systems.",
+              "Another system may implement these interfaces on computers built on the ERA processor. Its maker decides how compatible it wants to be; no compatibility mark is required, and AION Software earns no licence on such a system. The standard is then larger than one company's system, and Kinetix has to stay the better system on its merits.",
+              "For computers built on other processors AION Software gives no help to implement the interfaces: nothing beyond what is published for programmers, no test programs and no use of the names. Programs written for Kinetix therefore do not move easily to rival processors."
+            ]
+          }
+        },
+        {
+          "record_type": "actor",
+          "record_id": "actor.sun",
+          "before": null,
+          "after": {
+            "id": "actor.sun",
+            "kind": "organisation",
+            "name": "Sun Microsystems",
+            "description": "Maker of technical workstations in California, founded in February 1982 by people from Stanford and Berkeley. It builds on ERAline-32 hardware and writes its own system, based on Unix, that also runs programs written for Kinetix."
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.sun_founded",
+          "before": null,
+          "after": {
+            "id": "event.sun_founded",
+            "title": "Sun is founded to build workstations on ERAline-32 hardware with its own Unix",
+            "kind": "milestone",
+            "description": "Sun Microsystems is founded in California by engineers from Stanford and Berkeley who want workstations built on standards that no single supplier controls. They take the ERAline-32 hardware, which gives them the fastest processor and the boards and peripherals of many makers, and buy processors and controllers from AION Labs at the published prices. They do not take Kinetix: they write their own system on the basis of Berkeley's Unix, whose source they hold, and make it run the programs written for Kinetix as far as they choose. AION Software publishes the interfaces and earns no licence on Sun's computers. A first workstation is planned for 1983.",
+            "participant": [
+              {
+                "actor_id": "actor.sun",
+                "role": "founded; builds its own system on ERAline-32 hardware"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "supplies processors and controllers"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "publishes the interfaces of Kinetix and Mosaic"
+              }
+            ],
+            "time": {
+              "value": "1982-02",
+              "precision": "month"
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "One price list for all makers.",
+                "event_id": "event.aion_one_price_list"
+              }
+            ],
+            "outcomes": []
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "assumption.kinetix_interfaces",
+        "actor.sun",
+        "event.sun_founded"
+      ],
+      "launch_event_id": "event.autodesk_comdex"
     }
   ]
 }
