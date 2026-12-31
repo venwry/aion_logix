@@ -69,7 +69,7 @@ export function generateSales(adjust=(id,e)=>e){
    const date=year+(half?'-12-15':'-06-15');
    // An offering with a recorded end of sale stops on that day; in the half-year of the end it sells for the days before it.
    const offers=products.filter(p=>Date.parse(p.launch_date)<end&&!(saleEnds.has(p.product_id)&&saleEnds.get(p.product_id)<=start)).map(p=>{
-    const quote=p.estimates.find(e=>e.date===date)??p.estimates.find(e=>e.date>date);
+    const quote=p.estimates.find(e=>e.date===date)??p.estimates.find(e=>e.date>date)??p.estimates.findLast(e=>e.date<date);
     if(!quote)throw Error('Missing pricing for '+p.product_id);
     const age=(end-Math.max(start,Date.parse(p.launch_date)))/day;
     const ageYears=Math.max(0,(end-Date.parse(p.launch_date))/day/365-1);

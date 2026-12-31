@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {costHash,readCostFoundation} from './generate-manufacturing-costs.js';
-import {buildCostRows,costSourceRecords,costDates,eventCostDate,roundCost} from '../code/manufacturing-cost-model.js';
+import {buildCostRows,costSourceRecords,costDates,eventCostDate,halfYearStart,productEndDate,roundCost} from '../code/manufacturing-cost-model.js';
 import {buildRamScenarios} from '../code/ram-cost-scenarios.js';
 const ajv=new Ajv2020({allErrors:true,strict:false});addFormats(ajv);
 const checks=Object.fromEntries(['manufacturing_costs','manufacturing_cost_assumptions','ram_cost_scenarios'].map(n=>[n,ajv.compile(JSON.parse(fs.readFileSync(new URL('../schemas/calculation/'+n+'.schema.json',import.meta.url))))]));
@@ -53,7 +53,7 @@ export function validateManufacturingCosts(document,assumptions,index){
   if(seen.has(r.product_id))errors.push('Duplicate cost product '+r.product_id);seen.add(r.product_id);
   const product=index.get(r.product_id);if(!product){errors.push('Unknown product '+r.product_id);continue;}
   const launch=eventCostDate(index,product.launch_event_id);if(r.launch_date!==launch||r.launch_event_id!==product.launch_event_id)errors.push('Wrong launch provenance '+r.product_id);
-  const expected=costDates.filter(d=>d>=launch);if(JSON.stringify(r.estimates.map(e=>e.date))!==JSON.stringify(expected))errors.push('Missing, repeated or pre-launch costs '+r.product_id);
+  const expected=costDates.filter(d=>d>=launch&&halfYearStart(d)<productEndDate(product,index));if(JSON.stringify(r.estimates.map(e=>e.date))!==JSON.stringify(expected))errors.push('Missing, repeated or pre-launch costs '+r.product_id);
   for(const e of r.estimates){if(!(e.low<=e.total&&e.total<=e.high))errors.push('Invalid cost range '+r.product_id);if(roundCost(Object.values(e.breakdown).reduce((a,b)=>a+b,0))!==e.total)errors.push('Cost breakdown does not sum '+r.product_id);}
  }
  const parked=new Set();for(const x of assumptions.not_yet_modelled||[]){if(!index.has(x.product_id))errors.push('Unknown parked product '+x.product_id);if(seen.has(x.product_id))errors.push('Parked product has estimates '+x.product_id);parked.add(x.product_id);}

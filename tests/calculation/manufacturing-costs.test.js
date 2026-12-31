@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createCostEstimator,costComposition,eventCostDate,costDates,buildCostRows} from '../../code/manufacturing-cost-model.js';
+import {createCostEstimator,costComposition,eventCostDate,costDates,buildCostRows,halfYearStart,productEndDate} from '../../code/manufacturing-cost-model.js';
 import {readCostFoundation,costHash} from '../../tools/generate-manufacturing-costs.js';
 import {validateManufacturingCosts} from '../../tools/validate-manufacturing-costs.js';
 const index=readCostFoundation(),assumptions=JSON.parse(fs.readFileSync('data_calculation/manufacturing_cost_assumptions.json')),costs=JSON.parse(fs.readFileSync('data_calculation/manufacturing_costs.json'));
@@ -9,7 +9,8 @@ const model=createCostEstimator(index,assumptions);
 test('all current products have every eligible June/December estimate, with reproducible source fingerprints',()=>{
  assert.deepEqual(validateManufacturingCosts(costs,assumptions,index).errors,[]);
  assert.equal(costs.manufacturing_costs.length,[...index.values()].filter(r=>r.id.startsWith('product.')&&!r.offering_category?.startsWith('oem_')).length-(assumptions.not_yet_modelled||[]).length);assert.equal(costDates.length,14);assert.equal(costDates[0],'1978-06-15');assert.equal(costDates.at(-1),'1984-12-15');
- for(const r of costs.manufacturing_costs)assert.deepEqual(r.estimates.map(e=>e.date),costDates.filter(d=>d>=r.launch_date));
+ // An ended product is costed up to the half-year in which it ends.
+ for(const r of costs.manufacturing_costs)assert.deepEqual(r.estimates.map(e=>e.date),costDates.filter(d=>d>=r.launch_date&&halfYearStart(d)<productEndDate(index.get(r.product_id),index)));
 });
 test('launch boundary is exact; June 16 Academy courses have no June 15 cost',()=>{
  assert.equal(model.estimate('product.academy_course_1','1978-06-15'),null);assert(model.estimate('product.academy_course_1','1978-06-16'));

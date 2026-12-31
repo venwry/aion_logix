@@ -31,6 +31,7 @@ function boundaryDate(boundary,index){
 export function costComposition(record,date,index,versionNumber){
  if(versionNumber!==undefined){const v=record.composition_history?.find(v=>v.version_number===versionNumber);if(!v)throw Error('Missing pinned composition '+record.id+' #'+versionNumber);return v;}
  const versions=(record.composition_history||[]).filter(v=>{const start=boundaryDate(v.effective_from,index),end=boundaryDate(v.effective_until,index);return start&&start<=date&&(!end||date<end);});
+ if(!versions.length){const last=record.composition_history?.at(-1),end=last&&boundaryDate(last.effective_until,index);if(end&&end<=date)return last;}
  if(versions.length!==1)throw Error('Need exactly one dated product composition for '+record.id+' on '+date);
  return versions[0];
 }
@@ -163,8 +164,11 @@ export function createCostEstimator(index,assumptions){
   return convert(leaf(id,date));
  }};
 }
+// A product whose last composition has ended is costed up to the half-year in which it ends, so that remaining stock can be priced.
+export function productEndDate(record,index){return boundaryDate(record.composition_history?.at(-1)?.effective_until,index)||'1995-01-01';}
+export function halfYearStart(date){return date.slice(0,5)+(date.slice(5,7)<='06'?'01-01':'07-01');}
 export function buildCostRows(index,assumptions){
  const estimator=createCostEstimator(index,assumptions);
  const parked=new Set((assumptions.not_yet_modelled||[]).map(x=>x.product_id));
- return [...index.values()].filter(r=>r.id.startsWith('product.')&&!parked.has(r.id)&&!r.offering_category?.startsWith('oem_')).sort((a,b)=>a.id.localeCompare(b.id,'en')).map(p=>({product_id:p.id,product_name:p.name,kind:p.kind,launch_event_id:p.launch_event_id,launch_date:eventCostDate(index,p.launch_event_id),unit:assumptions.services.find(s=>s.record_id===p.id)?.unit||(p.kind==='software'?'one supplied software edition':p.kind==='service'?'one cartridge exchange':'one complete offered product'),estimates:costDates.filter(date=>date>=eventCostDate(index,p.launch_event_id)).map(date=>{const {lines,versions,...e}=estimator.estimate(p.id,date);return e;})}));
+ return [...index.values()].filter(r=>r.id.startsWith('product.')&&!parked.has(r.id)&&!r.offering_category?.startsWith('oem_')).sort((a,b)=>a.id.localeCompare(b.id,'en')).map(p=>({product_id:p.id,product_name:p.name,kind:p.kind,launch_event_id:p.launch_event_id,launch_date:eventCostDate(index,p.launch_event_id),unit:assumptions.services.find(s=>s.record_id===p.id)?.unit||(p.kind==='software'?'one supplied software edition':p.kind==='service'?'one cartridge exchange':'one complete offered product'),estimates:costDates.filter(date=>date>=eventCostDate(index,p.launch_event_id)&&halfYearStart(date)<productEndDate(p,index)).map(date=>{const {lines,versions,...e}=estimator.estimate(p.id,date);return e;})}));
 }
