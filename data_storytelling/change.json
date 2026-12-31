@@ -794,12 +794,6 @@
           "description": "Network rewritten (author): the story follows the review's suggestion. Logix takes part in IEEE Project 802 from February 1980 and takes Xerox's licence; LogixLAN becomes Ethernet's frames, addresses and sending rule on twisted pair through a hub; AION Labs makes one controller chip serving the twisted-pair rates and 10 Mbit/s coaxial cable; the 8-bit computers use a slow rate of 128 kbit/s and the 32-bit computers 1 Mbit/s, each hub at one rate, joined through a server holding one card per network; the LAN Consortium is removed. About 40 records of 1981 to 1984 change. The author wants a sketch of the changes before proposals are written."
         },
         {
-          "kind": "open",
-          "when": "1981",
-          "source": "review, 31 Dec 2026",
-          "description": "Network rewrite, waiting for authorization: change.helixcord_origins_1980 and change.helixcord_network_1981. Decided by the author: the network is named HelixCord; no chip offer to the three firms before the release; a 128 kbit/s rate refused by the committee stays a published variant, and in 1982 and later the Berenice card may move to 1 Mbit/s; the network controller chip is licensed like the other controllers; ratification is left to its own year. Still to write after authorization: cards, hubs and the controller chip (with cost inputs), wording in software editions and computers, removal of the LAN Consortium with a process for the committee work, the open-platform records, the licence policy sentence, and the other five consortia's roadmaps."
-        },
-        {
           "kind": "decision",
           "when": "1981-05",
           "source": "author, 31 Dec 2026",
@@ -810,6 +804,12 @@
           "when": "1982",
           "source": "author, 31 Dec 2026",
           "description": "Network controller chip, handover: read from the author's 'yes' as the earlier date: the Cambridge design team takes the design over in 1982, alongside the display chips, so that licensees can make it from early 1983. If the author meant September 1983, only the date in the coming proposal changes."
+        },
+        {
+          "kind": "open",
+          "when": "1981",
+          "source": "review, 31 Dec 2026",
+          "description": "Network rewrite, waiting for authorization: change.helixcord_products_1981. After it: cost inputs for the network controller chip, the message memory and the hub logic, then regeneration. Still to write: removal of the LAN Consortium with a process for the committee work, the open-platform records, and the roadmaps of the other five consortia (sketch to the author first). Left to their years: the network switches and the Erina dock, which still say LogixLAN; the coaxial card for the server."
         }
       ],
       "priority": 8,
@@ -5095,6 +5095,2904 @@
           "description": "Author, 30 December 2026: the institute does not reach 2,000 to 3,000 scholars at once but around 1985; check at this review whether British hosts, teachers and housing can carry the growth. Adam can also found a second institute in Vienna, connected with Tekton Werk."
         }
       ]
+    },
+    {
+      "id": "change.helixcord_products_1981",
+      "category": "foundation",
+      "created_at": "2026-12-31T23:30:00Z",
+      "title": "Network, part 3: HelixCord cards, hubs and the AION network controller chip",
+      "reason": "Follows the authorized redesign of the network. The cards and hubs still described the old design (a hub that polled each computer and distributed a clock, rates of 100 to 1,000 kbit/s). The 8-bit card now runs at 128 kbit/s, the 32-bit card at 128 kbit/s or 1 Mbit/s as its hub is set, and each hub is switched to one rate. Both cards gain the AION network controller chip, a design supplied like the processor and ready for May 1981 (author). The design team takes it over in September 1982, read from the author's answer as the earlier of two dates, so that licensees can make it from early 1983; it is licensed like the other controllers. Three parts are renamed to what they now are; their identifiers stay. Wording follows in the Corvus card, the SMC record and the CP/M networking edition. The network switches and the Erina dock of later years still say LogixLAN and are corrected at the review of their years.",
+      "elements": [
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.helixcord_controller",
+          "before": null,
+          "after": {
+            "id": "base_part.helixcord_controller",
+            "name": "AION network controller",
+            "kind": "integrated_circuit",
+            "description": "Controller chip for HelixCord and Ethernet. It builds and checks messages, compares addresses, handles collisions and the waiting time, and passes whole messages to the card's memory. One chip serves 128 kbit/s and 1 Mbit/s on twisted pair and, with different line parts, 10 Mbit/s on coaxial cable. Its design is supplied to AION Labs like that of the processor and is ready for the cards of May 1981.",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [
+              "technology.logix_lan100_link"
+            ],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network control",
+                  "description": "The controller implements {link_protocol_id} at {rates_kbps} kbit/s. It uses {address_bits}-bit addresses and a {check_bits}-bit check and works with a message memory outside the chip."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Messages, addresses and sending rule implemented by the chip"
+                },
+                {
+                  "key": "rates_kbps",
+                  "value": "128, 1000 and 10000"
+                },
+                {
+                  "key": "address_bits",
+                  "value": 48
+                },
+                {
+                  "key": "check_bits",
+                  "value": 32
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.network_card_aurelia",
+          "before": {
+            "id": "device.network_card_aurelia",
+            "name": "Logix Aurelia network card",
+            "kind": "expansion_card",
+            "description": "Logix Aurelia network card",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "compatible_with": [
+                    "device.base_computer.aurelia",
+                    "device.base_computer.aurelia_plus",
+                    "device.base_computer.berenice"
+                  ],
+                  "specification": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "platform_rate_profiles": [
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "supported_rates_kbps": [
+                          100,
+                          250
+                        ],
+                        "qualified_max_rate_kbps": 250,
+                        "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                        "computer_id": "device.base_computer.aurelia"
+                      },
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "supported_rates_kbps": [
+                          100,
+                          250
+                        ],
+                        "qualified_max_rate_kbps": 250,
+                        "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                        "computer_id": "device.base_computer.aurelia_plus"
+                      },
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "supported_rates_kbps": [
+                          100,
+                          250
+                        ],
+                        "qualified_max_rate_kbps": 250,
+                        "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                        "computer_id": "device.base_computer.berenice"
+                      }
+                    ],
+                    "startup_rate_kbps": 100,
+                    "local_packet_ram_target_bytes": 4096,
+                    "adapter_requirements": {
+                      "hardware_services": [
+                        "Serial framing and CRC generation/checking",
+                        "Destination filtering before CPU interrupt",
+                        "Complete-frame buffering",
+                        "Packet-level interrupts and receiver-ready reporting"
+                      ],
+                      "local_packet_ram_target_bytes": 4096,
+                      "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
+                      "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
+                      "host_service": "No per-byte interrupt requirement. At 250 kbit/s a 4 MHz computer has 128 processor clocks for each byte and a 6 MHz Berenice has 192. The 8-bit computers stay at 250 kbit/s; the faster processor gives Berenice more margin, not a higher rate."
+                    }
+                  },
+                  "host_qualification": {
+                    "device.base_computer.aurelia": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "supported_rates_kbps": [
+                        100,
+                        250
+                      ],
+                      "qualified_max_rate_kbps": 250,
+                      "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    "device.base_computer.aurelia_plus": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "supported_rates_kbps": [
+                        100,
+                        250
+                      ],
+                      "qualified_max_rate_kbps": 250,
+                      "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    }
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.network_card_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.z80_host_interface"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.network_controller_framing_crc_and_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.firmware_rom"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.differential_data_and_clock_transceivers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.network_port_connector"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.delivery_set"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "base_part.logix_network_cable"
+                    },
+                    "quantity": 1,
+                    "element_type": "One supplied network connection cable"
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Host bus/mapper interface, controller or sequencer, serial framing/CRC logic, RAM/FIFO, firmware ROM, differential data and clock transceivers, port connector, protection/termination and cable. Specify Z80 CPU-service latency and buffers"
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "bind the supplied OS media and any RAM prerequisite to the kit BOM."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "Implement host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits. Qualify serial electronics and worst-case CPU service at each advertised rate; select actual RAM parts and freeze frame/MTU limits before release."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connection",
+                    "sockets": [
+                      {
+                        "id": "network_out",
+                        "name": "Network connection",
+                        "connection": "logix_network",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.network_hub.4_port",
+                          "device.network_hub.8_port",
+                          "device.network_hub.16_port"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network connection and link behaviour",
+                  "description": "This adapter connects {host_base_computer_aurelia} and {host_base_computer_aurelia_plus} to Logix LAN.\n\nThe adapter carries {tcpip_stack_id} over {link_protocol_id}. Discovery starts at {startup_rate_kbps} kbit/s. Aurelia supports {aurelia_rates_kbps} kbit/s; Berenice supports {aurelia_plus_rates_kbps} kbit/s. Firmware enforces each host’s highest listed rate as its ceiling. The negotiated common rate must also satisfy every admitted station and qualified link.\n\nGrant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Packet buffering and host service",
+                  "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM.\n\nAt the respective host ceilings, Aurelia and Berenice have 128 CPU clocks per raw byte at 4 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Negotiation and shared-medium protocol implemented by the adapter"
+                },
+                {
+                  "key": "tcpip_stack_id",
+                  "ref_id": "technology.logix_tcpip_lan",
+                  "ref_role": "Network stack carried over this adapter"
+                },
+                {
+                  "key": "startup_rate_kbps",
+                  "value": 100
+                },
+                {
+                  "key": "aurelia_rates_kbps",
+                  "value": "100, 250"
+                },
+                {
+                  "key": "aurelia_plus_rates_kbps",
+                  "value": "100, 250"
+                },
+                {
+                  "key": "packet_ram_target_bytes",
+                  "value": 4096
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.network_card_aurelia",
+            "name": "Logix Aurelia network card",
+            "kind": "expansion_card",
+            "description": "HelixCord network card for the 8-bit Logix computers, at 128 kbit/s.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "compatible_with": [
+                    "device.base_computer.aurelia",
+                    "device.base_computer.aurelia_plus",
+                    "device.base_computer.berenice"
+                  ],
+                  "specification": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "platform_rate_profiles": [
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "supported_rates_kbps": [
+                          128
+                        ],
+                        "qualified_max_rate_kbps": 128,
+                        "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
+                        "computer_id": "device.base_computer.aurelia"
+                      },
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "supported_rates_kbps": [
+                          128
+                        ],
+                        "qualified_max_rate_kbps": 128,
+                        "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
+                        "computer_id": "device.base_computer.aurelia_plus"
+                      },
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "supported_rates_kbps": [
+                          128
+                        ],
+                        "qualified_max_rate_kbps": 128,
+                        "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
+                        "computer_id": "device.base_computer.berenice"
+                      }
+                    ],
+                    "startup_rate_kbps": 128,
+                    "local_packet_ram_target_bytes": 4096,
+                    "adapter_requirements": {
+                      "hardware_services": [
+                        "Message building and 32-bit check in the controller chip",
+                        "Address comparison before the processor is called",
+                        "Whole-message buffering in the card's memory",
+                        "Collision handling and waiting time in the controller chip",
+                        "One interrupt for each whole message"
+                      ],
+                      "local_packet_ram_target_bytes": 4096,
+                      "buffer_policy": "4 KB of static memory on the card, additional to the computer's memory. It holds one message being sent and at least one message received.",
+                      "flow_control": "None on the link. A message that arrives while the card's memory is full is lost, and TCP sends it again.",
+                      "host_service": "No per-byte interrupt. The controller calls the processor once for each whole message, so the 4 MHz and 6 MHz processors both serve the card."
+                    }
+                  },
+                  "host_qualification": {
+                    "device.base_computer.aurelia": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "supported_rates_kbps": [
+                        128
+                      ],
+                      "qualified_max_rate_kbps": 128,
+                      "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    "device.base_computer.aurelia_plus": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "supported_rates_kbps": [
+                        128
+                      ],
+                      "qualified_max_rate_kbps": 128,
+                      "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    }
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.network_card_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.z80_host_interface"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "base_part.helixcord_controller"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.network_controller_framing_crc_and_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.firmware_rom"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.differential_data_and_clock_transceivers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.network_port_connector"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.device.network_card_aurelia.delivery_set"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "base_part.logix_network_cable"
+                    },
+                    "quantity": 1,
+                    "element_type": "One supplied network connection cable"
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Test each card on a hub at every rate it supports: sending, receiving, collision and recovery."
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "Write the card's worldwide address into it at the factory and print it on the card."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "Qualify cable length and line parts at each rate, and the processor's load when messages arrive at the full rate."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connection",
+                    "sockets": [
+                      {
+                        "id": "network_out",
+                        "name": "Network connection",
+                        "connection": "logix_network",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.network_hub.4_port",
+                          "device.network_hub.8_port",
+                          "device.network_hub.16_port"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Network controller chip, 4 KB message memory, twisted-pair line parts and a factory-set worldwide address."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network connection",
+                  "description": "This card connects {host_base_computer_aurelia} and {host_base_computer_aurelia_plus} to a HelixCord hub.\n\nIt carries {tcpip_stack_id} over {link_protocol_id}. It starts at {startup_rate_kbps} kbit/s, its only rate: Aurelia runs at {aurelia_rates_kbps} kbit/s and Berenice at {aurelia_plus_rates_kbps} kbit/s. It joins hubs set to that rate. A server with a card for each rate passes its messages to the faster network."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Message memory and host service",
+                  "description": "The controller chip builds and checks messages, ignores those for other addresses, handles collisions and keeps whole messages in {packet_ram_target_bytes} bytes of memory on the card. It calls the processor once for each message, never for single bytes."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Messages, addresses and sending rule implemented by the card"
+                },
+                {
+                  "key": "tcpip_stack_id",
+                  "ref_id": "technology.logix_tcpip_lan",
+                  "ref_role": "Network stack carried over this adapter"
+                },
+                {
+                  "key": "startup_rate_kbps",
+                  "value": 128
+                },
+                {
+                  "key": "aurelia_rates_kbps",
+                  "value": "128"
+                },
+                {
+                  "key": "aurelia_plus_rates_kbps",
+                  "value": "128"
+                },
+                {
+                  "key": "packet_ram_target_bytes",
+                  "value": 4096
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.network_card_artemis",
+          "before": {
+            "id": "device.network_card_artemis",
+            "name": "Logix Corinna network interface",
+            "kind": "expansion_card",
+            "description": "Logix Corinna network interface",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "compatible_with": [
+                    "device.base_computer.artemis",
+                    "device.base_computer.artemis_pro",
+                    "device.base_computer.erina"
+                  ],
+                  "packaging": "Removable 32-bit Plug and Execute NIC; one fitted as standard in networking-era Corinna and PRO, and separately offered for earlier Corinna upgrades. Electrical implementation remains open.",
+                  "slot_count": 1,
+                  "specification": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "platform_rate_profiles": [
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                        "supported_rates_kbps": [
+                          100,
+                          250,
+                          500,
+                          1000
+                        ],
+                        "qualified_max_rate_kbps": 1000,
+                        "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                        "computer_id": "device.base_computer.artemis"
+                      },
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "server_role": true,
+                        "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                        "supported_rates_kbps": [
+                          100,
+                          250,
+                          500,
+                          1000
+                        ],
+                        "qualified_max_rate_kbps": 1000,
+                        "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                        "computer_id": "device.base_computer.artemis_pro"
+                      }
+                    ],
+                    "startup_rate_kbps": 100,
+                    "local_packet_ram_target_bytes": 4096,
+                    "adapter_requirements": {
+                      "hardware_services": [
+                        "Serial framing and CRC generation/checking",
+                        "Destination filtering before CPU interrupt",
+                        "Complete-frame buffering",
+                        "Packet-level interrupts and receiver-ready reporting"
+                      ],
+                      "local_packet_ram_target_bytes": 4096,
+                      "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
+                      "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
+                      "host_service": "No per-byte interrupt requirement. Aurelia and Berenice at 250 kbit/s have 128 CPU clocks per raw byte at 4 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
+                    }
+                  },
+                  "planned_compatible_with": [
+                    "device.base_computer.athena",
+                    "device.base_computer.athena_server"
+                  ],
+                  "athena_qualification": "Existing card baseline selected; Danica host electrical/firmware compatibility remains a release gate.",
+                  "host_qualification": {
+                    "device.base_computer.artemis": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                      "supported_rates_kbps": [
+                        100,
+                        250,
+                        500,
+                        1000
+                      ],
+                      "qualified_max_rate_kbps": 1000,
+                      "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                      "computer_id": "device.base_computer.artemis"
+                    },
+                    "device.base_computer.artemis_pro": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "server_role": true,
+                      "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                      "supported_rates_kbps": [
+                        100,
+                        250,
+                        500,
+                        1000
+                      ],
+                      "qualified_max_rate_kbps": 1000,
+                      "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                      "computer_id": "device.base_computer.artemis_pro"
+                    },
+                    "device.base_computer.athena": {
+                      "computer_id": "device.base_computer.athena"
+                    },
+                    "device.base_computer.athena_server": {
+                      "computer_id": "device.base_computer.athena_server"
+                    }
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.network_card_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.32_bit_slot_interface_and_pio_dma_selection"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.network_controller_framing_crc_and_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.firmware_rom"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.differential_data_and_clock_transceivers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.network_port_connector"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.delivery_set"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "base_part.logix_network_cable"
+                    },
+                    "quantity": 1,
+                    "element_type": "One supplied network connection cable"
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Choose physical implementation. A practical first-costing baseline is one common removable NIC installed in new systems and sold for upgrades"
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "this is a proposal. Specify 32-bit slot decode, buffer widths, PIO versus DMA, controller/firmware, link electronics, cable and assembly test."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "Implement host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits. Qualify serial electronics and worst-case CPU service at each advertised rate; select actual RAM parts and freeze frame/MTU limits before release."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connection",
+                    "sockets": [
+                      {
+                        "id": "network_out",
+                        "name": "Network connection",
+                        "connection": "logix_network",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.network_hub.4_port",
+                          "device.network_hub.8_port",
+                          "device.network_hub.16_port"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Host connection and purpose",
+                  "description": "This removable 32-bit Plug and Execute adapter occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It fits every computer of the family, including those sold before May 1981; the server has one fitted.\n\nThe same baseline is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Rates and shared-medium operation",
+                  "description": "The adapter carries {tcpip_stack_id} over {link_protocol_id}. Discovery starts at {startup_rate_kbps} kbit/s. Both recorded hosts support {supported_rates_kbps} kbit/s. Firmware enforces each host’s highest listed rate as its ceiling. The negotiated common rate must also satisfy every admitted station and qualified link.\n\nGrant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Packet buffering and host service",
+                  "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM.\n\nThe host services whole packets, without per-byte interrupts. A persistently slow host may advertise a lower configured ceiling."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "host_base_computer_artemis",
+                  "ref_id": "device.base_computer.artemis",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "host_base_computer_artemis_pro",
+                  "ref_id": "device.base_computer.artemis_pro",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "planned_base_computer_athena",
+                  "ref_id": "device.base_computer.athena",
+                  "ref_role": "Planned host; electrical and firmware qualification remain open"
+                },
+                {
+                  "key": "planned_base_computer_athena_server",
+                  "ref_id": "device.base_computer.athena_server",
+                  "ref_role": "Planned host; electrical and firmware qualification remain open"
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Negotiation and shared-medium protocol implemented by the adapter"
+                },
+                {
+                  "key": "tcpip_stack_id",
+                  "ref_id": "technology.logix_tcpip_lan",
+                  "ref_role": "Network stack carried over this adapter"
+                },
+                {
+                  "key": "startup_rate_kbps",
+                  "value": 100
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "100, 250, 500, 1000"
+                },
+                {
+                  "key": "packet_ram_target_bytes",
+                  "value": 4096
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.network_card_artemis",
+            "name": "Logix Corinna network interface",
+            "kind": "expansion_card",
+            "description": "HelixCord network card for the 32-bit Logix computers, at 1 Mbit/s or 128 kbit/s as its hub is set.",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "compatible_with": [
+                    "device.base_computer.artemis",
+                    "device.base_computer.artemis_pro",
+                    "device.base_computer.erina"
+                  ],
+                  "packaging": "Removable 32-bit Plug and Execute NIC; one fitted as standard in networking-era Corinna and PRO, and separately offered for earlier Corinna upgrades.",
+                  "slot_count": 1,
+                  "specification": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "platform_rate_profiles": [
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                        "supported_rates_kbps": [
+                          128,
+                          1000
+                        ],
+                        "qualified_max_rate_kbps": 1000,
+                        "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
+                        "computer_id": "device.base_computer.artemis"
+                      },
+                      {
+                        "technology_ids": [
+                          "technology.logix_tcpip_lan",
+                          "technology.logix_lan100_link"
+                        ],
+                        "server_role": true,
+                        "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                        "supported_rates_kbps": [
+                          128,
+                          1000
+                        ],
+                        "qualified_max_rate_kbps": 1000,
+                        "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
+                        "computer_id": "device.base_computer.artemis_pro"
+                      }
+                    ],
+                    "startup_rate_kbps": 128,
+                    "local_packet_ram_target_bytes": 4096,
+                    "adapter_requirements": {
+                      "hardware_services": [
+                        "Message building and 32-bit check in the controller chip",
+                        "Address comparison before the processor is called",
+                        "Whole-message buffering in the card's memory",
+                        "Collision handling and waiting time in the controller chip",
+                        "One interrupt for each whole message"
+                      ],
+                      "local_packet_ram_target_bytes": 4096,
+                      "buffer_policy": "4 KB of static memory on the card, additional to the computer's memory. It holds one message being sent and at least one message received.",
+                      "flow_control": "None on the link. A message that arrives while the card's memory is full is lost, and TCP sends it again.",
+                      "host_service": "No per-byte interrupt. The controller calls the processor once for each whole message."
+                    }
+                  },
+                  "planned_compatible_with": [
+                    "device.base_computer.athena",
+                    "device.base_computer.athena_server"
+                  ],
+                  "athena_qualification": "Existing card baseline selected; Danica host electrical/firmware compatibility remains a release gate.",
+                  "host_qualification": {
+                    "device.base_computer.artemis": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                      "supported_rates_kbps": [
+                        128,
+                        1000
+                      ],
+                      "qualified_max_rate_kbps": 1000,
+                      "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
+                      "computer_id": "device.base_computer.artemis"
+                    },
+                    "device.base_computer.artemis_pro": {
+                      "technology_ids": [
+                        "technology.logix_tcpip_lan",
+                        "technology.logix_lan100_link"
+                      ],
+                      "server_role": true,
+                      "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
+                      "supported_rates_kbps": [
+                        128,
+                        1000
+                      ],
+                      "qualified_max_rate_kbps": 1000,
+                      "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
+                      "computer_id": "device.base_computer.artemis_pro"
+                    },
+                    "device.base_computer.athena": {
+                      "computer_id": "device.base_computer.athena"
+                    },
+                    "device.base_computer.athena_server": {
+                      "computer_id": "device.base_computer.athena_server"
+                    }
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.network_card_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.32_bit_slot_interface_and_pio_dma_selection"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_10",
+                    "target": {
+                      "record_id": "base_part.helixcord_controller"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.network_controller_framing_crc_and_buffers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.firmware_rom"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.differential_data_and_clock_transceivers"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.network_port_connector"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_7",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.passives_protection_and_internal_harnesses"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_8",
+                    "target": {
+                      "record_id": "base_part.device.network_card_artemis.delivery_set"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_9",
+                    "target": {
+                      "record_id": "base_part.logix_network_cable"
+                    },
+                    "quantity": 1,
+                    "element_type": "One supplied network connection cable"
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Test each card on a hub at every rate it supports: sending, receiving, collision and recovery."
+                  },
+                  {
+                    "number": 2,
+                    "kind": "testing",
+                    "description": "Write the card's worldwide address into it at the factory and print it on the card."
+                  },
+                  {
+                    "number": 3,
+                    "kind": "testing",
+                    "description": "Qualify cable length and line parts at each rate, and the processor's load when messages arrive at the full rate."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connection",
+                    "sockets": [
+                      {
+                        "id": "network_out",
+                        "name": "Network connection",
+                        "connection": "logix_network",
+                        "capacity": 1,
+                        "compatible_device_ids": [
+                          "device.network_hub.4_port",
+                          "device.network_hub.8_port",
+                          "device.network_hub.16_port"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Network controller chip, 4 KB message memory, twisted-pair line parts and a factory-set worldwide address."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Host connection and purpose",
+                  "description": "This removable 32-bit Plug and Execute card occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It fits every computer of the family, including those sold before May 1981; the server has one fitted.\n\nThe same card is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Rates",
+                  "description": "The card carries {tcpip_stack_id} over {link_protocol_id}. It supports {supported_rates_kbps} kbit/s. At start-up it measures the idle signal of its hub, beginning at {startup_rate_kbps} kbit/s, and follows the hub's rate. A server holds one card for each hub and passes messages between them."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Message memory and host service",
+                  "description": "The controller chip builds and checks messages, ignores those for other addresses, handles collisions and keeps whole messages in {packet_ram_target_bytes} bytes of memory on the card. It calls the processor once for each message, never for single bytes."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "host_base_computer_artemis",
+                  "ref_id": "device.base_computer.artemis",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "host_base_computer_artemis_pro",
+                  "ref_id": "device.base_computer.artemis_pro",
+                  "ref_role": "Host covered by this adapter’s rate profile"
+                },
+                {
+                  "key": "planned_base_computer_athena",
+                  "ref_id": "device.base_computer.athena",
+                  "ref_role": "Planned host; electrical and firmware qualification remain open"
+                },
+                {
+                  "key": "planned_base_computer_athena_server",
+                  "ref_id": "device.base_computer.athena_server",
+                  "ref_role": "Planned host; electrical and firmware qualification remain open"
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Messages, addresses and sending rule implemented by the card"
+                },
+                {
+                  "key": "tcpip_stack_id",
+                  "ref_id": "technology.logix_tcpip_lan",
+                  "ref_role": "Network stack carried over this adapter"
+                },
+                {
+                  "key": "startup_rate_kbps",
+                  "value": 128
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "128 and 1000"
+                },
+                {
+                  "key": "packet_ram_target_bytes",
+                  "value": 4096
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.network_hub.4_port",
+          "before": {
+            "id": "device.network_hub.4_port",
+            "name": "Logix 4-port network hub/repeater",
+            "kind": "network_device",
+            "description": "Logix 4-port network hub/repeater",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "role": "Active star shared-rate LogixLAN repeater/arbiter",
+                    "media_access_control": "One receiver-credit-aware transmit grant at a time; common-rate streaming repetition, with coordinated discovery, qualification and fallback.",
+                    "supported_rates_kbps": [
+                      100,
+                      250,
+                      500,
+                      1000
+                    ],
+                    "startup_rate_kbps": 100,
+                    "maximum_shared_raw_rate_kbps": 1000,
+                    "rate_scope": "One common rate across all admitted stations; one transmitter at a time. Port count does not multiply shared bandwidth. Application throughput is lower and remains unvalidated.",
+                    "negotiation_id": "technology.logix_lan100_link",
+                    "port_count": 4
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.network_connector"
+                    },
+                    "quantity": 4
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.per_port_transceiver_termination_and_protection_assembly"
+                    },
+                    "quantity": 4
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.4_port_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.4_port_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.4_port_enclosure"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Qualify this 4-port SKU with a shared selectable clock, negotiation/recovery firmware and receiver-credit-aware arbiter. Forward by streaming at one common rate; no per-port rate conversion. Qualify cables, fault isolation and diagnostics at 100/250/500/1000 kbit/s. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connections",
+                    "sockets": [
+                      {
+                        "id": "network_ports",
+                        "name": "Network ports",
+                        "connection": "logix_network",
+                        "capacity": 4,
+                        "compatible_device_ids": [
+                          "device.network_card_aurelia",
+                          "device.network_card_artemis"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Shared selectable clock, negotiation and recovery firmware and receiver-credit-aware arbiter. Forwards by streaming at one common rate of 100, 250, 500 or 1000 kbit/s; no per-port rate conversion. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Shared-rate LAN repeater",
+                  "description": "This active-star repeater connects {port_count} stations using {link_protocol_id}. The supported raw rates are {supported_rates_kbps} kbit/s, with discovery beginning at the lowest rate. All admitted stations share one negotiated rate and one transmitter at a time; additional ports do not multiply bandwidth.\n\nThe arbiter grants transmission only when the intended receivers have complete-frame credit. It coordinates discovery, link qualification and fallback while repeating traffic at the common rate. Application throughput is lower than raw line rate and remains unvalidated."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 4
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Station discovery, rate negotiation and transmit-grant protocol"
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "100, 250, 500, 1000"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.network_hub.4_port",
+            "name": "Logix 4-port network hub/repeater",
+            "kind": "network_device",
+            "description": "HelixCord hub with 4 ports, set to 1 Mbit/s or 128 kbit/s",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "role": "HelixCord hub: repeater and collision detector",
+                    "media_access_control": "Repeats what one port sends to all other ports; when two ports send at once it sends the collision signal to every port.",
+                    "supported_rates_kbps": [
+                      128,
+                      1000
+                    ],
+                    "startup_rate_kbps": 128,
+                    "maximum_shared_raw_rate_kbps": 1000,
+                    "rate_scope": "One rate for the whole hub, set by a switch on the hub. All ports share that rate; more ports do not add capacity.",
+                    "negotiation_id": "technology.logix_lan100_link",
+                    "port_count": 4
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.network_connector"
+                    },
+                    "quantity": 4
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.per_port_transceiver_termination_and_protection_assembly"
+                    },
+                    "quantity": 4
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.4_port_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.4_port_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.4_port_enclosure"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Test this 4-port hub at both rates: repeating, collision detection on every pair of ports, isolation of a faulty port, and a chain of hubs."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connections",
+                    "sockets": [
+                      {
+                        "id": "network_ports",
+                        "name": "Network ports",
+                        "connection": "logix_network",
+                        "capacity": 4,
+                        "compatible_device_ids": [
+                          "device.network_card_aurelia",
+                          "device.network_card_artemis"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Repeater and collision detector with a rate switch for 1 Mbit/s or 128 kbit/s; no storing of messages and no conversion between rates."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Hub",
+                  "description": "This hub connects {port_count} computers using {link_protocol_id}. A switch sets it to one of {supported_rates_kbps} kbit/s, and while idle it sends a signal at that rate so that cards can follow it.\n\nThe hub repeats what one port sends to all other ports and signals a collision when two ports send at once. All ports share one rate and one message at a time; more ports do not add capacity. A port may connect to another hub."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 4
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Messages, sending rule and collision signal"
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "1000 or 128"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.network_hub.8_port",
+          "before": {
+            "id": "device.network_hub.8_port",
+            "name": "Logix 8-port network hub/repeater",
+            "kind": "network_device",
+            "description": "Logix 8-port network hub/repeater",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "role": "Active star shared-rate LogixLAN repeater/arbiter",
+                    "media_access_control": "One receiver-credit-aware transmit grant at a time; common-rate streaming repetition, with coordinated discovery, qualification and fallback.",
+                    "supported_rates_kbps": [
+                      100,
+                      250,
+                      500,
+                      1000
+                    ],
+                    "startup_rate_kbps": 100,
+                    "maximum_shared_raw_rate_kbps": 1000,
+                    "rate_scope": "One common rate across all admitted stations; one transmitter at a time. Port count does not multiply shared bandwidth. Application throughput is lower and remains unvalidated.",
+                    "negotiation_id": "technology.logix_lan100_link",
+                    "port_count": 8
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.network_connector"
+                    },
+                    "quantity": 8
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.per_port_transceiver_termination_and_protection_assembly"
+                    },
+                    "quantity": 8
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.8_port_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.8_port_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.8_port_enclosure"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Qualify this 8-port SKU with a shared selectable clock, negotiation/recovery firmware and receiver-credit-aware arbiter. Forward by streaming at one common rate; no per-port rate conversion. Qualify cables, fault isolation and diagnostics at 100/250/500/1000 kbit/s. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connections",
+                    "sockets": [
+                      {
+                        "id": "network_ports",
+                        "name": "Network ports",
+                        "connection": "logix_network",
+                        "capacity": 8,
+                        "compatible_device_ids": [
+                          "device.network_card_aurelia",
+                          "device.network_card_artemis"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Shared selectable clock, negotiation and recovery firmware and receiver-credit-aware arbiter. Forwards by streaming at one common rate of 100, 250, 500 or 1000 kbit/s; no per-port rate conversion. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Shared-rate LAN repeater",
+                  "description": "This active-star repeater connects {port_count} stations using {link_protocol_id}. The supported raw rates are {supported_rates_kbps} kbit/s, with discovery beginning at the lowest rate. All admitted stations share one negotiated rate and one transmitter at a time; additional ports do not multiply bandwidth.\n\nThe arbiter grants transmission only when the intended receivers have complete-frame credit. It coordinates discovery, link qualification and fallback while repeating traffic at the common rate. Application throughput is lower than raw line rate and remains unvalidated."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 8
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Station discovery, rate negotiation and transmit-grant protocol"
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "100, 250, 500, 1000"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.network_hub.8_port",
+            "name": "Logix 8-port network hub/repeater",
+            "kind": "network_device",
+            "description": "HelixCord hub with 8 ports, set to 1 Mbit/s or 128 kbit/s",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "role": "HelixCord hub: repeater and collision detector",
+                    "media_access_control": "Repeats what one port sends to all other ports; when two ports send at once it sends the collision signal to every port.",
+                    "supported_rates_kbps": [
+                      128,
+                      1000
+                    ],
+                    "startup_rate_kbps": 128,
+                    "maximum_shared_raw_rate_kbps": 1000,
+                    "rate_scope": "One rate for the whole hub, set by a switch on the hub. All ports share that rate; more ports do not add capacity.",
+                    "negotiation_id": "technology.logix_lan100_link",
+                    "port_count": 8
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.network_connector"
+                    },
+                    "quantity": 8
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.per_port_transceiver_termination_and_protection_assembly"
+                    },
+                    "quantity": 8
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.8_port_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.8_port_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.8_port_enclosure"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Test this 8-port hub at both rates: repeating, collision detection on every pair of ports, isolation of a faulty port, and a chain of hubs."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connections",
+                    "sockets": [
+                      {
+                        "id": "network_ports",
+                        "name": "Network ports",
+                        "connection": "logix_network",
+                        "capacity": 8,
+                        "compatible_device_ids": [
+                          "device.network_card_aurelia",
+                          "device.network_card_artemis"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Repeater and collision detector with a rate switch for 1 Mbit/s or 128 kbit/s; no storing of messages and no conversion between rates."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Hub",
+                  "description": "This hub connects {port_count} computers using {link_protocol_id}. A switch sets it to one of {supported_rates_kbps} kbit/s, and while idle it sends a signal at that rate so that cards can follow it.\n\nThe hub repeats what one port sends to all other ports and signals a collision when two ports send at once. All ports share one rate and one message at a time; more ports do not add capacity. A port may connect to another hub."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 8
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Messages, sending rule and collision signal"
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "1000 or 128"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "device",
+          "record_id": "device.network_hub.16_port",
+          "before": {
+            "id": "device.network_hub.16_port",
+            "name": "Logix 16-port network hub/repeater",
+            "kind": "network_device",
+            "description": "Logix 16-port network hub/repeater",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "role": "Active star shared-rate LogixLAN repeater/arbiter",
+                    "media_access_control": "One receiver-credit-aware transmit grant at a time; common-rate streaming repetition, with coordinated discovery, qualification and fallback.",
+                    "supported_rates_kbps": [
+                      100,
+                      250,
+                      500,
+                      1000
+                    ],
+                    "startup_rate_kbps": 100,
+                    "maximum_shared_raw_rate_kbps": 1000,
+                    "rate_scope": "One common rate across all admitted stations; one transmitter at a time. Port count does not multiply shared bandwidth. Application throughput is lower and remains unvalidated.",
+                    "negotiation_id": "technology.logix_lan100_link",
+                    "port_count": 16
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.network_connector"
+                    },
+                    "quantity": 16
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.per_port_transceiver_termination_and_protection_assembly"
+                    },
+                    "quantity": 16
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.16_port_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.16_port_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.16_port_enclosure"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Qualify this 16-port SKU with a shared selectable clock, negotiation/recovery firmware and receiver-credit-aware arbiter. Forward by streaming at one common rate; no per-port rate conversion. Qualify cables, fault isolation and diagnostics at 100/250/500/1000 kbit/s. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connections",
+                    "sockets": [
+                      {
+                        "id": "network_ports",
+                        "name": "Network ports",
+                        "connection": "logix_network",
+                        "capacity": 16,
+                        "compatible_device_ids": [
+                          "device.network_card_aurelia",
+                          "device.network_card_artemis"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Shared selectable clock, negotiation and recovery firmware and receiver-credit-aware arbiter. Forwards by streaming at one common rate of 100, 250, 500 or 1000 kbit/s; no per-port rate conversion. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Shared-rate LAN repeater",
+                  "description": "This active-star repeater connects {port_count} stations using {link_protocol_id}. The supported raw rates are {supported_rates_kbps} kbit/s, with discovery beginning at the lowest rate. All admitted stations share one negotiated rate and one transmitter at a time; additional ports do not multiply bandwidth.\n\nThe arbiter grants transmission only when the intended receivers have complete-frame credit. It coordinates discovery, link qualification and fallback while repeating traffic at the common rate. Application throughput is lower than raw line rate and remains unvalidated."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 16
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Station discovery, rate negotiation and transmit-grant protocol"
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "100, 250, 500, 1000"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "device.network_hub.16_port",
+            "name": "Logix 16-port network hub/repeater",
+            "kind": "network_device",
+            "description": "HelixCord hub with 16 ports, set to 1 Mbit/s or 128 kbit/s",
+            "provider_actor_ids": [
+              "actor.logix"
+            ],
+            "technology_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "specification": {
+                    "role": "HelixCord hub: repeater and collision detector",
+                    "media_access_control": "Repeats what one port sends to all other ports; when two ports send at once it sends the collision signal to every port.",
+                    "supported_rates_kbps": [
+                      128,
+                      1000
+                    ],
+                    "startup_rate_kbps": 128,
+                    "maximum_shared_raw_rate_kbps": 1000,
+                    "rate_scope": "One rate for the whole hub, set by a switch on the hub. All ports share that rate; more ports do not add capacity.",
+                    "negotiation_id": "technology.logix_lan100_link",
+                    "port_count": 16
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.network_connector"
+                    },
+                    "quantity": 16
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.per_port_transceiver_termination_and_protection_assembly"
+                    },
+                    "quantity": 16
+                  },
+                  {
+                    "id": "line_3",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_4",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.16_port_pcb"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_5",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.16_port_psu"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_6",
+                    "target": {
+                      "record_id": "base_part.device.network_hub.16_port_enclosure"
+                    },
+                    "quantity": 1
+                  }
+                ],
+                "assembly_requirements": [
+                  {
+                    "number": 1,
+                    "kind": "testing",
+                    "description": "Test this 16-port hub at both rates: repeating, collision detection on every pair of ports, isolation of a faulty port, and a chain of hubs."
+                  }
+                ],
+                "expansion_socket_groups": [
+                  {
+                    "id": "network",
+                    "name": "Network connections",
+                    "sockets": [
+                      {
+                        "id": "network_ports",
+                        "name": "Network ports",
+                        "connection": "logix_network",
+                        "capacity": 16,
+                        "compatible_device_ids": [
+                          "device.network_card_aurelia",
+                          "device.network_card_artemis"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Repeater and collision detector with a rate switch for 1 Mbit/s or 128 kbit/s; no storing of messages and no conversion between rates."
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Hub",
+                  "description": "This hub connects {port_count} computers using {link_protocol_id}. A switch sets it to one of {supported_rates_kbps} kbit/s, and while idle it sends a signal at that rate so that cards can follow it.\n\nThe hub repeats what one port sends to all other ports and signals a collision when two ports send at once. All ports share one rate and one message at a time; more ports do not add capacity. A port may connect to another hub."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "port_count",
+                  "value": 16
+                },
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Messages, sending rule and collision signal"
+                },
+                {
+                  "key": "supported_rates_kbps",
+                  "value": "1000 or 128"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.network_card_aurelia.network_controller_framing_crc_and_buffers",
+          "before": {
+            "id": "base_part.device.network_card_aurelia.network_controller_framing_crc_and_buffers",
+            "name": "network controller framing CRC and buffers",
+            "kind": "supplied_assembly",
+            "description": "network controller framing CRC and buffers",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Hardware framing/CRC and address filtering; 4 KiB local packet RAM target, complete-frame credits and packet interrupts."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.network_card_aurelia.network_controller_framing_crc_and_buffers",
+            "name": "message memory, 4 KB static memory, with address decoding",
+            "kind": "supplied_assembly",
+            "description": "message memory, 4 KB static memory, with address decoding",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Holds one message being sent and at least one received; read and written by the network controller chip and by the computer."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.network_card_aurelia.differential_data_and_clock_transceivers",
+          "before": {
+            "id": "base_part.device.network_card_aurelia.differential_data_and_clock_transceivers",
+            "name": "differential data and clock transceivers",
+            "kind": "supplied_assembly",
+            "description": "differential data and clock transceivers",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.network_card_aurelia.differential_data_and_clock_transceivers",
+            "name": "twisted-pair line drivers and receivers",
+            "kind": "supplied_assembly",
+            "description": "twisted-pair line drivers and receivers",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Balanced drivers and receivers for the sending pair and the receiving pair, with detection of the hub's idle and collision signals."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.network_card_artemis.network_controller_framing_crc_and_buffers",
+          "before": {
+            "id": "base_part.device.network_card_artemis.network_controller_framing_crc_and_buffers",
+            "name": "network controller framing CRC and buffers",
+            "kind": "supplied_assembly",
+            "description": "network controller framing CRC and buffers",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Hardware framing/CRC and address filtering; 4 KiB local packet RAM target, complete-frame credits and packet interrupts."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.network_card_artemis.network_controller_framing_crc_and_buffers",
+            "name": "message memory, 4 KB static memory, with address decoding",
+            "kind": "supplied_assembly",
+            "description": "message memory, 4 KB static memory, with address decoding",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Holds one message being sent and at least one received; read and written by the network controller chip and by the computer."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.network_card_artemis.differential_data_and_clock_transceivers",
+          "before": {
+            "id": "base_part.device.network_card_artemis.differential_data_and_clock_transceivers",
+            "name": "differential data and clock transceivers",
+            "kind": "supplied_assembly",
+            "description": "differential data and clock transceivers",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.network_card_artemis.differential_data_and_clock_transceivers",
+            "name": "twisted-pair line drivers and receivers",
+            "kind": "supplied_assembly",
+            "description": "twisted-pair line drivers and receivers",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Balanced drivers and receivers for the sending pair and the receiving pair, with detection of the hub's idle and collision signals."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware",
+          "before": {
+            "id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware",
+            "name": "shared arbiter clock and firmware",
+            "kind": "supplied_assembly",
+            "description": "shared arbiter clock and firmware",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Common 100/250/500/1000 kbit/s distributed clock, coordinated negotiation/discovery/fallback and receiver-ready grants. 10 MHz reference with divisors 100/40/20/10; no per-port rate conversion."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          },
+          "after": {
+            "id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware",
+            "name": "repeater, collision detector and rate switch",
+            "kind": "supplied_assembly",
+            "description": "repeater, collision detector and rate switch",
+            "supply_form": "supplied_set",
+            "manufacturer_actor_id": "actor.logix",
+            "supplier_actor_ids": [
+              "actor.logix"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "Logix",
+            "technology_ids": [],
+            "technical_definition": {},
+            "specification": [],
+            "requirements": [
+              {
+                "number": 1,
+                "kind": "testing",
+                "description": "Repeats one port to all others, sends the collision signal when two ports are active, generates the idle signal at 1 Mbit/s or 128 kbit/s as switched."
+              },
+              {
+                "number": 2,
+                "kind": "testing",
+                "description": "One complete set per device."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.aion_design_independence",
+          "before": {
+            "id": "assumption.aion_design_independence",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs",
+              "actor.aion",
+              "actor.adam"
+            ],
+            "topic": "AION Labs: designing chips and making masks without the private facility",
+            "statements": [
+              "AION Labs must design its chips and make its masks with the technology of its own time before the private facility closes, because Adam then turns to other work and no longer supplies designs and masks.",
+              "AION Labs and AION Software build the design system themselves, guided by Adam. It is used in-house only and is not sold, and Logix has no part in it. It starts on a bought minicomputer and moves to Logix computers as they become able to carry it.",
+              "The team first takes control of chips that exist. The supplier's design data is loaded into the team's tools, checked against the rules of the process, simulated against the test patterns and drawn. A chip counts as under control when a revision made in-house works on silicon. A chip taken over keeps the supplier's compact layout.",
+              "The order follows what the team can carry and what other makers may receive: ROMs and the chips meant for other makers first (FlexiBUS controllers, monitor controllers, video controllers), then the controllers that AION Labs keeps to itself, last the processor and memory. New chips still come from the supplier and are taken over after their launch, all of them before the supply ends.",
+              "A chip designed from nothing with the tools of the 1980s is larger than one from the facility, at first by about 1.8 times. For a small controller that costs cents; for a processor, a graphics chip or a memory it decides the cost. So the small chips are designed in-house first and the large ones last, and the aim is to bring the difference down to about 1.2 times.",
+              "Each chip designed in-house goes to Adam, who returns a printed opinion with remarks on the design and on the method. For a key design such as a new ERA processor he may still have the design checked, as an exception, until the facility closes.",
+              "Design and mask writing meet at one data format, the published Caltech Intermediate Form. The design system writes it, the facility reads it, and a converter feeds the same data to a bought mask writer.",
+              "Until its own writer works, AION Labs sends its in-house designs to the outside supplier for masks. It buys no optical pattern generator, which is too slow for dense chips. It buys electron-beam mask writers of the raster-scan kind that is the standard of the trade, with a mask clean room, inspection equipment and a mask team, and proves each writer against the supplier's plates on the same chips before it relies on it.",
+              "The rules of each process and the test structures that prove them belong to AION Labs' process engineers, and the design team keeps one process file that the tools read. For each new process an in-house test chip runs beside the supplied one and the rules are derived independently and compared, until AION Labs sets the rules of a process alone.",
+              "Before the facility closes Adam commissions the large chips of the following three years, so that the product plan does not depend on how far the design system has come. A review shortly before the closing measures the difference in area and decides which chips are designed in-house."
+            ]
+          },
+          "after": {
+            "id": "assumption.aion_design_independence",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs",
+              "actor.aion",
+              "actor.adam"
+            ],
+            "topic": "AION Labs: designing chips and making masks without the private facility",
+            "statements": [
+              "AION Labs must design its chips and make its masks with the technology of its own time before the private facility closes, because Adam then turns to other work and no longer supplies designs and masks.",
+              "AION Labs and AION Software build the design system themselves, guided by Adam. It is used in-house only and is not sold, and Logix has no part in it. It starts on a bought minicomputer and moves to Logix computers as they become able to carry it.",
+              "The team first takes control of chips that exist. The supplier's design data is loaded into the team's tools, checked against the rules of the process, simulated against the test patterns and drawn. A chip counts as under control when a revision made in-house works on silicon. A chip taken over keeps the supplier's compact layout.",
+              "The order follows what the team can carry and what other makers may receive: ROMs and the chips meant for other makers first (FlexiBUS controllers, monitor controllers, video controllers, the network controller), then the controllers that AION Labs keeps to itself, last the processor and memory. New chips still come from the supplier and are taken over after their launch, all of them before the supply ends.",
+              "A chip designed from nothing with the tools of the 1980s is larger than one from the facility, at first by about 1.8 times. For a small controller that costs cents; for a processor, a graphics chip or a memory it decides the cost. So the small chips are designed in-house first and the large ones last, and the aim is to bring the difference down to about 1.2 times.",
+              "Each chip designed in-house goes to Adam, who returns a printed opinion with remarks on the design and on the method. For a key design such as a new ERA processor he may still have the design checked, as an exception, until the facility closes.",
+              "Design and mask writing meet at one data format, the published Caltech Intermediate Form. The design system writes it, the facility reads it, and a converter feeds the same data to a bought mask writer.",
+              "Until its own writer works, AION Labs sends its in-house designs to the outside supplier for masks. It buys no optical pattern generator, which is too slow for dense chips. It buys electron-beam mask writers of the raster-scan kind that is the standard of the trade, with a mask clean room, inspection equipment and a mask team, and proves each writer against the supplier's plates on the same chips before it relies on it.",
+              "The rules of each process and the test structures that prove them belong to AION Labs' process engineers, and the design team keeps one process file that the tools read. For each new process an in-house test chip runs beside the supplied one and the rules are derived independently and compared, until AION Labs sets the rules of a process alone.",
+              "Before the facility closes Adam commissions the large chips of the following three years, so that the product plan does not depend on how far the design system has come. A review shortly before the closing measures the difference in area and decides which chips are designed in-house."
+            ]
+          }
+        },
+        {
+          "record_type": "assumption",
+          "record_id": "assumption.aion_second_source_policy",
+          "before": {
+            "id": "assumption.aion_second_source_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs"
+            ],
+            "topic": "AION Labs: licensing its chips to other makers",
+            "statements": [
+              "AION Labs licenses other chip makers to make and sell those of its chips that are not strategic, so that makers of computers, monitors and peripherals have several suppliers and AION Labs can free its lines when they are short. It aims at about four licensees with large plants: two in the United States, one in Europe and one in Asia. They may be its competitors, because the licence shares little knowledge.",
+              "The FlexiBUS host and device controllers and the monitor controllers are licensed first, the video controllers after them. The SASI and disk controller, the memory management unit and the ERA processors are strategic and remain AION Labs' alone.",
+              "Memory is a commodity and needs no licence: when another maker's memory is cheaper, Logix and the partner makers buy it there. ROMs carry software and are not licensed; another maker may produce them under contract from a code tape.",
+              "A chip is licensed only once AION Labs' own design team controls its design, so that AION Labs can answer for the chip and correct it.",
+              "For each chip the licensee receives one package: description, schematic, the layout on A0 sheets and on tape, the electrical values the layout assumes, the data sheet, the test description and reference chips, with corrections for a fixed period. AION Labs shares no process knowledge and sends no engineers; each licensee makes the chip its own way.",
+              "The licensee pays a modest fixed fee for each package and a royalty of 5% of its selling price on each chip, with a minimum of some cents a chip. All licensees receive the same terms.",
+              "A licensee may sell a chip under the compatible part number only after chips from its own production pass AION Labs' conformance test at Cambridge. The test protects buyers from chips that almost work.",
+              "AION Labs may stop making a licensed chip altogether once at least two licensees supply it. How production is divided between AION Labs and its licensees follows the demand and the load of its lines in each year."
+            ]
+          },
+          "after": {
+            "id": "assumption.aion_second_source_policy",
+            "kind": "policy",
+            "scope_ids": [
+              "actor.labs"
+            ],
+            "topic": "AION Labs: licensing its chips to other makers",
+            "statements": [
+              "AION Labs licenses other chip makers to make and sell those of its chips that are not strategic, so that makers of computers, monitors and peripherals have several suppliers and AION Labs can free its lines when they are short. It aims at about four licensees with large plants: two in the United States, one in Europe and one in Asia. They may be its competitors, because the licence shares little knowledge.",
+              "The FlexiBUS host and device controllers and the monitor controllers are licensed first, the video controllers and the network controller after them. A network standard needs several chip sources, so the network controller is licensed as soon as the design team controls it. The SASI and disk controller, the memory management unit and the ERA processors are strategic and remain AION Labs' alone.",
+              "Memory is a commodity and needs no licence: when another maker's memory is cheaper, Logix and the partner makers buy it there. ROMs carry software and are not licensed; another maker may produce them under contract from a code tape.",
+              "A chip is licensed only once AION Labs' own design team controls its design, so that AION Labs can answer for the chip and correct it.",
+              "For each chip the licensee receives one package: description, schematic, the layout on A0 sheets and on tape, the electrical values the layout assumes, the data sheet, the test description and reference chips, with corrections for a fixed period. AION Labs shares no process knowledge and sends no engineers; each licensee makes the chip its own way.",
+              "The licensee pays a modest fixed fee for each package and a royalty of 5% of its selling price on each chip, with a minimum of some cents a chip. All licensees receive the same terms.",
+              "A licensee may sell a chip under the compatible part number only after chips from its own production pass AION Labs' conformance test at Cambridge. The test protects buyers from chips that almost work.",
+              "AION Labs may stop making a licensed chip altogether once at least two licensees supply it. How production is divided between AION Labs and its licensees follows the demand and the load of its lines in each year."
+            ]
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.aion_design_network_controller",
+          "before": null,
+          "after": {
+            "id": "event.aion_design_network_controller",
+            "title": "Network controller comes under the design team's control",
+            "kind": "milestone",
+            "description": "The team loads the supplied design of the network controller into its tools, simulates it against the test patterns and makes a revision that works on silicon. The chip is then added to the schedule of the chip licences, so that the licensees can make it from early 1983.",
+            "participant": [
+              {
+                "actor_id": "actor.aion_design_team",
+                "role": "does the work"
+              }
+            ],
+            "time": {
+              "value": "1982-09",
+              "precision": "month"
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The method and tools in use since the first chip designed in-house.",
+                "event_id": "event.aion_design_first_own_chip"
+              }
+            ],
+            "outcomes": [
+              {
+                "number": 1,
+                "type": "result",
+                "description": "The network controller may be licensed."
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "actor",
+          "record_id": "actor.smc",
+          "before": {
+            "id": "actor.smc",
+            "kind": "organisation",
+            "name": "Standard Microsystems Corporation",
+            "aliases": [],
+            "description": "American maker of chips for displays, storage and data links. It takes a licence for AION Labs' FlexiBUS and monitor controllers under the standard terms of 1981, and it builds a network adapter for LogixLAN."
+          },
+          "after": {
+            "id": "actor.smc",
+            "kind": "organisation",
+            "name": "Standard Microsystems Corporation",
+            "aliases": [],
+            "description": "American maker of chips for displays, storage and data links. It takes a licence for AION Labs' FlexiBUS and monitor controllers under the standard terms of 1981, and it builds a network card for HelixCord."
+          }
+        },
+        {
+          "record_type": "external_product",
+          "record_id": "external_product.corvus_network_card",
+          "before": {
+            "id": "external_product.corvus_network_card",
+            "name": "Corvus network card",
+            "description": "Corvus's own network cards for the 8-bit and the 32-bit computers, built to the link Corvus designed with Logix.",
+            "kind": "peripheral",
+            "provider_actor_ids": [
+              "actor.corvus"
+            ],
+            "release": "1981-05",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Vendor offering",
+                "description": "Corvus owns, makes, brands, sells and supports the cards. One card is for the expansion slot of the 8-bit computers and one for the PCbus32 slot of the 32-bit computers. AION Labs sells Corvus the interface chips on the terms it gives Logix.",
+                "parameters": []
+              },
+              {
+                "number": 2,
+                "chapter_name": "Network and software",
+                "description": "The cards work on the LogixLAN link at its published rates and with the hubs of any maker. They use the network software that is part of Kinetix 1.2 and GlyphOS CP/M 2.0; Corvus adds no system software of its own.",
+                "parameters": []
+              }
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.logix_lan100_link",
+                "relationship": "implements",
+                "date": "1981-05",
+                "assumption_description": "Assessment at the release month of this vendor-owned and vendor-sold network offering.",
+                "comparison_description": "Implements the published link; interchangeable with the Logix cards on the same hub.",
+                "outcomes_description": "A second maker of cards from the first day shows that the link is open.",
+                "parameters": []
+              }
+            ]
+          },
+          "after": {
+            "id": "external_product.corvus_network_card",
+            "name": "Corvus network card",
+            "description": "Corvus's own network cards for the 8-bit and the 32-bit computers, built to the link Corvus designed with Logix.",
+            "kind": "peripheral",
+            "provider_actor_ids": [
+              "actor.corvus"
+            ],
+            "release": "1981-05",
+            "specification": [
+              {
+                "number": 1,
+                "chapter_name": "Vendor offering",
+                "description": "Corvus owns, makes, brands, sells and supports the cards. One card is for the expansion slot of the 8-bit computers and one for the PCbus32 slot of the 32-bit computers. AION Labs sells Corvus the interface chips on the terms it gives Logix.",
+                "parameters": []
+              },
+              {
+                "number": 2,
+                "chapter_name": "Network and software",
+                "description": "The cards work on HelixCord at its two rates and with the hubs of any maker. They use the network software that is part of Kinetix 1.2 and GlyphOS CP/M 2.0; Corvus adds no system software of its own.",
+                "parameters": []
+              }
+            ],
+            "impacted_standards": [
+              {
+                "standard_id": "technology.logix_lan100_link",
+                "relationship": "implements",
+                "date": "1981-05",
+                "assumption_description": "Assessment at the release month of this vendor-owned and vendor-sold network offering.",
+                "comparison_description": "Implements the published link; interchangeable with the Logix cards on the same hub.",
+                "outcomes_description": "A second maker of cards from the first day shows that the link is open.",
+                "parameters": []
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "software_edition",
+          "record_id": "software_edition.cpm_aurelia_networking",
+          "before": {
+            "id": "software_edition.cpm_aurelia_networking",
+            "name": "GlyphOS CP/M 2.0",
+            "version": "2.0",
+            "edition": "networking",
+            "family_name": "GlyphOS CP/M",
+            "description": "GlyphOS CP/M 2.0 is the regular version of CP/M for the 8-bit computers from May 1981, and it contains networking. Digital Research and AION Software write it together, and Digital Research may license it to any other maker. Its 40 KB of ROM is switched in only during a system call, so programs keep about 55 KB of memory, 1 KB less than before.",
+            "provider_actor_ids": [],
+            "technology_ids": [
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.logix_tui_standard",
+              "technology.aion_c_portability_framework"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "adds": [
+                    "limited TCP/IP: the standard protocol with one or two connections at a time, opened by this computer, and single-packet messages exchanged directly with other computers",
+                    "shared files and printers of a server shown as ordinary CP/M drives and printers",
+                    "LogixLAN negotiated-rate adapter driver",
+                    "network configuration tools",
+                    "SSG client networking API"
+                  ],
+                  "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+                  "network_link_policy": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+                  },
+                  "execution_target": "z80_cpm",
+                  "role": "network_extension",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    {
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    },
+                    {
+                      "computer_id": "device.base_computer.berenice"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 48,
+                    "application_ram_bytes": null,
+                    "rom_bytes": 40960
+                  },
+                  "dependency_ids": [
+                    "software_edition.cpm_aurelia",
+                    "device.network_card_aurelia"
+                  ],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "system/software upgrade supplied with the Aurelia network-adapter offer",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network services and system continuity",
+                  "description": "The Aurelia extension adds a TCP/IP stack, negotiated-rate adapter driver, network configuration tools and the SSG client networking API. It retains the underlying CP/M platform services.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This network extension targets Z80/CP/M on {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. It requires {runtime_cpm_aurelia} and {runtime_network_card_aurelia}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 48
+                },
+                {
+                  "key": "runtime_cpm_aurelia",
+                  "ref_id": "software_edition.cpm_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                },
+                {
+                  "key": "runtime_network_card_aurelia",
+                  "ref_id": "device.network_card_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "software_edition.cpm_aurelia_networking",
+            "name": "GlyphOS CP/M 2.0",
+            "version": "2.0",
+            "edition": "networking",
+            "family_name": "GlyphOS CP/M",
+            "description": "GlyphOS CP/M 2.0 is the regular version of CP/M for the 8-bit computers from May 1981, and it contains networking. Digital Research and AION Software write it together, and Digital Research may license it to any other maker. Its 40 KB of ROM is switched in only during a system call, so programs keep about 55 KB of memory, 1 KB less than before.",
+            "provider_actor_ids": [],
+            "technology_ids": [
+              "technology.logix_tcpip_lan",
+              "technology.logix_lan100_link",
+              "technology.logix_tui_standard",
+              "technology.aion_c_portability_framework"
+            ],
+            "composition_history": [
+              {
+                "version_number": 1,
+                "description": "Product definition revision 1",
+                "effective_from": {
+                  "kind": "event",
+                  "event_id": "event.network_launch"
+                },
+                "effective_until": {
+                  "kind": "simulation_end"
+                },
+                "technical_definition": {
+                  "adds": [
+                    "limited TCP/IP: the standard protocol with one or two connections at a time, opened by this computer, and single-packet messages exchanged directly with other computers",
+                    "shared files and printers of a server shown as ordinary CP/M drives and printers",
+                    "HelixCord card driver",
+                    "network configuration tools",
+                    "SSG client networking API"
+                  ],
+                  "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+                  "network_link_policy": {
+                    "link_layer_id": "technology.logix_lan100_link",
+                    "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+                  },
+                  "execution_target": "z80_cpm",
+                  "role": "network_extension",
+                  "platform_support": [
+                    {
+                      "computer_id": "device.base_computer.aurelia"
+                    },
+                    {
+                      "computer_id": "device.base_computer.aurelia_plus"
+                    },
+                    {
+                      "computer_id": "device.base_computer.berenice"
+                    }
+                  ],
+                  "minimum_resources": {
+                    "installed_ram_kb": 48,
+                    "application_ram_bytes": null,
+                    "rom_bytes": 40960
+                  },
+                  "dependency_ids": [
+                    "software_edition.cpm_aurelia",
+                    "device.network_card_aurelia"
+                  ],
+                  "distribution": {
+                    "medium": "cartridge",
+                    "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+                    "execution": "system/software upgrade supplied with the Aurelia network-adapter offer",
+                    "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+                  }
+                },
+                "composition_definition": [
+                  {
+                    "id": "line_1",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.software_documentation"
+                    },
+                    "quantity": 1
+                  },
+                  {
+                    "id": "line_2",
+                    "target": {
+                      "record_id": "base_part.software.cpm_aurelia_networking.license_document"
+                    },
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Network services and system continuity",
+                  "description": "The Aurelia extension adds a TCP/IP stack, negotiated-rate adapter driver, network configuration tools and the SSG client networking API. It retains the underlying CP/M platform services.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Execution and delivery",
+                  "description": "This network extension targets Z80/CP/M on {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. It requires {runtime_cpm_aurelia} and {runtime_network_card_aurelia}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "link_protocol_id",
+                  "ref_id": "technology.logix_lan100_link",
+                  "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+                },
+                {
+                  "key": "host_base_computer_aurelia",
+                  "ref_id": "device.base_computer.aurelia",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "host_base_computer_aurelia_plus",
+                  "ref_id": "device.base_computer.aurelia_plus",
+                  "ref_role": "Supported execution host for this edition"
+                },
+                {
+                  "key": "minimum_ram_kib",
+                  "value": 48
+                },
+                {
+                  "key": "runtime_cpm_aurelia",
+                  "ref_id": "software_edition.cpm_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                },
+                {
+                  "key": "runtime_network_card_aurelia",
+                  "ref_id": "device.network_card_aurelia",
+                  "ref_role": "Runtime prerequisite for this software edition"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "affected_record_ids": [
+        "base_part.helixcord_controller",
+        "device.network_card_aurelia",
+        "device.network_card_artemis",
+        "device.network_hub.4_port",
+        "device.network_hub.8_port",
+        "device.network_hub.16_port",
+        "base_part.device.network_card_aurelia.network_controller_framing_crc_and_buffers",
+        "base_part.device.network_card_aurelia.differential_data_and_clock_transceivers",
+        "base_part.device.network_card_artemis.network_controller_framing_crc_and_buffers",
+        "base_part.device.network_card_artemis.differential_data_and_clock_transceivers",
+        "base_part.device.network_hub.shared_arbiter_clock_and_firmware",
+        "assumption.aion_design_independence",
+        "assumption.aion_second_source_policy",
+        "event.aion_design_network_controller",
+        "actor.smc",
+        "external_product.corvus_network_card",
+        "software_edition.cpm_aurelia_networking"
+      ],
+      "launch_event_id": "event.ncc82_graphics_mouse"
     }
   ]
 }
