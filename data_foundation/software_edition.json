@@ -7755,6 +7755,382 @@
           }
         ]
       }
+    },
+    {
+      "id": "software_edition.aionix_1_3",
+      "name": "Kinetix 1.3 (ERA edition)",
+      "version": "1.3",
+      "edition": "ERA",
+      "family_name": "Kinetix",
+      "description": "Kinetix 1.3, the release of June 1982. It adds Mosaic, the successor of GlyphUI for colour displays operated with the mouse, on computers with the 64 KB video controller, and the pointer in GlyphUI on all others. It contains everything of Kinetix 1.2. Every Corinna sold from June 1982 carries it; owners of earlier computers obtain it by exchanging the ROM set.",
+      "provider_actor_ids": [],
+      "technology_ids": [
+        "technology.aion_c_portability_framework",
+        "technology.logix_tui_standard",
+        "technology.flexibus",
+        "technology.logix_tcpip_lan",
+        "technology.logix_lan100_link",
+        "technology.mosaic_ui"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.ncc82_graphics_mouse"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "technology_id": "technology.aionix_os_model",
+            "portable_runtime": {
+              "api_id": "technology.aion_c_portability_framework",
+              "display_id": "technology.aion_c_portability_framework",
+              "implementation_target": "era_aionix",
+              "ownership": "System owns shared GlyphUI implementation; Business Tools applications consume it.",
+              "capability_discovery": "Report supported services, limits and usable display configurations.",
+              "abi_policy": "Stable binary interfaces within this target; shared C API across targets."
+            },
+            "forward_compatibility_commitment": {
+              "scope": "Source portability is a separate commitment, not a substitute for the binary execution path.",
+              "exclusions": "Undocumented hardware access, unqualified peripherals and unsupported interfaces; no promise of unchanged speed, unlimited memory, or every future device. Z80 programs use their separately qualified compatibility path.",
+              "delivery_requirements": "Publish versioned ABI/API eligibility and conformance tests; preserve reference binaries and regression workloads; budget compatibility engineering, runtime distribution and support. Staffing, funding and validation remain explicit launch readiness gates."
+            },
+            "execution_target": "era_aionix",
+            "role": "operating_system",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.artemis"
+              }
+            ],
+            "minimum_resources": {
+              "installed_ram_kb": 128,
+              "application_ram_bytes": null,
+              "rom_bytes": 204800
+            },
+            "dependency_ids": [],
+            "distribution": {
+              "medium": "cartridge",
+              "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+              "execution": "System XIP ROM cartridge",
+              "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.aionix_1_3.software_documentation"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.software.aionix.license_document"
+              },
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "System services and application compatibility",
+            "description": "Kinetix implements {os_model_id} and supplies the shared GlyphUI runtime. Applications use {portable_api_id} and {display_api_id}; Business Tools consumes those system services rather than supplying another shared GlyphUI library. Capability queries report available services, limits and usable displays.\n\nBinary interfaces remain stable within the ERA target; the shared C API provides a separate source-portability path. Compatibility excludes undocumented hardware access, unqualified peripherals and unsupported interfaces, with no guarantee of unchanged speed or unlimited memory. Z80 software runs through its own execution path."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Execution and delivery",
+            "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "os_model_id",
+            "ref_id": "technology.aionix_os_model",
+            "ref_role": "Operating-system service and process architecture"
+          },
+          {
+            "key": "portable_api_id",
+            "ref_id": "technology.aion_c_portability_framework",
+            "ref_role": "Common application service API"
+          },
+          {
+            "key": "display_api_id",
+            "ref_id": "technology.aion_c_portability_framework",
+            "ref_role": "Display capability discovery"
+          },
+          {
+            "key": "host_base_computer_artemis",
+            "ref_id": "device.base_computer.artemis",
+            "ref_role": "Supported execution host for this edition"
+          },
+          {
+            "key": "minimum_ram_kib",
+            "value": 128
+          }
+        ]
+      }
+    },
+    {
+      "id": "software_edition.aionix_server_1_3",
+      "name": "Kinetix Server 1.3",
+      "version": "1.3",
+      "edition": "Server",
+      "family_name": "Kinetix",
+      "description": "Kinetix for Corinna Server, the release of June 1982. It contains Kinetix 1.3 and the server services: file sharing and printer sharing for the computers on the network, and the administrator's login. The server and the desktop computers carry the same release number.",
+      "provider_actor_ids": [
+        "actor.aion"
+      ],
+      "technology_ids": [
+        "technology.aionix_os_model",
+        "technology.logix_tcpip_lan",
+        "technology.logix_lan100_link",
+        "technology.aion_c_portability_framework",
+        "technology.logix_tui_standard",
+        "technology.mosaic_ui"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.ncc82_graphics_mouse"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+            "features": [
+              "TCP/IP networking support for Logix LAN",
+              "Base Kinetix process, file, device and GlyphUI services",
+              "Network service lifecycle and server administration interfaces",
+              "File sharing and printer sharing for the computers on the network",
+              "Routing between networks: with one network card for each network, the server passes traffic between them"
+            ],
+            "network_link_policy": {
+              "link_layer_id": "technology.logix_lan100_link",
+              "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+            },
+            "execution_target": "era_aionix",
+            "role": "operating_system",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.artemis_pro"
+              }
+            ],
+            "minimum_resources": {
+              "installed_ram_kb": 256,
+              "application_ram_bytes": null,
+              "rom_bytes": 196608
+            },
+            "dependency_ids": [
+              "device.network_card_artemis"
+            ],
+            "distribution": {
+              "medium": "cartridge",
+              "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+              "execution": "Complete system ROM/EEPROM cartridge image, including the base Kinetix services and networking; not an incremental upgrade.",
+              "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.aionix_server.software_documentation"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.software.aionix_server.license_document"
+              },
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Network services and system continuity",
+            "description": "This complete system cartridge combines base Kinetix process, file, device and GlyphUI services with TCP/IP support, service lifecycle control and server administration. It is not an incremental base-system upgrade.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Execution and delivery",
+            "description": "This operating system targets native ERA/Kinetix on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It requires {runtime_network_card_artemis}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge."
+          },
+          {
+            "number": 3,
+            "chapter_name": "Mosaic UI display selection",
+            "description": "Kinetix exposes Mosaic UI per display on the AION 64 KiB, 128 KiB professional and 256 KiB graphics cards from their respective introductions. CP/M and Kinetix displays driven by the 16 or 32 KiB cards retain GlyphUI. The June 1982 update introduces the Mosaic service to the ERA line. Later system editions retain the interface. A CP/M guest continues to use its own interface even on an eligible Kinetix host."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "link_protocol_id",
+            "ref_id": "technology.logix_lan100_link",
+            "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+          },
+          {
+            "key": "host_base_computer_artemis",
+            "ref_id": "device.base_computer.artemis",
+            "ref_role": "Supported execution host for this edition"
+          },
+          {
+            "key": "host_base_computer_artemis_pro",
+            "ref_id": "device.base_computer.artemis_pro",
+            "ref_role": "Supported execution host for this edition"
+          },
+          {
+            "key": "runtime_network_card_artemis",
+            "ref_id": "device.network_card_artemis",
+            "ref_role": "Runtime prerequisite for this software edition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "software_edition.cpm_aurelia_2_1",
+      "name": "GlyphOS CP/M 2.1",
+      "version": "2.1",
+      "edition": "networking",
+      "family_name": "GlyphOS CP/M",
+      "description": "GlyphOS CP/M 2.1 is the version of CP/M for the 8-bit computers from June 1982. It adds the pointer to GlyphUI, so that programs built on the standard controls work with the mouse, and contains everything of version 2.0. Every 8-bit Logix computer sold from June 1982 carries it; owners of earlier computers obtain it by exchanging the ROM set. Digital Research and AION Software write it together, and Digital Research may license it to any other maker.",
+      "provider_actor_ids": [],
+      "technology_ids": [
+        "technology.logix_tcpip_lan",
+        "technology.logix_lan100_link",
+        "technology.logix_tui_standard",
+        "technology.aion_c_portability_framework"
+      ],
+      "composition_history": [
+        {
+          "version_number": 1,
+          "description": "Product definition revision 1",
+          "effective_from": {
+            "kind": "event",
+            "event_id": "event.ncc82_graphics_mouse"
+          },
+          "effective_until": {
+            "kind": "simulation_end"
+          },
+          "technical_definition": {
+            "adds": [
+              "limited TCP/IP: the standard protocol with one or two connections at a time, opened by this computer, and single-packet messages exchanged directly with other computers",
+              "shared files and printers of a server shown as ordinary CP/M drives and printers",
+              "HelixCord card driver",
+              "network configuration tools",
+              "SSG client networking API"
+            ],
+            "api_compatibility": "Retains the base platform C/GlyphUI API; optional networking services are discovered through versioned capability checks.",
+            "network_link_policy": {
+              "link_layer_id": "technology.logix_lan100_link",
+              "driver_contract": "Enforce host rate ceilings, report advertised and negotiated rates separately, process packet-level interrupts and receiver credits, and expose fallback/error diagnostics. TCP/IP application throughput is below shared raw line rate and requires measurement."
+            },
+            "execution_target": "z80_cpm",
+            "role": "network_extension",
+            "platform_support": [
+              {
+                "computer_id": "device.base_computer.aurelia"
+              },
+              {
+                "computer_id": "device.base_computer.aurelia_plus"
+              },
+              {
+                "computer_id": "device.base_computer.berenice"
+              }
+            ],
+            "minimum_resources": {
+              "installed_ram_kb": 48,
+              "application_ram_bytes": null,
+              "rom_bytes": 40960
+            },
+            "dependency_ids": [
+              "software_edition.cpm_aurelia",
+              "device.network_card_aurelia"
+            ],
+            "distribution": {
+              "medium": "cartridge",
+              "fulfillment": "Software image installed in the physical system cartridge; hardware BOM belongs to the cartridge device.",
+              "execution": "system/software upgrade supplied with the Aurelia network-adapter offer",
+              "installation": "Supply the qualified image in its matching system cartridge. Software documentation and licensing remain part of this edition; the cartridge contains the edition, not the reverse."
+            }
+          },
+          "composition_definition": [
+            {
+              "id": "line_1",
+              "target": {
+                "record_id": "base_part.software.cpm_aurelia_networking.software_documentation"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_2",
+              "target": {
+                "record_id": "base_part.software.cpm_aurelia_networking.license_document"
+              },
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Network services and system continuity",
+            "description": "The Aurelia extension adds a TCP/IP stack, negotiated-rate adapter driver, network configuration tools and the SSG client networking API. It retains the underlying CP/M platform services.\n\nBoth optional services and inherited C/GlyphUI interfaces use versioned capability checks. The driver implements {link_protocol_id}: enforce host ceilings, distinguish advertised and negotiated rates, process packet interrupts/credits and expose fallback/error diagnostics. TCP/IP payload throughput is below the shared raw line rate."
+          },
+          {
+            "number": 2,
+            "chapter_name": "Execution and delivery",
+            "description": "This network extension targets Z80/CP/M on {host_base_computer_aurelia} and {host_base_computer_aurelia_plus}. The recorded installed-RAM requirement is {minimum_ram_kib} KiB. It requires {runtime_cpm_aurelia} and {runtime_network_card_aurelia}. The software image is supplied in its matching physical ROM cartridge; hardware construction belongs to that cartridge."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "link_protocol_id",
+            "ref_id": "technology.logix_lan100_link",
+            "ref_role": "Adapter rate negotiation and receiver-credit protocol"
+          },
+          {
+            "key": "host_base_computer_aurelia",
+            "ref_id": "device.base_computer.aurelia",
+            "ref_role": "Supported execution host for this edition"
+          },
+          {
+            "key": "host_base_computer_aurelia_plus",
+            "ref_id": "device.base_computer.aurelia_plus",
+            "ref_role": "Supported execution host for this edition"
+          },
+          {
+            "key": "minimum_ram_kib",
+            "value": 48
+          },
+          {
+            "key": "runtime_cpm_aurelia",
+            "ref_id": "software_edition.cpm_aurelia",
+            "ref_role": "Runtime prerequisite for this software edition"
+          },
+          {
+            "key": "runtime_network_card_aurelia",
+            "ref_id": "device.network_card_aurelia",
+            "ref_role": "Runtime prerequisite for this software edition"
+          }
+        ]
+      }
     }
   ]
 }
