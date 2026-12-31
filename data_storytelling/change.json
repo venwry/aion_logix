@@ -401,7 +401,6 @@
         "process.clone_january1982_campaign",
         "event.consortium_cards_founded",
         "event.consortium_memory_founded",
-        "event.consortium_lan_founded",
         "agreement.clone_agreement_northstar",
         "process.clone_localisation",
         "event.x86_protection_review",
@@ -520,10 +519,6 @@
         {
           "record_id": "event.consortium_memory_founded",
           "description": "IEEE standards: start MemSocket32 sponsorship in January 1982. Keep module trials separate from the application."
-        },
-        {
-          "record_id": "event.consortium_lan_founded",
-          "description": "IEEE standards: approach Project 802 in March 1982. Assess interoperability with Ethernet separately from TCP/IP services."
         },
         {
           "record_id": "agreement.clone_agreement_northstar",
@@ -809,7 +804,7 @@
           "kind": "open",
           "when": "1981",
           "source": "review, 31 Dec 2026",
-          "description": "Network rewrite, waiting for authorization: change.helixcord_products_1981. After it: cost inputs for the network controller chip, the message memory and the hub logic, then regeneration. Still to write: removal of the LAN Consortium with a process for the committee work, the open-platform records, and the roadmaps of the other five consortia (sketch to the author first). Left to their years: the network switches and the Erina dock, which still say LogixLAN; the coaxial card for the server."
+          "description": "Network rewrite, waiting for authorization: change.helixcord_products_1981, then change.helixcord_committee. After the first: cost inputs for the network controller chip, the message memory and the hub logic, then regeneration. Still to do: roadmaps of the other five consortia (sketch to the author first). Left to their years: the network switches and the Erina dock, which still say LogixLAN; the coaxial card for the server; the committee's adoption of the twisted-pair option."
         }
       ],
       "priority": 8,
@@ -1194,8 +1189,7 @@
         "event.clone_release_gate",
         "event.production_2",
         "process.process_2",
-        "campaign.clone_january1982",
-        "process.interface_lan"
+        "campaign.clone_january1982"
       ],
       "findings": [
         {
@@ -1216,11 +1210,6 @@
         {
           "record_id": "campaign.clone_january1982",
           "description": "Campaign scope: review audience. Decide what the existing activities leave unclear for buyers, dealers or partners."
-        },
-        {
-          "record_id": "process.interface_lan",
-          "path": "/agreement_id",
-          "description": "Agreement link: the charter is already linked to the founding event. Retain the process step and remove the repeated process-level agreement association."
         }
       ],
       "priority": 2,
@@ -7993,6 +7982,787 @@
         "software_edition.cpm_aurelia_networking"
       ],
       "launch_event_id": "event.ncc82_graphics_mouse"
+    },
+    {
+      "id": "change.helixcord_committee",
+      "category": "foundation",
+      "created_at": "2026-12-31T23:50:00Z",
+      "title": "Network, part 4: the LAN Consortium is removed; HelixCord is carried in the IEEE committee",
+      "reason": "The author decided that a network consortium apart from IEEE Project 802 makes no sense. The consortium, its charter and its founding of March 1982 are removed. Its process becomes the record of the work in the committee from February 1980, built from events that exist; the trial of September 1983 is reworded to the new design and reports to the committee. The open-platform agreement and process no longer list a fifth consortium, and the line that postponed Ethernet to 1985 is replaced. The manuals event of November 1984 loses the consortium; the rest of that year is untouched. The date of the committee's adoption is left to its year (author).",
+      "elements": [
+        {
+          "record_type": "process",
+          "record_id": "process.interface_lan",
+          "before": {
+            "id": "process.interface_lan",
+            "title": "LogixLAN access method and IEEE Project 802 liaison",
+            "kind": "development",
+            "description": "Examine the polled shared link as a candidate for IEEE local network work.",
+            "participant": [
+              {
+                "actor_id": "actor.consortium_lan",
+                "role": "prepares and maintains the consortium specification"
+              },
+              {
+                "actor_id": "actor.smc",
+                "role": "multi-OEM adapter engineering"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "hub and host integration"
+              },
+              {
+                "actor_id": "actor.vector",
+                "role": "independent hub"
+              },
+              {
+                "actor_id": "actor.corvus",
+                "role": "network storage workload"
+              }
+            ],
+            "subject_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "period": {
+              "start": {
+                "value": "1982-03",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "Record grant timing, shared-rate selection and recovery with mixed equipment. An IEEE project requires a willing sponsor and a distinct scope."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "agreement_basis",
+                "description": "Constitute the board.",
+                "event_id": "event.consortium_lan_founded"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Seek informal Project 802 liaison and review grant timing with the independent hub and adapter engineers."
+              },
+              {
+                "number": 3,
+                "type": "qualification",
+                "description": "Review the recorded implementation trial.",
+                "event_id": "event.logixlan_mixed_equipment_trial"
+              },
+              {
+                "number": 4,
+                "type": "deliverable",
+                "description": "Document common-rate negotiation and fault recovery in 1984. Request a Project 802 scope review for the physical and data-link layers. Publish IP carriage separately."
+              }
+            ],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_lan_charter"
+          },
+          "after": {
+            "id": "process.interface_lan",
+            "title": "HelixCord in IEEE Project 802",
+            "kind": "development",
+            "description": "Logix and Corvus take part in the IEEE committee on local networks from its first meeting and bring HelixCord to it as a low-cost wiring option of Ethernet. There is no consortium for the network: the committee is open, and other makers join the work there.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "proposer; cards, hubs and server"
+              },
+              {
+                "actor_id": "actor.corvus",
+                "role": "proposer; cards and network disks"
+              },
+              {
+                "actor_id": "actor.smc",
+                "role": "independent card"
+              },
+              {
+                "actor_id": "actor.vector",
+                "role": "independent hub"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "network controller chip"
+              },
+              {
+                "actor_id": "actor.ieee_802",
+                "role": "committee"
+              }
+            ],
+            "subject_ids": [
+              "technology.logix_lan100_link",
+              "technology.logix_tcpip_lan"
+            ],
+            "period": {
+              "start": {
+                "value": "1980-02",
+                "precision": "month"
+              },
+              "end": {
+                "value": "1984-11",
+                "precision": "month"
+              }
+            },
+            "inputs": [
+              {
+                "number": 1,
+                "type": "acceptance_criterion",
+                "description": "The committee adopts a wiring option when equipment of several makers works together and several chip sources exist."
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "Attend the committee from its first meeting.",
+                "event_id": "event.ieee802_first_meeting"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "Present the twisted-pair option before the products appear.",
+                "event_id": "event.helixcord_proposed_802"
+              },
+              {
+                "number": 3,
+                "type": "action",
+                "description": "Present the network at NCC on 4 May 1981 and publish HelixCord for any maker."
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "Bring the network controller under the design team's control so that licensees can make it.",
+                "event_id": "event.aion_design_network_controller"
+              },
+              {
+                "number": 5,
+                "type": "qualification",
+                "description": "Show equipment of independent makers working together.",
+                "event_id": "event.logixlan_mixed_equipment_trial"
+              },
+              {
+                "number": 6,
+                "type": "deliverable",
+                "description": "Carry the twisted-pair option through the committee's ballots. The date of adoption is decided at the review of its year."
+              }
+            ],
+            "outcomes": []
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.logixlan_mixed_equipment_trial",
+          "before": {
+            "id": "event.logixlan_mixed_equipment_trial",
+            "title": "Independent hub and adapter exchange frames",
+            "kind": "activity",
+            "description": "A Vector hub admits a Standard Microsystems adapter at the common 100 kbit/s startup rate. The adapter transmits on grant. After a higher-rate negotiation is interrupted, the prototypes recover at the startup rate. The report makes no throughput claim for larger installations.",
+            "time": {
+              "value": "1983-09",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.vector",
+                "role": "hub prototype"
+              },
+              {
+                "actor_id": "actor.smc",
+                "role": "adapter prototype"
+              }
+            ],
+            "inputs": [],
+            "outcomes": []
+          },
+          "after": {
+            "id": "event.logixlan_mixed_equipment_trial",
+            "title": "Independent hub and card work with Logix and Corvus equipment",
+            "kind": "activity",
+            "description": "A Vector hub and a Standard Microsystems card, both built from the published HelixCord text, exchange messages with Logix and Corvus cards at both rates. Collisions are forced and every card recovers. The report goes to the IEEE committee; it makes no throughput claim for larger installations.",
+            "time": {
+              "value": "1983-09",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.vector",
+                "role": "hub prototype"
+              },
+              {
+                "actor_id": "actor.smc",
+                "role": "adapter prototype"
+              },
+              {
+                "actor_id": "actor.ieee_802",
+                "role": "receives the report"
+              }
+            ],
+            "inputs": [],
+            "outcomes": []
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.interface_manuals_released",
+          "before": {
+            "id": "event.interface_manuals_released",
+            "title": "Five consortia distribute manuals and dispatch submissions",
+            "kind": "activity",
+            "description": "Four boards request IEEE Computer Society sponsorship for FlexiBUS, PCVideo including Video Link, PCbus32 including Plug and Execute and VPCbus32, and MemSocket32. The LAN Consortium submits the polled access method to Project 802 for scope review and discusses Ethernet interoperability. All five distribute manuals and test disks.",
+            "time": {
+              "value": "1984-11-19",
+              "precision": "day"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_flexibus",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.consortium_lan",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.consortium_video",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.consortium_cards",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.consortium_memory",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.ieee",
+                "role": "addressee"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.open_oem_platform"
+          },
+          "after": {
+            "id": "event.interface_manuals_released",
+            "title": "Four consortia distribute manuals and dispatch submissions",
+            "kind": "activity",
+            "description": "Four boards request IEEE Computer Society sponsorship for FlexiBUS, PCVideo including Video Link, PCbus32 including Plug and Execute and VPCbus32, and MemSocket32. All four distribute manuals and test disks.",
+            "time": {
+              "value": "1984-11-19",
+              "precision": "day"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_flexibus",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.consortium_video",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.consortium_cards",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.consortium_memory",
+                "role": "publisher and submitter"
+              },
+              {
+                "actor_id": "actor.ieee",
+                "role": "addressee"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.open_oem_platform"
+          }
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.open_oem_platform",
+          "before": {
+            "id": "agreement.open_oem_platform",
+            "title": "Open ERAline-32 host and interface terms",
+            "kind": "licence",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.labs",
+                "role": "ERA supplier"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "software licensor"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "interface contributor and independent OEM"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.open_oem_platform_1",
+                "kind": "rights",
+                "statement": "The platform parties grant everyone, including nonmembers, royalty-free rights to make, use and sell implementations of FlexiBUS, PCVideo including AION Video Link, PCbus32 with Plug and Execute, VPCbus32, MemSocket32 and LogixLAN under the applicable rights they control. For every edition this permission takes effect at its first public release for implementation or its effective date as a standard, whichever comes first. The same rule covers earlier public editions and future revisions. The November 1984 consolidated release confirms the continuing grant. Membership, certification, IEEE action and a change of ownership impose no waiting period. The open host specifications also cover boot firmware, memory, interrupts, storage access, expansion, network and graphics output.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_platform_2",
+                "kind": "term",
+                "statement": "Logix and competing OEMs receive equivalent samples, tools, documentation, release timing, qualification, pricing and allocation for equivalent commitments.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_platform_3",
+                "kind": "rights",
+                "statement": "The open hardware grant coexists with commercial ERA silicon and software licences. Third-party rights continue.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_platform_4",
+                "kind": "rights",
+                "statement": "FrescoUI and Digital Office component rights and support obligations require separate allocation; this agreement grants no blanket ownership of either joint product.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.eraline_open_mark",
+                "kind": "rights",
+                "statement": "The published ERAline-32 hardware interfaces may be implemented under the open grant. Use of the certification mark requires successful AION review of the submitted configuration. Commercial silicon and operating-system licences retain their own terms.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_manuals",
+                "kind": "rights",
+                "statement": "From the same effective date, anyone may copy and redistribute the contributors’ implementer manuals and conformance test descriptions without charge, on paper or disk. Printed copies and disks are supplied at the cost of printing and media. IEEE controls publication of its own editions.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_registers",
+                "kind": "responsibility",
+                "statement": "Contributors keep public registers of assigned and reserved identifiers, revisions and experimental extensions with each responsible consortium. They maintain engineering contacts and name replacements on handover.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          },
+          "after": {
+            "id": "agreement.open_oem_platform",
+            "title": "Open ERAline-32 host and interface terms",
+            "kind": "licence",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.labs",
+                "role": "ERA supplier"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "software licensor"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "interface contributor and independent OEM"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.open_oem_platform_1",
+                "kind": "rights",
+                "statement": "The platform parties grant everyone, including nonmembers, royalty-free rights to make, use and sell implementations of FlexiBUS, PCVideo including AION Video Link, PCbus32 with Plug and Execute, VPCbus32 and MemSocket32 under the applicable rights they control. For every edition this permission takes effect at its first public release for implementation or its effective date as a standard, whichever comes first. The same rule covers earlier public editions and future revisions. The November 1984 consolidated release confirms the continuing grant. Membership, certification, IEEE action and a change of ownership impose no waiting period. HelixCord is published on the same terms for what the parties contribute to it; its messages and sending rule are those of Ethernet, for which each maker takes Xerox's licence. The open host specifications also cover boot firmware, memory, interrupts, storage access, expansion, network and graphics output.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_platform_2",
+                "kind": "term",
+                "statement": "Logix and competing OEMs receive equivalent samples, tools, documentation, release timing, qualification, pricing and allocation for equivalent commitments.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_platform_3",
+                "kind": "rights",
+                "statement": "The open hardware grant coexists with commercial ERA silicon and software licences. Third-party rights continue.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_platform_4",
+                "kind": "rights",
+                "statement": "FrescoUI and Digital Office component rights and support obligations require separate allocation; this agreement grants no blanket ownership of either joint product.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.eraline_open_mark",
+                "kind": "rights",
+                "statement": "The published ERAline-32 hardware interfaces may be implemented under the open grant. Use of the certification mark requires successful AION review of the submitted configuration. Commercial silicon and operating-system licences retain their own terms.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_manuals",
+                "kind": "rights",
+                "statement": "From the same effective date, anyone may copy and redistribute the contributors’ implementer manuals and conformance test descriptions without charge, on paper or disk. Printed copies and disks are supplied at the cost of printing and media. IEEE controls publication of its own editions.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.open_oem_registers",
+                "kind": "responsibility",
+                "statement": "Contributors keep public registers of assigned and reserved identifiers, revisions and experimental extensions with each responsible consortium. They maintain engineering contacts and name replacements on handover.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          }
+        },
+        {
+          "record_type": "process",
+          "record_id": "process.open_oem_platform",
+          "before": {
+            "id": "process.open_oem_platform",
+            "title": "Open platform publication and IEEE standardization",
+            "kind": "development",
+            "description": "Five independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "host publication"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "interface contributor"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "software contributor"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-05-12",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1989",
+                "precision": "year"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "FlexiBUS peripheral interoperability.",
+                "process_id": "process.interface_flexibus"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "PCVideo operating-system interface and monitor link.",
+                "process_id": "process.interface_video"
+              },
+              {
+                "type": "action",
+                "description": "In July 1981 collect the board, firmware and module problems that the independent makers of hosts report, for the expansion and memory groups.",
+                "number": 3
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "PCbus32, Plug and Execute and dedicated graphics bus behaviour.",
+                "process_id": "process.interface_cards"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "MemSocket32 module qualification.",
+                "process_id": "process.interface_memory"
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "LogixLAN access method and IEEE Project 802 liaison.",
+                "process_id": "process.interface_lan"
+              },
+              {
+                "type": "action",
+                "description": "Hold joint reviews when amendments cross interface boundaries. PCVideo and PCbus32 reconcile multi-controller operation and publish compatible revision pairs.",
+                "number": 7
+              },
+              {
+                "number": 8,
+                "type": "deliverable",
+                "description": "Distribute the collected materials and dispatch the separate submissions.",
+                "event_id": "event.interface_manuals_released"
+              },
+              {
+                "number": 9,
+                "type": "action",
+                "description": "Each board seeks a sponsor and project authorization. For an authorized project the working group circulates drafts, resolves sponsor ballot objections and recirculates material revisions before submitting the text to the IEEE Standards Board."
+              },
+              {
+                "number": 10,
+                "type": "decision",
+                "description": "Track Board action and publication by edition. Each consortium maintains its own profiles where a sponsor declines the scope and submits amendments to adopted requirements through the responsible sponsor."
+              },
+              {
+                "type": "action",
+                "description": "From 1985 evaluate IEEE 802.3 adapters and mixed installations. Preserve TCP/IP services across both links. As interoperability and demand permit, move new installations to Ethernet, maintain legacy equipment and transfer ongoing Ethernet work to the relevant IEEE group.",
+                "number": 11
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The Apple II and S-100 cards provide working implementations of the two PC Peripherals standards.",
+                "event_id": "event.ncc79_campaign"
+              }
+            ],
+            "outcomes": [],
+            "category": "Ecosystem & Partners",
+            "agreement_id": "agreement.open_oem_platform"
+          },
+          "after": {
+            "id": "process.open_oem_platform",
+            "title": "Open platform publication and IEEE standardization",
+            "kind": "development",
+            "description": "Four independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope. The network is handled in the IEEE committee on local networks.",
+            "participant": [
+              {
+                "actor_id": "actor.logix",
+                "role": "host publication"
+              },
+              {
+                "actor_id": "actor.labs",
+                "role": "interface contributor"
+              },
+              {
+                "actor_id": "actor.aion",
+                "role": "software contributor"
+              }
+            ],
+            "period": {
+              "start": {
+                "value": "1980-05-12",
+                "precision": "day"
+              },
+              "end": {
+                "value": "1989",
+                "precision": "year"
+              }
+            },
+            "steps": [
+              {
+                "number": 1,
+                "type": "action",
+                "description": "FlexiBUS peripheral interoperability.",
+                "process_id": "process.interface_flexibus"
+              },
+              {
+                "number": 2,
+                "type": "action",
+                "description": "PCVideo operating-system interface and monitor link.",
+                "process_id": "process.interface_video"
+              },
+              {
+                "type": "action",
+                "description": "In July 1981 collect the board, firmware and module problems that the independent makers of hosts report, for the expansion and memory groups.",
+                "number": 3
+              },
+              {
+                "number": 4,
+                "type": "action",
+                "description": "PCbus32, Plug and Execute and dedicated graphics bus behaviour.",
+                "process_id": "process.interface_cards"
+              },
+              {
+                "number": 5,
+                "type": "action",
+                "description": "MemSocket32 module qualification.",
+                "process_id": "process.interface_memory"
+              },
+              {
+                "number": 6,
+                "type": "action",
+                "description": "HelixCord as a wiring option of Ethernet in IEEE Project 802.",
+                "process_id": "process.interface_lan"
+              },
+              {
+                "type": "action",
+                "description": "Hold joint reviews when amendments cross interface boundaries. PCVideo and PCbus32 reconcile multi-controller operation and publish compatible revision pairs.",
+                "number": 7
+              },
+              {
+                "number": 8,
+                "type": "deliverable",
+                "description": "Distribute the collected materials and dispatch the separate submissions.",
+                "event_id": "event.interface_manuals_released"
+              },
+              {
+                "number": 9,
+                "type": "action",
+                "description": "Each board seeks a sponsor and project authorization. For an authorized project the working group circulates drafts, resolves sponsor ballot objections and recirculates material revisions before submitting the text to the IEEE Standards Board."
+              },
+              {
+                "number": 10,
+                "type": "decision",
+                "description": "Track Board action and publication by edition. Each consortium maintains its own profiles where a sponsor declines the scope and submits amendments to adopted requirements through the responsible sponsor."
+              },
+              {
+                "type": "action",
+                "description": "Join HelixCord networks and coaxial Ethernet networks through servers that hold a card for each. The messages are the same, so TCP/IP services pass unchanged.",
+                "number": 11
+              }
+            ],
+            "inputs": [
+              {
+                "number": 1,
+                "type": "resource",
+                "description": "The Apple II and S-100 cards provide working implementations of the two PC Peripherals standards.",
+                "event_id": "event.ncc79_campaign"
+              }
+            ],
+            "outcomes": [],
+            "category": "Ecosystem & Partners",
+            "agreement_id": "agreement.open_oem_platform"
+          }
+        },
+        {
+          "record_type": "event",
+          "record_id": "event.consortium_lan_founded",
+          "before": {
+            "id": "event.consortium_lan_founded",
+            "title": "LAN Consortium adopts its charter",
+            "kind": "activity",
+            "description": "Logix convenes the founding meeting. The founding members sign their charter and elect a delegate of Standard Microsystems as first chair.",
+            "time": {
+              "value": "1982-03",
+              "precision": "month"
+            },
+            "participant": [
+              {
+                "actor_id": "actor.consortium_lan",
+                "role": "founding board"
+              },
+              {
+                "actor_id": "actor.smc",
+                "role": "supplies the elected chair"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "convener"
+              }
+            ],
+            "inputs": [],
+            "outcomes": [],
+            "agreement_id": "agreement.consortium_lan_charter"
+          },
+          "after": null
+        },
+        {
+          "record_type": "agreement",
+          "record_id": "agreement.consortium_lan_charter",
+          "before": {
+            "id": "agreement.consortium_lan_charter",
+            "title": "LAN Consortium charter",
+            "kind": "cooperation",
+            "state": "executed",
+            "party": [
+              {
+                "actor_id": "actor.smc",
+                "role": "Voting board member for multi-OEM adapter engineering"
+              },
+              {
+                "actor_id": "actor.logix",
+                "role": "Voting board member for hub and host integration"
+              },
+              {
+                "actor_id": "actor.vector",
+                "role": "Voting board member for independent hub"
+              },
+              {
+                "actor_id": "actor.corvus",
+                "role": "Voting board member for network storage workload"
+              }
+            ],
+            "clauses": [
+              {
+                "id": "clause.consortium_lan_board",
+                "kind": "term",
+                "statement": "Each signatory appoints one voting director. The directors elect and may replace the chair, who has one vote. Other manufacturers and users may apply for membership. The board circulates drafts, minutes, test descriptions and proposed amendments for public comment.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.consortium_lan_work",
+                "kind": "responsibility",
+                "statement": "Logix convenes the founders. SMC undertakes to build an adapter usable by competing host makers. Corvus contributes storage traffic for interoperability work. The board registers link capabilities and protocol identifiers.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.consortium_lan_rights",
+                "kind": "rights",
+                "statement": "Each contributor permits prototype evaluation during drafting and grants all implementers royalty-free implementation and free copying of its manuals and tests by the earlier of public release for implementation and the effective date of each standard edition. Earlier permissions continue. Contributions must carry these permissions before inclusion in an edition.",
+                "value": null,
+                "unit": null
+              },
+              {
+                "id": "clause.consortium_lan_maintenance",
+                "kind": "responsibility",
+                "statement": "The board publishes corrections, identifies experimental extensions, resolves recorded objections and sends amendments to adopted IEEE requirements through the responsible sponsor.",
+                "value": null,
+                "unit": null
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "record_type": "actor",
+          "record_id": "actor.consortium_lan",
+          "before": {
+            "id": "actor.consortium_lan",
+            "kind": "organisation",
+            "name": "LAN Consortium"
+          },
+          "after": null
+        }
+      ],
+      "affected_record_ids": [
+        "process.interface_lan",
+        "event.logixlan_mixed_equipment_trial",
+        "event.interface_manuals_released",
+        "agreement.open_oem_platform",
+        "process.open_oem_platform",
+        "event.consortium_lan_founded",
+        "agreement.consortium_lan_charter",
+        "actor.consortium_lan"
+      ],
+      "launch_event_id": "event.ncc82_graphics_mouse",
+      "depends_on_change_ids": [
+        "change.helixcord_products_1981"
+      ]
     }
   ]
 }
