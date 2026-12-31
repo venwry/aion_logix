@@ -1859,7 +1859,7 @@
       "id": "device.network_card_aurelia",
       "name": "Logix Aurelia network card",
       "kind": "expansion_card",
-      "description": "Logix Aurelia network card",
+      "description": "HelixCord network card for the 8-bit Logix computers, at 128 kbit/s.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -1893,11 +1893,10 @@
                     "technology.logix_lan100_link"
                   ],
                   "supported_rates_kbps": [
-                    100,
-                    250
+                    128
                   ],
-                  "qualified_max_rate_kbps": 250,
-                  "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                  "qualified_max_rate_kbps": 128,
+                  "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
                   "computer_id": "device.base_computer.aurelia"
                 },
                 {
@@ -1906,11 +1905,10 @@
                     "technology.logix_lan100_link"
                   ],
                   "supported_rates_kbps": [
-                    100,
-                    250
+                    128
                   ],
-                  "qualified_max_rate_kbps": 250,
-                  "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                  "qualified_max_rate_kbps": 128,
+                  "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
                   "computer_id": "device.base_computer.aurelia_plus"
                 },
                 {
@@ -1919,27 +1917,27 @@
                     "technology.logix_lan100_link"
                   ],
                   "supported_rates_kbps": [
-                    100,
-                    250
+                    128
                   ],
-                  "qualified_max_rate_kbps": 250,
-                  "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                  "qualified_max_rate_kbps": 128,
+                  "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
                   "computer_id": "device.base_computer.berenice"
                 }
               ],
-              "startup_rate_kbps": 100,
+              "startup_rate_kbps": 128,
               "local_packet_ram_target_bytes": 4096,
               "adapter_requirements": {
                 "hardware_services": [
-                  "Serial framing and CRC generation/checking",
-                  "Destination filtering before CPU interrupt",
-                  "Complete-frame buffering",
-                  "Packet-level interrupts and receiver-ready reporting"
+                  "Message building and 32-bit check in the controller chip",
+                  "Address comparison before the processor is called",
+                  "Whole-message buffering in the card's memory",
+                  "Collision handling and waiting time in the controller chip",
+                  "One interrupt for each whole message"
                 ],
                 "local_packet_ram_target_bytes": 4096,
-                "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
-                "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
-                "host_service": "No per-byte interrupt requirement. At 250 kbit/s a 4 MHz computer has 128 processor clocks for each byte and a 6 MHz Berenice has 192. The 8-bit computers stay at 250 kbit/s; the faster processor gives Berenice more margin, not a higher rate."
+                "buffer_policy": "4 KB of static memory on the card, additional to the computer's memory. It holds one message being sent and at least one message received.",
+                "flow_control": "None on the link. A message that arrives while the card's memory is full is lost, and TCP sends it again.",
+                "host_service": "No per-byte interrupt. The controller calls the processor once for each whole message, so the 4 MHz and 6 MHz processors both serve the card."
               }
             },
             "host_qualification": {
@@ -1949,11 +1947,10 @@
                   "technology.logix_lan100_link"
                 ],
                 "supported_rates_kbps": [
-                  100,
-                  250
+                  128
                 ],
-                "qualified_max_rate_kbps": 250,
-                "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                "qualified_max_rate_kbps": 128,
+                "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
                 "computer_id": "device.base_computer.aurelia"
               },
               "device.base_computer.aurelia_plus": {
@@ -1962,11 +1959,10 @@
                   "technology.logix_lan100_link"
                 ],
                 "supported_rates_kbps": [
-                  100,
-                  250
+                  128
                 ],
-                "qualified_max_rate_kbps": 250,
-                "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                "qualified_max_rate_kbps": 128,
+                "rate_policy": "The card runs at the slow HelixCord rate only and joins hubs set to that rate.",
                 "computer_id": "device.base_computer.aurelia_plus"
               }
             }
@@ -1983,6 +1979,13 @@
               "id": "line_2",
               "target": {
                 "record_id": "base_part.device.network_card_aurelia.z80_host_interface"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_10",
+              "target": {
+                "record_id": "base_part.helixcord_controller"
               },
               "quantity": 1
             },
@@ -2041,17 +2044,17 @@
             {
               "number": 1,
               "kind": "testing",
-              "description": "Host bus/mapper interface, controller or sequencer, serial framing/CRC logic, RAM/FIFO, firmware ROM, differential data and clock transceivers, port connector, protection/termination and cable. Specify Z80 CPU-service latency and buffers"
+              "description": "Test each card on a hub at every rate it supports: sending, receiving, collision and recovery."
             },
             {
               "number": 2,
               "kind": "testing",
-              "description": "bind the supplied OS media and any RAM prerequisite to the kit BOM."
+              "description": "Write the card's worldwide address into it at the factory and print it on the card."
             },
             {
               "number": 3,
               "kind": "testing",
-              "description": "Implement host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits. Qualify serial electronics and worst-case CPU service at each advertised rate; select actual RAM parts and freeze frame/MTU limits before release."
+              "description": "Qualify cable length and line parts at each rate, and the processor's load when messages arrive at the full rate."
             }
           ],
           "expansion_socket_groups": [
@@ -2079,20 +2082,20 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits."
+          "description": "Network controller chip, 4 KB message memory, twisted-pair line parts and a factory-set worldwide address."
         }
       ],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Network connection and link behaviour",
-            "description": "This adapter connects {host_base_computer_aurelia} and {host_base_computer_aurelia_plus} to Logix LAN.\n\nThe adapter carries {tcpip_stack_id} over {link_protocol_id}. Discovery starts at {startup_rate_kbps} kbit/s. Aurelia supports {aurelia_rates_kbps} kbit/s; Berenice supports {aurelia_plus_rates_kbps} kbit/s. Firmware enforces each host’s highest listed rate as its ceiling. The negotiated common rate must also satisfy every admitted station and qualified link.\n\nGrant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes."
+            "chapter_name": "Network connection",
+            "description": "This card connects {host_base_computer_aurelia} and {host_base_computer_aurelia_plus} to a HelixCord hub.\n\nIt carries {tcpip_stack_id} over {link_protocol_id}. It starts at {startup_rate_kbps} kbit/s, its only rate: Aurelia runs at {aurelia_rates_kbps} kbit/s and Berenice at {aurelia_plus_rates_kbps} kbit/s. It joins hubs set to that rate. A server with a card for each rate passes its messages to the faster network."
           },
           {
             "number": 2,
-            "chapter_name": "Packet buffering and host service",
-            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM.\n\nAt the respective host ceilings, Aurelia and Berenice have 128 CPU clocks per raw byte at 4 MHz. These budgets require worst-case service-latency testing; a persistently slow host may advertise a lower configured ceiling."
+            "chapter_name": "Message memory and host service",
+            "description": "The controller chip builds and checks messages, ignores those for other addresses, handles collisions and keeps whole messages in {packet_ram_target_bytes} bytes of memory on the card. It calls the processor once for each message, never for single bytes."
           }
         ],
         "parameters": [
@@ -2109,7 +2112,7 @@
           {
             "key": "link_protocol_id",
             "ref_id": "technology.logix_lan100_link",
-            "ref_role": "Negotiation and shared-medium protocol implemented by the adapter"
+            "ref_role": "Messages, addresses and sending rule implemented by the card"
           },
           {
             "key": "tcpip_stack_id",
@@ -2118,15 +2121,15 @@
           },
           {
             "key": "startup_rate_kbps",
-            "value": 100
+            "value": 128
           },
           {
             "key": "aurelia_rates_kbps",
-            "value": "100, 250"
+            "value": "128"
           },
           {
             "key": "aurelia_plus_rates_kbps",
-            "value": "100, 250"
+            "value": "128"
           },
           {
             "key": "packet_ram_target_bytes",
@@ -2139,7 +2142,7 @@
       "id": "device.network_card_artemis",
       "name": "Logix Corinna network interface",
       "kind": "expansion_card",
-      "description": "Logix Corinna network interface",
+      "description": "HelixCord network card for the 32-bit Logix computers, at 1 Mbit/s or 128 kbit/s as its hub is set.",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -2164,7 +2167,7 @@
               "device.base_computer.artemis_pro",
               "device.base_computer.erina"
             ],
-            "packaging": "Removable 32-bit Plug and Execute NIC; one fitted as standard in networking-era Corinna and PRO, and separately offered for earlier Corinna upgrades. Electrical implementation remains open.",
+            "packaging": "Removable 32-bit Plug and Execute NIC; one fitted as standard in networking-era Corinna and PRO, and separately offered for earlier Corinna upgrades.",
             "slot_count": 1,
             "specification": {
               "link_layer_id": "technology.logix_lan100_link",
@@ -2176,13 +2179,11 @@
                   ],
                   "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
                   "supported_rates_kbps": [
-                    100,
-                    250,
-                    500,
+                    128,
                     1000
                   ],
                   "qualified_max_rate_kbps": 1000,
-                  "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                  "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
                   "computer_id": "device.base_computer.artemis"
                 },
                 {
@@ -2193,29 +2194,28 @@
                   "server_role": true,
                   "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
                   "supported_rates_kbps": [
-                    100,
-                    250,
-                    500,
+                    128,
                     1000
                   ],
                   "qualified_max_rate_kbps": 1000,
-                  "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                  "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
                   "computer_id": "device.base_computer.artemis_pro"
                 }
               ],
-              "startup_rate_kbps": 100,
+              "startup_rate_kbps": 128,
               "local_packet_ram_target_bytes": 4096,
               "adapter_requirements": {
                 "hardware_services": [
-                  "Serial framing and CRC generation/checking",
-                  "Destination filtering before CPU interrupt",
-                  "Complete-frame buffering",
-                  "Packet-level interrupts and receiver-ready reporting"
+                  "Message building and 32-bit check in the controller chip",
+                  "Address comparison before the processor is called",
+                  "Whole-message buffering in the card's memory",
+                  "Collision handling and waiting time in the controller chip",
+                  "One interrupt for each whole message"
                 ],
                 "local_packet_ram_target_bytes": 4096,
-                "buffer_policy": "Local adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.",
-                "flow_control": "Grant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.",
-                "host_service": "No per-byte interrupt requirement. Aurelia and Berenice at 250 kbit/s have 128 CPU clocks per raw byte at 4 MHz. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling."
+                "buffer_policy": "4 KB of static memory on the card, additional to the computer's memory. It holds one message being sent and at least one message received.",
+                "flow_control": "None on the link. A message that arrives while the card's memory is full is lost, and TCP sends it again.",
+                "host_service": "No per-byte interrupt. The controller calls the processor once for each whole message."
               }
             },
             "planned_compatible_with": [
@@ -2231,13 +2231,11 @@
                 ],
                 "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
                 "supported_rates_kbps": [
-                  100,
-                  250,
-                  500,
+                  128,
                   1000
                 ],
                 "qualified_max_rate_kbps": 1000,
-                "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
                 "computer_id": "device.base_computer.artemis"
               },
               "device.base_computer.artemis_pro": {
@@ -2248,13 +2246,11 @@
                 "server_role": true,
                 "implementation": "One removable NIC occupying one of the four general-purpose expansion slots; not additional integrated circuitry.",
                 "supported_rates_kbps": [
-                  100,
-                  250,
-                  500,
+                  128,
                   1000
                 ],
                 "qualified_max_rate_kbps": 1000,
-                "rate_policy": "Firmware-enforced host ceiling; actual common network rate also depends on every admitted station and qualified link.",
+                "rate_policy": "The card supports both HelixCord rates and follows the rate of its hub.",
                 "computer_id": "device.base_computer.artemis_pro"
               },
               "device.base_computer.athena": {
@@ -2277,6 +2273,13 @@
               "id": "line_2",
               "target": {
                 "record_id": "base_part.device.network_card_artemis.32_bit_slot_interface_and_pio_dma_selection"
+              },
+              "quantity": 1
+            },
+            {
+              "id": "line_10",
+              "target": {
+                "record_id": "base_part.helixcord_controller"
               },
               "quantity": 1
             },
@@ -2335,17 +2338,17 @@
             {
               "number": 1,
               "kind": "testing",
-              "description": "Choose physical implementation. A practical first-costing baseline is one common removable NIC installed in new systems and sold for upgrades"
+              "description": "Test each card on a hub at every rate it supports: sending, receiving, collision and recovery."
             },
             {
               "number": 2,
               "kind": "testing",
-              "description": "this is a proposal. Specify 32-bit slot decode, buffer widths, PIO versus DMA, controller/firmware, link electronics, cable and assembly test."
+              "description": "Write the card's worldwide address into it at the factory and print it on the card."
             },
             {
               "number": 3,
               "kind": "testing",
-              "description": "Implement host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits. Qualify serial electronics and worst-case CPU service at each advertised rate; select actual RAM parts and freeze frame/MTU limits before release."
+              "description": "Qualify cable length and line parts at each rate, and the processor's load when messages arrive at the full rate."
             }
           ],
           "expansion_socket_groups": [
@@ -2373,7 +2376,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Host-specific rate advertisement, hardware framing/CRC and destination filtering, 4 KiB local packet-RAM target, packet interrupts and receiver credits."
+          "description": "Network controller chip, 4 KB message memory, twisted-pair line parts and a factory-set worldwide address."
         }
       ],
       "technical_specification": {
@@ -2381,17 +2384,17 @@
           {
             "number": 1,
             "chapter_name": "Host connection and purpose",
-            "description": "This removable 32-bit Plug and Execute adapter occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It fits every computer of the family, including those sold before May 1981; the server has one fitted.\n\nThe same baseline is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}."
+            "description": "This removable 32-bit Plug and Execute card occupies one general-purpose slot on {host_base_computer_artemis} and {host_base_computer_artemis_pro}. It fits every computer of the family, including those sold before May 1981; the server has one fitted.\n\nThe same card is planned for {planned_base_computer_athena} and {planned_base_computer_athena_server}."
           },
           {
             "number": 2,
-            "chapter_name": "Rates and shared-medium operation",
-            "description": "The adapter carries {tcpip_stack_id} over {link_protocol_id}. Discovery starts at {startup_rate_kbps} kbit/s. Both recorded hosts support {supported_rates_kbps} kbit/s. Firmware enforces each host’s highest listed rate as its ceiling. The negotiated common rate must also satisfy every admitted station and qualified link.\n\nGrant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes."
+            "chapter_name": "Rates",
+            "description": "The card carries {tcpip_stack_id} over {link_protocol_id}. It supports {supported_rates_kbps} kbit/s. At start-up it measures the idle signal of its hub, beginning at {startup_rate_kbps} kbit/s, and follows the hub's rate. A server holds one card for each hub and passes messages between them."
           },
           {
             "number": 3,
-            "chapter_name": "Packet buffering and host service",
-            "description": "Hardware performs framing and CRC checks, rejects frames for other destinations before interrupting the CPU, buffers complete frames, and reports receiver readiness through packet-level interrupts. Local packet RAM targets {packet_ram_target_bytes} bytes in addition to system RAM.\n\nThe host services whole packets, without per-byte interrupts. A persistently slow host may advertise a lower configured ceiling."
+            "chapter_name": "Message memory and host service",
+            "description": "The controller chip builds and checks messages, ignores those for other addresses, handles collisions and keeps whole messages in {packet_ram_target_bytes} bytes of memory on the card. It calls the processor once for each message, never for single bytes."
           }
         ],
         "parameters": [
@@ -2418,7 +2421,7 @@
           {
             "key": "link_protocol_id",
             "ref_id": "technology.logix_lan100_link",
-            "ref_role": "Negotiation and shared-medium protocol implemented by the adapter"
+            "ref_role": "Messages, addresses and sending rule implemented by the card"
           },
           {
             "key": "tcpip_stack_id",
@@ -2427,11 +2430,11 @@
           },
           {
             "key": "startup_rate_kbps",
-            "value": 100
+            "value": 128
           },
           {
             "key": "supported_rates_kbps",
-            "value": "100, 250, 500, 1000"
+            "value": "128 and 1000"
           },
           {
             "key": "packet_ram_target_bytes",
@@ -2444,7 +2447,7 @@
       "id": "device.network_hub.4_port",
       "name": "Logix 4-port network hub/repeater",
       "kind": "network_device",
-      "description": "Logix 4-port network hub/repeater",
+      "description": "HelixCord hub with 4 ports, set to 1 Mbit/s or 128 kbit/s",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -2465,17 +2468,15 @@
           },
           "technical_definition": {
             "specification": {
-              "role": "Active star shared-rate LogixLAN repeater/arbiter",
-              "media_access_control": "One receiver-credit-aware transmit grant at a time; common-rate streaming repetition, with coordinated discovery, qualification and fallback.",
+              "role": "HelixCord hub: repeater and collision detector",
+              "media_access_control": "Repeats what one port sends to all other ports; when two ports send at once it sends the collision signal to every port.",
               "supported_rates_kbps": [
-                100,
-                250,
-                500,
+                128,
                 1000
               ],
-              "startup_rate_kbps": 100,
+              "startup_rate_kbps": 128,
               "maximum_shared_raw_rate_kbps": 1000,
-              "rate_scope": "One common rate across all admitted stations; one transmitter at a time. Port count does not multiply shared bandwidth. Application throughput is lower and remains unvalidated.",
+              "rate_scope": "One rate for the whole hub, set by a switch on the hub. All ports share that rate; more ports do not add capacity.",
               "negotiation_id": "technology.logix_lan100_link",
               "port_count": 4
             }
@@ -2528,7 +2529,7 @@
             {
               "number": 1,
               "kind": "testing",
-              "description": "Qualify this 4-port SKU with a shared selectable clock, negotiation/recovery firmware and receiver-credit-aware arbiter. Forward by streaming at one common rate; no per-port rate conversion. Qualify cables, fault isolation and diagnostics at 100/250/500/1000 kbit/s. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+              "description": "Test this 4-port hub at both rates: repeating, collision detection on every pair of ports, isolation of a faulty port, and a chain of hubs."
             }
           ],
           "expansion_socket_groups": [
@@ -2555,15 +2556,15 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Shared selectable clock, negotiation and recovery firmware and receiver-credit-aware arbiter. Forwards by streaming at one common rate of 100, 250, 500 or 1000 kbit/s; no per-port rate conversion. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+          "description": "Repeater and collision detector with a rate switch for 1 Mbit/s or 128 kbit/s; no storing of messages and no conversion between rates."
         }
       ],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Shared-rate LAN repeater",
-            "description": "This active-star repeater connects {port_count} stations using {link_protocol_id}. The supported raw rates are {supported_rates_kbps} kbit/s, with discovery beginning at the lowest rate. All admitted stations share one negotiated rate and one transmitter at a time; additional ports do not multiply bandwidth.\n\nThe arbiter grants transmission only when the intended receivers have complete-frame credit. It coordinates discovery, link qualification and fallback while repeating traffic at the common rate. Application throughput is lower than raw line rate and remains unvalidated."
+            "chapter_name": "Hub",
+            "description": "This hub connects {port_count} computers using {link_protocol_id}. A switch sets it to one of {supported_rates_kbps} kbit/s, and while idle it sends a signal at that rate so that cards can follow it.\n\nThe hub repeats what one port sends to all other ports and signals a collision when two ports send at once. All ports share one rate and one message at a time; more ports do not add capacity. A port may connect to another hub."
           }
         ],
         "parameters": [
@@ -2574,11 +2575,11 @@
           {
             "key": "link_protocol_id",
             "ref_id": "technology.logix_lan100_link",
-            "ref_role": "Station discovery, rate negotiation and transmit-grant protocol"
+            "ref_role": "Messages, sending rule and collision signal"
           },
           {
             "key": "supported_rates_kbps",
-            "value": "100, 250, 500, 1000"
+            "value": "1000 or 128"
           }
         ]
       }
@@ -2587,7 +2588,7 @@
       "id": "device.network_hub.8_port",
       "name": "Logix 8-port network hub/repeater",
       "kind": "network_device",
-      "description": "Logix 8-port network hub/repeater",
+      "description": "HelixCord hub with 8 ports, set to 1 Mbit/s or 128 kbit/s",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -2608,17 +2609,15 @@
           },
           "technical_definition": {
             "specification": {
-              "role": "Active star shared-rate LogixLAN repeater/arbiter",
-              "media_access_control": "One receiver-credit-aware transmit grant at a time; common-rate streaming repetition, with coordinated discovery, qualification and fallback.",
+              "role": "HelixCord hub: repeater and collision detector",
+              "media_access_control": "Repeats what one port sends to all other ports; when two ports send at once it sends the collision signal to every port.",
               "supported_rates_kbps": [
-                100,
-                250,
-                500,
+                128,
                 1000
               ],
-              "startup_rate_kbps": 100,
+              "startup_rate_kbps": 128,
               "maximum_shared_raw_rate_kbps": 1000,
-              "rate_scope": "One common rate across all admitted stations; one transmitter at a time. Port count does not multiply shared bandwidth. Application throughput is lower and remains unvalidated.",
+              "rate_scope": "One rate for the whole hub, set by a switch on the hub. All ports share that rate; more ports do not add capacity.",
               "negotiation_id": "technology.logix_lan100_link",
               "port_count": 8
             }
@@ -2671,7 +2670,7 @@
             {
               "number": 1,
               "kind": "testing",
-              "description": "Qualify this 8-port SKU with a shared selectable clock, negotiation/recovery firmware and receiver-credit-aware arbiter. Forward by streaming at one common rate; no per-port rate conversion. Qualify cables, fault isolation and diagnostics at 100/250/500/1000 kbit/s. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+              "description": "Test this 8-port hub at both rates: repeating, collision detection on every pair of ports, isolation of a faulty port, and a chain of hubs."
             }
           ],
           "expansion_socket_groups": [
@@ -2698,15 +2697,15 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Shared selectable clock, negotiation and recovery firmware and receiver-credit-aware arbiter. Forwards by streaming at one common rate of 100, 250, 500 or 1000 kbit/s; no per-port rate conversion. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+          "description": "Repeater and collision detector with a rate switch for 1 Mbit/s or 128 kbit/s; no storing of messages and no conversion between rates."
         }
       ],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Shared-rate LAN repeater",
-            "description": "This active-star repeater connects {port_count} stations using {link_protocol_id}. The supported raw rates are {supported_rates_kbps} kbit/s, with discovery beginning at the lowest rate. All admitted stations share one negotiated rate and one transmitter at a time; additional ports do not multiply bandwidth.\n\nThe arbiter grants transmission only when the intended receivers have complete-frame credit. It coordinates discovery, link qualification and fallback while repeating traffic at the common rate. Application throughput is lower than raw line rate and remains unvalidated."
+            "chapter_name": "Hub",
+            "description": "This hub connects {port_count} computers using {link_protocol_id}. A switch sets it to one of {supported_rates_kbps} kbit/s, and while idle it sends a signal at that rate so that cards can follow it.\n\nThe hub repeats what one port sends to all other ports and signals a collision when two ports send at once. All ports share one rate and one message at a time; more ports do not add capacity. A port may connect to another hub."
           }
         ],
         "parameters": [
@@ -2717,11 +2716,11 @@
           {
             "key": "link_protocol_id",
             "ref_id": "technology.logix_lan100_link",
-            "ref_role": "Station discovery, rate negotiation and transmit-grant protocol"
+            "ref_role": "Messages, sending rule and collision signal"
           },
           {
             "key": "supported_rates_kbps",
-            "value": "100, 250, 500, 1000"
+            "value": "1000 or 128"
           }
         ]
       }
@@ -2730,7 +2729,7 @@
       "id": "device.network_hub.16_port",
       "name": "Logix 16-port network hub/repeater",
       "kind": "network_device",
-      "description": "Logix 16-port network hub/repeater",
+      "description": "HelixCord hub with 16 ports, set to 1 Mbit/s or 128 kbit/s",
       "provider_actor_ids": [
         "actor.logix"
       ],
@@ -2751,17 +2750,15 @@
           },
           "technical_definition": {
             "specification": {
-              "role": "Active star shared-rate LogixLAN repeater/arbiter",
-              "media_access_control": "One receiver-credit-aware transmit grant at a time; common-rate streaming repetition, with coordinated discovery, qualification and fallback.",
+              "role": "HelixCord hub: repeater and collision detector",
+              "media_access_control": "Repeats what one port sends to all other ports; when two ports send at once it sends the collision signal to every port.",
               "supported_rates_kbps": [
-                100,
-                250,
-                500,
+                128,
                 1000
               ],
-              "startup_rate_kbps": 100,
+              "startup_rate_kbps": 128,
               "maximum_shared_raw_rate_kbps": 1000,
-              "rate_scope": "One common rate across all admitted stations; one transmitter at a time. Port count does not multiply shared bandwidth. Application throughput is lower and remains unvalidated.",
+              "rate_scope": "One rate for the whole hub, set by a switch on the hub. All ports share that rate; more ports do not add capacity.",
               "negotiation_id": "technology.logix_lan100_link",
               "port_count": 16
             }
@@ -2814,7 +2811,7 @@
             {
               "number": 1,
               "kind": "testing",
-              "description": "Qualify this 16-port SKU with a shared selectable clock, negotiation/recovery firmware and receiver-credit-aware arbiter. Forward by streaming at one common rate; no per-port rate conversion. Qualify cables, fault isolation and diagnostics at 100/250/500/1000 kbit/s. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+              "description": "Test this 16-port hub at both rates: repeating, collision detection on every pair of ports, isolation of a faulty port, and a chain of hubs."
             }
           ],
           "expansion_socket_groups": [
@@ -2841,15 +2838,15 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Shared selectable clock, negotiation and recovery firmware and receiver-credit-aware arbiter. Forwards by streaming at one common rate of 100, 250, 500 or 1000 kbit/s; no per-port rate conversion. Port count does not multiply the maximum 1 Mbit/s shared raw capacity."
+          "description": "Repeater and collision detector with a rate switch for 1 Mbit/s or 128 kbit/s; no storing of messages and no conversion between rates."
         }
       ],
       "technical_specification": {
         "chapters": [
           {
             "number": 1,
-            "chapter_name": "Shared-rate LAN repeater",
-            "description": "This active-star repeater connects {port_count} stations using {link_protocol_id}. The supported raw rates are {supported_rates_kbps} kbit/s, with discovery beginning at the lowest rate. All admitted stations share one negotiated rate and one transmitter at a time; additional ports do not multiply bandwidth.\n\nThe arbiter grants transmission only when the intended receivers have complete-frame credit. It coordinates discovery, link qualification and fallback while repeating traffic at the common rate. Application throughput is lower than raw line rate and remains unvalidated."
+            "chapter_name": "Hub",
+            "description": "This hub connects {port_count} computers using {link_protocol_id}. A switch sets it to one of {supported_rates_kbps} kbit/s, and while idle it sends a signal at that rate so that cards can follow it.\n\nThe hub repeats what one port sends to all other ports and signals a collision when two ports send at once. All ports share one rate and one message at a time; more ports do not add capacity. A port may connect to another hub."
           }
         ],
         "parameters": [
@@ -2860,11 +2857,11 @@
           {
             "key": "link_protocol_id",
             "ref_id": "technology.logix_lan100_link",
-            "ref_role": "Station discovery, rate negotiation and transmit-grant protocol"
+            "ref_role": "Messages, sending rule and collision signal"
           },
           {
             "key": "supported_rates_kbps",
-            "value": "100, 250, 500, 1000"
+            "value": "1000 or 128"
           }
         ]
       }

@@ -4568,9 +4568,9 @@
     },
     {
       "id": "base_part.device.network_card_aurelia.network_controller_framing_crc_and_buffers",
-      "name": "network controller framing CRC and buffers",
+      "name": "message memory, 4 KB static memory, with address decoding",
       "kind": "supplied_assembly",
-      "description": "network controller framing CRC and buffers",
+      "description": "message memory, 4 KB static memory, with address decoding",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -4585,7 +4585,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Hardware framing/CRC and address filtering; 4 KiB local packet RAM target, complete-frame credits and packet interrupts."
+          "description": "Holds one message being sent and at least one received; read and written by the network controller chip and by the computer."
         },
         {
           "number": 2,
@@ -4619,9 +4619,9 @@
     },
     {
       "id": "base_part.device.network_card_aurelia.differential_data_and_clock_transceivers",
-      "name": "differential data and clock transceivers",
+      "name": "twisted-pair line drivers and receivers",
       "kind": "supplied_assembly",
-      "description": "differential data and clock transceivers",
+      "description": "twisted-pair line drivers and receivers",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -4635,6 +4635,11 @@
       "requirements": [
         {
           "number": 1,
+          "kind": "testing",
+          "description": "Balanced drivers and receivers for the sending pair and the receiving pair, with detection of the hub's idle and collision signals."
+        },
+        {
+          "number": 2,
           "kind": "testing",
           "description": "One complete set per device."
         }
@@ -4722,9 +4727,9 @@
     },
     {
       "id": "base_part.device.network_card_artemis.network_controller_framing_crc_and_buffers",
-      "name": "network controller framing CRC and buffers",
+      "name": "message memory, 4 KB static memory, with address decoding",
       "kind": "supplied_assembly",
-      "description": "network controller framing CRC and buffers",
+      "description": "message memory, 4 KB static memory, with address decoding",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -4739,7 +4744,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Hardware framing/CRC and address filtering; 4 KiB local packet RAM target, complete-frame credits and packet interrupts."
+          "description": "Holds one message being sent and at least one received; read and written by the network controller chip and by the computer."
         },
         {
           "number": 2,
@@ -4773,9 +4778,9 @@
     },
     {
       "id": "base_part.device.network_card_artemis.differential_data_and_clock_transceivers",
-      "name": "differential data and clock transceivers",
+      "name": "twisted-pair line drivers and receivers",
       "kind": "supplied_assembly",
-      "description": "differential data and clock transceivers",
+      "description": "twisted-pair line drivers and receivers",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -4789,6 +4794,11 @@
       "requirements": [
         {
           "number": 1,
+          "kind": "testing",
+          "description": "Balanced drivers and receivers for the sending pair and the receiving pair, with detection of the hub's idle and collision signals."
+        },
+        {
+          "number": 2,
           "kind": "testing",
           "description": "One complete set per device."
         }
@@ -4870,9 +4880,9 @@
     },
     {
       "id": "base_part.device.network_hub.shared_arbiter_clock_and_firmware",
-      "name": "shared arbiter clock and firmware",
+      "name": "repeater, collision detector and rate switch",
       "kind": "supplied_assembly",
-      "description": "shared arbiter clock and firmware",
+      "description": "repeater, collision detector and rate switch",
       "supply_form": "supplied_set",
       "manufacturer_actor_id": "actor.logix",
       "supplier_actor_ids": [
@@ -4887,7 +4897,7 @@
         {
           "number": 1,
           "kind": "testing",
-          "description": "Common 100/250/500/1000 kbit/s distributed clock, coordinated negotiation/discovery/fallback and receiver-ready grants. 10 MHz reference with divisors 100/40/20/10; no per-port rate conversion."
+          "description": "Repeats one port to all others, sends the collision signal when two ports are active, generates the idle signal at 1 Mbit/s or 128 kbit/s as switched."
         },
         {
           "number": 2,
@@ -13570,6 +13580,53 @@
           {
             "key": "capacity_mb",
             "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "base_part.helixcord_controller",
+      "name": "AION network controller",
+      "kind": "integrated_circuit",
+      "description": "Controller chip for HelixCord and Ethernet. It builds and checks messages, compares addresses, handles collisions and the waiting time, and passes whole messages to the card's memory. One chip serves 128 kbit/s and 1 Mbit/s on twisted pair and, with different line parts, 10 Mbit/s on coaxial cable. Its design is supplied to AION Labs like that of the processor and is ready for the cards of May 1981.",
+      "supply_form": "individual_part",
+      "manufacturer_actor_id": "actor.labs",
+      "supplier_actor_ids": [
+        "actor.labs"
+      ],
+      "manufacturer_part_number": null,
+      "manufacturer_name": "AION Labs",
+      "technology_ids": [
+        "technology.logix_lan100_link"
+      ],
+      "technical_definition": {},
+      "specification": [],
+      "requirements": [],
+      "technical_specification": {
+        "chapters": [
+          {
+            "number": 1,
+            "chapter_name": "Network control",
+            "description": "The controller implements {link_protocol_id} at {rates_kbps} kbit/s. It uses {address_bits}-bit addresses and a {check_bits}-bit check and works with a message memory outside the chip."
+          }
+        ],
+        "parameters": [
+          {
+            "key": "link_protocol_id",
+            "ref_id": "technology.logix_lan100_link",
+            "ref_role": "Messages, addresses and sending rule implemented by the chip"
+          },
+          {
+            "key": "rates_kbps",
+            "value": "128, 1000 and 10000"
+          },
+          {
+            "key": "address_bits",
+            "value": 48
+          },
+          {
+            "key": "check_bits",
+            "value": 32
           }
         ]
       }

@@ -4750,7 +4750,7 @@
       "id": "process.open_oem_platform",
       "title": "Open platform publication and IEEE standardization",
       "kind": "development",
-      "description": "Five independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope.",
+      "description": "Four independent industry bodies prepare open interface specifications and coordinate distribution of their submissions. Each board manages revisions in its own scope. The network is handled in the IEEE committee on local networks.",
       "participant": [
         {
           "actor_id": "actor.logix",
@@ -4808,7 +4808,7 @@
         {
           "number": 6,
           "type": "action",
-          "description": "LogixLAN access method and IEEE Project 802 liaison.",
+          "description": "HelixCord as a wiring option of Ethernet in IEEE Project 802.",
           "process_id": "process.interface_lan"
         },
         {
@@ -4834,7 +4834,7 @@
         },
         {
           "type": "action",
-          "description": "From 1985 evaluate IEEE 802.3 adapters and mixed installations. Preserve TCP/IP services across both links. As interoperability and demand permit, move new installations to Ethernet, maintain legacy equipment and transfer ongoing Ethernet work to the relevant IEEE group.",
+          "description": "Join HelixCord networks and coaxial Ethernet networks through servers that hold a card for each. The messages are the same, so TCP/IP services pass unchanged.",
           "number": 11
         }
       ],
@@ -6484,29 +6484,33 @@
     },
     {
       "id": "process.interface_lan",
-      "title": "LogixLAN access method and IEEE Project 802 liaison",
+      "title": "HelixCord in IEEE Project 802",
       "kind": "development",
-      "description": "Examine the polled shared link as a candidate for IEEE local network work.",
+      "description": "Logix and Corvus take part in the IEEE committee on local networks from its first meeting and bring HelixCord to it as a low-cost wiring option of Ethernet. There is no consortium for the network: the committee is open, and other makers join the work there.",
       "participant": [
         {
-          "actor_id": "actor.consortium_lan",
-          "role": "prepares and maintains the consortium specification"
+          "actor_id": "actor.logix",
+          "role": "proposer; cards, hubs and server"
+        },
+        {
+          "actor_id": "actor.corvus",
+          "role": "proposer; cards and network disks"
         },
         {
           "actor_id": "actor.smc",
-          "role": "multi-OEM adapter engineering"
-        },
-        {
-          "actor_id": "actor.logix",
-          "role": "hub and host integration"
+          "role": "independent card"
         },
         {
           "actor_id": "actor.vector",
           "role": "independent hub"
         },
         {
-          "actor_id": "actor.corvus",
-          "role": "network storage workload"
+          "actor_id": "actor.labs",
+          "role": "network controller chip"
+        },
+        {
+          "actor_id": "actor.ieee_802",
+          "role": "committee"
         }
       ],
       "subject_ids": [
@@ -6515,7 +6519,7 @@
       ],
       "period": {
         "start": {
-          "value": "1982-03",
+          "value": "1980-02",
           "precision": "month"
         },
         "end": {
@@ -6527,35 +6531,46 @@
         {
           "number": 1,
           "type": "acceptance_criterion",
-          "description": "Record grant timing, shared-rate selection and recovery with mixed equipment. An IEEE project requires a willing sponsor and a distinct scope."
+          "description": "The committee adopts a wiring option when equipment of several makers works together and several chip sources exist."
         }
       ],
       "steps": [
         {
           "number": 1,
-          "type": "agreement_basis",
-          "description": "Constitute the board.",
-          "event_id": "event.consortium_lan_founded"
+          "type": "action",
+          "description": "Attend the committee from its first meeting.",
+          "event_id": "event.ieee802_first_meeting"
         },
         {
           "number": 2,
           "type": "action",
-          "description": "Seek informal Project 802 liaison and review grant timing with the independent hub and adapter engineers."
+          "description": "Present the twisted-pair option before the products appear.",
+          "event_id": "event.helixcord_proposed_802"
         },
         {
           "number": 3,
-          "type": "qualification",
-          "description": "Review the recorded implementation trial.",
-          "event_id": "event.logixlan_mixed_equipment_trial"
+          "type": "action",
+          "description": "Present the network at NCC on 4 May 1981 and publish HelixCord for any maker."
         },
         {
           "number": 4,
+          "type": "action",
+          "description": "Bring the network controller under the design team's control so that licensees can make it.",
+          "event_id": "event.aion_design_network_controller"
+        },
+        {
+          "number": 5,
+          "type": "qualification",
+          "description": "Show equipment of independent makers working together.",
+          "event_id": "event.logixlan_mixed_equipment_trial"
+        },
+        {
+          "number": 6,
           "type": "deliverable",
-          "description": "Document common-rate negotiation and fault recovery in 1984. Request a Project 802 scope review for the physical and data-link layers. Publish IP carriage separately."
+          "description": "Carry the twisted-pair option through the committee's ballots. The date of adoption is decided at the review of its year."
         }
       ],
-      "outcomes": [],
-      "agreement_id": "agreement.consortium_lan_charter"
+      "outcomes": []
     },
     {
       "id": "process.interface_video",
