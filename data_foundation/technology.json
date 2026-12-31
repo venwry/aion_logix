@@ -1419,7 +1419,7 @@
         {
           "number": 1,
           "chapter_name": "Portable networking over a local link",
-          "description": "The network protocol is {Network protocol}, carried by {Link layer reference}. Keeping the internet protocols above the local link permits future physical links to preserve higher-level software interfaces.\n\nIP is kept above the Logix-specific physical/data-link layer so future faster link technologies can preserve higher-level software.\n\nCommon network protocol stack across Aurelia GlyphOS CP/M and Corinna/Kinetix clients and servers.",
+          "description": "The network protocol is {Network protocol}, carried by {Link layer reference}. Keeping the internet protocols above the local link permits future physical links to preserve higher-level software interfaces.\n\nIP is kept above the link, so that HelixCord at either rate, the coaxial Ethernet and later links carry the same programs.\n\nCommon network protocol stack across Aurelia GlyphOS CP/M and Corinna/Kinetix clients and servers.",
           "parameters": [
             {
               "key": "Network protocol",
@@ -1435,24 +1435,25 @@
     },
     {
       "id": "technology.logix_lan100_link",
-      "name": "LogixLAN physical and data-link standard",
+      "name": "HelixCord twisted-pair network",
       "kind": "hardware_standard",
-      "description": "LogixLAN negotiated-rate physical and data-link standard",
+      "description": "HelixCord: Ethernet messages on twisted-pair cable through a hub",
       "owner_actor_ids": [
-        "actor.logix"
+        "actor.logix",
+        "actor.corvus"
       ],
       "related_technology_ids": [],
       "specification": [
         {
           "number": 1,
-          "chapter_name": "Scope, chronology and profiles",
-          "description": "LogixLAN is the link under TCP/IP on Logix computers from May 1981: twisted-pair cable from each computer to a hub, which lets one computer send at a time. Logix and Corvus designed it together. It is chosen for its cost, a fraction of an Ethernet connection, and because it suits 8-bit and 32-bit computers alike. The rates of 100, 250, 500 and 1000 kbit/s belong to one standard; the hub chooses the highest rate that every connected computer supports, and 100 kbit/s is the rate at start-up and after a fault.",
+          "chapter_name": "Scope and name",
+          "description": "HelixCord is the network link of the Logix computers from May 1981, published for any maker. It carries the messages of the Ethernet specification of September 1980, with the same message format, the same worldwide addresses and the same rule for sending, over twisted-pair cable from each computer to a hub. Speed is lower and cost far lower than on the coaxial cable of that specification. Logix and Corvus designed it together; each maker builds under Xerox's licence. The name contains no maker's name, so that any maker can use it.\n\nThe identifier logix_lan100_link is kept for references.",
           "parameters": []
         },
         {
           "number": 2,
-          "chapter_name": "Shared network and cabling",
-          "description": "Stations connect through an active hub over {Cable} using {Connector}. The hub grants one transmitter at a time; this baseline is a shared network rather than independent switched links.\n\nHub-controlled polling grants transmit access to one station at a time, avoiding collision-detection hardware.\n\nStream the granted frame to other admitted ports at the common rate; destination filtering and CRC validation occur in adapters. No independent per-port rates, frame-store switching or rate conversion in the 1981 baseline.\n\nSimple, deterministic and inexpensive LAN implementation using technology comfortably available by 1981.\n\nThe network forms an active star through a multiport hub, repeater and arbiter.\n\nBalanced differential serial signalling is compatible in principle with EIA-422-class line drivers and receivers.\n\nCable pairs have distinct roles: pair 1 carries station-to-hub differential data; pair 2 carries hub-to-station differential data; pair 3 carries the hub-distributed synchronous clock and transmit-grant timing; pair 4 is reserved for diagnostics or later expansion.\n\nHDLC-inspired bit-oriented frames contain address and control fields and a 16-bit frame check sequence.\n\nThe adapter stores or configures a locally assigned link address; broadcast is supported.",
+          "chapter_name": "Cable and hub",
+          "description": "Each computer connects to a hub over {Cable} using {Connector}. One pair carries data from the computer to the hub and one from the hub to the computer; the other two are reserved.\n\nThe hub repeats what it receives on one port to all other ports. When two ports send at the same time the hub sends a collision signal to every port. No clock is distributed: each message carries its own timing.\n\nA hub may connect to another hub. The cable length and the number of hubs in a chain are design targets of {Segment length m} m and {Hub depth} hubs at the fast rate, to be confirmed by measurement.",
           "parameters": [
             {
               "key": "Connector",
@@ -1461,29 +1462,25 @@
             {
               "key": "Cable",
               "value": "four twisted pairs"
+            },
+            {
+              "key": "Segment length m",
+              "value": "250"
+            },
+            {
+              "key": "Hub depth",
+              "value": "3"
             }
           ]
         },
         {
           "number": 15,
-          "chapter_name": "Rates and host qualification",
-          "description": "Supported raw rates are {Supported rates kbps} kbit/s. Startup and fallback use {Startup rate kbps} kbit/s. Every admitted station shares the same negotiated rate, and host qualification constrains advertised capabilities.\n\nOne common rate across all admitted stations; one transmitter at a time. Port count does not multiply shared bandwidth. Application throughput is lower and remains unvalidated.\n\nThe stable logix_lan100_link identifier is retained for references; 100 denotes the mandatory startup/fallback rate, not the maximum rate.\n\nEach listed host requires qualification.\n\nThe fallback rate is {Fallback rate kbps} kbit/s; the maximum shared raw rate is {Maximum shared raw rate kbps} kbit/s. Host qualification covers {Qualified host}.",
+          "chapter_name": "Rates",
+          "description": "HelixCord has two rates: {Supported rates kbps} kbit/s. The fast rate serves the 32-bit computers. The slow rate serves the 8-bit computers and allows longer and poorer cable.\n\nA hub runs at one rate, set on the hub. While idle it sends a signal at its rate; a card that supports both rates measures that signal at start-up and follows its hub. A card for the slow rate only cannot join a fast hub.\n\nNetworks at different rates are joined by a computer that holds one card for each and passes whole messages between them. The messages need no translation. The 10 Mbit/s coaxial network of the Ethernet specification is joined in the same way.\n\nHost qualification covers {Qualified host}.",
           "parameters": [
             {
               "key": "Supported rates kbps",
-              "value": "100, 250, 500, 1000"
-            },
-            {
-              "key": "Startup rate kbps",
-              "value": "100"
-            },
-            {
-              "key": "Fallback rate kbps",
-              "value": "100"
-            },
-            {
-              "key": "Maximum shared raw rate kbps",
-              "value": "1000"
+              "value": "1000, 128"
             },
             {
               "key": "Qualified host",
@@ -1493,42 +1490,39 @@
         },
         {
           "number": 32,
-          "chapter_name": "Negotiation, admission and recovery",
-          "description": "The hub selects the highest rate supported by every admitted station and link. Changes are coordinated through acknowledgements, a quiet switch interval and test frames; failures return to the startup rate.\n\nIntersection of adapter hardware capability, firmware-enforced host qualification ceiling and configured cable/reliability limits. Platform ceilings are design qualification targets, not measured throughput claims.\n\nHub selects the highest rate in the intersection of its own capability and every admitted station/link capability. A 100-only station or link limits the whole network to 100 kbit/s.\n\nChoose the highest common candidate; announce a switch epoch and bounded idle interval at 100 kbit/s and collect acknowledgments from all admitted stations.\n\nDrain the current frame and stop grants before changing the distributed clock. Do not switch with a missing acknowledgment.\n\nRun bounded test frames on every admitted link at the candidate rate; resume normal grants only after every link passes.\n\nOn failed qualification or persistent link errors, return to 100 kbit/s for coordination, exclude the failed candidate and try the next lower common rate. If 100 fails, isolate the faulty port and report the fault.\n\nPeriodically drain traffic and open an announced 100 kbit/s discovery window. New stations join only after coordinated renegotiation; admitting a slower station lowers the common rate. Discovery windows consume shared bandwidth.\n\nAdapters use a timeout independent of the distributed bit clock. On lost clock/control or switch timeout, stop transmitting and await the hub at 100 kbit/s. The hub watchdog restores 100 kbit/s and a new negotiation epoch; never allow unilateral station transmission at a different rate.\n\nReset/start at 100 kbit/s; keep unadmitted ports isolated from normal traffic.\n\nPoll station identity, supported-rate bitmap, host profile and receiver capacity at 100 kbit/s.",
-          "parameters": []
+          "chapter_name": "Sending rule, addresses and messages",
+          "description": "A card sends when the cable is quiet. If the hub signals a collision, each sender stops, waits a random time that grows with repeated collisions, and tries again. This is the rule of the Ethernet specification.\n\nEvery card has a {Address bits}-bit address that is unique worldwide, given at the factory from the maker's block. Broadcast and group addresses follow the specification.\n\nA message has the format of the specification: destination, source, type, {Minimum data bytes} to {Maximum data bytes} bytes of data and a {Check bits}-bit check.",
+          "parameters": [
+            {
+              "key": "Address bits",
+              "value": "48"
+            },
+            {
+              "key": "Minimum data bytes",
+              "value": "46"
+            },
+            {
+              "key": "Maximum data bytes",
+              "value": "1500"
+            },
+            {
+              "key": "Check bits",
+              "value": "32"
+            }
+          ]
         },
         {
           "number": 43,
-          "chapter_name": "Clocking and buffered adapters",
-          "description": "Adapters offload framing and buffer complete frames. The local packet RAM target is {Adapter requirements local packet RAM target bytes} bytes, separate from host RAM. Receiver credit controls admission of complete frames before transmission.\n\nLocal adapter RAM, additional to host system RAM. Partition transmit/receive buffers and metadata; freeze maximum frame length and IP MTU to fit complete frames before implementation. Physical RAM chip count remains unresolved.\n\nGrant unicast only when the destination advertises credit for a complete frame; reserve that credit until completion. Broadcast requires credit from all intended admitted receivers. Timeouts revoke stale credits; bounded queues and retry/error reporting prevent indefinite blocking. Use flow control first for receiver pressure, not automatic rate changes.\n\nNo per-byte interrupt requirement. Aurelia at {Aurelia link rate} has {Aurelia CPU budget} per raw byte at {Aurelia CPU clock}; Berenice at {Plus link rate} has {Plus CPU budget} at {Plus CPU clock}. Validate worst-case service latency. A persistently slow host may advertise a lower configured ceiling.\n\nHub clock-divider reference only; does not require every adapter or host logic path to run at 10 MHz.\n\nAdapters must provide serial framing and CRC generation/checking.\n\nAdapters must provide destination filtering before CPU interrupt.\n\nAdapters must provide complete-frame buffering.\n\nAdapters must provide packet-level interrupts and receiver-ready reporting.\n\nThe hub uses the ordered clock-divisor choices {Clock generation bit clock divisors} for the supported rates. These divisors belong to the hub clock reference, not to every host logic path.",
+          "chapter_name": "Cards and controller chip",
+          "description": "A card holds a network controller chip of AION Labs, line parts for twisted pair, and {Adapter requirements local packet RAM target bytes} bytes of its own memory. The controller builds and checks messages, compares addresses, detects the collision signal and counts the waiting time. It receives a whole message into the card's memory and only then calls the computer, so the computer never has to answer single bytes. This is what lets the 8-bit computers, at {Aurelia CPU clock} and {Plus CPU clock}, take part.\n\nThe same controller serves both HelixCord rates and, with different line parts, the 10 Mbit/s coaxial cable of the specification.",
           "parameters": [
-            {
-              "key": "Clock generation bit clock divisors",
-              "value": "100, 40, 20, 10"
-            },
             {
               "key": "Adapter requirements local packet RAM target bytes",
               "value": "4096"
             },
             {
-              "key": "Aurelia link rate",
-              "value": "250 kbit/s"
-            },
-            {
-              "key": "Aurelia CPU budget",
-              "value": "128 CPU clocks"
-            },
-            {
               "key": "Aurelia CPU clock",
               "value": "4 MHz"
-            },
-            {
-              "key": "Plus link rate",
-              "value": "250 kbit/s"
-            },
-            {
-              "key": "Plus CPU budget",
-              "value": "192 CPU clocks"
             },
             {
               "key": "Plus CPU clock",
@@ -1539,7 +1533,7 @@
         {
           "number": 56,
           "chapter_name": "Network qualification",
-          "description": "Timing, buffer limits, recovery and mixed-host throughput require measurement. The qualification checks below must pass before advertised rates become delivery claims.\n\nMixed-platform admission, missing acknowledgments, clock loss, buffer exhaustion and broadcast backpressure.\n\nQualification must cover cable lengths, termination, drivers and clock skew at each advertised rate.\n\nQualification must cover exact frame format/length, IP MTU, buffer partitions and credit accounting.\n\nQualification must cover discovery cadence, switch/ack timeouts and independent recovery watchdog.\n\nQualification must cover error thresholds, test-frame counts and fallback hysteresis.\n\nQualification must cover sustained TCP/IP throughput and CPU load on all four host platforms.",
+          "description": "Cable lengths, the number of chained hubs, collision detection in the hub and throughput are design targets until measured.\n\nQualification must cover cable lengths, line parts and hub chains at each rate.\n\nQualification must cover collision detection and recovery under heavy load.\n\nQualification must cover a card that follows a slow hub and a fast hub.\n\nQualification must cover sustained TCP/IP throughput and processor load on all four host platforms.",
           "parameters": []
         }
       ]
