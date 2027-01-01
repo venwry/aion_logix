@@ -28,7 +28,7 @@ The story is set into real history. A real event stands as it happened unless a 
 ## Quality of records
 
 - **One purpose per record.** Assumptions hold rules only. Events say what happened on the day. Processes describe sequences. Agreements hold terms. Transactions hold money.
-- **Each fact in one place.** Other records refer to it.
+- **Each fact in one place.** Other records refer to it. Within a record, each kind of information has its place too: a product's description says what the product is for and who buys it; its parts are in the composition, and what a revision contains or changes is said in that revision's description.
 - **No prices in the foundation.** Prices, costs and volumes are calculated.
 - **Share splits live in agreements.**
 - **Few, distinct records.** Avoid many similar schematic records.
