@@ -35,6 +35,7 @@ node tools/generate-launch-baseline.js corinna_1980
 node tools/generate-launch-baseline.js comdex_1980
 node tools/generate-launch-baseline.js ncc_1981
 node tools/generate-launch-baseline.js comdex_1981
+node tools/generate-launch-baseline.js ncc_1982
 npm run validate:calculation
 ```
 
