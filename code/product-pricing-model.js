@@ -5,7 +5,7 @@ export function channelPolicy(assumptions,record,date){
  const policy=assumptions?.channel_policy,kind=record?.kind;
  if(!policy||!(kind in policy.dealer_margin_of_retail))throw Error('No channel policy for offering kind '+kind);
  const margins=(policy.dealer_margin_changes||[]).filter(c=>date&&c.from<=date).reduce((m,c)=>({...m,...c.dealer_margin_of_retail}),policy.dealer_margin_of_retail);
- return {margin:margins[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined,profitCap:policy.margin_cap_usd_by_product?.[record.id],position:(p=>p&&date&&p.from<=date?((p.changes||[]).filter(x=>x.from<=date).at(-1)?.position??p.position):undefined)(policy.competition_position_by_product?.[record.id]),fixed:(p=>p&&date&&p.from<=date?p.price:undefined)(policy.retail_price_by_product?.[record.id])};
+ return {margin:margins[kind],capped:!policy.cap_exempt_kinds.includes(kind),cap:policy.retail_cap_multiple_by_kind?.[kind]??policy.retail_cap_multiple_of_cost,hold:(policy.price_hold_kinds||[]).includes(kind),floor:policy.break_even_floor,share:kind==='software'?policy.software_retail_share_of_competition:undefined,profitCap:policy.margin_cap_usd_by_product?.[record.id],position:(p=>p&&date&&p.from<=date?((p.changes||[]).filter(x=>x.from<=date).at(-1)?.position??p.position):undefined)(policy.competition_position_by_product?.[record.id]),fixed:(p=>p&&date&&p.from<=date?p.price:undefined)(policy.retail_price_by_product?.[record.id]),ending:(e=>!!(e&&date&&e.from<=date&&e.kinds.includes(kind)))(policy.list_price_endings)};
 }
 // The dealer margin is a share of retail, so break-even = cost + margin × retail.
 // Retail halfway between break-even and competition therefore solves to (competition + cost) / (2 − margin).
@@ -22,7 +22,10 @@ export function pricingAmounts(cost,competition,policy={margin:.25,capped:true,c
  // A price position (author decision per offering) places retail a set share of the way from break-even, cost / (1 − dealer margin), to the comparable rival system; it replaces the midpoint and both caps.
   const positioned=policy.position!=null?cost/(1-policy.margin)+policy.position*(competition-cost/(1-policy.margin)):null;
  const multiple=policy.capped?Math.min(target,(policy.cap??2)*cost):target,capped=policy.fixed??positioned??(policy.profitCap!=null?Math.min(multiple,(cost+policy.profitCap)/(1-policy.margin)):multiple);
- const retail=Math.max(roundCost(policy.ceiling!=null?Math.min(capped,policy.ceiling):capped),floor);
+ // List-price endings (author decision, 1 January 2027): where an ending is set, the price is rounded to the nearest hundred less five (3,295; 5,095), never above a held price and never below break-even.
+ let held=policy.ceiling!=null?Math.min(capped,policy.ceiling):capped;
+ if(policy.ending){let e=Math.round(held/100)*100-5;if(policy.ceiling!=null&&e>policy.ceiling+0.005)e-=100;while(e<floor)e+=100;held=e;}
+ const retail=Math.max(roundCost(held),floor);
  const fee=roundCost(retail*policy.margin),breakEven=roundCost(cost+fee);
  return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:roundCost(retail-breakEven)};
 }
