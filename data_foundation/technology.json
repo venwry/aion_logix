@@ -3127,8 +3127,11 @@
       "id": "technology.mosaic_ui",
       "name": "Mosaic UI",
       "kind": "software_standard",
-      "description": "Kinetix successor to GlyphUI for colour-indexed, mouse-operable character-cell controls.",
-      "owner_actor_ids": [],
+      "description": "Successor of GlyphUI in Kinetix for colour displays operated with the mouse: character cells that each choose a glyph from a large library and four colours from a palette.",
+      "owner_actor_ids": [
+        "actor.aion",
+        "actor.dri"
+      ],
       "related_technology_ids": [
         "technology.logix_tui_standard",
         "technology.aionix_os_model"
@@ -3157,6 +3160,78 @@
           "chapter_name": "Controller implementations",
           "description": "The June card expands two-bit glyph rows into four-bit output indices using each cell’s palette. The November 1982 professional controller adds the same logical mode on its independent display with monitor-specific grayscale mapping. In November 1984 the Kinetix driver renders Mosaic into the 256 KiB primary card’s existing bitmap modes. FrescoUI uses the same later card for a separate graphical desktop.",
           "parameters": []
+        },
+        {
+          "number": 5,
+          "chapter_name": "What it adds to GlyphUI",
+          "description": "GlyphUI shows one of a fixed set of characters in each cell, in one colour on one background. Mosaic lets each cell show any glyph of a library that a program fills itself, in four of sixteen colours. A program can therefore draw icons, rules, shaded frames, chart pieces and large or foreign alphabets from cells, while windows, menus, forms and lists behave as in GlyphUI. Mosaic is not a drawing surface: a program that needs free lines and curves uses the bitmap modes of the controller.",
+          "parameters": []
+        },
+        {
+          "number": 6,
+          "chapter_name": "Pointer",
+          "description": "The pointer is one of the controller's sprites and moves by single picture points. The system reports its position to a program as a cell and as a point within the cell. Buttons, double presses, dragging and the two rollers are reported as in the pointer extension of GlyphUI, so that a control written once works in both.",
+          "parameters": []
+        },
+        {
+          "number": 7,
+          "chapter_name": "Programming interface and compatibility",
+          "description": "A program reaches Mosaic through the calls of GlyphUI and a small number of new ones: to ask whether the display offers Mosaic, to load and release glyphs, to set the palette, and to exchange a finished screen. A program written for GlyphUI runs unchanged on a Mosaic display and looks as before. A program written for Mosaic asks the display first and falls back to GlyphUI on a display without it. AION Software and Digital Research own the interface and publish it, with test programs, as an optional part on top of the core interface of UNIX-like systems.",
+          "parameters": []
+        },
+        {
+          "number": 8,
+          "chapter_name": "Memory use",
+          "description": "On the 64 KB controller the screen of {cells} cells takes {map_bytes} bytes and the launch library of {slots} glyphs {library_bytes} bytes. A second screen for exchange at the vertical blank takes another {map_bytes} bytes. Together they use {total_bytes} of the controller's 65,536 bytes; none of it comes from the computer's own memory.",
+          "parameters": [
+            {
+              "key": "cells",
+              "value": "3,200"
+            },
+            {
+              "key": "map_bytes",
+              "value": "12,800"
+            },
+            {
+              "key": "slots",
+              "value": "1,024"
+            },
+            {
+              "key": "library_bytes",
+              "value": "20,480"
+            },
+            {
+              "key": "total_bytes",
+              "value": "46,080"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "chapter_name": "Bands with their own glyph size",
+          "description": "The screen may be divided into up to {bands} bands, one above the other, each across the full width of the screen. Each band has its own glyph size, its own block of cells in the controller's memory and its own offset. Rectangles side by side on one line are not offered; windows that share a glyph size are placed side by side within one band by the system.\n\nA glyph is {widths} points wide and as many lines high as the band says. A cell still takes four bytes whatever the glyph size.\n\nThe block of cells may be larger than the band shows. The offset says which cell stands in the band's top left corner and which line of that cell is the first shown, so that a document scrolls by changing the offset and nothing is copied. Sideways the offset moves by whole cells.\n\nLarge glyphs take much memory: a glyph of 16 by 16 points takes {g16} bytes and one of 24 by 24 points {g24} bytes, against {g8} for the launch size. A band of large glyphs therefore works with about a hundred glyphs, not a thousand, and a program chooses its bands so that blocks and libraries together fit the controller's memory.",
+          "parameters": [
+            {
+              "key": "bands",
+              "value": "four"
+            },
+            {
+              "key": "widths",
+              "value": "8, 16 or 24"
+            },
+            {
+              "key": "g8",
+              "value": "20"
+            },
+            {
+              "key": "g16",
+              "value": "64"
+            },
+            {
+              "key": "g24",
+              "value": "144"
+            }
+          ]
         }
       ]
     },
