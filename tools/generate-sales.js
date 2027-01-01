@@ -60,6 +60,9 @@ export function generateSales(adjust=(id,e)=>e){
  const forecast={},annual=[];
  const saleEnds=new Map((a.sales_end?.offerings||[]).map(x=>{const e=index.get(x.event_id);if(!e)throw Error('Missing end-of-sale event '+x.event_id);return [x.product_id,Date.parse(e.time.value)];}));
  // Stock left at the end of sale: a share of the last half-year's units, all sold in that half-year at a clearance discount.
+ // An offering that ended and is put on sale again as an enhanced revision: from the named event it counts as launched on that day and has no end.
+ const resumes=new Map((a.sales_end?.offerings||[]).filter(x=>x.resume_event_id).map(x=>{const e=index.get(x.resume_event_id);if(!e)throw Error('Missing resume event '+x.resume_event_id);return [x.product_id,e.time.value];}));
+ const stopOf=p=>p.resumed?undefined:saleEnds.get(p.product_id);
  const clearance=new Map((a.sales_end?.offerings||[]).filter(x=>x.stock_share).map(x=>[x.product_id,x]));
  for(const [scenario,s] of Object.entries(a.scenarios)){
   let capital=a.prelaunch_capital_usd*s.fixed_spending,earnings=-a.prelaunch_expense_usd*s.fixed_spending;
@@ -68,12 +71,12 @@ export function generateSales(adjust=(id,e)=>e){
    const start=Date.UTC(year,half*6,1),end=Date.UTC(year,(half+1)*6,1);
    const date=year+(half?'-12-15':'-06-15');
    // An offering with a recorded end of sale stops on that day; in the half-year of the end it sells for the days before it.
-   const offers=products.filter(p=>Date.parse(p.launch_date)<end&&!(saleEnds.has(p.product_id)&&saleEnds.get(p.product_id)<=start)).map(p=>{
+   const offers=products.map(p=>{const r=resumes.get(p.product_id);return r&&Date.parse(r)<end?{...p,launch_date:r.length===10?r:r+'-01',resumed:true}:p;}).filter(p=>Date.parse(p.launch_date)<end&&!(stopOf(p)!==undefined&&stopOf(p)<=start)).map(p=>{
     const quote=p.estimates.find(e=>e.date===date)??p.estimates.find(e=>e.date>date)??p.estimates.findLast(e=>e.date<date);
     if(!quote)throw Error('Missing pricing for '+p.product_id);
     const age=(end-Math.max(start,Date.parse(p.launch_date)))/day;
     const ageYears=Math.max(0,(end-Date.parse(p.launch_date))/day/365-1);
-    const stop=saleEnds.get(p.product_id),availability=activeFraction(p.launch_date,start,end)*(stop&&stop<end?(stop-start)/(end-start):1);
+    const stop=stopOf(p),availability=activeFraction(p.launch_date,start,end)*(stop&&stop<end?(stop-start)/(end-start):1);
     const value=Math.min(1.6,Math.max(0.65,quote.competition_price/Math.max(1,quote.retail_price)));
     const offer={...p,...quote};
     const clear=stop&&stop<end?clearance.get(p.product_id):null,stock=clear?clear.stock_share:0;
@@ -226,7 +229,7 @@ export function generateSales(adjust=(id,e)=>e){
     }
    }
    // Clearance stock: the ended computer sells its remaining stock in this half-year; those buyers are taken from the computers that replace it in the same line.
-   for(const p of offers){const clear=clearance.get(p.product_id),stop=saleEnds.get(p.product_id);if(!clear||!(stop&&stop<end)||p.kind!=='computer')continue;
+   for(const p of offers){const clear=clearance.get(p.product_id),stop=stopOf(p);if(!clear||!(stop&&stop<end)||p.kind!=='computer')continue;
     const extra=Math.round((sales.get(p.product_id)||0)*clear.stock_share);if(!extra)continue;
     const line=Object.values(cg?.lines||{}).find(ids=>ids.includes(p.product_id))||[];
     const next=offers.filter(q=>q.product_id!==p.product_id&&line.includes(q.product_id)&&Date.parse(q.launch_date)>=start&&(sales.get(q.product_id)||0)>0),pool=next.reduce((n,q)=>n+sales.get(q.product_id),0);
@@ -246,7 +249,7 @@ export function generateSales(adjust=(id,e)=>e){
     // Cards for other makers' computers follow that maker's sales, not Logix's.
     const hostAttach=a.external_host_attach?.offerings||{};
     const byHost=offers.filter(p=>!p.hosts&&p.kind===kind&&p.product_id in hostRates);
-    for(const p of byHost){const stop=saleEnds.get(p.product_id),open=activeFraction(p.launch_date,start,end)*(stop&&stop<end?(stop-start)/(end-start):1);sales.set(p.product_id,Math.round(hostRates[p.product_id].reduce((n,r)=>n+hostUnits(r.host)*r.rate,0)*open));}
+    for(const p of byHost){const stop=stopOf(p),open=activeFraction(p.launch_date,start,end)*(stop&&stop<end?(stop-start)/(end-start):1);sales.set(p.product_id,Math.round(hostRates[p.product_id].reduce((n,r)=>n+hostUnits(r.host)*r.rate,0)*open));}
     const covered=byHost.length?new Set(byHost.flatMap(p=>hostRates[p.product_id].flatMap(r=>bh.hosts[r.host]))):new Set(),poolComputers=vendorUnits[0]-[...covered].reduce((n,id)=>n+(sales.get(id)||0),0);
     const all=offers.filter(p=>!p.hosts&&p.kind===kind&&!(p.product_id in hostAttach)&&!(p.product_id in hostRates)),pinned=all.filter(p=>p.product_id in fixed),group=all.filter(p=>!(p.product_id in fixed));
     for(const p of offers.filter(p=>p.kind===kind&&p.product_id in hostAttach)){const h=hostAttach[p.product_id],v=a.vendors.findIndex(x=>x.name===h.vendor);if(v<0)throw Error('Unknown vendor '+h.vendor);sales.set(p.product_id,Math.round(vendorUnits[v]*h.rate*activeFraction(p.launch_date,start,end)));}

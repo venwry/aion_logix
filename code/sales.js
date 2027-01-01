@@ -13,7 +13,7 @@ async function load(file){
 try{
  const [forecast,a,sales,costs]=await Promise.all(['sales_forecast','sales_assumptions','annual_sales','manufacturing_costs'].map(load));
  const names=new Map(costs.manufacturing_costs.map(p=>[p.product_id,p.product_name]));
- const cloneVendor=a.vendors.findIndex(v=>v.name==='North Star and Vector licensed systems');
+ const cloneVendor=a.vendors.findIndex(v=>v.name==='Partner makers');
  const ukChannel=a.european_channel.findIndex(channel=>channel.market.startsWith('United Kingdom'));
  if(cloneVendor<0||ukChannel<0)throw Error('Missing standard adoption channel');
  for(const year of a.years)el('year').append(new Option(year,year));

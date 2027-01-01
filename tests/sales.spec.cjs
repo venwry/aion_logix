@@ -20,7 +20,7 @@ test('sales page exposes scenarios, dated trends and separate product and partne
 test('standard adoption reconciles channel units and US buyer segment shares',async({page})=>{
  const forecast=require('../data_calculation/sales_forecast.json');
  const assumptions=require('../data_calculation/sales_assumptions.json');
- const clone=assumptions.vendors.findIndex(v=>v.name==='North Star and Vector licensed systems');
+ const clone=assumptions.vendors.findIndex(v=>v.name==='Partner makers');
  const ibm=assumptions.vendors.findIndex(v=>v.name==='IBM');
  await page.goto('/code/sales.html');
  for(const scenario of ['baseline','conservative']){
