@@ -847,10 +847,10 @@
           "description": "Waiting for authorization: change.ncc82_prerequisites. The hard disk's cost is now a weighted average of three suppliers in the cost inputs: 45% Seagate at about USD 900, 30% Tandon at about 850 and 25% MiniScribe at about 625 in mid-1982, about 816 together (review estimates, not verified). Decided: the contracts commit a firm minimum of about 350,000 drives for 1983 a year ahead, without advance payment. After authorization step 5 is complete and step 6, price and sales, follows, including the rebuilding of the sales model."
         },
         {
-          "kind": "idea",
+          "kind": "decision",
           "when": "1982-06",
           "source": "author, 1 Jan 2027",
-          "description": "Mosaic regions (author's idea): the screen is divided into a few rectangles, each with its own glyph size and its own block of memory, which may be larger than the rectangle shown, with an offset for the top left corner. Review's assessment awaiting decision: horizontal bands across the full width are easy for the 64 KB controller, because it already runs a command list at each horizontal retrace, and real chips of the time did the same (Atari's of 1979 by bands with their own modes and scrolling; NEC's of 1981 with four independent areas, each with its own start address; verified). Glyph widths of 8 and 16 points fit the existing eight-point pipeline; other widths do not. Rectangles side by side on one line are much harder and first appeared in real chips around 1984 to 1986. Memory is the limit on the 64 KB card: a 16 by 16 glyph takes 64 bytes, so a library of 1,024 such glyphs would fill the card.",
+          "description": "Mosaic regions, decided by the author and written into change.ncc82_prerequisites: bands always the full width of the screen, glyphs 8, 16 or 24 points wide, about a hundred large glyphs. Background (author's idea): the screen is divided into a few rectangles, each with its own glyph size and its own block of memory, which may be larger than the rectangle shown, with an offset for the top left corner. Review's assessment awaiting decision: horizontal bands across the full width are easy for the 64 KB controller, because it already runs a command list at each horizontal retrace, and real chips of the time did the same (Atari's of 1979 by bands with their own modes and scrolling; NEC's of 1981 with four independent areas, each with its own start address; verified). Glyph widths of 8 and 16 points fit the existing eight-point pipeline; other widths do not. Rectangles side by side on one line are much harder and first appeared in real chips around 1984 to 1986. Memory is the limit on the 64 KB card: a 16 by 16 glyph takes 64 bytes, so a library of 1,024 such glyphs would fill the card.",
           "record_id": "technology.mosaic_ui"
         }
       ],
@@ -5156,7 +5156,7 @@
       "category": "foundation",
       "created_at": "2027-01-01T10:20:00Z",
       "title": "NCC 1982, step 5: hard disk contracts with three makers, the development of Mosaic, the mouse and Kinetix 1.3, Mosaic specified further, and the exchange of ROM sets",
-      "reason": "Step 5 found that the launch had no recorded prerequisites, and the author decided the remedies on 1 January 2027. Hard disks: no supply was recorded although four of five Corinna models carry a disk; yearly contracts with Seagate, Tandon and MiniScribe are added and the drive becomes a 10 MB disk from any of the three, with its cost a weighted average in the cost inputs. Real and verified: MiniScribe was founded in July 1980 and was a small private company; world shipments of 5.25-inch hard disks were about 1.2 million in 1983. The contract and its quantity of about 130,000 drives are invented, from the sales model. Development: a process and five events record how Mosaic, Kinetix 1.3, GlyphOS CP/M 2.1, the mouse and the 64 KB controller came to be; all dates are the review's proposals and no person is named as leader. The mouse is designed and built by Logix as the reference for others (author). Mosaic gains owners and four chapters: what it adds to GlyphUI, the pointer, the programming interface, and memory use, derived from the existing chapters and the controller's sprites. Exchange: returned cartridges are refitted and reused (author); ROM sets for one owner in four in the first year is the review's figure. Dealers are trained in hard-disk service and the exchange. The contract commits a firm minimum for 1983 a year ahead, so that the makers can borrow to grow; Logix and Adam finance nothing themselves (author).",
+      "reason": "Step 5 found that the launch had no recorded prerequisites, and the author decided the remedies on 1 January 2027. Hard disks: no supply was recorded although four of five Corinna models carry a disk; yearly contracts with Seagate, Tandon and MiniScribe are added and the drive becomes a 10 MB disk from any of the three, with its cost a weighted average in the cost inputs. Real and verified: MiniScribe was founded in July 1980 and was a small private company; world shipments of 5.25-inch hard disks were about 1.2 million in 1983. The contract and its quantity of about 130,000 drives are invented, from the sales model. Development: a process and five events record how Mosaic, Kinetix 1.3, GlyphOS CP/M 2.1, the mouse and the 64 KB controller came to be; all dates are the review's proposals and no person is named as leader. The mouse is designed and built by Logix as the reference for others (author). Mosaic gains owners and five chapters: what it adds to GlyphUI, the pointer, the programming interface, memory use, and bands. Bands are the author's idea of 1 January 2027 with his limits: always the full width of the screen, glyphs 8, 16 or 24 points wide, and only about a hundred large glyphs because of the controller's memory. Four bands, whole-cell sideways offset and line-by-line vertical offset are the review's choices. The 64 KB controller's record gains the matching chapter. Real chips of the time divided the screen into bands in the same way (verified). Exchange: returned cartridges are refitted and reused (author); ROM sets for one owner in four in the first year is the review's figure. Dealers are trained in hard-disk service and the exchange. The contract commits a firm minimum for 1983 a year ahead, so that the makers can borrow to grow; Logix and Adam finance nothing themselves (author).",
       "elements": [
         {
           "record_type": "agreement",
@@ -9018,8 +9018,265 @@
                     "value": "46,080"
                   }
                 ]
+              },
+              {
+                "number": 9,
+                "chapter_name": "Bands with their own glyph size",
+                "description": "The screen may be divided into up to {bands} bands, one above the other, each across the full width of the screen. Each band has its own glyph size, its own block of cells in the controller's memory and its own offset. Rectangles side by side on one line are not offered; windows that share a glyph size are placed side by side within one band by the system.\n\nA glyph is {widths} points wide and as many lines high as the band says. A cell still takes four bytes whatever the glyph size.\n\nThe block of cells may be larger than the band shows. The offset says which cell stands in the band's top left corner and which line of that cell is the first shown, so that a document scrolls by changing the offset and nothing is copied. Sideways the offset moves by whole cells.\n\nLarge glyphs take much memory: a glyph of 16 by 16 points takes {g16} bytes and one of 24 by 24 points {g24} bytes, against {g8} for the launch size. A band of large glyphs therefore works with about a hundred glyphs, not a thousand, and a program chooses its bands so that blocks and libraries together fit the controller's memory.",
+                "parameters": [
+                  {
+                    "key": "bands",
+                    "value": "four"
+                  },
+                  {
+                    "key": "widths",
+                    "value": "8, 16 or 24"
+                  },
+                  {
+                    "key": "g8",
+                    "value": "20"
+                  },
+                  {
+                    "key": "g16",
+                    "value": "64"
+                  },
+                  {
+                    "key": "g24",
+                    "value": "144"
+                  }
+                ]
               }
             ]
+          }
+        },
+        {
+          "record_type": "base_part",
+          "record_id": "base_part.artemis_graphics_chip_64kb",
+          "before": {
+            "id": "base_part.artemis_graphics_chip_64kb",
+            "name": "AION 64 KiB graphics controller with palette sequencer",
+            "kind": "integrated_circuit",
+            "description": "AION 64 KiB graphics controller with palette sequencer",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [
+              "technology.mosaic_ui"
+            ],
+            "technical_definition": {
+              "specification": {
+                "card_id": "device.artemis_video_card_64kb",
+                "base_controller_id": "base_part.artemis_graphics_chip",
+                "palette_list_id": "technology.scanline_palette_list",
+                "additions": [
+                  "64 KiB display DRAM addressing",
+                  "640x400x2 and 640x200x4 bitmap modes",
+                  "bounded palette-list prefetch and horizontal-retrace command sequencer",
+                  "Native Mosaic UI cell fetch, four-index selection and enlarged row caches"
+                ],
+                "continuity": "Retain prior modes, five sprites with independent SRAM, pixel FIFO, character caches, refresh and host/DMA arbitration. Canonical detailed layout resides in the card specification.",
+                "pixel_buffer": {
+                  "pages": 4,
+                  "bytes_per_page": 160,
+                  "total_bytes": 640,
+                  "pixels_per_page": 320,
+                  "bits_per_pixel": 4,
+                  "location": "On video ASIC; SRAM banks with page ownership latches",
+                  "page_states": [
+                    "free",
+                    "filling",
+                    "ready",
+                    "displaying"
+                  ],
+                  "policy": "Eight-pixel parallel renderer fills free pages; independent clocked serializer drains ready pages. Two pages per 640-pixel line; prefill before active display; never overwrite displaying pages. Underflow blanks pixels, preserves sync and sets sticky fault.",
+                  "physical_organization": "Each 160-byte bank is 40 words × 32 bits. Load eight 4-bit pixels into a separate 32-bit serializer latch every eight dot clocks, then shift at 21.504 MHz. SRAM array reads run at 2.688 MHz, not one read per dot; filler and drain use different banks."
+                },
+                "character_row_cache": {
+                  "banks": 2,
+                  "bytes_per_bank": 320,
+                  "total_bytes": 640,
+                  "purpose": "Current and next 80-cell Mosaic rows; legacy rows occupy the first 160 bytes of each bank."
+                }
+              }
+            },
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Graphics-controller extension",
+                  "description": "This revision extends {base_controller_id} for {card_id}. It adds 64 KiB display addressing, 640 × 400 × 2bpp and 640 × 200 × 4bpp modes, and bounded prefetch/sequencing for {palette_list_id}. Earlier modes, five sprites with independent SRAM, refresh and bounded host/DMA arbitration remain part of the design."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Scanout pipeline",
+                  "description": "The ASIC pixel pipeline contains {pixel_buffer_pages} banks of {pixel_buffer_page_bytes} bytes, holding {pixel_depth_bits}-bit pixels. Separate ownership states prevent the renderer from overwriting a bank being scanned out: {pixel_bank_states}. Completed banks feed output latches and a serializer; the pipeline is prefetched before active display and preserves sync on underrun.\n\nEach bank comprises 40 × 32-bit words and holds 320 pixels, so a 640-pixel line consumes two banks. The renderer expands eight pixels at a time while a separate serializer latch drains ready banks. Underrun blanks pixels and sets a sticky fault.\n\nTwo {character_cache_bytes}-byte row caches hold current and next character/attribute rows independently of the pixel FIFO.\n\nThe serializer shifts at 21.504 MHz, loading eight pixels every eight dot clocks; SRAM latch reads therefore run at 2.688 MHz with filler and drain on different banks."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Mosaic cell scanout",
+                  "description": "The renderer prefetches four bytes per cell into paired 320-byte row caches. Each aligned 16-bit glyph-row read supplies eight two-bit selectors. Four nibbles cached with the glyph index supply the output palette indices for the existing eight-pixel renderer and serializer. At a 250 ns memory cycle, forty glyph reads take 10 µs per 320-pixel bank against a 14.881 µs drain time. Fetch the next 320-byte descriptor row across ten scanlines. Bound host bursts and use READY backpressure."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "base_controller_id",
+                  "ref_id": "base_part.artemis_graphics_chip",
+                  "ref_role": "Earlier controller whose rendering and sprite architecture is retained"
+                },
+                {
+                  "key": "card_id",
+                  "ref_id": "device.artemis_video_card_64kb",
+                  "ref_role": "Board carrying the detailed qualified memory layout"
+                },
+                {
+                  "key": "palette_list_id",
+                  "ref_id": "technology.scanline_palette_list",
+                  "ref_role": "Horizontal-retrace palette update protocol"
+                },
+                {
+                  "key": "pixel_buffer_pages",
+                  "value": 4
+                },
+                {
+                  "key": "pixel_buffer_page_bytes",
+                  "value": 160
+                },
+                {
+                  "key": "pixel_depth_bits",
+                  "value": 4
+                },
+                {
+                  "key": "pixel_bank_states",
+                  "value": "free, filling, ready, displaying"
+                },
+                {
+                  "key": "character_cache_bytes",
+                  "value": 320
+                }
+              ]
+            }
+          },
+          "after": {
+            "id": "base_part.artemis_graphics_chip_64kb",
+            "name": "AION 64 KiB graphics controller with palette sequencer",
+            "kind": "integrated_circuit",
+            "description": "AION 64 KiB graphics controller with palette sequencer",
+            "supply_form": "individual_part",
+            "manufacturer_actor_id": "actor.labs",
+            "supplier_actor_ids": [
+              "actor.labs"
+            ],
+            "manufacturer_part_number": null,
+            "manufacturer_name": "AION Labs",
+            "technology_ids": [
+              "technology.mosaic_ui"
+            ],
+            "technical_definition": {
+              "specification": {
+                "card_id": "device.artemis_video_card_64kb",
+                "base_controller_id": "base_part.artemis_graphics_chip",
+                "palette_list_id": "technology.scanline_palette_list",
+                "additions": [
+                  "64 KiB display DRAM addressing",
+                  "640x400x2 and 640x200x4 bitmap modes",
+                  "bounded palette-list prefetch and horizontal-retrace command sequencer",
+                  "Native Mosaic UI cell fetch, four-index selection and enlarged row caches",
+                  "Up to four full-width Mosaic bands, each with its own cell block, offset and glyph size of 8, 16 or 24 points in width"
+                ],
+                "continuity": "Retain prior modes, five sprites with independent SRAM, pixel FIFO, character caches, refresh and host/DMA arbitration. Canonical detailed layout resides in the card specification.",
+                "pixel_buffer": {
+                  "pages": 4,
+                  "bytes_per_page": 160,
+                  "total_bytes": 640,
+                  "pixels_per_page": 320,
+                  "bits_per_pixel": 4,
+                  "location": "On video ASIC; SRAM banks with page ownership latches",
+                  "page_states": [
+                    "free",
+                    "filling",
+                    "ready",
+                    "displaying"
+                  ],
+                  "policy": "Eight-pixel parallel renderer fills free pages; independent clocked serializer drains ready pages. Two pages per 640-pixel line; prefill before active display; never overwrite displaying pages. Underflow blanks pixels, preserves sync and sets sticky fault.",
+                  "physical_organization": "Each 160-byte bank is 40 words × 32 bits. Load eight 4-bit pixels into a separate 32-bit serializer latch every eight dot clocks, then shift at 21.504 MHz. SRAM array reads run at 2.688 MHz, not one read per dot; filler and drain use different banks."
+                },
+                "character_row_cache": {
+                  "banks": 2,
+                  "bytes_per_bank": 320,
+                  "total_bytes": 640,
+                  "purpose": "Current and next 80-cell Mosaic rows; legacy rows occupy the first 160 bytes of each bank."
+                }
+              }
+            },
+            "specification": [],
+            "requirements": [],
+            "technical_specification": {
+              "chapters": [
+                {
+                  "number": 1,
+                  "chapter_name": "Graphics-controller extension",
+                  "description": "This revision extends {base_controller_id} for {card_id}. It adds 64 KiB display addressing, 640 × 400 × 2bpp and 640 × 200 × 4bpp modes, and bounded prefetch/sequencing for {palette_list_id}. Earlier modes, five sprites with independent SRAM, refresh and bounded host/DMA arbitration remain part of the design."
+                },
+                {
+                  "number": 2,
+                  "chapter_name": "Scanout pipeline",
+                  "description": "The ASIC pixel pipeline contains {pixel_buffer_pages} banks of {pixel_buffer_page_bytes} bytes, holding {pixel_depth_bits}-bit pixels. Separate ownership states prevent the renderer from overwriting a bank being scanned out: {pixel_bank_states}. Completed banks feed output latches and a serializer; the pipeline is prefetched before active display and preserves sync on underrun.\n\nEach bank comprises 40 × 32-bit words and holds 320 pixels, so a 640-pixel line consumes two banks. The renderer expands eight pixels at a time while a separate serializer latch drains ready banks. Underrun blanks pixels and sets a sticky fault.\n\nTwo {character_cache_bytes}-byte row caches hold current and next character/attribute rows independently of the pixel FIFO.\n\nThe serializer shifts at 21.504 MHz, loading eight pixels every eight dot clocks; SRAM latch reads therefore run at 2.688 MHz with filler and drain on different banks."
+                },
+                {
+                  "number": 3,
+                  "chapter_name": "Mosaic cell scanout",
+                  "description": "The renderer prefetches four bytes per cell into paired 320-byte row caches. Each aligned 16-bit glyph-row read supplies eight two-bit selectors. Four nibbles cached with the glyph index supply the output palette indices for the existing eight-pixel renderer and serializer. At a 250 ns memory cycle, forty glyph reads take 10 µs per 320-pixel bank against a 14.881 µs drain time. Fetch the next 320-byte descriptor row across ten scanlines. Bound host bursts and use READY backpressure."
+                },
+                {
+                  "number": 4,
+                  "chapter_name": "Mosaic bands",
+                  "description": "The command sequencer that runs at each horizontal retrace also starts a Mosaic band: at the band's first line it loads the address of the band's block of cells, the glyph width and height, and the offset. Up to four bands are held. Glyph widths are 8, 16 or 24 points, that is one, two or three of the renderer's eight-point reads for each cell on each line, so the number of reads on a line does not change. The row caches hold the cells of the band being shown. A switch of band within a line is not supported."
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "base_controller_id",
+                  "ref_id": "base_part.artemis_graphics_chip",
+                  "ref_role": "Earlier controller whose rendering and sprite architecture is retained"
+                },
+                {
+                  "key": "card_id",
+                  "ref_id": "device.artemis_video_card_64kb",
+                  "ref_role": "Board carrying the detailed qualified memory layout"
+                },
+                {
+                  "key": "palette_list_id",
+                  "ref_id": "technology.scanline_palette_list",
+                  "ref_role": "Horizontal-retrace palette update protocol"
+                },
+                {
+                  "key": "pixel_buffer_pages",
+                  "value": 4
+                },
+                {
+                  "key": "pixel_buffer_page_bytes",
+                  "value": 160
+                },
+                {
+                  "key": "pixel_depth_bits",
+                  "value": 4
+                },
+                {
+                  "key": "pixel_bank_states",
+                  "value": "free, filling, ready, displaying"
+                },
+                {
+                  "key": "character_cache_bytes",
+                  "value": 320
+                }
+              ]
+            }
           }
         },
         {
@@ -9732,6 +9989,7 @@
         "event.kinetix_13_released_to_manufacture",
         "process.ncc82_development",
         "technology.mosaic_ui",
+        "base_part.artemis_graphics_chip_64kb",
         "assumption.cartridge_exchange_policy",
         "event.ncc82_dealer_preparation",
         "device.logix_mouse",
