@@ -39,7 +39,9 @@ test('list prices are held and computers use the 2.25 cap',()=>{
  const kinds=new Map(c.manufacturing_costs.map(r=>[r.product_id,r.kind]));
  const mono=d.product_pricing.find(p=>p.product_id==='product.aurelia_mono').estimates;
  assert.ok(Math.abs(mono[0].retail_price-mono[0].manufacturing_cost*2.25)<0.011);
- for(const p of d.product_pricing){if(kinds.get(p.product_id)==='service')continue;let previous=null;for(const e of p.estimates){if(e.retail_price===null)continue;const floor=Math.ceil(e.manufacturing_cost/(1-e.computerland_fee/e.retail_price)*100)/100;if(previous!==null)assert.ok(e.retail_price<=previous+0.005||e.retail_price<=floor+0.02,p.product_id+' '+e.date);previous=e.retail_price;}}
+ const resetsBy=JSON.parse(fs.readFileSync('data_calculation/product_pricing_assumptions.json')).channel_policy.price_hold_resets_by_product||{};
+ // An enhanced revision is priced anew: the first dated price on or after a reset may rise.
+ for(const p of d.product_pricing){if(kinds.get(p.product_id)==='service')continue;let previous=null;const resets=(resetsBy[p.product_id]||[]).map(r=>({...r}));for(const e of p.estimates){if(e.retail_price===null)continue;const reset=resets.find(r=>!r.done&&r.from<=e.date);if(reset){reset.done=true;previous=null;}const floor=Math.ceil(e.manufacturing_cost/(1-e.computerland_fee/e.retail_price)*100)/100;if(previous!==null)assert.ok(e.retail_price<=previous+0.005||e.retail_price<=floor+0.02,p.product_id+' '+e.date);previous=e.retail_price;}}
 });
 test('a margin cap limits the maker margin per unit and never breaks the break-even floor',()=>{
  const capped=pricingAmounts(1000,4000,{margin:.25,capped:true,cap:2.25,profitCap:650});
