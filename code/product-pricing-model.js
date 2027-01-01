@@ -22,9 +22,9 @@ export function pricingAmounts(cost,competition,policy={margin:.25,capped:true,c
  // A price position (author decision per offering) places retail a set share of the way from break-even, cost / (1 − dealer margin), to the comparable rival system; it replaces the midpoint and both caps.
   const positioned=policy.position!=null?cost/(1-policy.margin)+policy.position*(competition-cost/(1-policy.margin)):null;
  const multiple=policy.capped?Math.min(target,(policy.cap??2)*cost):target,capped=policy.fixed??positioned??(policy.profitCap!=null?Math.min(multiple,(cost+policy.profitCap)/(1-policy.margin)):multiple);
- // List-price endings (author decision, 1 January 2027): where an ending is set, the price is rounded to the nearest hundred less five (3,295; 5,095), never above a held price and never below break-even.
+ // List-price endings (author decision, 1 January 2027): where an ending is set, the price is rounded to the nearest price ending in 95 (3,295; 5,095), or below USD 1,000 to the nearest ending in 5 (145; prices under USD 50 are left as computed), never above a held price and never below break-even.
  let held=policy.ceiling!=null?Math.min(capped,policy.ceiling):capped;
- if(policy.ending){let e=Math.round(held/100)*100-5;if(policy.ceiling!=null&&e>policy.ceiling+0.005)e-=100;while(e<floor)e+=100;held=e;}
+ if(policy.ending&&held>=50){const step=held<1000?10:100,tail=step-5;let e=Math.round((held-tail)/step)*step+tail;if(policy.ceiling!=null&&e>policy.ceiling+0.005)e-=step;while(e<floor)e+=step;held=e;}
  const retail=Math.max(roundCost(held),floor);
  const fee=roundCost(retail*policy.margin),breakEven=roundCost(cost+fee);
  return {manufacturing_cost:cost,computerland_fee:fee,break_even:breakEven,competition_price:competition,retail_price:retail,profit:roundCost(retail-breakEven)};
