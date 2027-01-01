@@ -66,7 +66,7 @@ export function generateSales(adjust=(id,e)=>e){
  const clearance=new Map((a.sales_end?.offerings||[]).filter(x=>x.stock_share).map(x=>[x.product_id,x]));
  for(const [scenario,s] of Object.entries(a.scenarios)){
   let capital=a.prelaunch_capital_usd*s.fixed_spending,earnings=-a.prelaunch_expense_usd*s.fixed_spending;
-  const periods=[],yearSales=new Map(),backlog=new Map(),owned=new Map();
+  const periods=[],yearSales=new Map(),backlog=new Map(),owned=new Map(),ownersAtLaunch=new Map();
   for(const [i,year] of a.years.entries())for(const half of [0,1]){
    const start=Date.UTC(year,half*6,1),end=Date.UTC(year,(half+1)*6,1);
    const date=year+(half?'-12-15':'-06-15');
@@ -265,10 +265,19 @@ export function generateSales(adjust=(id,e)=>e){
     courses.forEach((p,j)=>sales.set(p.product_id,split[j]));
    }
    // Upgrades: a share of the owners of an earlier offering buy the upgrade within a set time after its launch.
+   // An entry may name several earlier offerings and its own starting day. With owners_at_launch the owners are counted once, on that day, so that later buyers, who are counted per new computer, are not counted twice; such units are added to what the offering sells with new computers, while a plain upgrade has no other buyers.
+   const replaced=new Map(),added=new Map();
    for(const u of a.upgrades?.offerings||[]){const p=offers.find(x=>x.product_id===u.product_id);if(!p)continue;
-    const launch=Date.parse(p.launch_date),until=launch+u.months*30.44*day,from=Math.max(start,launch),to=Math.min(end,until);
-    const base=(owned.get(u.from_product_id)||0)+(sales.get(u.from_product_id)||0);
-    sales.set(p.product_id,to>from?Math.round(base*u.share*(to-from)/(until-launch)):0);}
+    const launch=Date.parse(u.from||p.launch_date),until=launch+u.months*30.44*day,from=Math.max(start,launch),to=Math.min(end,until),ids=u.from_product_ids||[u.from_product_id];
+    let base;
+    if(u.owners_at_launch){const key=u.product_id+'|'+ids.join(',');
+     if(!ownersAtLaunch.has(key)&&end>launch)ownersAtLaunch.set(key,ids.reduce((n,id)=>n+(owned.get(id)||0)+(sales.get(id)||0)*Math.max(0,Math.min(1,(launch-start)/(end-start))),0));
+     base=ownersAtLaunch.get(key)||0;}
+    else base=ids.reduce((n,id)=>n+(owned.get(id)||0)+(sales.get(id)||0),0);
+    const n=to>from?base*u.share*(to-from)/(until-launch):0,m=u.owners_at_launch?added:replaced;
+    if(n>0||!u.owners_at_launch)m.set(u.product_id,(m.get(u.product_id)||0)+n);}
+   for(const [id,n] of replaced)sales.set(id,Math.round(n));
+   for(const [id,n] of added)sales.set(id,(sales.get(id)||0)+Math.round(n));
    for(const [id,n] of sales)owned.set(id,(owned.get(id)||0)+n);
    let revenue=0,contribution=0,credits=0,supplyCost=0;
    for(const p of offers){
