@@ -515,6 +515,46 @@
           "basis": {
             "type": "string",
             "minLength": 1
+          },
+          "changes": {
+            "type": "array",
+            "description": "Dated changes of this operation: from the given day the named values replace those above.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "assembly_hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "test_hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "overhead_fraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "loss_fraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "from",
+                "basis"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [

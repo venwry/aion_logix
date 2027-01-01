@@ -136,7 +136,8 @@ export function createCostEstimator(index,assumptions){
    if(v){versions.push({record_id:id,version_number:v.version_number});const start=boundaryDate(v.effective_from,index),end=boundaryDate(v.effective_until,index);if(!start)flags.add('A pinned subassembly has an unknown effective-from date.');else if(start>date||end&&date>=end)flags.add('A recorded BOM pin falls outside the child revision dates; its explicit contents are retained.');
     for(const l of v.composition_definition){if(!(typeof l.quantity==='number'&&l.quantity>=0))throw Error('Unknown quantity '+id+'/'+l.id);visit(l.target.record_id,l.target.version_number,multiplier*l.quantity,[...path,id]);}
    }
-   const op=operations.get(id);
+   // An operation may change on a date (the `changes` list): the latest change on or before the date replaces the named values.
+   const op0=operations.get(id),op=op0&&{...op0,...((op0.changes||[]).filter(x=>x.from<=date).at(-1)||{})};
    if(op){
     const labor=(op.assembly_hours*assumptions.labor.assembly_hour+op.test_hours*assumptions.labor.test_hour)*multiplier;
     charge('assembly_test',labor,id,multiplier,op.basis);
