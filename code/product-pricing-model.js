@@ -41,7 +41,14 @@ export function competitionBasket(index,assumptions,productId,date){
    if(!observation||observation.status==='planning'&&!assumptions.allow_planning){missing.push(id+': no supported comparator at '+date);return;}
    const normalized=observation.comparables.map(c=>({...c,normalized_price:roundCost(c.price*mapping.multiplier)}));
    const unit=roundCost(normalized.reduce((s,c)=>s+c.normalized_price,0)/normalized.length);
-   lines.push({record_id:id,quantity,profile_id:profile.id,status:observation.status,observation_date:observation.date,basis:profile.basis+' '+mapping.basis,comparables:normalized,unit_price:unit,total:roundCost(unit*quantity)});return;
+   lines.push({record_id:id,quantity,profile_id:profile.id,status:observation.status,observation_date:observation.date,basis:profile.basis+' '+mapping.basis,comparables:normalized,unit_price:unit,total:roundCost(unit*quantity)});
+   // A later revision of a record may take in a function that used to be a separate part, such as a disk controller moved onto the main board; its comparison is then added from that revision on.
+   for(const extra of mapping.also||[]){if((version??costComposition(r,date,index).version_number)<extra.from_version)continue;
+    const p2=profiles.get(extra.profile_id);if(!p2)throw Error('Missing competition profile '+extra.profile_id);const o2=p2.observations.filter(o=>o.date<=date).at(-1);
+    if(!o2||o2.status==='planning'&&!assumptions.allow_planning){missing.push(id+': no supported comparator at '+date);continue;}
+    const n2=o2.comparables.map(c=>({...c,normalized_price:roundCost(c.price*extra.multiplier)})),u2=roundCost(n2.reduce((s,c)=>s+c.normalized_price,0)/n2.length);
+    lines.push({record_id:id,quantity,profile_id:p2.id,status:o2.status,observation_date:o2.date,basis:p2.basis+' '+extra.basis,comparables:n2,unit_price:u2,total:roundCost(u2*quantity)});}
+   return;
   }
   if(r.id.startsWith('product.')&&r.composition_history?.length){const v=costComposition(r,date,index,version);for(const l of v.composition_definition)visit(l.target.record_id,l.target.version_number,quantity*l.quantity,[...path,id]);}
   else missing.push(id+': no comparable scope defined');
